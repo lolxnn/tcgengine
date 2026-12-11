@@ -1,0 +1,18 @@
+(card "Electro, Assaulting Battery"
+  (oracle-id "3db16fb8-5650-4568-b975-42ad3d44ebcd")
+  (cost {1}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human villain)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; You don't lose unspent red mana as steps and phases end.
+  (static (affect you (keep-mana red)))
+  ; Whenever you cast an instant or sorcery spell, add {R}.
+  (triggered (casts _ (or instant sorcery) :by you) (add-mana you {R}))
+  ; When Electro leaves the battlefield, you may pay {X}. When you do, he deals X damage to target player.
+  (triggered (moves _ (is this) :from battlefield)
+    (choose-number n :by you :max (mana-potential you))
+    (as paid (pay (cost (mana-x n)) :by you :optional))
+    (if paid (reflexive (target t (players)) (damage this n t)))))

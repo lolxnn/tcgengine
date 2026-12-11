@@ -1,0 +1,14 @@
+(card "Fire Nation Palace"
+  (oracle-id "f2000fb8-39c6-4ad6-a020-5245faaa1eba")
+  (types land)
+  ; This land enters tapped unless you control a basic land.
+  (static
+    (replace (enters _ (is this))
+      :if (not (exists (permanents (and land (supertype basic) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {1}{R}, {T}: Target creature you control gains firebending 4 until end of turn. (Whenever it attacks, add {R}{R}{R}{R}. This mana lasts until end of combat.)
+  (activated (cost {1}{R} (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword firebending 4))))))

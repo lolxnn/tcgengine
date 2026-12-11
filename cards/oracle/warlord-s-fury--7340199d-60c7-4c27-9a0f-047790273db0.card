@@ -1,0 +1,10 @@
+(card "Warlord's Fury"
+  (oracle-id "7340199d-60c7-4c27-9a0f-047790273db0")
+  (cost {R})
+  (types sorcery)
+  ; Creatures you control gain first strike until end of turn.
+  ; Draw a card.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword first-strike))))
+    (draw you 1)))

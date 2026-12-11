@@ -1,0 +1,10 @@
+name: Octopus Umbra
+oracle_id: 6d2ce0ba-f2ff-4c2b-ba85-f6c011ebda6c
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has base power and toughness 8/8 and has "Whenever this creature attacks, you may tap target creature with power 8 or less."
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

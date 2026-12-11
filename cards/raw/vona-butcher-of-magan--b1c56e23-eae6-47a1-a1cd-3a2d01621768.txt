@@ -1,0 +1,10 @@
+name: Vona, Butcher of Magan
+oracle_id: b1c56e23-eae6-47a1-a1cd-3a2d01621768
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Legendary Creature — Vampire Knight
+power/toughness: 4/4
+oracle_text:
+  Vigilance, lifelink
+  {T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.
+keywords: Lifelink, Vigilance

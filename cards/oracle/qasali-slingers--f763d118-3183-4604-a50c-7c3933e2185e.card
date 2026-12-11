@@ -1,0 +1,12 @@
+(card "Qasali Slingers"
+  (oracle-id "f763d118-3183-4604-a50c-7c3933e2185e")
+  (cost {4}{G})
+  (types creature)
+  (subtypes cat warrior)
+  (pt 3 5)
+  ; Reach
+  (keyword reach)
+  ; Whenever this creature or another Cat you control enters, you may destroy target artifact or enchantment.
+  (triggered (enters _ (or (is this) (and (subtype cat) (controlled-by you))))
+    (target t (permanents (or artifact enchantment)))
+    (may :by you (destroy t))))

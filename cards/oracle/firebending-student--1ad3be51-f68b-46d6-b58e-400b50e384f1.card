@@ -1,0 +1,13 @@
+(card "Firebending Student"
+  (oracle-id "1ad3be51-f68b-46d6-b58e-400b50e384f1")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human monk)
+  (pt 1 2)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Firebending X, where X is this creature's power. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)
+  ; (702.189a, written out: a printed keyword's argument is a constant, and X is this creature's power as the ability resolves.)
+  (triggered (attacks _ (is this))
+    (add-mana you {R} :times (power this) :until end-of-combat)
+    (keyword-action you firebend)))

@@ -1,0 +1,11 @@
+name: Boiling Rock Rioter
+oracle_id: 5193172c-9024-409e-bd9e-0387971d65fe
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Rogue Ally
+power/toughness: 3/3
+oracle_text:
+  Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  Tap an untapped Ally you control: Exile target card from a graveyard.
+  Whenever this creature attacks, you may cast an Ally spell from among cards you own exiled with this creature.
+keywords: Firebending

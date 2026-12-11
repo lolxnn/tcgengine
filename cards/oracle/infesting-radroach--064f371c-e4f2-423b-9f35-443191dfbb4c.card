@@ -1,0 +1,17 @@
+(card "Infesting Radroach"
+  (oracle-id "064f371c-e4f2-423b-9f35-443191dfbb4c")
+  (cost {2}{B})
+  (types creature)
+  (subtypes insect mutant)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Whenever this creature deals combat damage to a player, they get that many rad counters.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
+    (put-counters p rad n))
+  ; Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.
+  (triggered (performs _ (not land) :action mill :by (opponents)) :zone graveyard
+    :if (holds this (in-zone graveyard))
+    (may :by you (move this :to hand))))

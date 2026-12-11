@@ -1,0 +1,14 @@
+(card "Dog Umbra"
+  (oracle-id "e475c96f-6cf8-4139-92fd-f68ecaae4893")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; As long as another player controls enchanted creature, it can't attack or block. Otherwise, this Aura has umbra armor. (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (static :if (holds (enchanted) (not (controlled-by you)))
+    (affect (enchanted) (cant-attack) (cant-block)))
+  (static :if (holds (enchanted) (controlled-by you))
+    (affect this (add-ability (keyword umbra-armor)))))

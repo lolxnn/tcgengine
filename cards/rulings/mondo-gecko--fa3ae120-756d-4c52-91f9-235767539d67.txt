@@ -1,0 +1,6 @@
+name: Mondo Gecko
+oracle_id: fa3ae120-756d-4c52-91f9-235767539d67
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Mondo Gecko's first ability causes it to become only the chosen color. It will no longer be the color or colors it was previously. (It will still have hexproof from any other colors chosen that turn.)
+- 2026-01-27 (wotc): The five colors are white, blue, black, red, and green. Colorless is not a color.

@@ -1,0 +1,10 @@
+name: Sun Warriors
+oracle_id: 513a2fca-fea4-434e-9b25-b0c0d7f322b2
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Creature — Human Warrior Ally
+power/toughness: 3/5
+oracle_text:
+  Firebending X, where X is the number of creatures you control. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)
+  {5}: Create a 1/1 white Ally creature token.
+keywords: Firebending

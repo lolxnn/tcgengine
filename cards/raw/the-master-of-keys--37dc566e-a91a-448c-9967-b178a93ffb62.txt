@@ -1,0 +1,11 @@
+name: The Master of Keys
+oracle_id: 37dc566e-a91a-448c-9967-b178a93ffb62
+layout: normal
+mana_cost: {X}{W}{U}{B}
+type_line: Legendary Enchantment Creature — Horror
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When The Master of Keys enters, put X +1/+1 counters on it and mill twice X cards.
+  Each enchantment card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)
+keywords: Flying, Mill

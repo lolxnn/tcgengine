@@ -1,0 +1,10 @@
+name: Ral Zarek
+oracle_id: 75ed6946-e7b1-4bf8-a05c-62a2ba5a6c79
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Planeswalker — Ral
+loyalty: 4
+oracle_text:
+  +1: Tap target permanent, then untap another target permanent.
+  −2: Ral Zarek deals 3 damage to any target.
+  −7: Flip five coins. Take an extra turn after this one for each coin that comes up heads.

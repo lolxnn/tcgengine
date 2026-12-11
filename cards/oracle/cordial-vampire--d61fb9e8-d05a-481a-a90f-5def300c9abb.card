@@ -5,5 +5,5 @@
   (subtypes vampire)
   (pt 1 1)
   ; Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire you control.
-  (triggered (dies _ creature)
+  (triggered (dies _ (or (is this) creature))
     (put-counters (permanents (and (subtype vampire) (controlled-by you))) +1/+1 1)))

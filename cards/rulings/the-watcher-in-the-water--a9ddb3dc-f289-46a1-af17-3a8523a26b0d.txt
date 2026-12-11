@@ -1,0 +1,5 @@
+name: The Watcher in the Water
+oracle_id: a9ddb3dc-f289-46a1-af17-3a8523a26b0d
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): For the last ability, the target Kraken can (and probably will) be The Watcher in the Water. If it is, and if it has at least one stun counter on it, you'll remove a stun counter from it instead of untapping it.

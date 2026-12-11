@@ -1,0 +1,16 @@
+name: Hypnotic Sprite // Mesmeric Glare
+oracle_id: 1f9efad1-9f51-47aa-a5a7-9c8103435a01
+layout: adventure
+faces: 2
+face 1: Hypnotic Sprite
+  mana_cost: {U}{U}
+  type_line: Creature — Faerie
+  power/toughness: 2/1
+  oracle_text:
+    Flying
+face 2: Mesmeric Glare
+  mana_cost: {2}{U}
+  type_line: Instant — Adventure
+  oracle_text:
+    Counter target spell with mana value 3 or less. (Then exile this card. You may cast the creature later from exile.)
+keywords: Flying

@@ -1,0 +1,10 @@
+(card "Lantern of Insight"
+  (oracle-id "e4d9c9c9-90e4-4397-9a88-9457fc6854fa")
+  (cost {1})
+  (types artifact)
+  ; Players play with the top card of their libraries revealed.
+  (static (affect (players) (reveal-top)))
+  ; {T}, Sacrifice this artifact: Target player shuffles.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (target p (players))
+    (shuffle p)))

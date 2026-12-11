@@ -1,0 +1,11 @@
+name: Felidar Umbra
+oracle_id: 278574f6-e083-461b-8bac-52ed51f0cf63
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has lifelink.
+  {1}{W}: Attach this Aura to target creature you control.
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

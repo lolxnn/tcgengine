@@ -5,11 +5,21 @@
   ; Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield.
   (static
     (affect (union (permanents (and (not land) (controlled-by you)))
-        (spells (and (or artifact battle creature enchantment planeswalker) (controlled-by you)))
-        (objects hand (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
-        (objects library (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
+        (spells (and (and (not land) (or artifact battle creature enchantment planeswalker))
+            (controlled-by you)))
+        (objects hand
+          (and (and (not land) (or artifact battle creature enchantment planeswalker))
+            (owned-by you)))
+        (objects library
+          (and (and (not land) (or artifact battle creature enchantment planeswalker))
+            (owned-by you)))
         (objects graveyard
-          (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
-        (objects exile (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
-        (objects command (and (or artifact battle creature enchantment planeswalker) (owned-by you))))
+          (and (and (not land) (or artifact battle creature enchantment planeswalker))
+            (owned-by you)))
+        (objects exile
+          (and (and (not land) (or artifact battle creature enchantment planeswalker))
+            (owned-by you)))
+        (objects command
+          (and (and (not land) (or artifact battle creature enchantment planeswalker))
+            (owned-by you))))
       (add-types artifact))))

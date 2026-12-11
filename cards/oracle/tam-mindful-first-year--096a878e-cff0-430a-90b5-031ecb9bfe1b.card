@@ -1,0 +1,15 @@
+(card "Tam, Mindful First-Year"
+  (oracle-id "096a878e-cff0-430a-90b5-031ecb9bfe1b")
+  (cost {1}{G/U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes gorgon wizard)
+  (pt 2 2)
+  ; Each other creature you control has hexproof from each of its colors.
+  (static
+    (affect (permanents (and creature other (controlled-by you)))
+      (add-ability (keyword hexproof-from (shares-color-with it)))))
+  ; {T}: Target creature you control becomes all colors until end of turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (set-colors white blue black red green)))))

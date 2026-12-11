@@ -1,0 +1,9 @@
+name: Nylea's Intervention
+oracle_id: acf388b2-c4e3-4f1b-a16c-88f991d5c17b
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Search your library for up to X land cards, reveal them, put them into your hand, then shuffle.
+  • Nylea's Intervention deals twice X damage to each creature with flying.

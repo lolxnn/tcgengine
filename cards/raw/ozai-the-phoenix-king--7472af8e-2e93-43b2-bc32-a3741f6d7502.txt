@@ -1,0 +1,11 @@
+name: Ozai, the Phoenix King
+oracle_id: 7472af8e-2e93-43b2-bc32-a3741f6d7502
+layout: normal
+mana_cost: {2}{B}{B}{R}{R}
+type_line: Legendary Creature — Human Noble
+power/toughness: 7/7
+oracle_text:
+  Trample, firebending 4, haste
+  If you would lose unspent mana, that mana becomes red instead.
+  Ozai has flying and indestructible as long as you have six or more unspent mana.
+keywords: Haste, Trample, Firebending

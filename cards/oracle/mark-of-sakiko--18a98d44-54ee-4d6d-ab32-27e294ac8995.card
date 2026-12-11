@@ -1,0 +1,13 @@
+(card "Mark of Sakiko"
+  (oracle-id "18a98d44-54ee-4d6d-ab32-27e294ac8995")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
+  (static
+    (affect (enchanted)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat
+            :amount n)
+          (add-mana you {G} :times n :until end-of-turn))))))

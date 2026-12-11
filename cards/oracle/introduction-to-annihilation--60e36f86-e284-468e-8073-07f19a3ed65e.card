@@ -1,0 +1,11 @@
+(card "Introduction to Annihilation"
+  (oracle-id "60e36f86-e284-468e-8073-07f19a3ed65e")
+  (cost {5})
+  (types sorcery)
+  (subtypes lesson)
+  ; Exile target nonland permanent. Its controller draws a card.
+  (spell
+    (target t (permanents (not land)))
+    (let p (controller-of t))
+    (exile t)
+    (draw p 1)))

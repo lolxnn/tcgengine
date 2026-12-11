@@ -1,0 +1,10 @@
+name: Spider Umbra
+oracle_id: f32aaa81-96bd-4213-b0b8-8c021f3cea57
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and has reach. (It can block creatures with flying.)
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

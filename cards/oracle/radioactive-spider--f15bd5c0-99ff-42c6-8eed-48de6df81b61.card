@@ -1,0 +1,15 @@
+(card "Radioactive Spider"
+  (oracle-id "f15bd5c0-99ff-42c6-8eed-48de6df81b61")
+  (cost {G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 1)
+  ; Reach, deathtouch
+  (keyword reach)
+  (keyword deathtouch)
+  ; Fateful Bite — {2}, Sacrifice this creature: Search your library for a Spider Hero card, reveal it, put it into your hand, then shuffle. Activate only as a sorcery.
+  (activated (cost {2} (sacrifice _ (permanents (is this)))) :sorcery
+    (search c you library (and (subtype spider) (subtype hero)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

@@ -1,0 +1,5 @@
+name: Sadistic Shell Game
+oracle_id: 88c3fc46-f2f5-440c-80a6-fed5b42cd340
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Each player will know what choices players earlier in the turn order made.

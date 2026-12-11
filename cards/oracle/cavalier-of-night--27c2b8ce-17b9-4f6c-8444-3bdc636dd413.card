@@ -1,0 +1,19 @@
+(card "Cavalier of Night"
+  (oracle-id "27c2b8ce-17b9-4f6c-8444-3bdc636dd413")
+  (cost {2}{B}{B}{B})
+  (types creature)
+  (subtypes elemental knight)
+  (pt 4 5)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, you may sacrifice another creature. When you do, destroy target creature an opponent controls.
+  (triggered (enters _ (is this))
+    (as paid
+      (pay (cost (sacrifice _ (permanents (and creature other (controlled-by you)))))
+        :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (and creature (controlled-by (opponents))))) (destroy t))))
+  ; When this creature dies, return target creature card with mana value 3 or less from your graveyard to the battlefield.
+  (triggered (dies _ (is this))
+    (target t (cards-in you graveyard (and creature (mana-value <= 3))))
+    (move t :to battlefield)))

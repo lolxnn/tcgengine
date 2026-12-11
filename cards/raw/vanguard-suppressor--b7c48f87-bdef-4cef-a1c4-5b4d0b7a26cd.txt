@@ -1,0 +1,11 @@
+name: Vanguard Suppressor
+oracle_id: b7c48f87-bdef-4cef-a1c4-5b4d0b7a26cd
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Astartes Warrior
+power/toughness: 3/2
+oracle_text:
+  Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Flying
+  Suppressing Fire — Whenever this creature deals combat damage to a player, draw a card.
+keywords: Flying, Suppressing Fire, Squad

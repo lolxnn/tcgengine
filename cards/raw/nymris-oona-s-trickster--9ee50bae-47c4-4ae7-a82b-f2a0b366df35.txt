@@ -1,0 +1,11 @@
+name: Nymris, Oona's Trickster
+oracle_id: 9ee50bae-47c4-4ae7-a82b-f2a0b366df35
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Creature — Faerie Knight
+power/toughness: 1/6
+oracle_text:
+  Flash
+  Flying
+  Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard.
+keywords: Flying, Flash

@@ -1,0 +1,12 @@
+(card "Imperial Hullbreachers"
+  (oracle-id "14c52244-4d09-49b9-b7c2-17ef1ffa2561")
+  (cost {2}{W})
+  (types creature)
+  (subtypes klingon warrior)
+  (pt 2 2)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; Flying
+  (keyword flying)
+  ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  (keyword battle-cry))

@@ -1,0 +1,14 @@
+(card "Sporeweb Weaver"
+  (oracle-id "2e7c3881-6fa6-4fd2-ae86-9e3a0fcecdbd")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 4)
+  ; Reach, hexproof from blue
+  (keyword reach)
+  (keyword hexproof-from (color blue))
+  ; Whenever this creature is dealt damage, you gain 1 life and create a 1/1 green Saproling creature token.
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))))
+    (gain-life you 1)
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

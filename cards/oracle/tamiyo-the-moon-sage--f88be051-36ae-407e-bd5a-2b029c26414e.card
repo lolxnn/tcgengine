@@ -1,0 +1,26 @@
+(card "Tamiyo, the Moon Sage"
+  (oracle-id "f88be051-36ae-407e-bd5a-2b029c26414e")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes tamiyo)
+  (loyalty 4)
+  ; +1: Tap target permanent. It doesn't untap during its controller's next untap step.
+  (loyalty-ability +1
+    (target t (permanents))
+    (tap t)
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step))))
+  ; −2: Draw a card for each tapped creature target player controls.
+  (loyalty-ability -2
+    (target p (players))
+    (draw you (count (permanents (and creature tapped (controlled-by p))))))
+  ; −8: You get an emblem with "You have no maximum hand size" and "Whenever a card is put into your graveyard from anywhere, you may return it to your hand."
+  (loyalty-ability -8
+    (create-emblem (emblem "Tamiyo, the Moon Sage Emblem"
+        (static (affect you (no-max-hand-size)))
+        (triggered (moves x (and (not token) (owned-by you)) :from battlefield :to graveyard)
+          (may :by you (move (new-object x) :to hand)))
+        (triggered (moves x (and (not token) (owned-by you))
+            :from (or hand library stack exile command)
+            :to graveyard)
+          (may :by you (move x :to hand)))))))

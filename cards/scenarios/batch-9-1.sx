@@ -1,0 +1,1293 @@
+; Conversion batch 9, scenarios 1. Written from the Oracle text, the rulings and the CR only.
+
+; "a creature card with mana value equal to the number of charge counters": not one with less.
+(test "Aether Vial: with one counter a creature card of mana value 0 isn't offered"
+  (player A (hand "Memnite") (battlefield "Aether Vial"))
+  (player B)
+  (choice A yes)
+  (choice A "Memnite")
+  (action 1 precombat-main A activate "{T}" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Aether Vial" charge 1)
+  (assert hand A "Memnite" 1)
+  (assert permanents A "Memnite" 0)
+  (stop 1 end))
+
+; "you may put a charge counter": declined, the number is zero, and mana value 0 equals it.
+(test
+  "Aether Vial: the counter declined, a creature card of mana value 0 is put onto the battlefield"
+  (player A (hand "Memnite" "Elvish Mystic") (battlefield "Aether Vial"))
+  (player B)
+  (choice A no)
+  (choice A "Memnite")
+  (action 1 precombat-main A activate "{T}" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Aether Vial" charge 0)
+  (assert permanents A "Memnite" 1)
+  (assert hand A "Elvish Mystic" 1)
+  (stop 1 end))
+
+; Ruling 2017-11-17: the Vial gone, its last known number of counters is used (608.2h).
+(test "Aether Vial: destroyed in response, its last known counters count"
+  (player A (hand "Elvish Mystic" "Memnite" "Shatter")
+    (battlefield "Aether Vial" "Mountain" "Mountain"))
+  (player B)
+  (choice A yes)
+  (choice A "Elvish Mystic")
+  (action 1 precombat-main A activate "{T}" ())
+  (action 1 precombat-main A cast "Shatter" ("Aether Vial"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Aether Vial" 1)
+  (assert permanents A "Elvish Mystic" 1)
+  (stop 1 end))
+
+; "Whenever Arbaaz Mir … enters … 1 damage to each opponent and you gain 1 life": its own entering.
+(test "Arbaaz Mir: its own entering deals 1 to each of two opponents and gains 1"
+  (player A (hand "Arbaaz Mir") (battlefield "Mountain" "Plains"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Arbaaz Mir" ())
+  (action 1 precombat-main A wait)
+  (assert life A 21)
+  (assert life B 19)
+  (assert life C 19)
+  (stop 1 end))
+
+; "another nontoken historic permanent": a legendary artifact once, its two artifact tokens not at all.
+(test
+  "Arbaaz Mir: a legendary artifact creature triggers it once, the artifact tokens it makes don't"
+  (player A (hand "Breya, Etherium Shaper")
+    (battlefield "Arbaaz Mir" "Plains" "Island" "Swamp" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Breya, Etherium Shaper" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Thopter" 2)
+  (assert life A 21)
+  (assert life B 19)
+  (stop 1 end))
+
+; "you control", "historic": neither an opponent's artifact nor my nonhistoric creature.
+(test "Arbaaz Mir: an opponent's artifact and my own nonhistoric creature don't trigger it"
+  (player A (hand "Grizzly Bears") (battlefield "Arbaaz Mir" "Forest" "Forest"))
+  (player B (hand "Memnite"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B cast "Memnite" ())
+  (action 2 precombat-main B wait)
+  (assert life A 20)
+  (assert life B 20)
+  (stop 2 end))
+
+; "Draw a card for each creature you control with power 4 or greater. Then … +X/+X": the hand after the
+; draw; X and the creatures are fixed on resolution (608.2h, 611.2c).
+(test
+  "Become the Avalanche: X counts the hand after the draw and stays fixed, later creatures get nothing"
+  (player A (hand "Become the Avalanche" "Memnite")
+    (battlefield "Serra Angel" "Hill Giant" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Become the Avalanche" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert hand A - 1))
+  (check 1 postcombat-main A (assert pt A "Serra Angel" 6 6))
+  (check 1 postcombat-main A (assert pt A "Hill Giant" 5 5))
+  (check 1 postcombat-main A (assert pt A "Memnite" 1 1))
+  (check 1 postcombat-main A (assert pt B "Serra Angel" 4 4))
+  (check 2 upkeep B (assert pt A "Serra Angel" 4 4))
+  (stop 2 upkeep))
+
+(test "Become the Avalanche: no creature with power 4 and an empty hand: nothing drawn, +0/+0"
+  (player A (hand "Become the Avalanche")
+    (battlefield "Hill Giant" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Become the Avalanche" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 0)
+  (assert pt A "Hill Giant" 3 3)
+  (stop 1 end))
+
+; Ruling 2016-06-08: dying together with others, it triggers for each (603.10a), whoever controls them.
+(test "Blood Artist: three creatures dying with it at once are three triggers"
+  (player A (hand "Pyroclasm") (battlefield "Blood Artist" "Memnite" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (target A (player B) (player B) (player B))
+  (action 1 precombat-main A cast "Pyroclasm" ())
+  (action 1 precombat-main A wait)
+  (assert life A 23)
+  (assert life B 17)
+  (stop 1 end))
+
+; "target player loses 1 life and you gain 1 life": one player, not each opponent.
+(test "Blood Artist: only the targeted player loses life, three players"
+  (player A (hand "Shock") (battlefield "Blood Artist" "Mountain"))
+  (player B (battlefield "Memnite"))
+  (player C)
+  (target A (player C))
+  (action 1 precombat-main A cast "Shock" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert life A 21)
+  (assert life B 20)
+  (assert life C 19)
+  (stop 1 end))
+
+; "create two 1/1 blue Thopter artifact creature tokens with flying"; "Target creature gets -4/-4".
+(test "Breya, Etherium Shaper: enters with two Thopters, which are sacrificed for -4/-4"
+  (player A (hand "Breya, Etherium Shaper")
+    (battlefield "Plains" "Island" "Swamp" "Mountain" "Plains" "Plains"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Breya, Etherium Shaper" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Thopter" 2))
+  (check 1 precombat-main A (assert pt A "Thopter" 1 1))
+  (check 1 precombat-main A (assert has A "Thopter" flying yes))
+  (choice A 2 "Thopter" "Thopter")
+  (action 1 precombat-main A activate "{2}, Sacrifice" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Thopter" 0)
+  (assert permanents A "Breya, Etherium Shaper" 1)
+  (assert graveyard B "Serra Angel" 1)
+  (stop 1 end))
+
+; Ruling 2020-08-07: Breya can be one of the two sacrificed; it still deals the damage (608.2h).
+(test "Breya, Etherium Shaper: sacrificed itself, it still deals 3 damage to the target player"
+  (player A (battlefield "Breya, Etherium Shaper" "Memnite" "Plains" "Plains"))
+  (player B)
+  (choice A 1 "Breya, Etherium Shaper" "Memnite")
+  (action 1 precombat-main A activate "{2}, Sacrifice" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Breya, Etherium Shaper" 1)
+  (assert graveyard A "Memnite" 1)
+  (assert life A 20)
+  (assert life B 17)
+  (stop 1 end))
+
+(test "Breya, Etherium Shaper: with one artifact only the cost can't be paid"
+  (player A (battlefield "Breya, Etherium Shaper" "Plains" "Plains"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A check "{2}, Sacrifice" no)
+  (stop 1 precombat-main))
+
+; "Draw a card for each creature you control."
+(test "Collective Unconscious: counts my creatures only"
+  (player A (hand "Collective Unconscious")
+    (battlefield "Grizzly Bears" "Memnite" "Sol Ring" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Collective Unconscious" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 2)
+  (assert hand B - 0)
+  (stop 1 end))
+
+(test "Defiant Strike: +1/+0 until end of turn and a card, on an opponent's creature too"
+  (player A (hand "Defiant Strike") (battlefield "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Defiant Strike" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert pt B "Grizzly Bears" 3 2))
+  (check 1 postcombat-main A (assert hand A - 1))
+  (check 2 upkeep B (assert pt B "Grizzly Bears" 2 2))
+  (stop 2 upkeep))
+
+; Ruling 2020-06-23: the target illegal, the spell doesn't resolve and no card is drawn (608.2b).
+(test "Defiant Strike: the target gone, no card is drawn"
+  (player A (hand "Defiant Strike" "Shock") (battlefield "Plains" "Mountain" "Memnite"))
+  (player B)
+  (action 1 precombat-main A cast "Defiant Strike" ("Memnite"))
+  (action 1 precombat-main A cast "Shock" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; "Devour land 3"; "look at the top X cards …, any number of land cards … tapped, then shuffle".
+(test
+  "Famished Worldsire: two lands devoured make it 6/6, two of the three lands among the top six enter tapped"
+  (player A (hand "Famished Worldsire")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Memnite")
+    (library "Plains" "Island" "Ornithopter" "Ornithopter" "Swamp" "Ornithopter" "Island"))
+  (player B)
+  (choice A "Forest" "Forest" done)
+  (choice A "Swamp" "Island" done)
+  (action 1 precombat-main A cast "Famished Worldsire" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Famished Worldsire" 6 6)
+  (assert permanents A "Forest" 6)
+  (assert permanents A "Memnite" 1)
+  (assert permanents A "Swamp" 1)
+  (assert permanents A "Island" 1)
+  (assert tapped - "Swamp" yes)
+  (assert library A 45)
+  (stop 1 end))
+
+(test "Famished Worldsire: one land devoured, the fourth card isn't seen"
+  (player A (hand "Famished Worldsire")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Plains" "Ornithopter" "Ornithopter" "Ornithopter"))
+  (player B)
+  (choice A "Forest" done)
+  (choice A "Plains")
+  (action 1 precombat-main A cast "Famished Worldsire" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Famished Worldsire" 3 3)
+  (assert permanents A "Plains" 0)
+  (assert library A 44)
+  (stop 1 end))
+
+; Ruling: no land need be sacrificed. A 0/0 dies; X is its last known power, zero (608.2h).
+(test "Famished Worldsire: nothing devoured, it dies and X is zero"
+  (player A (hand "Famished Worldsire")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Plains"))
+  (player B)
+  (choice A done)
+  (choice A "Plains")
+  (action 1 precombat-main A cast "Famished Worldsire" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Famished Worldsire" 1)
+  (assert permanents A "Forest" 8)
+  (assert permanents A "Plains" 0)
+  (stop 1 end))
+
+; "each opponent gets a number of rad counters equal to its power": as it last existed (ruling).
+(test "Feral Ghoul: with a +1/+1 counter it gives each opponent three rad counters, me none"
+  (player A (hand "Shock" "Murder")
+    (battlefield "Feral Ghoul" "Memnite" "Mountain" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Shock" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Feral Ghoul" 3 3))
+  (action 1 precombat-main A cast "Murder" ("Feral Ghoul"))
+  (action 1 precombat-main A wait)
+  (assert player-counters A rad 0)
+  (assert player-counters B rad 3)
+  (assert player-counters C rad 3)
+  (stop 1 end))
+
+; "Whenever another creature you control dies": dying together, the counter comes too late.
+(test "Feral Ghoul: dying together with another creature it gives two rad counters"
+  (player A (hand "Pyroclasm") (battlefield "Feral Ghoul" "Memnite" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Pyroclasm" ())
+  (action 1 precombat-main A wait)
+  (assert player-counters B rad 2)
+  (stop 1 end))
+
+(test "Feral Ghoul: an opponent's creature dying gives no counter"
+  (player A (hand "Shock") (battlefield "Feral Ghoul" "Mountain"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A cast "Shock" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Memnite" 1)
+  (assert pt A "Feral Ghoul" 2 2)
+  (stop 1 end))
+
+; Firebending X, X its power: the mana lasts until end of combat, through the damage step.
+(test "Fire Lord Zuko: attacking adds two red mana, kept until after combat damage and no longer"
+  (player A (hand "Shock" "Shock" "Shock") (battlefield "Fire Lord Zuko"))
+  (player B)
+  (action 1 declare-attackers A attack "Fire Lord Zuko" B)
+  (action 1 combat-damage A cast "Shock" ((player B)))
+  (action 1 combat-damage A check "Cast Shock" yes)
+  (action 1 postcombat-main A check "Cast Shock" no)
+  (assert life B 16)
+  (stop 1 end))
+
+; "whenever a permanent you control enters from exile": a counter on each creature I control.
+(test
+  "Fire Lord Zuko: a flickered creature enters from exile, one counter on each of my creatures, itself included"
+  (player A (hand "Cloudshift") (battlefield "Fire Lord Zuko" "Memnite" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Cloudshift" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Fire Lord Zuko" 3 5)
+  (assert pt A "Memnite" 2 2)
+  (assert pt B "Grizzly Bears" 2 2)
+  (stop 1 end))
+
+; "Whenever you cast a spell from exile": the permanent it becomes enters from the stack, not from exile.
+(test
+  "Fire Lord Zuko: a creature spell cast from exile triggers it once, before the creature enters"
+  (player A (hand "Hex Magic" "Grizzly Bears")
+    (battlefield "Fire Lord Zuko" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Hex Magic" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Fire Lord Zuko" 3 5)
+  (assert pt A "Grizzly Bears" 2 2)
+  (stop 1 end))
+
+; "Hexproof from black": my opponent's black spell can't target it, another color's can.
+(test "Garruk's Harbinger: an opponent can't target it with a black spell, with a red one they can"
+  (player A (battlefield "Garruk's Harbinger"))
+  (player B (hand "Murder" "Lightning Bolt") (battlefield "Swamp" "Swamp" "Swamp" "Mountain"))
+  (action 1 precombat-main B check "Cast Murder" no)
+  (action 1 precombat-main B cast "Lightning Bolt" ("Garruk's Harbinger"))
+  (action 1 precombat-main B wait)
+  (assert graveyard A "Garruk's Harbinger" 1)
+  (stop 1 end))
+
+; "look at that many cards": four; a creature card to hand, the rest on the bottom.
+(test
+  "Garruk's Harbinger: four damage, a creature card among four to hand, the fifth card is now on top"
+  (player A (battlefield "Garruk's Harbinger")
+    (library "Grizzly Bears" "Forest" "Memnite" "Island" "Swamp"))
+  (player B)
+  (choice A "Memnite")
+  (action 1 declare-attackers A attack "Garruk's Harbinger" B)
+  (assert life B 16)
+  (assert hand A "Memnite" 1)
+  (assert hand A - 1)
+  (assert library-at A 1 "Grizzly Bears")
+  (assert library A 44)
+  (stop 1 end))
+
+; "Garruk planeswalker card"; "that many" is the damage dealt, not the printed power.
+(test "Garruk's Harbinger: pumped to eight damage, a Garruk card eight deep is found"
+  (player A (hand "Giant Growth")
+    (battlefield "Garruk's Harbinger" "Forest")
+    (library "Garruk Wildspeaker" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (choice A "Garruk Wildspeaker")
+  (action 1 declare-attackers A attack "Garruk's Harbinger" B)
+  (action 1 declare-blockers A cast "Giant Growth" ("Garruk's Harbinger"))
+  (assert life B 13)
+  (assert hand A "Garruk Wildspeaker" 1)
+  (stop 1 end))
+
+; "a nonland permanent card with mana value X or less"; "enters with X +1/+1 counters".
+(test "Genesis Hydra: for X=2 a card of mana value 2 enters and the Hydra is 2/2"
+  (player A (hand "Genesis Hydra")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (library "Memnite" "Grizzly Bears" "Island"))
+  (player B)
+  (choice A 2 "Grizzly Bears")
+  (action 1 precombat-main A cast "Genesis Hydra" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert pt A "Genesis Hydra" 2 2)
+  (assert library A 42)
+  (assert graveyard A - 0)
+  (stop 1 end))
+
+(test "Genesis Hydra: for X=2 a card of mana value 4 isn't offered"
+  (player A (hand "Genesis Hydra")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (library "Memnite" "Hill Giant" "Island"))
+  (player B)
+  (choice A 2 "Hill Giant")
+  (action 1 precombat-main A cast "Genesis Hydra" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hill Giant" 0)
+  (assert permanents A "Memnite" 0)
+  (assert library A 43)
+  (stop 1 end))
+
+; "When you cast this spell": it resolves even if the Hydra was countered (113.7a).
+(test
+  "Genesis Hydra: countered in response, the cast trigger still puts the card onto the battlefield"
+  (player A (hand "Genesis Hydra")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (library "Grizzly Bears" "Island"))
+  (player B (hand "Counterspell") (battlefield "Island" "Island"))
+  (choice A 2 "Grizzly Bears")
+  (action 1 precombat-main A cast "Genesis Hydra" ())
+  (action 1 precombat-main B cast "Counterspell" ("Genesis Hydra") (on-stack "Genesis Hydra"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Genesis Hydra" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 end))
+
+; "any number of creatures": some of them.
+(test "Gorger Wurm: two of three creatures devoured make it 7/7"
+  (player A (hand "Gorger Wurm")
+    (battlefield "Memnite" "Ornithopter" "Grizzly Bears" "Mountain" "Forest" "Forest" "Forest"
+      "Forest"))
+  (player B (battlefield "Hill Giant"))
+  (choice A "Memnite" "Ornithopter" done)
+  (action 1 precombat-main A cast "Gorger Wurm" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Gorger Wurm" 7 7)
+  (assert counters "Gorger Wurm" "+1/+1" 2)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 end))
+
+(test "Gorger Wurm: devouring nothing it is 5/5"
+  (player A (hand "Gorger Wurm")
+    (battlefield "Memnite" "Mountain" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (choice A done)
+  (action 1 precombat-main A cast "Gorger Wurm" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Gorger Wurm" 5 5)
+  (assert permanents A "Memnite" 1)
+  (stop 1 end))
+
+; "target artifact or enchantment card from your graveyard": either type, mine only.
+(test "Hanna, Ship's Navigator: returns an enchantment card"
+  (player A (battlefield "Hanna, Ship's Navigator" "Plains" "Island" "Island")
+    (graveyard "Pacifism" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A activate "{1}{W}{U}, {T}" ("Pacifism"))
+  (action 1 precombat-main A wait)
+  (assert hand A "Pacifism" 1)
+  (assert tapped - "Hanna, Ship's Navigator" yes)
+  (stop 1 end))
+
+(test "Hanna, Ship's Navigator: an artifact creature card is an artifact card"
+  (player A (battlefield "Hanna, Ship's Navigator" "Plains" "Island" "Island")
+    (graveyard "Memnite"))
+  (player B)
+  (action 1 precombat-main A activate "{1}{W}{U}, {T}" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert hand A "Memnite" 1)
+  (stop 1 end))
+
+(test
+  "Hanna, Ship's Navigator: an artifact in an opponent's graveyard or my creature card is no target"
+  (player A (battlefield "Hanna, Ship's Navigator" "Plains" "Island" "Island")
+    (graveyard "Grizzly Bears"))
+  (player B (graveyard "Sol Ring"))
+  (action 1 precombat-main A check "{1}{W}{U}, {T}" no)
+  (stop 1 precombat-main))
+
+; "X is the number of Bobbleheads you control": itself, tapped, and the other, not an opponent's.
+(test "Intelligence Bobblehead: two Bobbleheads of mine draw two, an opponent's doesn't count"
+  (player A
+    (battlefield "Intelligence Bobblehead" "Intelligence Bobblehead" "Sol Ring" "Island" "Island"
+      "Island"
+      "Island"
+      "Island"))
+  (player B (battlefield "Intelligence Bobblehead"))
+  (action 1 precombat-main A activate "{5}, {T}" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 2)
+  (stop 1 end))
+
+; Ruling: X is determined as the ability resolves.
+(test "Intelligence Bobblehead: one destroyed in response, only the other counts"
+  (player A (hand "Shatter")
+    (battlefield "Intelligence Bobblehead" "Intelligence Bobblehead" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "{5}, {T}" ())
+  (action 1 precombat-main A cast "Shatter" ("Intelligence Bobblehead"))
+  (action 1 precombat-main A wait)
+  (assert hand A - 1)
+  (stop 1 end))
+
+(test "Intelligence Bobblehead: one mana of any color"
+  (player A (hand "Opt" "Shock") (battlefield "Intelligence Bobblehead"))
+  (player B)
+  (action 1 precombat-main A check "Cast Opt" yes)
+  (action 1 precombat-main A check "Cast Shock" yes)
+  (stop 1 precombat-main))
+
+; "if Kalamax is tapped, copy that spell. You may choose new targets"; "Whenever you copy an instant
+; spell, put a +1/+1 counter": before the damage, so it deals 5.
+(test
+  "Kalamax, the Stormsire: attacking, the first instant is copied at a new target, the second isn't"
+  (player A (hand "Lightning Bolt" "Shock")
+    (battlefield "Kalamax, the Stormsire" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Kalamax, the Stormsire" B)
+  (action 1 declare-attackers A cast "Lightning Bolt" ((player B)))
+  (target A (player C))
+  (action 1 declare-attackers A wait)
+  (action 1 declare-attackers A cast "Shock" ((player B)))
+  (action 1 declare-attackers A wait)
+  (assert counters "Kalamax, the Stormsire" "+1/+1" 1)
+  (assert life B 10)
+  (assert life C 17)
+  (stop 1 end))
+
+; Ruling: the entire turn counts: an instant cast before Kalamax became tapped was the first.
+(test
+  "Kalamax, the Stormsire: an instant cast while it was untapped was the first, the second isn't copied"
+  (player A (hand "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Kalamax, the Stormsire" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Kalamax, the Stormsire" B)
+  (action 1 declare-attackers A cast "Lightning Bolt" ((player B)))
+  (action 1 declare-attackers A wait)
+  (assert counters "Kalamax, the Stormsire" "+1/+1" 0)
+  (assert life B 10)
+  (stop 1 end))
+
+; "your first instant spell": a sorcery cast before isn't an instant, and isn't copied itself.
+(test "Kalamax, the Stormsire: a sorcery before doesn't count, the first instant is still copied"
+  (player A (hand "Lava Spike" "Lightning Bolt")
+    (battlefield "Kalamax, the Stormsire" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lava Spike" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Kalamax, the Stormsire" B)
+  (action 1 declare-attackers A cast "Lightning Bolt" ((player B)))
+  (action 1 declare-attackers A wait)
+  (assert counters "Kalamax, the Stormsire" "+1/+1" 1)
+  (assert life B 6)
+  (stop 1 end))
+
+; "At the beginning of each player's end step, … to that player … creatures that player controls that
+; didn't attack this turn."
+(test
+  "Kratos, God of War: each player in their own end step, for the creatures that didn't attack, three players"
+  (player A (battlefield "Kratos, God of War" "Memnite" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant" "Ornithopter"))
+  (player C (battlefield "Serra Angel"))
+  (action 1 declare-attackers A attack "Kratos, God of War" C)
+  (action 1 declare-attackers A attack "Memnite" C)
+  (check 2 upkeep B (assert life A 19))
+  (check 2 upkeep B (assert life B 20))
+  (check 2 upkeep B (assert life C 15))
+  (check 3 upkeep C (assert life A 19))
+  (check 3 upkeep C (assert life B 18))
+  (check 3 upkeep C (assert life C 15))
+  (stop 3 upkeep))
+
+; "All creatures have haste": an opponent's too.
+(test "Kratos, God of War: an opponent's creature attacks the turn it is cast, so it doesn't count"
+  (player A (battlefield "Kratos, God of War"))
+  (player B (hand "Memnite"))
+  (action 1 declare-attackers A attack "Kratos, God of War" B)
+  (action 2 precombat-main B cast "Memnite" ())
+  (action 2 precombat-main B wait)
+  (action 2 declare-attackers B attack "Memnite" A)
+  (check 3 upkeep A (assert life A 19))
+  (check 3 upkeep A (assert life B 16))
+  (stop 3 upkeep))
+
+; "remove two oil counters. If you do, when you next cast an instant or sorcery spell this turn, copy it."
+(test "Mercurial Spelldancer: two oil counters removed, only the next instant is copied"
+  (player A (hand "Shock" "Shock" "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Mercurial Spelldancer" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Mercurial Spelldancer" oil 2))
+  (action 1 declare-attackers A attack "Mercurial Spelldancer" B)
+  (action 1 declare-blockers B block "Grizzly Bears" "Mercurial Spelldancer")
+  (choice A yes)
+  (check 1 postcombat-main A (assert counters "Mercurial Spelldancer" oil 0))
+  (check 1 postcombat-main A (assert life B 14))
+  (action 1 postcombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 postcombat-main A wait)
+  (check 1 postcombat-main A (assert life B 8))
+  (action 1 postcombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 postcombat-main A wait)
+  (assert life B 5)
+  (assert counters "Mercurial Spelldancer" oil 2)
+  (stop 1 end))
+
+(test
+  "Mercurial Spelldancer: declining keeps the counters and copies nothing; a creature spell adds none"
+  (player A (hand "Shock" "Shock" "Lightning Bolt" "Memnite")
+    (battlefield "Mercurial Spelldancer" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Mercurial Spelldancer" B)
+  (choice A no)
+  (action 1 postcombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 postcombat-main A wait)
+  (assert life B 11)
+  (assert counters "Mercurial Spelldancer" oil 3)
+  (stop 1 end))
+
+(test "Mercurial Spelldancer: with one oil counter two can't be removed, nothing is copied"
+  (player A (hand "Shock" "Lightning Bolt")
+    (battlefield "Mercurial Spelldancer" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Mercurial Spelldancer" B)
+  (choice A yes)
+  (action 1 postcombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 postcombat-main A wait)
+  (assert life B 13)
+  (assert counters "Mercurial Spelldancer" oil 2)
+  (stop 1 end))
+
+; "Other creatures with the same name as this creature are goaded": every such creature, whoever
+; controls it; each attacks a player other than the Doppelganger's controller (701.15b).
+(test
+  "Mocking Doppelganger: both opponents' creatures of that name are goaded, another creature isn't"
+  (player A (hand "Mocking Doppelganger") (battlefield "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (player C (battlefield "Grizzly Bears"))
+  (choice A yes "Grizzly Bears")
+  (action 1 precombat-main A cast "Mocking Doppelganger" ())
+  (action 1 precombat-main A wait)
+  (action 2 declare-attackers B cant-attack "Grizzly Bears" A)
+  (action 3 declare-attackers C cant-attack "Grizzly Bears" A)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert life A 20)
+  (assert life B 18)
+  (assert life C 18)
+  (stop 3 end))
+
+(test "Mocking Doppelganger: my own creature can't be copied"
+  (player A (hand "Mocking Doppelganger")
+    (battlefield "Serra Angel" "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Memnite"))
+  (choice A yes "Serra Angel")
+  (action 1 precombat-main A cast "Mocking Doppelganger" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (stop 1 end))
+
+(test "Mocking Doppelganger: not copying, it is a 0/0 and dies"
+  (player A (hand "Mocking Doppelganger") (battlefield "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Memnite"))
+  (choice A no)
+  (action 1 precombat-main A cast "Mocking Doppelganger" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Mocking Doppelganger" 1)
+  (stop 1 end))
+
+; "Devour 2"; "your upkeep, … a Saproling for each +1/+1 counter".
+(test
+  "Mycoloth: two creatures devoured, four counters, four Saprolings in my upkeep and none in an opponent's"
+  (player A (hand "Mycoloth")
+    (battlefield "Memnite" "Ornithopter" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (choice A "Memnite" "Ornithopter")
+  (action 1 precombat-main A cast "Mycoloth" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert pt A "Mycoloth" 8 8))
+  (check 2 draw B (assert permanents A "Saproling" 0))
+  (check 3 draw A (assert permanents A "Saproling" 4))
+  (stop 3 draw))
+
+(test "Mycoloth: nothing devoured, no Saprolings"
+  (player A (hand "Mycoloth") (battlefield "Memnite" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (choice A done)
+  (action 1 precombat-main A cast "Mycoloth" ())
+  (action 1 precombat-main A wait)
+  (check 3 draw A (assert pt A "Mycoloth" 4 4))
+  (check 3 draw A (assert permanents A "Saproling" 0))
+  (stop 3 draw))
+
+; "the number of different color pairs among permanents you control that are exactly two colors".
+(test
+  "Niv-Mizzet, Guildpact: three different pairs (one twice; three-, one- and no-color permanents don't count)"
+  (player A
+    (battlefield "Niv-Mizzet, Guildpact" "Gorger Wurm" "Hanna, Ship's Navigator" "Arbaaz Mir"
+      "Sun Warriors"
+      "Kalamax, the Stormsire"
+      "Grizzly Bears"
+      "Memnite"))
+  (player B (battlefield "Baleful Strix"))
+  (player C)
+  (target A (player C) (player B))
+  (action 1 declare-attackers A attack "Niv-Mizzet, Guildpact" B)
+  (assert life A 23)
+  (assert life B 14)
+  (assert life C 17)
+  (assert hand B - 3)
+  (stop 1 end))
+
+; "hexproof from multicolored": a spell of one color may target it.
+(test
+  "Niv-Mizzet, Guildpact: an opponent's multicolored spell can't target it, a monocolored one can"
+  (player A (battlefield "Niv-Mizzet, Guildpact"))
+  (player B (hand "Terminate" "Murder") (battlefield "Swamp" "Swamp" "Swamp" "Mountain"))
+  (action 1 precombat-main B check "Cast Terminate" no)
+  (action 1 precombat-main B cast "Murder" ("Niv-Mizzet, Guildpact"))
+  (action 1 precombat-main B wait)
+  (assert graveyard A "Niv-Mizzet, Guildpact" 1)
+  (stop 1 end))
+
+; "this creature or another Cat you control enters".
+(test "Qasali Slingers: its own entering destroys an artifact"
+  (player A (hand "Qasali Slingers") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Sol Ring" "Glorious Anthem"))
+  (target A "Sol Ring")
+  (choice A yes)
+  (action 1 precombat-main A cast "Qasali Slingers" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Sol Ring" 1)
+  (assert permanents B "Glorious Anthem" 1)
+  (stop 1 end))
+
+(test
+  "Qasali Slingers: another Cat of mine destroys an enchantment; a second one, declined, nothing"
+  (player A (hand "Silvercoat Lion" "Silvercoat Lion")
+    (battlefield "Qasali Slingers" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Sol Ring" "Glorious Anthem"))
+  (target A "Glorious Anthem" "Sol Ring")
+  (choice A yes no)
+  (action 1 precombat-main A cast "Silvercoat Lion" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Silvercoat Lion" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Glorious Anthem" 1)
+  (assert permanents B "Sol Ring" 1)
+  (stop 1 end))
+
+(test "Qasali Slingers: neither my Bear nor an opponent's Cat triggers it"
+  (player A (hand "Grizzly Bears") (battlefield "Qasali Slingers" "Forest" "Forest"))
+  (player B (hand "Silvercoat Lion") (battlefield "Sol Ring" "Plains" "Plains"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B cast "Silvercoat Lion" ())
+  (action 2 precombat-main B wait)
+  (assert permanents B "Sol Ring" 1)
+  (assert asked A target 0)
+  (stop 2 end))
+
+; "Whenever one or more creatures attack": an opponent's attack too (ruling); only those attacking my
+; opponents get +2/+0.
+(test
+  "Roar of Resistance: an opponent attacks me and another: only the creature attacking the other is pumped"
+  (player A (battlefield "Roar of Resistance" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (player C)
+  (choice A yes)
+  (action 2 declare-attackers B attack "Grizzly Bears" C)
+  (action 2 declare-attackers B attack "Memnite" A)
+  (assert life A 19)
+  (assert life C 16)
+  (assert tapped-count "Mountain" yes 2)
+  (assert asked A may 1)
+  (stop 2 end))
+
+(test "Roar of Resistance: creatures attacking a planeswalker an opponent controls are pumped"
+  (player A (battlefield "Roar of Resistance" "Grizzly Bears" "Mountain" "Mountain"))
+  (player B (battlefield "Ajani Goldmane"))
+  (choice A yes)
+  (action 1 declare-attackers A attack "Grizzly Bears" (planeswalker "Ajani Goldmane"))
+  (assert graveyard B "Ajani Goldmane" 1)
+  (assert pt A "Grizzly Bears" 4 2)
+  (stop 1 end))
+
+; "Creature tokens you control have haste": not a nontoken creature; the payment declined.
+(test
+  "Roar of Resistance: a token attacks the turn it is made, unpumped when I don't pay; a card doesn't"
+  (player A (hand "Memnite")
+    (battlefield "Roar of Resistance" "Sun Warriors" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B)
+  (choice A no)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{5}" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A cant-attack "Memnite")
+  (action 1 declare-attackers A attack "Ally" B)
+  (assert life B 19)
+  (stop 1 end))
+
+; "Starting with the next opponent in turn order, each player chooses a creature you don't control":
+; "you" is the caster for every chooser; the caster chooses last.
+(test "Sadistic Shell Game: the same creature chosen twice, the caster chooses last, three players"
+  (player A (hand "Sadistic Shell Game")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Craw Wurm"))
+  (player B (battlefield "Serra Angel" "Memnite"))
+  (player C (battlefield "Hill Giant" "Grizzly Bears"))
+  (choice B "Hill Giant")
+  (choice C "Hill Giant")
+  (choice A "Serra Angel")
+  (action 1 precombat-main A cast "Sadistic Shell Game" ())
+  (action 1 precombat-main A wait)
+  (assert asked-order choose B C A)
+  (assert graveyard C "Hill Giant" 1)
+  (assert graveyard B "Serra Angel" 1)
+  (assert permanents C "Grizzly Bears" 1)
+  (assert permanents B "Memnite" 1)
+  (assert permanents A "Craw Wurm" 1)
+  (stop 1 end))
+
+(test "Sadistic Shell Game: an opponent may choose their own creature but not the caster's"
+  (player A (hand "Sadistic Shell Game")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Serra Angel"))
+  (player B (battlefield "Memnite"))
+  (choice B "Serra Angel")
+  (action 1 precombat-main A cast "Sadistic Shell Game" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (assert graveyard B "Memnite" 1)
+  (stop 1 end))
+
+; "each player gets two rad counters"; the rad counters' mill (728.1) and "that many" nonland cards.
+(test
+  "Screeching Scorchbeast: two rad counters for each player, the opponent's mill of one nonland card makes one token"
+  (player A (battlefield "Screeching Scorchbeast"))
+  (player B (library "Memnite" "Island" "Island"))
+  (action 1 declare-attackers A attack "Screeching Scorchbeast" B)
+  (check 1 postcombat-main A (assert player-counters A rad 2))
+  (check 1 postcombat-main A (assert player-counters B rad 2))
+  (choice A yes)
+  (check 2 postcombat-main B (assert graveyard B - 2))
+  (check 2 postcombat-main B (assert player-counters B rad 1))
+  (check 2 postcombat-main B (assert life B 14))
+  (assert permanents A "Zombie Mutant" 1)
+  (stop 2 end))
+
+; Ruling: declined, it triggers again the next time; done once, no longer this turn.
+(test "Screeching Scorchbeast: declined at the first mill, done at the second, not at the third"
+  (player A (hand "Tome Scour" "Tome Scour" "Tome Scour")
+    (battlefield "Screeching Scorchbeast" "Island" "Island" "Island"))
+  (player B
+    (library "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Island"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"))
+  (choice A no yes)
+  (action 1 precombat-main A cast "Tome Scour" ((player B)))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Zombie Mutant" 0))
+  (action 1 precombat-main A cast "Tome Scour" ((player B)))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Zombie Mutant" 4))
+  (action 1 precombat-main A cast "Tome Scour" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Zombie Mutant" 4)
+  (assert asked A may 2)
+  (stop 1 end))
+
+; "draw a card for each creature it devoured": an indestructible one is sacrificed like any other
+; (702.12b), and one exiled instead of dying was still sacrificed (701.21a).
+(test "Skullmulcher: an indestructible creature and one that is exiled instead were both devoured"
+  (player A (hand "Skullmulcher")
+    (battlefield "Rest in Peace" "Darksteel Myr" "Memnite" "Ornithopter" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"))
+  (player B)
+  (choice A "Darksteel Myr" "Memnite" done)
+  (action 1 precombat-main A cast "Skullmulcher" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Skullmulcher" 5 5)
+  (assert exile A - 2)
+  (assert permanents A "Ornithopter" 1)
+  (assert hand A - 2)
+  (stop 1 end))
+
+(test "Skullmulcher: nothing devoured, nothing drawn"
+  (player A (hand "Skullmulcher")
+    (battlefield "Memnite" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (choice A done)
+  (action 1 precombat-main A cast "Skullmulcher" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Skullmulcher" 3 3)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; "If this is the second time this ability has resolved this turn, draw a card": not the first or third.
+(test "South Pole Voyager: itself and two more Allies: three life, one card"
+  (player A (hand "South Pole Voyager" "Fire Lord Zuko" "Sun Warriors")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Swamp" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "South Pole Voyager" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert life A 21))
+  (check 1 precombat-main A (assert hand A - 2))
+  (action 1 precombat-main A cast "Fire Lord Zuko" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert life A 22))
+  (check 1 precombat-main A (assert hand A - 2))
+  (action 1 precombat-main A cast "Sun Warriors" ())
+  (action 1 precombat-main A wait)
+  (assert life A 23)
+  (assert hand A - 1)
+  (stop 1 end))
+
+; "this ability": each Voyager counts its own resolutions.
+(test "South Pole Voyager: a second Voyager entering resolves each one's ability once: no card"
+  (player A (hand "South Pole Voyager") (battlefield "South Pole Voyager" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "South Pole Voyager" ())
+  (action 1 precombat-main A wait)
+  (assert life A 22)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; The pump comes first: 1+X is at least 2, tied with or above the Bears whatever the die shows.
+(test
+  "Strength-Testing Hammer: after the roll the creature has at least tied greatest power: a card"
+  (player A (battlefield "Strength-Testing Hammer" "Memnite" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "Equip" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Memnite" B)
+  (assert hand A - 1)
+  (stop 1 end))
+
+(test "Strength-Testing Hammer: an opponent's 11/11 always has more power: no card"
+  (player A (battlefield "Strength-Testing Hammer" "Memnite" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Darksteel Colossus"))
+  (action 1 precombat-main A activate "Equip" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Memnite" B)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; Firebending X, "the number of creatures you control": counted as it resolves.
+(test "Sun Warriors: a token made in response to firebending counts: two red mana"
+  (player A (hand "Shock" "Shock" "Shock")
+    (battlefield "Sun Warriors" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Sun Warriors" B)
+  (action 1 declare-attackers A activate "{5}" ())
+  (action 1 declare-attackers A wait)
+  (check 1 declare-attackers A (assert permanents A "Ally" 1))
+  (check 1 declare-attackers A (assert pt A "Ally" 1 1))
+  (action 1 declare-attackers A cast "Shock" ((player B)))
+  (action 1 declare-attackers A cast "Shock" ((player B)))
+  (action 1 declare-attackers A check "Cast Shock" no)
+  (assert life B 13)
+  (stop 1 end))
+
+; "If … dealt excess damage this way, add that much {R}"; "you don't lose unspent red mana as steps and
+; phases end".
+(test "The Last Agni Kai: three excess damage, three red mana kept until the second main phase"
+  (player A (hand "The Last Agni Kai" "Shock" "Shock" "Shock" "Shock")
+    (battlefield "Serra Angel" "Mountain" "Mountain"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A cast "The Last Agni Kai" ("Serra Angel" "Memnite"))
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A cast "Shock" ((player B)))
+  (action 1 postcombat-main A cast "Shock" ((player B)))
+  (action 1 postcombat-main A cast "Shock" ((player B)))
+  (action 1 postcombat-main A check "Cast Shock" no)
+  (action 1 postcombat-main A wait)
+  (assert life B 14)
+  (assert damage A "Serra Angel" 1)
+  (stop 1 end))
+
+(test "The Last Agni Kai: exactly lethal damage is no excess, no mana"
+  (player A (hand "The Last Agni Kai" "Shock") (battlefield "Grizzly Bears" "Mountain" "Mountain"))
+  (player B (battlefield "Silvercoat Lion"))
+  (action 1 precombat-main A cast "The Last Agni Kai" ("Grizzly Bears" "Silvercoat Lion"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Shock" no)
+  (assert graveyard B "Silvercoat Lion" 1)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 1 end))
+
+; Ruling: with deathtouch, 1 damage is lethal: two damage to a 4/4 are one in excess (120.10, 702.2c).
+(test "The Last Agni Kai: deathtouch, two damage to a 4/4 is one excess"
+  (player A (hand "The Last Agni Kai" "Shock" "Shock")
+    (battlefield "Ambush Viper" "Mountain" "Mountain"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "The Last Agni Kai" ("Ambush Viper" "Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A check "Cast Shock" no)
+  (action 1 precombat-main A wait)
+  (assert life B 18)
+  (stop 1 end))
+
+; "enters tapped with nine stun counters": one is removed instead of untapping (122.1d).
+(test "The Watcher in the Water: enters tapped with nine stun counters, my untap step removes one"
+  (player A (hand "The Watcher in the Water")
+    (battlefield "Island" "Island" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "The Watcher in the Water" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert counters "The Watcher in the Water" stun 9))
+  (check 1 postcombat-main A (assert tapped - "The Watcher in the Water" yes))
+  (check 3 upkeep A (assert counters "The Watcher in the Water" stun 8))
+  (check 3 upkeep A (assert tapped - "The Watcher in the Water" yes))
+  (stop 3 upkeep))
+
+; "Whenever you draw a card during an opponent's turn": for each card; not in my turn, not their draw.
+(test
+  "The Watcher in the Water: three cards drawn in an opponent's turn are three Tentacles, my own turn none"
+  (player A (hand "Brainstorm") (battlefield "The Watcher in the Water" "Island"))
+  (player B)
+  (action 2 precombat-main A cast "Brainstorm" ())
+  (check 2 upkeep B (assert permanents A "Tentacle" 0))
+  (check 2 end B (assert permanents A "Tentacle" 3))
+  (check 3 precombat-main A (assert permanents A "Tentacle" 3))
+  (stop 3 precombat-main))
+
+; "Whenever a Tentacle you control dies": the Watcher has stun counters, so one is removed (ruling).
+(test
+  "The Watcher in the Water: a Tentacle dying removes a stun counter from it and stuns an opponent's permanent"
+  (player A (hand "The Watcher in the Water" "Opt" "Shock")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Mountain"))
+  (player B (battlefield "Memnite" "Sol Ring"))
+  (action 1 precombat-main A cast "The Watcher in the Water" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main A cast "Opt" ())
+  (action 2 precombat-main A wait)
+  (check 2 precombat-main A (assert permanents A "Tentacle" 1))
+  (action 2 precombat-main A cast "Shock" ("Tentacle"))
+  (target A "The Watcher in the Water" "Sol Ring")
+  (action 2 precombat-main A wait)
+  (assert permanents A "Tentacle" 0)
+  (assert counters "The Watcher in the Water" stun 8)
+  (assert tapped - "The Watcher in the Water" yes)
+  (assert counters "Sol Ring" stun 1)
+  (stop 2 end))
+
+; "If it's greater, you may pay {X}, where X is the difference."
+(test "Transmute Artifact: the difference paid, the dearer artifact enters"
+  (player A (hand "Transmute Artifact")
+    (battlefield "Memnite" "Island" "Island" "Island" "Island")
+    (library "Mind Stone"))
+  (player B)
+  (choice A "Mind Stone" yes)
+  (action 1 precombat-main A cast "Transmute Artifact" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Memnite" 1)
+  (assert permanents A "Mind Stone" 1)
+  (assert tapped-count "Island" yes 4)
+  (stop 1 end))
+
+(test "Transmute Artifact: the difference not paid, the card goes to the graveyard"
+  (player A (hand "Transmute Artifact")
+    (battlefield "Memnite" "Island" "Island" "Island" "Island")
+    (library "Mind Stone"))
+  (player B)
+  (choice A "Mind Stone" no)
+  (action 1 precombat-main A cast "Transmute Artifact" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Mind Stone" 0)
+  (assert graveyard A "Mind Stone" 1)
+  (assert tapped-count "Island" yes 2)
+  (stop 1 end))
+
+(test "Transmute Artifact: an artifact of the same mana value enters with nothing paid or asked"
+  (player A (hand "Transmute Artifact")
+    (battlefield "Memnite" "Island" "Island" "Island")
+    (library "Ornithopter"))
+  (player B)
+  (choice A "Ornithopter")
+  (action 1 precombat-main A cast "Transmute Artifact" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Ornithopter" 1)
+  (assert tapped-count "Island" yes 2)
+  (stop 1 end))
+
+; "Add {C} for each {S} spent to cast this spell. Until end of turn, you don't lose this mana".
+(test
+  "Tundra Fumarole: two snow lands of three: two colorless mana, still there in the second main phase"
+  (player A (hand "Tundra Fumarole" "Mind Stone" "Manalith")
+    (battlefield "Snow-Covered Mountain" "Snow-Covered Mountain" "Mountain"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Tundra Fumarole" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A check "Cast Manalith" no)
+  (action 1 postcombat-main A cast "Mind Stone" ())
+  (action 1 postcombat-main A wait)
+  (assert graveyard B "Serra Angel" 1)
+  (assert permanents A "Mind Stone" 1)
+  (stop 1 end))
+
+; Ruling: no snow mana spent, no mana added, the damage is still dealt.
+(test "Tundra Fumarole: cast without snow mana it adds none and still deals 4"
+  (player A (hand "Tundra Fumarole" "Sol Ring") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Tundra Fumarole" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Sol Ring" no)
+  (assert graveyard B "Serra Angel" 1)
+  (stop 1 end))
+
+; Ruling: the target illegal, the spell doesn't resolve and adds no mana.
+(test "Tundra Fumarole: the target gone, no mana"
+  (player A (hand "Tundra Fumarole" "Shock" "Sol Ring")
+    (battlefield "Snow-Covered Mountain" "Snow-Covered Mountain" "Snow-Covered Mountain"
+      "Snow-Covered Mountain"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A cast "Tundra Fumarole" ("Memnite"))
+  (action 1 precombat-main A cast "Shock" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Sol Ring" no)
+  (stop 1 precombat-main))
+
+; First: surveil 2. Second: each opponent discards. Third: a creature card from a graveyard, any
+; player's, under my control. A fourth: nothing (ruling).
+(test "Victor, Valgavoth's Seneschal: four enchantments in a turn, three players"
+  (player A (hand "Hardened Scales" "Hardened Scales" "Hardened Scales" "Hardened Scales")
+    (battlefield "Victor, Valgavoth's Seneschal" "Forest" "Forest" "Forest" "Forest")
+    (library "Forest" "Plains" "Island" "Swamp"))
+  (player B (hand "Shock") (graveyard "Serra Angel" "Hill Giant"))
+  (player C (hand "Opt"))
+  (action 1 precombat-main A cast "Hardened Scales" ())
+  (choice A "Island" done)
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert graveyard A "Island" 1))
+  (check 1 precombat-main A (assert graveyard A - 1))
+  (check 1 precombat-main A (assert hand B - 1))
+  (action 1 precombat-main A cast "Hardened Scales" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert graveyard B "Shock" 1))
+  (check 1 precombat-main A (assert graveyard C "Opt" 1))
+  (check 1 precombat-main A (assert permanents A "Serra Angel" 0))
+  (action 1 precombat-main A cast "Hardened Scales" ())
+  (choice A "Serra Angel")
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Serra Angel" 1))
+  (action 1 precombat-main A cast "Hardened Scales" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Hill Giant" 1)
+  (assert graveyard A - 1)
+  (stop 1 end))
+
+; "and whenever you fully unlock a Room": the Room entering is the first, its second door the second.
+(test
+  "Victor, Valgavoth's Seneschal: a Room entering surveils, fully unlocking it makes the opponent discard"
+  (player A (hand "Bottomless Pool // Locker Room")
+    (battlefield "Victor, Valgavoth's Seneschal" "Island" "Island" "Island" "Island" "Island"
+      "Island"))
+  (player B (hand "Shock"))
+  (action 1 precombat-main A cast "Bottomless Pool" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand B "Shock" 1))
+  (action 1 precombat-main A activate "{4}{U}: Unlock the right half." ())
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Shock" 1)
+  (stop 1 end))
+
+; "this turn": the count starts again; "an enchantment you control": an opponent's doesn't count.
+(test
+  "Victor, Valgavoth's Seneschal: one enchantment in each of two turns surveils twice, an opponent's doesn't count"
+  (player A (hand "Hardened Scales" "Hardened Scales")
+    (battlefield "Victor, Valgavoth's Seneschal" "Forest" "Forest"))
+  (player B (hand "Shock" "Hardened Scales") (battlefield "Forest"))
+  (choice A "Mountain" done)
+  (action 1 precombat-main A cast "Hardened Scales" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B cast "Hardened Scales" ())
+  (action 2 precombat-main B wait)
+  (check 2 end B (assert graveyard A "Mountain" 1))
+  (choice A "Mountain" done)
+  (action 3 precombat-main A cast "Hardened Scales" ())
+  (action 3 precombat-main A wait)
+  (assert graveyard A "Mountain" 2)
+  (assert hand B "Shock" 1)
+  (stop 3 end))
+
+; Chapter I for each opponent one noncreature artifact, II the Dinosaur with haste, III the Walls
+; destroyed, the Saga back transformed. Three players: my turns are 1, 4 and 7.
+(test
+  "Welcome to . . .: an artifact of each opponent becomes a 0/4 Wall, chapter III destroys both and the Saga transforms"
+  (player A (hand "Welcome to . . .") (battlefield "Forest" "Forest" "Forest" "Wall of Omens"))
+  (player B (battlefield "Sol Ring" "Memnite"))
+  (player C (battlefield "Mind Stone"))
+  (target A "Sol Ring" "Mind Stone")
+  (action 1 precombat-main A cast "Welcome to . . ." ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert pt B "Sol Ring" 0 4))
+  (check 1 postcombat-main A (assert pt C "Mind Stone" 0 4))
+  (check 1 postcombat-main A (assert has C "Mind Stone" defender yes))
+  (check 1 postcombat-main A (assert subtype "Mind Stone" wall yes))
+  (check 1 postcombat-main A (assert type "Sol Ring" artifact yes))
+  (action 4 declare-attackers A attack "Dinosaur" B)
+  (check 4 postcombat-main A (assert permanents A "Dinosaur" 1))
+  (check 4 postcombat-main A (assert life B 17))
+  (check 7 postcombat-main A (assert graveyard B "Sol Ring" 1))
+  (check 7 postcombat-main A (assert graveyard C "Mind Stone" 1))
+  (check 7 postcombat-main A (assert graveyard A "Wall of Omens" 1))
+  (check 7 postcombat-main A (assert permanents B "Memnite" 1))
+  (check 7 postcombat-main A (assert permanents A "Jurassic Park" 1))
+  (stop 7 end))
+
+; "for as long as you control this Saga".
+(test "Welcome to . . .: the Saga destroyed, the artifact is no longer a creature"
+  (player A (hand "Welcome to . . ." "Disenchant")
+    (battlefield "Forest" "Forest" "Forest" "Plains" "Plains"))
+  (player B (battlefield "Sol Ring"))
+  (target A "Sol Ring")
+  (action 1 precombat-main A cast "Welcome to . . ." ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert type "Sol Ring" creature yes))
+  (action 1 precombat-main A cast "Disenchant" ("Welcome to . . ."))
+  (action 1 precombat-main A wait)
+  (assert type "Sol Ring" creature no)
+  (assert permanents B "Sol Ring" 1)
+  (stop 1 end))
+
+; "Each Dinosaur card in your graveyard has escape … exile three other cards"; "{T}: Add {G} for each
+; Dinosaur you control": with the token, one; it pays for part of Kalamax (four mana, three lands).
+(test
+  "Welcome to . . .: Jurassic Park lets a Dinosaur card escape for its mana cost and three other cards"
+  (player A (hand "Welcome to . . .")
+    (battlefield "Forest" "Island" "Taiga")
+    (graveyard "Kalamax, the Stormsire" "Shock" "Opt" "Divination" "Grizzly Bears"))
+  (player B)
+  (choice A "Shock" "Opt" "Divination")
+  (action 1 precombat-main A cast "Welcome to . . ." ())
+  (action 1 precombat-main A wait)
+  (action 5 precombat-main A wait)
+  (action 5 postcombat-main A check "Cast Grizzly Bears" no)
+  (action 5 postcombat-main A cast "Kalamax, the Stormsire" ())
+  (action 5 postcombat-main A wait)
+  (assert permanents A "Kalamax, the Stormsire" 1)
+  (assert exile A - 3)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 5 end))
+
+; "gain control of target noncreature artifact …. Then you may attach an Equipment you control": the
+; one just taken is one I control.
+(test "Yuffie, Materia Hunter: takes an opponent's Equipment and attaches it"
+  (player A (hand "Yuffie, Materia Hunter") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Bonesplitter" "Memnite"))
+  (target A "Bonesplitter")
+  (choice A yes)
+  (action 1 precombat-main A cast "Yuffie, Materia Hunter" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Bonesplitter" 1)
+  (assert permanents B "Bonesplitter" 0)
+  (assert pt A "Yuffie, Materia Hunter" 5 3)
+  (stop 1 end))
+
+; "for as long as you control Yuffie".
+(test "Yuffie, Materia Hunter: when Yuffie dies the artifact goes back"
+  (player A (hand "Yuffie, Materia Hunter" "Lightning Bolt")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Sol Ring"))
+  (target A "Sol Ring")
+  (action 1 precombat-main A cast "Yuffie, Materia Hunter" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Sol Ring" 1))
+  (action 1 postcombat-main A cast "Lightning Bolt" ("Yuffie, Materia Hunter"))
+  (action 1 postcombat-main A wait)
+  (assert permanents A "Sol Ring" 0)
+  (assert permanents B "Sol Ring" 1)
+  (stop 1 end))
+
+; Ninjutsu {1}{R}: tapped and attacking, the unblocked attacker back in hand; the trigger still works.
+(test
+  "Yuffie, Materia Hunter: ninjutsu swaps it for an unblocked attacker and the enters trigger takes an artifact"
+  (player A (hand "Yuffie, Materia Hunter") (battlefield "Memnite" "Mountain" "Mountain"))
+  (player B (battlefield "Sol Ring"))
+  (target A "Sol Ring")
+  (choice A "Memnite")
+  (action 1 declare-attackers A attack "Memnite" B)
+  (action 1 declare-blockers A activate "Ninjutsu" ())
+  (assert hand A "Memnite" 1)
+  (assert tapped - "Yuffie, Materia Hunter" yes)
+  (assert permanents A "Sol Ring" 1)
+  (assert life B 17)
+  (stop 1 end))

@@ -1,0 +1,11 @@
+name: Zuko, Firebending Master
+oracle_id: 33db6dc8-2c88-4a7f-8d4d-3bc9fb6544b2
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 2/2
+oracle_text:
+  First strike
+  Firebending X, where X is the number of experience counters you have. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)
+  Whenever you cast a spell during combat, you get an experience counter.
+keywords: First strike, Firebending

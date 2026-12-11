@@ -1,0 +1,26 @@
+(card "Gemcutter Buccaneer"
+  (oracle-id "68e45c07-96c5-4f87-a816-d9fa4f119740")
+  (cost {3}{R})
+  (types creature)
+  (subtypes orc pirate artificer)
+  (pt 1 3)
+  ; Whenever this creature or another Pirate you control enters, create a tapped Treasure token.
+  (triggered (enters _ (or (is this) (and (subtype pirate) (controlled-by you))))
+    (create-tokens 1
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped))
+  ; Treasures you control are Equipment in addition to their other types and have "Equipped creature gets +2/+0," equip Pirate {1}, and equip {3}.
+  (static
+    (affect (permanents (and (subtype treasure) (controlled-by you)))
+      (add-subtypes equipment)
+      (add-ability (static (affect (enchanted) (modify-pt 2 0))))
+      (add-ability (activated (cost {1}) :sorcery
+          (target t (permanents (and creature (subtype pirate) (controlled-by you))))
+          (attach this t)))
+      (add-ability (activated (cost {3}) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (attach this t))))))

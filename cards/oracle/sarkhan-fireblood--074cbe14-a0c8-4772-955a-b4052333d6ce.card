@@ -1,0 +1,18 @@
+(card "Sarkhan, Fireblood"
+  (oracle-id "074cbe14-a0c8-4772-955a-b4052333d6ce")
+  (cost {1}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes sarkhan)
+  (loyalty 3)
+  ; +1: You may discard a card. If you do, draw a card.
+  (loyalty-ability +1
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1)))
+  ; +1: Add two mana in any combination of colors. Spend this mana only to cast Dragon spells.
+  (loyalty-ability +1
+    (for-each _ 2 (add-mana you (one-of W U B R G) :only (and spell (subtype dragon)))))
+  ; −7: Create four 5/5 red Dragon creature tokens with flying.
+  (loyalty-ability -7
+    (create-tokens 4
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 5 5) (keyword flying)))))

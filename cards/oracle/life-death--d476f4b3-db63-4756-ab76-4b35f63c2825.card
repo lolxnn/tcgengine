@@ -1,0 +1,18 @@
+(card "Life // Death"
+  (oracle-id "d476f4b3-db63-4756-ab76-4b35f63c2825")
+  (half "Life"
+    (cost {G})
+    (types sorcery)
+    ; All lands you control become 1/1 creatures until end of turn. They're still lands.
+    (spell
+      (effect :end-of-turn
+        (affect (permanents (and land (controlled-by you))) (add-types creature) (set-base-pt 1 1)))))
+  (half "Death"
+    (cost {1}{B})
+    (types sorcery)
+    ; Return target creature card from your graveyard to the battlefield. You lose life equal to its mana value.
+    (spell
+      (target c (cards-in you graveyard creature))
+      (let v (mana-value c))
+      (move c :to battlefield)
+      (lose-life you v))))

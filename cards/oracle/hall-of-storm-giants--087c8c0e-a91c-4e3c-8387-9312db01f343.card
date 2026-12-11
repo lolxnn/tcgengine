@@ -1,0 +1,18 @@
+(card "Hall of Storm Giants"
+  (oracle-id "087c8c0e-a91c-4e3c-8387-9312db01f343")
+  (types land)
+  ; If you control two or more other lands, this land enters tapped.
+  (static
+    (replace (enters _ (is this))
+      :if (>= (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {5}{U}: Until end of turn, this land becomes a 7/7 blue Giant creature with ward {3}. It's still a land.
+  (activated (cost {5}{U})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes giant)
+        (set-colors blue)
+        (set-base-pt 7 7)
+        (add-ability (keyword ward {3}))))))

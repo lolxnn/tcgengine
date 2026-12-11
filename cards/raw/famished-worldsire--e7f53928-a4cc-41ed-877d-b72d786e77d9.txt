@@ -1,0 +1,11 @@
+name: Famished Worldsire
+oracle_id: e7f53928-a4cc-41ed-877d-b72d786e77d9
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Creature — Leviathan
+power/toughness: 0/0
+oracle_text:
+  Ward {3}
+  Devour land 3 (As this creature enters, you may sacrifice any number of lands. It enters with three times that many +1/+1 counters on it.)
+  When this creature enters, look at the top X cards of your library, where X is this creature's power. Put any number of land cards from among them onto the battlefield tapped, then shuffle.
+keywords: Ward, Devour

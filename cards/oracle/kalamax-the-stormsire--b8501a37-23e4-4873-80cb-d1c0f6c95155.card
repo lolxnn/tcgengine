@@ -7,7 +7,7 @@
   (pt 4 4)
   ; Whenever you cast your first instant spell each turn, if Kalamax is tapped, copy that spell. You may choose new targets for the copy.
   ; (The whole turn counts: an instant cast before Kalamax was tapped means no trigger: ruling.)
-  (triggered (casts s instant :by you) :nth 1 :if (holds this tapped)
+  (triggered (casts s instant :by you) :nth 1 :if (was this tapped)
     (as c (copy-spell s))
     (choose-new-targets c))
   ; Whenever you copy an instant spell, put a +1/+1 counter on Kalamax.

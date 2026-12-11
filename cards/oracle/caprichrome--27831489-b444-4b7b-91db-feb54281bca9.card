@@ -1,0 +1,12 @@
+(card "Caprichrome"
+  (oracle-id "27831489-b444-4b7b-91db-feb54281bca9")
+  (cost {3}{W})
+  (types artifact creature)
+  (subtypes goat)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Vigilance
+  (keyword vigilance)
+  ; Devour artifact 1 (As this creature enters, you may sacrifice any number of artifacts. It enters with that many +1/+1 counters on it.)
+  (keyword devour artifact 1))

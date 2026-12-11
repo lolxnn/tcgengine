@@ -1,0 +1,11 @@
+(card "Coral Atoll"
+  (oracle-id "3f347ebf-e0d2-4ae0-ad84-df7a460404e0")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this land enters, sacrifice it unless you return an untapped Island you control to its owner's hand.
+  (triggered (enters _ (is this))
+    (choose a (permanents (and (subtype island) untapped (controlled-by you))) :by you :up-to 1)
+    (if (exists a) (move a :to hand) :else (sacrifice this)))
+  ; {T}: Add {C}{U}.
+  (activated (cost (tap)) (add-mana you {C}{U})))

@@ -1,0 +1,8 @@
+(card "Terminus"
+  (oracle-id "3dd196b6-a85a-4e3e-bb57-ec34241f8117")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Put all creatures on the bottom of their owners' libraries.
+  (spell (move (permanents creature) :to library :position bottom))
+  ; Miracle {W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {W})))

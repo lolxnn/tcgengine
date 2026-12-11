@@ -1,0 +1,10 @@
+name: Boar Umbra
+oracle_id: 75e4448b-5bd7-4ed4-8db8-820cd6d04c12
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +3/+3.
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

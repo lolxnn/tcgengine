@@ -1,0 +1,12 @@
+name: Lifecraft Engine
+oracle_id: caa69b51-1efd-4d0e-803b-914a83ccb836
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  As this Vehicle enters, choose a creature type.
+  Vehicle creatures you control are the chosen creature type in addition to their other types.
+  Each creature you control of the chosen type other than this Vehicle gets +1/+1.
+  Crew 3
+keywords: Crew

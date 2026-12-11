@@ -1,0 +1,8 @@
+name: Wheel and Deal
+oracle_id: a7c6f07c-3cc3-4271-bbc7-9f7d5bbed3e8
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Any number of target opponents each discard their hands, then draw seven cards.
+  Draw a card.

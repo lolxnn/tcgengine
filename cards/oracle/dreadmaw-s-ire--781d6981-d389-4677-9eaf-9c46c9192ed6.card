@@ -1,0 +1,13 @@
+(card "Dreadmaw's Ire"
+  (oracle-id "781d6981-d389-4677-9eaf-9c46c9192ed6")
+  (cost {R})
+  (types instant)
+  ; Until end of turn, target attacking creature gets +2/+2 and gains trample and "Whenever this creature deals combat damage to a player, destroy target artifact that player controls."
+  (spell
+    (target t (permanents (and creature attacking)))
+    (effect :end-of-turn
+      (affect t (modify-pt 2 2)
+        (add-ability (keyword trample))
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+            (target a (permanents (and artifact (controlled-by p))))
+            (destroy a)))))))

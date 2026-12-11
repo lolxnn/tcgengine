@@ -1,0 +1,10 @@
+name: Pre-War Formalwear
+oracle_id: c5782f70-05c6-4df9-812d-7ecbe2dbaaff
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, return target creature card with mana value 3 or less from your graveyard to the battlefield and attach this Equipment to it.
+  Equipped creature gets +2/+2 and has vigilance.
+  Equip {3}
+keywords: Equip

@@ -1,0 +1,22 @@
+(card "Garruk's Harbinger"
+  (oracle-id "2dbe384b-71c4-43f9-be35-ba2894021b85")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 3)
+  ; Hexproof from black
+  (keyword hexproof-from (color black))
+  ; Whenever this creature deals combat damage to a player or planeswalker, look at that many cards from the top of your library. You may reveal a creature card or Garruk planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  ; (One trigger per player or planeswalker dealt damage, each with its own amount: ruling.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players))
+      :to-object (_ planeswalker)
+      :combat :amount n)
+    (let top (top-of-library you n))
+    (look-at you top)
+    (choose c (objects library (and (is top) (or creature (and planeswalker (subtype garruk)))))
+      :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

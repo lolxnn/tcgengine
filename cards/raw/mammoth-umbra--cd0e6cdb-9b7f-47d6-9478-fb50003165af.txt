@@ -1,0 +1,10 @@
+name: Mammoth Umbra
+oracle_id: cd0e6cdb-9b7f-47d6-9478-fb50003165af
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +3/+3 and has vigilance.
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

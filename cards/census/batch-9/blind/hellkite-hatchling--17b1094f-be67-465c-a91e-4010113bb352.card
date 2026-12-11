@@ -1,0 +1,11 @@
+(card "Hellkite Hatchling"
+  (oracle-id "17b1094f-be67-465c-a91e-4010113bb352")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 2 2)
+  ; Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  (keyword devour creature 1)
+  ; This creature has flying and trample if it devoured a creature.
+  (static :if (exists (devoured this))
+    (affect this (add-ability (keyword flying)) (add-ability (keyword trample)))))

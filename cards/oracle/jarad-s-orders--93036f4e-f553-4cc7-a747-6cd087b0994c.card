@@ -1,0 +1,13 @@
+(card "Jarad's Orders"
+  (oracle-id "93036f4e-f553-4cc7-a747-6cd087b0994c")
+  (cost {2}{B}{G})
+  (types sorcery)
+  ; Search your library for up to two creature cards and reveal them. Put one into your hand and the other into your graveyard. Then shuffle.
+  (spell
+    (search cs you library creature 2)
+    (reveal cs)
+    (choose b cs :by you)
+    (together
+      (move b :to hand)
+      (move (objects library (and (is cs) (not (is b)))) :to graveyard))
+    (shuffle you)))

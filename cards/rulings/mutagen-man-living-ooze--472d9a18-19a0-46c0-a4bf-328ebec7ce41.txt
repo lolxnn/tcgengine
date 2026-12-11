@@ -1,0 +1,8 @@
+name: Mutagen Man, Living Ooze
+oracle_id: 472d9a18-19a0-46c0-a4bf-328ebec7ce41
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities are activated abilities and will have colons in their reminder text.
+- 2026-01-27 (wotc): Mutagen Man's second ability can cause the mana component of the cost to activate an ability of an artifact token to be {0}.
+- 2026-01-27 (wotc): Mutagen tokens are a kind of predefined token. Each one is a colorless artifact with the artifact subtype Mutagen and the ability "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery."
+- 2026-01-27 (wotc): Some spells and abilities that create Mutagen tokens require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. The Mutagen token won't be created.

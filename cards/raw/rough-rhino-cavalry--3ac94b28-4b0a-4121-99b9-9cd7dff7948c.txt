@@ -1,0 +1,10 @@
+name: Rough Rhino Cavalry
+oracle_id: 3ac94b28-4b0a-4121-99b9-9cd7dff7948c
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Mercenary
+power/toughness: 5/5
+oracle_text:
+  Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  Exhaust — {8}: Put two +1/+1 counters on this creature. It gains trample until end of turn. (Activate each exhaust ability only once.)
+keywords: Exhaust, Firebending

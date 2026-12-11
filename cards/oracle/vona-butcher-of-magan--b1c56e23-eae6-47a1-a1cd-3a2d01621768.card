@@ -1,0 +1,14 @@
+(card "Vona, Butcher of Magan"
+  (oracle-id "b1c56e23-eae6-47a1-a1cd-3a2d01621768")
+  (cost {3}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire knight)
+  (pt 4 4)
+  ; Vigilance, lifelink
+  (keyword vigilance)
+  (keyword lifelink)
+  ; {T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.
+  (activated (cost (tap) (pay-life 7)) :your-turn
+    (target t (permanents (not land)))
+    (destroy t)))

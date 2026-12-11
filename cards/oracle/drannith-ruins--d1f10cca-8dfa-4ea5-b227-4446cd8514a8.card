@@ -1,0 +1,9 @@
+(card "Drannith Ruins"
+  (oracle-id "d1f10cca-8dfa-4ea5-b227-4446cd8514a8")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn.
+  (activated (cost {2} (tap))
+    (target t (permanents (and creature (not (subtype human)) (arrived-this-turn))))
+    (put-counters t +1/+1 2)))

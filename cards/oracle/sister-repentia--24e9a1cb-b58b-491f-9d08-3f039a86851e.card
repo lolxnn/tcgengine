@@ -1,0 +1,12 @@
+(card "Sister Repentia"
+  (oracle-id "24e9a1cb-b58b-491f-9d08-3f039a86851e")
+  (cost {3}{W}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 5 1)
+  ; Martyrdom — When this creature dies, you gain 2 life and draw two cards.
+  (triggered (dies _ (is this))
+    (gain-life you 2)
+    (draw you 2))
+  ; Miracle {W}{B} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {W}{B})))

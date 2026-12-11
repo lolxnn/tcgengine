@@ -1,0 +1,5 @@
+name: Silumgar, the Drifting Death
+oracle_id: b26c91d9-87de-45f7-a24c-bbe0cef3a35c
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): The creatures affected by Silumgar’s triggered ability are determined relative to the Dragon that attacked. For example, if Silumgar attacked one opponent and two other Dragons attacked another opponent, creatures controlled by the first opponent would get -1/-1 until end of turn and creatures controlled by the second opponent would get -2/-2 until end of turn.

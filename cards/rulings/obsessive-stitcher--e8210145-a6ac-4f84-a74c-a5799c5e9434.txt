@@ -1,0 +1,6 @@
+name: Obsessive Stitcher
+oracle_id: e8210145-a6ac-4f84-a74c-a5799c5e9434
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Obsessive Stitcher can't be the target of its last ability.
+- 2020-06-23 (wotc): You draw a card and discard a card all while Obsessive Stitcher's first ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

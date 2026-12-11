@@ -1,0 +1,7 @@
+name: Pernicious Deed
+oracle_id: 62e44e0d-eda0-4275-8367-49dab9a087c3
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Enchantment
+oracle_text:
+  {X}, Sacrifice this enchantment: Destroy each artifact, creature, and enchantment with mana value X or less.

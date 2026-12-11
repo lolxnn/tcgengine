@@ -1,0 +1,14 @@
+(card "Will, Scion of Peace"
+  (oracle-id "4ecb8653-db8c-468a-853d-420ff62a7a8a")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Spells you cast this turn that are white and/or blue cost {X} less to cast, where X is the amount of life you gained this turn. Activate only as a sorcery.
+  (activated (cost (tap)) :sorcery
+    (let n (life-gained-this-turn you))
+    (effect :end-of-turn
+      (cost-reduction (and spell (or (color white) (color blue)) (controlled-by you)) n))))

@@ -1,0 +1,21 @@
+(card "The Ancient One"
+  (oracle-id "6615f881-960c-4216-a32a-63856bc3afd0")
+  (supertypes legendary)
+  (cost {U}{B})
+  (types creature)
+  (subtypes spirit god)
+  (pt 8 8)
+  ; Descend 8 — The Ancient One can't attack or block unless there are eight or more permanent cards in your graveyard.
+  (static
+    :if (< (count (cards-in you graveyard
+          (or artifact battle creature enchantment land planeswalker)))
+      8)
+    (affect this (cant-attack) (cant-block)))
+  ; {2}{U}{B}: Draw a card, then discard a card. When you discard a card this way, target player mills cards equal to its mana value.
+  (activated (cost {2}{U}{B})
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (as d (discard c))
+    (if (exists d)
+      (let v (max-over x d (mana-value x)))
+      (reflexive (target p (players)) (mill p v)))))

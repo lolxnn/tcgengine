@@ -1,0 +1,15 @@
+(card "Elvish Rejuvenator"
+  (oracle-id "71d14755-b81d-4aec-b94d-1637884a5844")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; When this creature enters, look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.
+  (triggered (enters _ (is this))
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose c (objects library (and (is top) land)) :by you :up-to 1)
+    (move c :to battlefield :tapped)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

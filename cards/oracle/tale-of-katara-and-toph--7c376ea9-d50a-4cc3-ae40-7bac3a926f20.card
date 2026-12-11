@@ -1,0 +1,9 @@
+(card "Tale of Katara and Toph"
+  (oracle-id "7c376ea9-d50a-4cc3-ae40-7bac3a926f20")
+  (cost {2}{G})
+  (types enchantment)
+  ; Creatures you control have "Whenever this creature becomes tapped for the first time during each of your turns, put a +1/+1 counter on it."
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (triggered (becomes-tapped _ (is this) :when (your-turn)) :nth 1
+          (put-counters this +1/+1 1))))))

@@ -1,0 +1,11 @@
+(card "Hanna, Ship's Navigator"
+  (oracle-id "3b008c71-e2a0-4f56-83d3-655c5dd58e0e")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 2)
+  ; {1}{W}{U}, {T}: Return target artifact or enchantment card from your graveyard to your hand.
+  (activated (cost {1}{W}{U} (tap))
+    (target t (cards-in you graveyard (or artifact enchantment)))
+    (move t :to hand)))

@@ -1,0 +1,22 @@
+(card "Struggle for Project Purity"
+  (oracle-id "5958e9e3-9457-48e1-afc1-a5c89e3b0ed0")
+  (cost {3}{U})
+  (types enchantment)
+  ; As this enchantment enters, choose Brotherhood or Enclave.
+  ; (The anchor word is remembered as a number: 1 Brotherhood, 2 Enclave; 614.12c.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("Brotherhood" "Enclave"))
+        (remember (+ k 1)))))
+  ; • Brotherhood — At the beginning of your upkeep, each opponent draws a card. You draw a card for each card drawn this way.
+  (hidden brotherhood
+    (triggered (step-begins upkeep :of you)
+      (as ds (together (for-each p (opponents) (draw p 1))))
+      (draw you (count ds))))
+  (static :if (= (chosen) 1) (affect this (grant-own brotherhood)))
+  ; • Enclave — Whenever a player attacks you with one or more creatures, that player gets twice that many rad counters.
+  (hidden enclave
+    (triggered (one-or-more (attacks _ creature :defender (_ you)) :count n)
+      (put-counters (active-player) rad (* 2 n))))
+  (static :if (= (chosen) 2) (affect this (grant-own enclave))))

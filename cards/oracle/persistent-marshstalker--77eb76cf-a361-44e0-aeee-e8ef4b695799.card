@@ -1,0 +1,14 @@
+(card "Persistent Marshstalker"
+  (oracle-id "77eb76cf-a361-44e0-aeee-e8ef4b695799")
+  (cost {1}{B})
+  (types creature)
+  (subtypes rat berserker)
+  (pt 3 1)
+  ; This creature gets +1/+0 for each other Rat you control.
+  (static
+    (affect this (modify-pt (count (permanents (and (subtype rat) other (controlled-by you)))) 0)))
+  ; Threshold — Whenever you attack with one or more Rats, if there are seven or more cards in your graveyard, you may pay {2}{B}. If you do, return this card from your graveyard to the battlefield tapped and attacking.
+  (triggered (one-or-more (attacks _ (and (subtype rat) (controlled-by you)))) :zone graveyard
+    :if (>= (count (cards-in you graveyard)) 7)
+    (as paid (pay (cost {2}{B}) :by you :optional))
+    (if (and paid (holds this (in-zone graveyard))) (move this :to battlefield :tapped :attacking))))

@@ -1,0 +1,8 @@
+(card "Fanatical Devotion"
+  (oracle-id "34e56412-4649-481d-be51-357b331d0b75")
+  (cost {2}{W})
+  (types enchantment)
+  ; Sacrifice a creature: Regenerate target creature.
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you)))))
+    (target t creature-permanent)
+    (regenerate t)))

@@ -3,7 +3,7 @@
   (cost {1}{R})
   (types artifact)
   ; Whenever this artifact or another artifact you control enters, up to one target creature you control gets +1/+0 and gains haste until end of turn. Then transform this artifact if you control four or more artifacts.
-  (triggered (enters _ (and artifact (controlled-by you)))
+  (triggered (enters _ (and (or (is this) artifact) (controlled-by you)))
     (target t (permanents (and creature (controlled-by you))) :up-to 1)
     (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword haste))))
     (if (>= (count (permanents (and artifact (controlled-by you)))) 4) (transform this)))

@@ -1,0 +1,11 @@
+(card "Uncle Iroh"
+  (oracle-id "8a98ddac-7341-4118-b188-51d8d03afd1d")
+  (cost {1}{R/G}{R/G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 4 2)
+  ; Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  (keyword firebending 1)
+  ; Lesson spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype lesson) (controlled-by you)) 1)))

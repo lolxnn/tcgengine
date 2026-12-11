@@ -1,0 +1,8 @@
+name: Thought Collapse
+oracle_id: 6a265af8-448d-402b-b728-b7ed64521842
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. Its controller mills three cards.
+keywords: Mill

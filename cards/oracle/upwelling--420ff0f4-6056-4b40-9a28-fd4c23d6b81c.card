@@ -1,0 +1,6 @@
+(card "Upwelling"
+  (oracle-id "420ff0f4-6056-4b40-9a28-fd4c23d6b81c")
+  (cost {3}{G})
+  (types enchantment)
+  ; Players don't lose unspent mana as steps and phases end.
+  (static (affect (players) (keep-mana))))

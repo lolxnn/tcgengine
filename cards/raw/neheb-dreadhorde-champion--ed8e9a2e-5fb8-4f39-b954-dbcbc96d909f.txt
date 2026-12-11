@@ -1,0 +1,10 @@
+name: Neheb, Dreadhorde Champion
+oracle_id: ed8e9a2e-5fb8-4f39-b954-dbcbc96d909f
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Zombie Minotaur Warrior
+power/toughness: 5/4
+oracle_text:
+  Trample
+  Whenever Neheb deals combat damage to a player or planeswalker, you may discard any number of cards. If you do, draw that many cards and add that much {R}. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Trample

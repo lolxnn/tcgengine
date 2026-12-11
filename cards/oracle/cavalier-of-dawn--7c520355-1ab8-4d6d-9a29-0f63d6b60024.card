@@ -1,0 +1,19 @@
+(card "Cavalier of Dawn"
+  (oracle-id "7c520355-1ab8-4d6d-9a29-0f63d6b60024")
+  (cost {2}{W}{W}{W})
+  (types creature)
+  (subtypes elemental knight)
+  (pt 4 6)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, destroy up to one target nonland permanent. Its controller creates a 3/3 colorless Golem artifact creature token.
+  (triggered (enters _ (is this))
+    (target ts (permanents (not land)) :up-to 1)
+    (for-each t ts
+      (let p (controller-of t))
+      (destroy t)
+      (create-tokens 1 (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3)) :under p)))
+  ; When this creature dies, return target artifact or enchantment card from your graveyard to your hand.
+  (triggered (dies _ (is this))
+    (target t (cards-in you graveyard (or artifact enchantment)))
+    (move t :to hand)))

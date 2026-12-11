@@ -8,6 +8,6 @@
   (keyword undying)
   ; Whenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.
   ; (A card goes to its owner's graveyard: "your graveyard" is one you own.)
-  (triggered (enters x (and creature (owned-by you)) :from graveyard)
+  (triggered (enters x (and (or (is this) creature) (owned-by you)) :from graveyard)
     (target t any-target)
     (damage x (power x) t)))

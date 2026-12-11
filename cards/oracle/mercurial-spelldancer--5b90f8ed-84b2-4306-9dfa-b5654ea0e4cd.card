@@ -1,0 +1,17 @@
+(card "Mercurial Spelldancer"
+  (oracle-id "5b90f8ed-84b2-4306-9dfa-b5654ea0e4cd")
+  (cost {1}{U})
+  (types creature)
+  (subtypes phyrexian rogue)
+  (pt 2 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; Whenever you cast a noncreature spell, put an oil counter on this creature.
+  (triggered (casts _ (not creature) :by you) (put-counters this oil 1))
+  ; Whenever this creature deals combat damage to a player, you may remove two oil counters from it. If you do, when you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as paid (pay (cost (remove-counters oil 2)) :by you :optional))
+    (if paid
+      (delayed (casts s (or instant sorcery) :by you) :once :this-turn
+        (as c (copy-spell s))
+        (choose-new-targets c)))))

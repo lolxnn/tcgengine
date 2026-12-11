@@ -1,0 +1,9 @@
+name: Blessings of Nature
+oracle_id: 1e77cf90-ac51-4ac7-b123-be04aabe1688
+layout: normal
+mana_cost: {4}{G}
+type_line: Sorcery
+oracle_text:
+  Distribute four +1/+1 counters among any number of target creatures.
+  Miracle {G} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

@@ -1,0 +1,10 @@
+name: Iron Man, Titan of Innovation
+oracle_id: 67ab82de-1167-42f5-90bd-21c63edcc712
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Artifact Creature — Human Hero
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  Genius Industrialist — Whenever Iron Man attacks, create a Treasure token, then you may sacrifice a noncreature artifact. If you do, search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield tapped, then shuffle.
+keywords: Flying, Genius Industrialist, Treasure, Haste

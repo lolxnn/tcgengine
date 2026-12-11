@@ -10,6 +10,6 @@
   (keyword flying)
   ; When this creature enters from your hand, if it's attacking, create a token that's a copy of another target attacking creature. The token enters tapped and attacking.
   ; (You choose what the token attacks, ruling.)
-  (triggered (enters _ (is this) :from hand) :if (holds this attacking)
+  (triggered (enters _ (is this) :from hand) :if (was this attacking)
     (target t (permanents (and creature attacking other)))
     (create-token-copy t :tapped :attacking)))

@@ -1,0 +1,13 @@
+(card "Mortivore"
+  (oracle-id "2f554218-2072-4d9b-b4d4-34f161f1f2a9")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes lhurgoyf)
+  (pt 0 0)
+  ; Mortivore's power and toughness are each equal to the number of creature cards in all graveyards.
+  (static
+    (affect this
+      (cda-pt (count (cards-in (players) graveyard creature))
+        (count (cards-in (players) graveyard creature)))))
+  ; {B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+  (activated (cost {B}) (regenerate this)))

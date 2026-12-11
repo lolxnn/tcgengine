@@ -1,0 +1,5 @@
+name: Hope Estheim
+oracle_id: 187a110c-032a-42e1-be2d-3cfaaa9495f8
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The value of X is calculated only once, as Hope's last ability resolves.

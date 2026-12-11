@@ -1,0 +1,5 @@
+name: Lorehold Charm
+oracle_id: a5729f11-6cde-4830-b882-ab4c5251c1a9
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If a card in a graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

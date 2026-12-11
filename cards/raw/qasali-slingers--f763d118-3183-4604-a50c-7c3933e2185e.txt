@@ -1,0 +1,10 @@
+name: Qasali Slingers
+oracle_id: f763d118-3183-4604-a50c-7c3933e2185e
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Cat Warrior
+power/toughness: 3/5
+oracle_text:
+  Reach
+  Whenever this creature or another Cat you control enters, you may destroy target artifact or enchantment.
+keywords: Reach

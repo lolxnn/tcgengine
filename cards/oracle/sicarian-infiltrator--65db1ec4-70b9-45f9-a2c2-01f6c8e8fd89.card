@@ -1,0 +1,12 @@
+(card "Sicarian Infiltrator"
+  (oracle-id "65db1ec4-70b9-45f9-a2c2-01f6c8e8fd89")
+  (cost {2}{U})
+  (types artifact creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Flash
+  (keyword flash)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; Benediction of the Omnissiah — When this creature enters, draw a card.
+  (triggered (enters _ (is this)) (draw you 1)))

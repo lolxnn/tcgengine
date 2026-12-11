@@ -1,0 +1,7 @@
+name: Famished Worldsire
+oracle_id: e7f53928-a4cc-41ed-877d-b72d786e77d9
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Devour land is a variant of the devour ability. It allows you to sacrifice lands rather than creatures, but otherwise functions identically to devour.
+- 2025-07-25 (wotc): The value of X is calculated only once, as Famished Worldsire’s last ability resolves.
+- 2025-07-25 (wotc): You may choose not to sacrifice any lands for the devour land ability.

@@ -1,0 +1,6 @@
+name: Edward Kenway
+oracle_id: b2fe6d17-d045-45c6-9ca2-21e73d2e38d2
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): If a tapped permanent you control has more than one of the subtypes listed in Edward’s first ability, count it only once when determining how many Treasure tokens to create.
+- 2024-07-05 (wotc): If you leave the game, the cards remain exiled face down indefinitely. No player may look at them.

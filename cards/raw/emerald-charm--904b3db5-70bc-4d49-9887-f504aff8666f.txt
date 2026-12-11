@@ -1,0 +1,10 @@
+name: Emerald Charm
+oracle_id: 904b3db5-70bc-4d49-9887-f504aff8666f
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Untap target permanent.
+  • Destroy target non-Aura enchantment.
+  • Target creature loses flying until end of turn.

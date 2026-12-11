@@ -1,0 +1,10 @@
+name: Azula, On the Hunt
+oracle_id: 89f96032-5cba-404d-82b0-38d2be963e4b
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Human Noble
+power/toughness: 4/3
+oracle_text:
+  Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  Whenever Azula attacks, you lose 1 life and create a Clue token. (It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Firebending

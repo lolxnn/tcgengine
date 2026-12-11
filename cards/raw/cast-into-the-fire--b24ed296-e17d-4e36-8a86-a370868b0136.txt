@@ -1,0 +1,9 @@
+name: Cast into the Fire
+oracle_id: b24ed296-e17d-4e36-8a86-a370868b0136
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Cast into the Fire deals 1 damage to each of up to two target creatures.
+  • Exile target artifact.

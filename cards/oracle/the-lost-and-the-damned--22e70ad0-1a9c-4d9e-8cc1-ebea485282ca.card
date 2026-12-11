@@ -1,0 +1,12 @@
+(card "The Lost and the Damned"
+  (oracle-id "22e70ad0-1a9c-4d9e-8cc1-ebea485282ca")
+  (cost {1}{U}{R})
+  (types enchantment)
+  ; Whenever a land you control enters from anywhere other than your hand or you cast a spell from anywhere other than your hand, create a 3/3 red Spawn creature token.
+  (triggered (enters _ (and land (controlled-by you)) :from (or library graveyard exile command))
+    (create-tokens 1 (token "Spawn" (types creature) (subtypes spawn) (colors red) (pt 3 3))))
+  ; (Another player's hand isn't yours: a card in a hand is in its owner's, 400.3.)
+  (triggered (enters _ (and land (controlled-by you) (not (owned-by you))) :from hand)
+    (create-tokens 1 (token "Spawn" (types creature) (subtypes spawn) (colors red) (pt 3 3))))
+  (triggered (casts _ any :by you :from (not hand))
+    (create-tokens 1 (token "Spawn" (types creature) (subtypes spawn) (colors red) (pt 3 3)))))

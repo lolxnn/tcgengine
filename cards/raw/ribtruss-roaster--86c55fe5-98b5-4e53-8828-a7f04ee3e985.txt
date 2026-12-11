@@ -1,0 +1,10 @@
+name: Ribtruss Roaster
+oracle_id: 86c55fe5-98b5-4e53-8828-a7f04ee3e985
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Troll Druid
+power/toughness: 3/3
+oracle_text:
+  Devour 1 (As this creature enters, you may sacrifice any number of creatures. This creature enters with that many +1/+1 counters on it.)
+  At the beginning of your end step, create a number of 1/1 black and green Pest creature tokens equal to the number of +1/+1 counters on this creature. They have "When this token dies, you gain 1 life."
+keywords: Devour

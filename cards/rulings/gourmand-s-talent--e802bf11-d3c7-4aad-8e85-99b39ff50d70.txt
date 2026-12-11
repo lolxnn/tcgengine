@@ -1,0 +1,16 @@
+name: Gourmand's Talent
+oracle_id: e802bf11-d3c7-4aad-8e85-99b39ff50d70
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Each Class has five abilities. The three in the major sections of its text box are class abilities. Class abilities can be static, activated, or triggered abilities. The other two are level abilities, one activated ability to advance the Class to level 2 and another to advance the Class to level 3.
+- 2024-07-26 (wotc): Each Class starts with only the first of its three class abilities. As the first level ability resolves, the Class becomes level 2 and gains the second class ability. As the second level ability resolves, the Class becomes level 3 and gains the third class ability.
+- 2024-07-26 (wotc): Gaining a level is a normal activated ability. It uses the stack and can be responded to.
+- 2024-07-26 (wotc): Gaining a level won't remove abilities that a Class had at a previous level.
+- 2024-07-26 (wotc): If Gourmand's Talent somehow becomes an artifact, it will also be a Food during your turn.
+- 2024-07-26 (wotc): The artifacts retain any types, subtypes, supertypes, and abilities they have.
+- 2024-07-26 (wotc): The level 2 and level 3 class abilities of Gourmand's Talent won't trigger if you already gained life earlier in the turn on which it gained those levels, even if you gain life again later in the turn.
+- 2024-07-26 (wotc): There's no restriction on how many Class permanents you can control, whether they're the same or different classes. Each Class permanent tracks its own level separately.
+- 2024-07-26 (wotc): You can't activate the first level ability of a Class unless that Class is level 1. Similarly, you can't activate the second level ability of a Class unless that Class is level 2.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

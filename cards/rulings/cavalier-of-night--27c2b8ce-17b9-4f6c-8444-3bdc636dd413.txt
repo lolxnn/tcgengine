@@ -1,0 +1,8 @@
+name: Cavalier of Night
+oracle_id: 27c2b8ce-17b9-4f6c-8444-3bdc636dd413
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Cavalier of Night’s enters-the-battlefield ability goes on the stack without a target. While that ability is resolving, you may sacrifice another creature. When you do, the reflexive triggered ability triggers and you pick a target creature to be destroyed. This is different from effects that say “If you do . . .” in that players may take actions after you’ve sacrificed the creature but before the target creature is destroyed.
+- 2019-07-12 (wotc): If a card in a graveyard has {X} in its mana cost, X is considered to be 0.
+- 2019-07-12 (wotc): If a creature card with mana value 3 or less becomes a copy of Cavalier of Night, its last ability can target itself when it dies.
+- 2019-07-12 (wotc): While resolving Cavalier of Night’s enters-the-battlefield ability, you can’t sacrifice more than one creature.

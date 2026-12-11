@@ -1,0 +1,12 @@
+(card "Su-Chi Cave Guard"
+  (oracle-id "28264920-9d14-4661-83b8-56f950fbff39")
+  (cost {8})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 8 8)
+  ; Vigilance
+  (keyword vigilance)
+  ; Ward {4} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)
+  (keyword ward {4})
+  ; When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (dies _ (is this)) (add-mana you {C} :times 8 :until end-of-turn)))

@@ -1,0 +1,38 @@
+(card "Finale of Promise"
+  (oracle-id "d6fafb50-9531-4fbf-bb1e-ebb4dd39281c")
+  (cost {X}{R}{R})
+  (types sorcery)
+  ; You may cast up to one target instant card and/or up to one target sorcery card from your graveyard each with mana value X or less without paying their mana costs. If a spell cast this way would be put into your graveyard, exile it instead. If X is 10 or more, copy each of those spells twice. You may choose new targets for the copies.
+  ; (Cast in either order, then copied, the copies put on the stack in any order: rulings. The cards are
+  ; judged, not the spells: either half of a split card; one targeted twice is cast once.)
+  (spell
+    (target i (cards-in you graveyard (and instant (mana-value <= x))) :up-to 1)
+    (target s (cards-in you graveyard (and sorcery (mana-value <= x))) :up-to 1)
+    (let both (union i s))
+    (choose order both :by you :count (count both) :in-order)
+    (as cast
+      (for-each o order
+        (may :by you
+          (as c (play-free o :as-spell any))
+          (effect :forever (replace (moves _ (is c) :to graveyard) (modify (to exile))))
+          (yield c))))
+    ; (Four copies of two spells, two of each, in the order chosen one by one: once both copies
+    ; of one spell are made, the rest are the other's. Of a single spell, two.)
+    (if (>= x 10)
+      (choose k1 (spells (is cast)) :by you)
+      (as c1 (copy-spell k1))
+      (choose-new-targets c1)
+      (choose k2 (spells (is cast)) :by you)
+      (as c2 (copy-spell k2))
+      (choose-new-targets c2)
+      (choose k3 (spells (and (is cast) (not (and (is k1) (is k2))))) :by you)
+      (as c3 (copy-spell k3))
+      (choose-new-targets c3)
+      (choose k4
+        (spells (and (is cast)
+            (not (and (is k1) (is k2)))
+            (not (and (is k1) (is k3)))
+            (not (and (is k2) (is k3)))))
+        :by you)
+      (as c4 (copy-spell k4))
+      (choose-new-targets c4))))

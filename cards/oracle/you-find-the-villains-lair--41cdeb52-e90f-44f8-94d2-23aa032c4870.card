@@ -1,0 +1,13 @@
+(card "You Find the Villains' Lair"
+  (oracle-id "41cdeb52-e90f-44f8-94d2-23aa032c4870")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Choose one —
+  ; • Foil Their Scheme — Counter target spell.
+  ; • Learn Their Secrets — Draw two cards, then discard two cards.
+  (spell
+    (choose-one (mode (target t (spells)) (counter t))
+      (mode
+        (draw you 2)
+        (choose c (cards-in you hand) :by you :count 2)
+        (discard c)))))

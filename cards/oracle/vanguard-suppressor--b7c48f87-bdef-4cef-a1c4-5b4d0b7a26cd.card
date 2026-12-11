@@ -1,0 +1,12 @@
+(card "Vanguard Suppressor"
+  (oracle-id "b7c48f87-bdef-4cef-a1c4-5b4d0b7a26cd")
+  (cost {3}{U})
+  (types creature)
+  (subtypes astartes warrior)
+  (pt 3 2)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; Flying
+  (keyword flying)
+  ; Suppressing Fire — Whenever this creature deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) (draw you 1)))

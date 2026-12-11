@@ -1,0 +1,10 @@
+(card "Marrow Chomper"
+  (oracle-id "96313465-6a97-4c0e-ae9a-91e95f247f5b")
+  (cost {3}{B}{G})
+  (types creature)
+  (subtypes zombie lizard)
+  (pt 3 3)
+  ; Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  (keyword devour creature 2)
+  ; When this creature enters, you gain 2 life for each creature it devoured.
+  (triggered (enters _ (is this)) (gain-life you (* 2 (count (devoured this))))))

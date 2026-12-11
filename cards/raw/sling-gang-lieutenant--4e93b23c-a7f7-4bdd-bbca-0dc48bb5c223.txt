@@ -1,0 +1,9 @@
+name: Sling-Gang Lieutenant
+oracle_id: 4e93b23c-a7f7-4bdd-bbca-0dc48bb5c223
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create two 1/1 red Goblin creature tokens.
+  Sacrifice a Goblin: Target player loses 1 life and you gain 1 life.

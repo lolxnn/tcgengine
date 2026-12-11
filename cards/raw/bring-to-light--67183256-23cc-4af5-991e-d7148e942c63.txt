@@ -1,0 +1,8 @@
+name: Bring to Light
+oracle_id: 67183256-23cc-4af5-991e-d7148e942c63
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Sorcery
+oracle_text:
+  Converge — Search your library for a creature, instant, or sorcery card with mana value less than or equal to the number of colors of mana spent to cast this spell, exile that card, then shuffle. You may cast that card without paying its mana cost.
+keywords: Converge

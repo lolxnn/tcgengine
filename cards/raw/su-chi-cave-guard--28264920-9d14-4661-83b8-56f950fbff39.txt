@@ -1,0 +1,11 @@
+name: Su-Chi Cave Guard
+oracle_id: 28264920-9d14-4661-83b8-56f950fbff39
+layout: normal
+mana_cost: {8}
+type_line: Artifact Creature — Construct
+power/toughness: 8/8
+oracle_text:
+  Vigilance
+  Ward {4} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)
+  When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Vigilance, Ward

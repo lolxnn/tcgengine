@@ -1,0 +1,6 @@
+name: Warren Instigator
+oracle_id: 47f75e25-8a52-4452-a3a8-bf1bd00942d1
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If Warren Instigator attacks an opponent and isn’t blocked, its double strike ability will cause it to deal combat damage to that opponent twice, once during each combat damage step. Its triggered ability will thus trigger twice: Warren Instigator deals first-strike combat damage, its ability triggers and resolves, it deals regular combat damage, and its ability triggers and resolves again.
+- 2009-10-01 (wotc): Warren Instigator’s ability triggers when it deals any kind of damage to an opponent, not just combat damage.

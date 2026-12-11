@@ -1,0 +1,9 @@
+name: Treetop Village
+oracle_id: b53f216d-1592-4eee-b204-502a805fbc8c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  {1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land. (It can deal excess combat damage to the player or planeswalker it's attacking.)

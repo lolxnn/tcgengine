@@ -1,0 +1,5 @@
+name: Neheb, Dreadhorde Champion
+oracle_id: ed8e9a2e-5fb8-4f39-b954-dbcbc96d909f
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Other effects may cause you to draw more or fewer cards than the number of cards you discarded. In these cases, the amount of mana you add is equal to the number of cards you discarded, not the number of cards you drew.

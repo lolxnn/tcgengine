@@ -1,0 +1,10 @@
+name: Thrill-Kill Disciple
+oracle_id: 7273118b-08af-41cd-a316-6bf61dc45b6c
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Mercenary
+power/toughness: 3/2
+oracle_text:
+  Squad—{1}, Discard a card. (As an additional cost to cast this spell, you may pay its squad cost any number of times. When this creature enters, create that many tokens that are copies of it.)
+  When this creature dies, create a Junk token.
+keywords: Squad

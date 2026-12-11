@@ -1,0 +1,8 @@
+name: Prowess of the Fair
+oracle_id: 31324235-8a2b-4ce4-b0d4-6d947489b930
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): If Prowess of the Fair and another nontoken Elf are put into your graveyard simultaneously (by Akroma's Vengeance, for example), the other Elf will cause Prowess of the Fair's ability to trigger.
+- 2024-06-07 (wotc): Kindred is a card type that allows noncreature cards to have creature types. For example, Echoes of Eternity is an Eldrazi (although not a creature) while on the battlefield and an Eldrazi card (although not a creature card) in zones other than the battlefield.
+- 2024-06-07 (wotc): This cards was originally printed with the "tribal" card type. That card type has been replaced with "kindred". This change does not affect the gameplay function of this card.
+- 2024-06-07 (wotc): While it appears only on cards that already have other card types, kindred is a card type and will be counted by effects that refer to the number of card types among cards in a zone.

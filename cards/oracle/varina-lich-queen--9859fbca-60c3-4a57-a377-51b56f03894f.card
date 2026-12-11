@@ -1,0 +1,17 @@
+(card "Varina, Lich Queen"
+  (oracle-id "9859fbca-60c3-4a57-a377-51b56f03894f")
+  (cost {1}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 4 4)
+  ; Whenever you attack with one or more Zombies, draw that many cards, then discard that many cards. You gain that much life.
+  (triggered (one-or-more (attacks _ (and (subtype zombie) (controlled-by you))) :count n)
+    (draw you n)
+    (choose d (cards-in you hand) :by you :count n :hidden)
+    (discard d)
+    (gain-life you n))
+  ; {2}, Exile two cards from your graveyard: Create a tapped 2/2 black Zombie creature token.
+  (activated (cost {2} (exile-from _ (cards-in you graveyard) :count 2))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped)))

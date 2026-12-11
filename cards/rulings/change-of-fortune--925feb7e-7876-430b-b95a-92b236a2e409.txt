@@ -1,0 +1,5 @@
+name: Change of Fortune
+oracle_id: 925feb7e-7876-430b-b95a-92b236a2e409
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Change of Fortune counts cards you discarded this turn for any reason, not just cards you discarded as part of the resolution of this effect.

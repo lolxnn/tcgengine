@@ -1,0 +1,17 @@
+(card "Staff of Eden, Vault's Key"
+  (oracle-id "c4fe63e7-bb4c-4aff-b74f-d385d0128def")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  ; When Staff of Eden enters, put target legendary permanent card not named Staff of Eden, Vault's Key from a graveyard onto the battlefield under your control.
+  (triggered (enters _ (is this))
+    (target t
+      (cards-in (players)
+        graveyard
+        (and (or artifact battle creature enchantment land planeswalker)
+          (supertype legendary)
+          (not (name "Staff of Eden, Vault's Key")))))
+    (move t :to battlefield :under you))
+  ; {T}: Draw a card for each permanent you control but don't own.
+  (activated (cost (tap))
+    (draw you (count (permanents (and (controlled-by you) (not (owned-by you))))))))

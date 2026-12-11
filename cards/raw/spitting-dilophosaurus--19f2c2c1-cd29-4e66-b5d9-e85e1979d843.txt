@@ -1,0 +1,9 @@
+name: Spitting Dilophosaurus
+oracle_id: 19f2c2c1-cd29-4e66-b5d9-e85e1979d843
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Dinosaur
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature enters or attacks, put a -1/-1 counter on up to one target creature.
+  Creatures your opponents control with -1/-1 counters on them can't block.

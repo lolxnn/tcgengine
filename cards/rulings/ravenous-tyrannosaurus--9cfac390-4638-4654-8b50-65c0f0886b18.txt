@@ -1,0 +1,7 @@
+name: Ravenous Tyrannosaurus
+oracle_id: 9cfac390-4638-4654-8b50-65c0f0886b18
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Excess damage is calculated in a way similar to the way trample is handled. Start with the amount of damage being dealt to the creature and determine what is lethal. Usually, this is the creature's toughness minus the damage already marked on it, ignoring any replacement or prevention effects that will modify this damage. Also ignore whether the creature won't actually be destroyed by this damage, perhaps because it has indestructible.
+- 2023-11-10 (wotc): Once you've determined how much damage is excess, Ravenous Tyrannosaurus simultaneously deals damage to the target creature and its controller. This damage may be modified by replacement or prevention effects.
+- 2023-11-10 (wotc): Ravenous Tyrannosaurus can't devour creatures entering the battlefield at the same time as it.

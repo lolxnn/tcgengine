@@ -1,0 +1,14 @@
+name: Firbolg Flutist
+oracle_id: 5bf88cac-5997-4254-8349-2473de854c50
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Although the tokens enter the battlefield attacking, they were never declared as attackers. Abilities that trigger whenever a creature attacks won’t trigger, including the myriad ability of the tokens. If there are any costs to have a creature attack, those costs won’t apply to the tokens.
+- 2022-06-10 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the tokens enter the battlefield. Any “as [this permanent] enters the battlefield” or “[this permanent] enters the battlefield with” abilities of the copied creature will also work.
+- 2022-06-10 (wotc): Each token copies exactly what was printed on the original creature and nothing else. It doesn’t copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2022-06-10 (wotc): Firbolg Flutist's triggered ability can target any creature you don't control, even one that is untapped.
+- 2022-06-10 (wotc): Gaining control of a creature doesn't cause you to gain control of any Auras or Equipment attached to it.
+- 2022-06-10 (wotc): If myriad creates more than one token for any given player (due to an effect such as the one Doubling Season creates), you may choose separately for each token whether it’s attacking the player or a planeswalker they control.
+- 2022-06-10 (wotc): If the defending player is your only opponent, no tokens are put onto the battlefield.
+- 2022-06-10 (wotc): The term “defending player” in the myriad rules (or any other ability of an attacking creature) refers to the player the creature with myriad was attacking or the controller of the planeswalker it was attacking at the time the ability resolves. If that creature is no longer attacking, it refers to the player it was last attacking or the controller of the planeswalker it was last attacking.
+- 2022-06-10 (wotc): The tokens all enter the battlefield at the same time.
+- 2022-06-10 (wotc): You choose whether each token is attacking the player or a planeswalker they control as the token is created. If it’s attacking a planeswalker, you choose which one.

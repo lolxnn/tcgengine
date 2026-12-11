@@ -1,0 +1,16 @@
+(card "Pre-War Formalwear"
+  (oracle-id "c5782f70-05c6-4df9-812d-7ecbe2dbaaff")
+  (cost {2}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, return target creature card with mana value 3 or less from your graveyard to the battlefield and attach this Equipment to it.
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard (and creature (mana-value <= 3))))
+    (as m (move t :to battlefield))
+    (for-each c m (attach this c)))
+  ; Equipped creature gets +2/+2 and has vigilance.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword vigilance))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

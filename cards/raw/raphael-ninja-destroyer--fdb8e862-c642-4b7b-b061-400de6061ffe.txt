@@ -1,0 +1,10 @@
+name: Raphael, Ninja Destroyer
+oracle_id: fdb8e862-c642-4b7b-b061-400de6061ffe
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Mutant Ninja Turtle
+power/toughness: 4/4
+oracle_text:
+  Raphael must be blocked if able.
+  Enrage — Whenever Raphael is dealt damage, add that much {R}. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Enrage

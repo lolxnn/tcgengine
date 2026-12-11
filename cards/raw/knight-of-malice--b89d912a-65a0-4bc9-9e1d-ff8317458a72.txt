@@ -1,0 +1,11 @@
+name: Knight of Malice
+oracle_id: b89d912a-65a0-4bc9-9e1d-ff8317458a72
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+  Hexproof from white (This creature can't be the target of white spells or abilities your opponents control.)
+  This creature gets +1/+0 as long as any player controls a white permanent.
+keywords: Hexproof from, Hexproof, First strike

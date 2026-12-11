@@ -1,0 +1,8 @@
+(card "Cloudpost"
+  (oracle-id "f705c0eb-9c6c-4315-a860-208ed0c5d93e")
+  (types land)
+  (subtypes locus)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {C} for each Locus on the battlefield.
+  (activated (cost (tap)) (add-mana you {C} :times (count (permanents (subtype locus))))))

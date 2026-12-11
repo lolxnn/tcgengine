@@ -1,0 +1,6 @@
+name: Sarkhan, Fireblood
+oracle_id: 074cbe14-a0c8-4772-955a-b4052333d6ce
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): A "Dragon spell" refers only to a spell that has the Dragon subtype, regardless of its name. For example, Dragon's Hoard isn't a Dragon spell.
+- 2018-07-13 (wotc): Because it's a loyalty ability, Sarkhan's second ability isn't a mana ability. It can be activated only any time you could cast a sorcery. It uses the stack and can be responded to.

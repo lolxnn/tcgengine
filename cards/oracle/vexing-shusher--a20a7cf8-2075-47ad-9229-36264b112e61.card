@@ -1,0 +1,12 @@
+(card "Vexing Shusher"
+  (oracle-id "a20a7cf8-2075-47ad-9229-36264b112e61")
+  (cost {R/G}{R/G})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 2 2)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; {R/G}: Target spell can't be countered.
+  (activated (cost {R/G})
+    (target s (spells))
+    (effect :end-of-turn (affect s (cant-be-countered)))))

@@ -1,0 +1,5 @@
+name: Defiant Strike
+oracle_id: f8c2d9c5-6fe6-4698-9972-83cdd625d94b
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If the target creature is an illegal target by the time Defiant Strike tries to resolve, the spell won't resolve. You won't draw a card.

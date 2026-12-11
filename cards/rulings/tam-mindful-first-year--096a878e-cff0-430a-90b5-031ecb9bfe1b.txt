@@ -1,0 +1,5 @@
+name: Tam, Mindful First-Year
+oracle_id: 096a878e-cff0-430a-90b5-031ecb9bfe1b
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): "Hexproof from each color" is shorthand for hexproof from white, from blue, from black, from red, and from green. Colorless is not a color.

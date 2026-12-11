@@ -1,0 +1,6 @@
+name: Fell Beast of Mordor
+oracle_id: 3b64e0a8-7d11-41c5-b439-edec19928b7d
+source: Scryfall rulings API
+
+- 2023-11-03 (wotc): Fell Beast of Mordor can't devour creatures entering the battlefield at the same time as it.
+- 2023-11-03 (wotc): If Fell Beast of Mordor isn't on the battlefield as its ability resolves, use the number of +1/+1 counters that were on it when it was last on the battlefield to determine the value of X.

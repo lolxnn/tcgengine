@@ -5,5 +5,5 @@
   (subtypes lizard warrior)
   (pt 5 5)
   ; Whenever this creature attacks, if it's not suspected, you may suspect it. (A suspected creature has menace and can't block.)
-  (triggered (attacks _ (is this)) :if (holds this (not (designated suspected)))
+  (triggered (attacks _ (is this)) :if (was this (not (designated suspected)))
     (may :by you (suspect this))))

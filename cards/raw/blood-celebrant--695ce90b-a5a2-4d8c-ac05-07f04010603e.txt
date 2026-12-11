@@ -1,0 +1,8 @@
+name: Blood Celebrant
+oracle_id: 695ce90b-a5a2-4d8c-ac05-07f04010603e
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  {B}, Pay 1 life: Add one mana of any color.

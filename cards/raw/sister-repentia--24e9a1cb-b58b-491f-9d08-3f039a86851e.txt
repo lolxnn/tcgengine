@@ -1,0 +1,10 @@
+name: Sister Repentia
+oracle_id: 24e9a1cb-b58b-491f-9d08-3f039a86851e
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Creature — Human Warrior
+power/toughness: 5/1
+oracle_text:
+  Martyrdom — When this creature dies, you gain 2 life and draw two cards.
+  Miracle {W}{B} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle, Martyrdom

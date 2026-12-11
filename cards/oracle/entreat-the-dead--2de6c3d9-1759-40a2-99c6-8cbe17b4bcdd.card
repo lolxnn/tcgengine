@@ -1,0 +1,10 @@
+(card "Entreat the Dead"
+  (oracle-id "2de6c3d9-1759-40a2-99c6-8cbe17b4bcdd")
+  (cost {X}{X}{B}{B}{B})
+  (types sorcery)
+  ; Return X target creature cards from your graveyard to the battlefield.
+  (spell
+    (target ts (cards-in you graveyard creature) :count x)
+    (move ts :to battlefield))
+  ; Miracle {X}{B}{B} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {X}{B}{B})))

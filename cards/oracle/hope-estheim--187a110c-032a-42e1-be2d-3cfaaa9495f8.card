@@ -1,0 +1,13 @@
+(card "Hope Estheim"
+  (oracle-id "187a110c-032a-42e1-be2d-3cfaaa9495f8")
+  (cost {W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; At the beginning of your end step, each opponent mills X cards, where X is the amount of life you gained this turn.
+  (triggered (step-begins end :of you)
+    (let n (life-gained-this-turn you))
+    (together (for-each p (opponents) (mill p n)))))

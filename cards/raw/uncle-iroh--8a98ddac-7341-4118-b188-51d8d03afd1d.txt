@@ -1,0 +1,10 @@
+name: Uncle Iroh
+oracle_id: 8a98ddac-7341-4118-b188-51d8d03afd1d
+layout: normal
+mana_cost: {1}{R/G}{R/G}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 4/2
+oracle_text:
+  Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  Lesson spells you cast cost {1} less to cast.
+keywords: Firebending

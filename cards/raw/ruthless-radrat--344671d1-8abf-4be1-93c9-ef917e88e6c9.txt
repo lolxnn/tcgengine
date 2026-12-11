@@ -1,0 +1,10 @@
+name: Ruthless Radrat
+oracle_id: 344671d1-8abf-4be1-93c9-ef917e88e6c9
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Rat Mutant
+power/toughness: 2/2
+oracle_text:
+  Squad—Exile four cards from your graveyard. (As an additional cost to cast this spell, you may pay its squad cost any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace, Squad

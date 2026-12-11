@@ -1,0 +1,7 @@
+(card "Crystal Quarry"
+  (oracle-id "ca68648f-fe3a-4770-9842-a3dc2310f099")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {5}, {T}: Add {W}{U}{B}{R}{G}.
+  (activated (cost {5} (tap)) (add-mana you {W}{U}{B}{R}{G})))

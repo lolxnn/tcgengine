@@ -1,0 +1,9 @@
+name: Entreat the Dead
+oracle_id: 2de6c3d9-1759-40a2-99c6-8cbe17b4bcdd
+layout: normal
+mana_cost: {X}{X}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Return X target creature cards from your graveyard to the battlefield.
+  Miracle {X}{B}{B} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

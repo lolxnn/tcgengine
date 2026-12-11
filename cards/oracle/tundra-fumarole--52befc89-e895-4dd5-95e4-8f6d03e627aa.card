@@ -1,0 +1,10 @@
+(card "Tundra Fumarole"
+  (oracle-id "52befc89-e895-4dd5-95e4-8f6d03e627aa")
+  (cost {1}{R}{R})
+  (supertypes snow)
+  (types sorcery)
+  ; Tundra Fumarole deals 4 damage to target creature or planeswalker. Add {C} for each {S} spent to cast this spell. Until end of turn, you don't lose this mana as steps and phases end. ({S} is mana from a snow source.)
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (damage this 4 t)
+    (add-mana you {C} :times (mana-spent this :from (supertype snow)) :until end-of-turn)))

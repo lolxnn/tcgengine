@@ -1,0 +1,5 @@
+name: Jarad's Orders
+oracle_id: 93036f4e-f553-4cc7-a747-6cd087b0994c
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): You can choose to find just one creature card. If you do, you’ll put that card into your hand.

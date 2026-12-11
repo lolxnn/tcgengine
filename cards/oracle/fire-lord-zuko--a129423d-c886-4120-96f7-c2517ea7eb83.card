@@ -1,0 +1,17 @@
+(card "Fire Lord Zuko"
+  (oracle-id "a129423d-c886-4120-96f7-c2517ea7eb83")
+  (cost {R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 2 4)
+  ; Firebending X, where X is Fire Lord Zuko's power. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)
+  ; (702.189a, written out: a printed keyword's argument is a constant, and X is his power as the ability resolves.)
+  (triggered (attacks _ (is this))
+    (add-mana you {R} :times (power this) :until end-of-combat)
+    (keyword-action you firebend))
+  ; Whenever you cast a spell from exile and whenever a permanent you control enters from exile, put a +1/+1 counter on each creature you control.
+  (triggered (casts _ any :by you :from exile)
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))
+  (triggered (enters _ (controlled-by you) :from exile)
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

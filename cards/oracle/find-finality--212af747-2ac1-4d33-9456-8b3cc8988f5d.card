@@ -1,0 +1,18 @@
+(card "Find // Finality"
+  (oracle-id "212af747-2ac1-4d33-9456-8b3cc8988f5d")
+  (half "Find"
+    (cost {B/G}{B/G})
+    (types sorcery)
+    ; Return up to two target creature cards from your graveyard to your hand.
+    (spell
+      (target cs (cards-in you graveyard creature) :up-to 2)
+      (move cs :to hand)))
+  (half "Finality"
+    (cost {4}{B}{G})
+    (types sorcery)
+    ; You may put two +1/+1 counters on a creature you control. Then all creatures get -4/-4 until end of turn.
+    (spell
+      (may :by you
+        (choose c (permanents (and creature (controlled-by you))) :by you)
+        (put-counters c +1/+1 2))
+      (effect :end-of-turn (affect (permanents creature) (modify-pt -4 -4))))))

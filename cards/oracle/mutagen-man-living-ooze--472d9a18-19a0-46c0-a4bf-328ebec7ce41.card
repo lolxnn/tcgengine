@@ -1,0 +1,13 @@
+(card "Mutagen Man, Living Ooze"
+  (oracle-id "472d9a18-19a0-46c0-a4bf-328ebec7ce41")
+  (cost {X}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ooze mutant)
+  (pt 2 3)
+  ; Trample
+  (keyword trample)
+  ; Activated abilities of artifact tokens you control cost {1} less to activate.
+  (static (ability-cost-reduction (and artifact token (in-zone battlefield) (controlled-by you)) 1))
+  ; When Mutagen Man enters, create X Mutagen tokens. (They're artifacts with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")
+  (triggered (enters _ (is this)) (create-mutagens x)))

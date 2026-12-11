@@ -1,0 +1,13 @@
+(card "Roadkill Rodney"
+  (oracle-id "cd8761ef-b57b-456b-aa12-374ac825087e")
+  (cost {2})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 2 1)
+  ; Squad {3} (As an additional cost to cast this spell, you may pay {3} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {3}))
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature deals combat damage to a player, create a Mutagen token.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (create-mutagens 1)))

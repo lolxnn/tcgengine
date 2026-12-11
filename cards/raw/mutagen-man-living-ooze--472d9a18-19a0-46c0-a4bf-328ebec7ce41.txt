@@ -1,0 +1,11 @@
+name: Mutagen Man, Living Ooze
+oracle_id: 472d9a18-19a0-46c0-a4bf-328ebec7ce41
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Legendary Creature — Ooze Mutant
+power/toughness: 2/3
+oracle_text:
+  Trample
+  Activated abilities of artifact tokens you control cost {1} less to activate.
+  When Mutagen Man enters, create X Mutagen tokens. (They're artifacts with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")
+keywords: Trample

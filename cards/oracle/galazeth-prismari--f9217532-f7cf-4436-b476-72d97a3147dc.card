@@ -1,0 +1,16 @@
+(card "Galazeth Prismari"
+  (oracle-id "f9217532-f7cf-4436-b476-72d97a3147dc")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; When Galazeth Prismari enters, create a Treasure token.
+  (triggered (enters _ (is this)) (create-treasures 1))
+  ; Artifacts you control have "{T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell."
+  (static
+    (affect (permanents (and artifact (controlled-by you)))
+      (add-ability (activated (cost (tap))
+          (add-mana you (one-of W U B R G) :only (and spell (or instant sorcery))))))))

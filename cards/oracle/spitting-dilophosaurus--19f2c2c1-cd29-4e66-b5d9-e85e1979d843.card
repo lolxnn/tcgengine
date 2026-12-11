@@ -1,0 +1,17 @@
+(card "Spitting Dilophosaurus"
+  (oracle-id "19f2c2c1-cd29-4e66-b5d9-e85e1979d843")
+  (cost {2}{B})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 2)
+  ; Whenever this creature enters or attacks, put a -1/-1 counter on up to one target creature.
+  (triggered (enters _ (is this))
+    (target t (permanents creature) :up-to 1)
+    (put-counters t -1/-1 1))
+  (triggered (attacks _ (is this))
+    (target t (permanents creature) :up-to 1)
+    (put-counters t -1/-1 1))
+  ; Creatures your opponents control with -1/-1 counters on them can't block.
+  (static
+    (affect (permanents (and creature (controlled-by (opponents)) (counters -1/-1 >= 1)))
+      (cant-block))))

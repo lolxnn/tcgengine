@@ -1,0 +1,14 @@
+(card "Reprobation"
+  (oracle-id "445dfef5-358e-49b1-880c-b30fc45f0a9a")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature loses all abilities and is a Coward creature with base power and toughness 0/1. (It keeps all supertypes but loses all other types and creature types.)
+  (static
+    (affect (enchanted)
+      (set-types creature)
+      (set-subtypes coward)
+      (set-base-pt 0 1)
+      (lose-all-abilities))))

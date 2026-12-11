@@ -1,0 +1,15 @@
+(card "Treetop Village"
+  (oracle-id "b53f216d-1592-4eee-b204-502a805fbc8c")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+  (activated (cost {1}{G})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes ape)
+        (set-colors green)
+        (set-base-pt 3 3)
+        (add-ability (keyword trample))))))

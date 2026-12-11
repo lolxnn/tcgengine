@@ -1,0 +1,14 @@
+(card "Ezuri, Claw of Progress"
+  (oracle-id "40eacdae-fae5-46b9-a9e5-9211469f74fc")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian elf warrior)
+  (pt 3 3)
+  ; Whenever a creature you control with power 2 or less enters, you get an experience counter.
+  (triggered (enters _ (and creature (controlled-by you) (power <= 2)))
+    (put-counters you experience 1))
+  ; At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is the number of experience counters you have.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature other (controlled-by you))))
+    (put-counters t +1/+1 (counters you experience))))

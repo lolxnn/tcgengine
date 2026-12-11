@@ -1,0 +1,12 @@
+(card "Endurance Bobblehead"
+  (oracle-id "6a69116b-3d2e-4eac-9d02-902373de3cb7")
+  (cost {3})
+  (types artifact)
+  (subtypes bobblehead)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {3}, {T}: Up to X target creatures you control get +1/+0 and gain indestructible until end of turn, where X is the number of Bobbleheads you control as you activate this ability. Activate only as a sorcery.
+  (activated (cost {3} (tap)) :sorcery
+    (target ts (permanents (and creature (controlled-by you)))
+      :up-to (count (permanents (and (subtype bobblehead) (controlled-by you)))))
+    (effect :end-of-turn (affect ts (modify-pt 1 0) (add-ability (keyword indestructible))))))

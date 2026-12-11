@@ -1,0 +1,8 @@
+name: Elderfang Venom
+oracle_id: 4741d842-12e6-4a8c-96b1-9e68c7074874
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Enchantment
+oracle_text:
+  Attacking Elves you control have deathtouch.
+  Whenever an Elf you control dies, each opponent loses 1 life and you gain 1 life.

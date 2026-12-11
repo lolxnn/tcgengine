@@ -1,0 +1,10 @@
+name: Thada Adel, Acquisitor
+oracle_id: a9a84fbb-0972-4a3d-bdae-a3b01219b35d
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Merfolk Rogue
+power/toughness: 2/2
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  Whenever Thada Adel deals combat damage to a player, search that player's library for an artifact card and exile it. Then that player shuffles. Until end of turn, you may play that card.
+keywords: Landwalk, Islandwalk

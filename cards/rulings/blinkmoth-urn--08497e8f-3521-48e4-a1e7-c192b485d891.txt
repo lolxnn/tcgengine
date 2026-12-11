@@ -1,0 +1,6 @@
+name: Blinkmoth Urn
+oracle_id: 08497e8f-3521-48e4-a1e7-c192b485d891
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The precombat main phase is the first main phase of the turn. All others are postcombat main phases, even if they technically occur before combat.
+- 2004-12-01 (wotc): The "precombat main phase" is the first main phase of the turn. All other main phases are "postcombat main phases."

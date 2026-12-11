@@ -1,0 +1,10 @@
+name: Powder Ganger
+oracle_id: b34507d3-55ba-4629-9581-7983d0025e89
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  When this creature enters, destroy up to one target artifact.
+keywords: Squad

@@ -1,0 +1,12 @@
+(card "Gary Clone"
+  (oracle-id "d9af0da0-5e10-40c5-afb2-3f44c016b927")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human citizen)
+  (pt 1 3)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; Whenever this creature attacks, each creature you control named Gary Clone gets +1/+0 until end of turn.
+  (triggered (attacks _ (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (name "Gary Clone"))) (modify-pt 1 0)))))

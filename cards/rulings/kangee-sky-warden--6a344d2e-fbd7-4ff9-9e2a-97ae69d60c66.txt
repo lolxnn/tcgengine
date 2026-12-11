@@ -1,0 +1,5 @@
+name: Kangee, Sky Warden
+oracle_id: 6a344d2e-fbd7-4ff9-9e2a-97ae69d60c66
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Only attacking creatures that have flying as the first triggered ability resolves will get the +2/+0. Similarly, only blocking creatures that have flying as second triggered ability resolves will get +0/+2. Giving a creature flying or making it lose flying after that point won't change the bonus the creature has, if any.

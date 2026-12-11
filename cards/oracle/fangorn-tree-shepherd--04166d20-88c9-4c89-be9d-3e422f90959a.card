@@ -1,0 +1,16 @@
+(card "Fangorn, Tree Shepherd"
+  (oracle-id "04166d20-88c9-4c89-be9d-3e422f90959a")
+  (cost {4}{G}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk)
+  (pt 4 10)
+  ; Treefolk you control have vigilance.
+  (static
+    (affect (permanents (and (subtype treefolk) (controlled-by you)))
+      (add-ability (keyword vigilance))))
+  ; Whenever one or more Treefolk you control attack, add twice that much {G}.
+  (triggered (one-or-more (attacks _ (and (subtype treefolk) (controlled-by you))) :count n)
+    (add-mana you {G} :times (* 2 n)))
+  ; You don't lose unspent green mana as steps and phases end.
+  (static (affect you (keep-mana green))))

@@ -1,0 +1,11 @@
+name: Roadkill Rodney
+oracle_id: cd8761ef-b57b-456b-aa12-374ac825087e
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Robot
+power/toughness: 2/1
+oracle_text:
+  Squad {3} (As an additional cost to cast this spell, you may pay {3} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Deathtouch
+  Whenever this creature deals combat damage to a player, create a Mutagen token.
+keywords: Squad, Deathtouch

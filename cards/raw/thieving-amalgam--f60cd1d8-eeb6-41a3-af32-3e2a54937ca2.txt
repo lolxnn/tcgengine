@@ -1,0 +1,10 @@
+name: Thieving Amalgam
+oracle_id: f60cd1d8-eeb6-41a3-af32-3e2a54937ca2
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Ape Snake
+power/toughness: 6/7
+oracle_text:
+  At the beginning of each opponent's upkeep, you manifest the top card of that player's library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)
+  Whenever a creature you control but don't own dies, its owner loses 2 life and you gain 2 life.
+keywords: Manifest

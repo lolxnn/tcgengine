@@ -1,0 +1,7 @@
+name: Dream Harvest
+oracle_id: 70b9497f-0dd6-4b66-9675-57c7041fe3c0
+layout: normal
+mana_cost: {5}{U/B}{U/B}
+type_line: Sorcery
+oracle_text:
+  Each opponent exiles cards from the top of their library until they have exiled cards with total mana value 5 or greater this way. Until end of turn, you may cast cards exiled this way without paying their mana costs.

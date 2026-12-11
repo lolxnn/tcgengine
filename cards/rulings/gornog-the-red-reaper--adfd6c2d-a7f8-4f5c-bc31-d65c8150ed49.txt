@@ -1,0 +1,8 @@
+name: Gornog, the Red Reaper
+oracle_id: adfd6c2d-a7f8-4f5c-bc31-d65c8150ed49
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Gornog's third ability doesn't have a duration. It will remain in effect until the game ends, the target creature leaves the battlefield, or some subsequent effect changes the creature's characteristics, whichever comes first.
+- 2024-11-08 (wotc): Gornog's third ability overwrites the target's existing creature types. Once the ability resolves, that creature will be a Coward and won't have its previous creature types. It retains any other types and supertypes it has as well as any subtypes that aren't creature types.
+- 2024-11-08 (wotc): Once a creature has blocked a Warrior, turning that creature into a Coward won't remove it from combat or cause the Warrior to become unblocked. (The Coward might suddenly have some regrets, though.)
+- 2024-11-08 (wotc): The bonus granted by Gornog's last ability changes as the number of Cowards your opponents control changes.

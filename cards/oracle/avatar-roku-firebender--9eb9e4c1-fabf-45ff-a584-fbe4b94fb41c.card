@@ -1,0 +1,13 @@
+(card "Avatar Roku, Firebender"
+  (oracle-id "9eb9e4c1-fabf-45ff-a584-fbe4b94fb41c")
+  (cost {3}{R}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human avatar)
+  (pt 6 6)
+  ; Whenever a player attacks, add six {R}. Until end of combat, you don't lose this mana as steps end.
+  (triggered (one-or-more (attacks _ creature)) (add-mana you {R} :times 6 :until end-of-combat))
+  ; {R}{R}{R}: Target creature gets +3/+0 until end of turn.
+  (activated (cost {R}{R}{R})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 0)))))

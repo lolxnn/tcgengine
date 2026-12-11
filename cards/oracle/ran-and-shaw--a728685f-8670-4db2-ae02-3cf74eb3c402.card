@@ -1,0 +1,18 @@
+(card "Ran and Shaw"
+  (oracle-id "a728685f-8670-4db2-ae02-3cf74eb3c402")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying, firebending 2
+  (keyword flying)
+  (keyword firebending 2)
+  ; When Ran and Shaw enter, if you cast them and there are three or more Dragon and/or Lesson cards in your graveyard, create a token that's a copy of Ran and Shaw, except it's not legendary.
+  (triggered (enters _ (and (is this) (not token)) :from stack)
+    :if (>= (count (cards-in you graveyard (or (subtype dragon) (subtype lesson)))) 3)
+    (create-token-copy this :except ((remove-supertypes legendary))))
+  ; {3}{R}: Dragons you control get +2/+0 until end of turn.
+  (activated (cost {3}{R})
+    (effect :end-of-turn
+      (affect (permanents (and (subtype dragon) (controlled-by you))) (modify-pt 2 0)))))

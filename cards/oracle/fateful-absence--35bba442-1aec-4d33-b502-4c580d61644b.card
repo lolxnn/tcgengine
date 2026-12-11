@@ -1,0 +1,15 @@
+(card "Fateful Absence"
+  (oracle-id "35bba442-1aec-4d33-b502-4c580d61644b")
+  (cost {1}{W})
+  (types instant)
+  ; Destroy target creature or planeswalker. Its controller investigates. (They create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (let p (controller-of t))
+    (destroy t)
+    (create-tokens 1
+      (token "Clue"
+        (types artifact)
+        (subtypes clue)
+        (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))
+      :under p)))

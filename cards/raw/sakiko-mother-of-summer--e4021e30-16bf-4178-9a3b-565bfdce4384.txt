@@ -1,0 +1,8 @@
+name: Sakiko, Mother of Summer
+oracle_id: e4021e30-16bf-4178-9a3b-565bfdce4384
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Snake Shaman
+power/toughness: 3/3
+oracle_text:
+  Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.

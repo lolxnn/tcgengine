@@ -1,0 +1,12 @@
+(card "Storm King's Thunder"
+  (oracle-id "f5c5f462-10fa-422a-90da-07f46257f22f")
+  (cost {X}{R}{R}{R})
+  (types instant)
+  ; When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.
+  (spell
+    (let n x)
+    (delayed (casts s (or instant sorcery) :by you)
+      :once :this-turn
+      (for-each _ n
+        (as c (copy-spell s))
+        (choose-new-targets c)))))

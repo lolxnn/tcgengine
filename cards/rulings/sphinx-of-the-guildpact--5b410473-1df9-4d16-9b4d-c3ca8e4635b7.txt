@@ -1,0 +1,6 @@
+name: Sphinx of the Guildpact
+oracle_id: 5b410473-1df9-4d16-9b4d-c3ca8e4635b7
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): An object is monocolored if it has exactly one color. A colorless object isn't monocolored.
+- 2020-08-07 (wotc): The ability that makes Sphinx of the Guildpact all colors applies in all zones, not just the battlefield.

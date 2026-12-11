@@ -1,0 +1,10 @@
+name: Fire Lord Azula
+oracle_id: 2631130e-63e2-43a3-914a-648e76722203
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Human Noble
+power/toughness: 4/4
+oracle_text:
+  Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  Whenever you cast a spell while Fire Lord Azula is attacking, copy that spell. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)
+keywords: Firebending

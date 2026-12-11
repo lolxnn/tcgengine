@@ -1,0 +1,17 @@
+(card "Tangletrove Kelp"
+  (oracle-id "1d7d9404-cad6-4c1a-bd47-7a31ebb2791c")
+  (cost {5}{U}{U})
+  (types artifact creature)
+  (subtypes clue plant)
+  (pt 6 6)
+  ; Ward {2}
+  (keyword ward {2})
+  ; At the beginning of each combat, other Clues you control become 6/6 Plant creatures in addition to their other types until end of turn.
+  (triggered (step-begins beginning-of-combat)
+    (effect :end-of-turn
+      (affect (permanents (and (subtype clue) other (controlled-by you)))
+        (add-types creature)
+        (add-subtypes plant)
+        (set-base-pt 6 6))))
+  ; {2}, Sacrifice this creature: Draw a card.
+  (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))

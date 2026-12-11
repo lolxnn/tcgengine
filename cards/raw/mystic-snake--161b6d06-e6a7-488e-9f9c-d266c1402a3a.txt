@@ -1,0 +1,10 @@
+name: Mystic Snake
+oracle_id: 161b6d06-e6a7-488e-9f9c-d266c1402a3a
+layout: normal
+mana_cost: {1}{G}{U}{U}
+type_line: Creature — Snake
+power/toughness: 2/2
+oracle_text:
+  Flash
+  When this creature enters, counter target spell.
+keywords: Flash

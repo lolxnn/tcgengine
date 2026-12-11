@@ -1,0 +1,11 @@
+(card "Mirror of Galadriel"
+  (oracle-id "7695ef41-fa58-4890-b3fe-de5751831d8e")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  ; {5}, {T}: Scry 1, then draw a card. This ability costs {1} less to activate for each legendary creature you control.
+  (activated (cost (mana-x (- 5
+          (count (permanents (and creature (supertype legendary) (controlled-by you))))))
+      (tap))
+    (scry you 1)
+    (draw you 1)))

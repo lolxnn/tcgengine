@@ -1,0 +1,5 @@
+name: Knight of the Reliquary
+oracle_id: 393e5331-4456-4ba3-b410-bb630bb053db
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Knight of the Reliquary's first ability applies only while it's on the battlefield. In all other zones, it's a 2/2 creature.

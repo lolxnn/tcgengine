@@ -1,0 +1,10 @@
+name: Thundertrap Trainer
+oracle_id: d0be5969-0442-4557-a5fc-bee56e1835c2
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Otter Wizard
+power/toughness: 1/2
+oracle_text:
+  Offspring {4} (You may pay an additional {4} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  When this creature enters, look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+keywords: Offspring

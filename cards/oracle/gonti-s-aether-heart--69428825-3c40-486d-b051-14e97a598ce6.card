@@ -4,6 +4,7 @@
   (supertypes legendary)
   (types artifact)
   ; Whenever Gonti's Aether Heart or another artifact you control enters, you get {E}{E} (two energy counters).
-  (triggered (enters _ (and artifact (controlled-by you))) (put-counters you energy 2))
+  (triggered (enters _ (and (or (is this) artifact) (controlled-by you)))
+    (put-counters you energy 2))
   ; Pay eight {E}, Exile Gonti's Aether Heart: Take an extra turn after this one.
   (activated (cost (pay-energy 8) (exile-from _ (permanents (is this)))) (extra-turn you)))

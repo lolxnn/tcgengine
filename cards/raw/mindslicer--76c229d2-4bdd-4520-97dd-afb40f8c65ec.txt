@@ -1,0 +1,8 @@
+name: Mindslicer
+oracle_id: 76c229d2-4bdd-4520-97dd-afb40f8c65ec
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Horror
+power/toughness: 4/3
+oracle_text:
+  When this creature dies, each player discards their hand.

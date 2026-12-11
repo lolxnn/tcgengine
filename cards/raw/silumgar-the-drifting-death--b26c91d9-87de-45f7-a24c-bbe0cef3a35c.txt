@@ -1,0 +1,10 @@
+name: Silumgar, the Drifting Death
+oracle_id: b26c91d9-87de-45f7-a24c-bbe0cef3a35c
+layout: normal
+mana_cost: {4}{U}{B}
+type_line: Legendary Creature — Dragon
+power/toughness: 3/7
+oracle_text:
+  Flying, hexproof
+  Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn.
+keywords: Flying, Hexproof

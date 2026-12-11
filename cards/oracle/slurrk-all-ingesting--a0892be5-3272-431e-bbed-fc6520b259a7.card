@@ -9,7 +9,7 @@
   (static (replace (enters _ (is this)) (modify (with-counters +1/+1 5))))
   ; Whenever Slurrk or another creature you control dies, if it had a +1/+1 counter on it, put a +1/+1 counter on each creature you control that has a +1/+1 counter on it.
   ; (The counters it had as it last existed, 608.2h.)
-  (triggered (dies x (and creature (controlled-by you))) :if (> (counters x +1/+1) 0)
+  (triggered (dies x (and (or (is this) creature) (controlled-by you))) :if (> (counters x +1/+1) 0)
     (put-counters (permanents (and creature (controlled-by you) (counters +1/+1 >= 1))) +1/+1 1))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

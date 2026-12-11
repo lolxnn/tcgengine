@@ -8,5 +8,5 @@
   ; Other Cats you control get +1/+1.
   (static (affect (permanents (and (subtype cat) other (controlled-by you))) (modify-pt 1 1)))
   ; Whenever Arahbo or another nontoken Cat you control enters, create a 1/1 white Cat creature token.
-  (triggered (enters _ (and (subtype cat) (not token) (controlled-by you)))
+  (triggered (enters _ (and (or (is this) (and (subtype cat) (not token))) (controlled-by you)))
     (create-tokens 1 (token "Cat" (types creature) (subtypes cat) (colors white) (pt 1 1)))))

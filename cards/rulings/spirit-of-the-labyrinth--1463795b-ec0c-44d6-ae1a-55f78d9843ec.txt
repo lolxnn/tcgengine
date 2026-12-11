@@ -1,0 +1,8 @@
+name: Spirit of the Labyrinth
+oracle_id: 1463795b-ec0c-44d6-ae1a-55f78d9843ec
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): If a replacement effect would try to replace a card that you can't draw, that effect can't apply.
+- 2014-02-01 (wotc): If you draw a card, and then Spirit of the Labyrinth enters the battlefield, you won't be able to draw more cards that turn.
+- 2014-02-01 (wotc): If you haven't drawn any cards in a turn, and a spell or ability would cause you to draw multiple cards, you'll just draw one card.
+- 2014-02-01 (wotc): You can draw a maximum of one card on each player's turn. Subsequent card draws are ignored.

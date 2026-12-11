@@ -1,0 +1,8 @@
+name: Gene Pollinator
+oracle_id: 0a356d04-2e86-435b-9766-27b93b468a61
+layout: normal
+mana_cost: {G}
+type_line: Artifact Creature — Robot Insect
+power/toughness: 1/2
+oracle_text:
+  {T}, Tap an untapped permanent you control: Add one mana of any color.

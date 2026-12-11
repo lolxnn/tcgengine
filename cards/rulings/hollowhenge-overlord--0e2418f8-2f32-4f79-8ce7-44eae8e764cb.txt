@@ -1,0 +1,5 @@
+name: Hollowhenge Overlord
+oracle_id: 0e2418f8-2f32-4f79-8ce7-44eae8e764cb
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If you control a creature that is both a Wolf and a Werewolf, it's only counted once for Hollowhenge Overlord's triggered ability.

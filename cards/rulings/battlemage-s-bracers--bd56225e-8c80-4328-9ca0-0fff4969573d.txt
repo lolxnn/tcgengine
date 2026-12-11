@@ -1,0 +1,9 @@
+name: Battlemage's Bracers
+oracle_id: bd56225e-8c80-4328-9ca0-0fff4969573d
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Activated abilities contain a colon. They’re generally written “[Cost]: [Effect].” Some keyword abilities (such as boast) are activated abilities and will have colons in their reminder text. An activated mana ability is one that produces mana as it resolves, not one that costs mana to activate.
+- 2021-04-16 (wotc): Copying abilities doesn’t cause magecraft abilities to trigger.
+- 2021-04-16 (wotc): If the ability has {X} in its activation cost, the copy has the same value of X.
+- 2021-04-16 (wotc): If the ability is modal (that is, it has a bulleted list of modes), the copy will have the same mode(s). You can’t choose new ones.
+- 2021-04-16 (wotc): The copy will have the same targets as the ability it’s copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If, for one of the targets, you can’t choose a new legal target, then it remains unchanged (even if the current target is illegal).

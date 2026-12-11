@@ -1,0 +1,20 @@
+(card "Elspeth, Knight-Errant"
+  (oracle-id "eab0d8b9-c66f-402f-b259-f46f15cefd78")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes elspeth)
+  (loyalty 4)
+  ; +1: Create a 1/1 white Soldier creature token.
+  (loyalty-ability +1
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+  ; +1: Target creature gets +3/+3 and gains flying until end of turn.
+  (loyalty-ability +1
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3) (add-ability (keyword flying)))))
+  ; −8: You get an emblem with "Artifacts, creatures, enchantments, and lands you control have indestructible."
+  (loyalty-ability -8
+    (create-emblem (emblem "Elspeth, Knight-Errant Emblem"
+        (static
+          (affect (permanents (and (or artifact creature enchantment land) (controlled-by you)))
+            (add-ability (keyword indestructible))))))))

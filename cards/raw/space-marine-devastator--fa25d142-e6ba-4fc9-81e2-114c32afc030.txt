@@ -1,0 +1,10 @@
+name: Space Marine Devastator
+oracle_id: fa25d142-e6ba-4fc9-81e2-114c32afc030
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Astartes Warrior
+power/toughness: 3/3
+oracle_text:
+  Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Grav-cannon — When this creature enters, destroy up to one target artifact or enchantment.
+keywords: Grav-cannon, Squad

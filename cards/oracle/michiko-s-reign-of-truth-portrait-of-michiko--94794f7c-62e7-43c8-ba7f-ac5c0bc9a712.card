@@ -1,0 +1,21 @@
+(card "Michiko's Reign of Truth"
+  (oracle-id "94794f7c-62e7-43c8-ba7f-ac5c0bc9a712")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; I, II — Target creature gets +1/+1 until end of turn for each artifact and/or enchantment you control.
+  (chapter 1 2 (target t creature-permanent)
+    (let n (count (permanents (and (or artifact enchantment) (controlled-by you)))))
+    (effect :end-of-turn (affect t (modify-pt n n))))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (as e (exile this)) (move e :to battlefield :transformed :under you))
+  (back-face "Portrait of Michiko"
+    (types enchantment creature)
+    (subtypes human noble)
+    (colors white)
+    (pt 0 0)
+    ; This creature gets +1/+1 for each artifact and/or enchantment you control.
+    (static
+      (affect this
+        (modify-pt (count (permanents (and (or artifact enchantment) (controlled-by you))))
+          (count (permanents (and (or artifact enchantment) (controlled-by you)))))))))

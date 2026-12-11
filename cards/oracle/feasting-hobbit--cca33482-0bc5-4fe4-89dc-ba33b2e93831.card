@@ -1,0 +1,10 @@
+(card "Feasting Hobbit"
+  (oracle-id "cca33482-0bc5-4fe4-89dc-ba33b2e93831")
+  (cost {1}{G})
+  (types creature)
+  (subtypes halfling citizen)
+  (pt 2 2)
+  ; Devour Food 3 (As this creature enters, you may sacrifice any number of Foods. It enters with three times that many +1/+1 counters on it.)
+  (keyword devour (subtype food) 3)
+  ; Creatures with power less than this creature's power can't block it.
+  (static (affect this (block-restriction (not (power < (power this)))))))

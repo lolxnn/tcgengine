@@ -1,0 +1,10 @@
+name: Mortivore
+oracle_id: 2f554218-2072-4d9b-b4d4-34f161f1f2a9
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Lhurgoyf
+power/toughness: */*
+oracle_text:
+  Mortivore's power and toughness are each equal to the number of creature cards in all graveyards.
+  {B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+keywords: Heal, Regenerate

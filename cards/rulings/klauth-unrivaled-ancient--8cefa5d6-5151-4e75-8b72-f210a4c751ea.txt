@@ -1,0 +1,5 @@
+name: Klauth, Unrivaled Ancient
+oracle_id: 8cefa5d6-5151-4e75-8b72-f210a4c751ea
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Despite that fact that it can produce mana as it resolves, Klauth's triggered ability is not a mana ability because its trigger condition wasn't the activation or resolution of an activated mana ability. This means that it uses the stack and can be responded to. Notably, players can respond by destroying attacking creatures to reduce the amount of mana produced.

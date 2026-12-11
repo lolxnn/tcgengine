@@ -1,0 +1,18 @@
+(card "The Watcher in the Water"
+  (oracle-id "a9ddb3dc-f289-46a1-af17-3a8523a26b0d")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kraken)
+  (pt 9 9)
+  ; The Watcher in the Water enters tapped with nine stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (static (replace (enters _ (is this)) (modify tapped (with-counters stun 9))))
+  ; Whenever you draw a card during an opponent's turn, create a 1/1 blue Tentacle creature token.
+  (triggered (draws you :when (not (your-turn)))
+    (create-tokens 1 (token "Tentacle" (types creature) (subtypes tentacle) (colors blue) (pt 1 1))))
+  ; Whenever a Tentacle you control dies, untap up to one target Kraken and put a stun counter on up to one target nonland permanent.
+  (triggered (dies _ (and (subtype tentacle) (controlled-by you)))
+    (target k (permanents (subtype kraken)) :up-to 1)
+    (target t (permanents (not land)) :up-to 1)
+    (untap k)
+    (put-counters t stun 1)))

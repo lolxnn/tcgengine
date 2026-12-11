@@ -1,0 +1,13 @@
+(card "Mariposa Military Base"
+  (oracle-id "f1e03d99-024a-430b-9342-ffd2268bd103")
+  (types land)
+  ; You may have this land enter tapped. If you do, you get two rad counters.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (as did (may :by you (enter-tapped)))
+        (if did (put-counters you rad 2)))))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {5}, {T}: Draw a card. This ability costs {1} less to activate for each rad counter you have.
+  (activated (cost (mana-x (- 5 (counters you rad))) (tap)) (draw you 1)))

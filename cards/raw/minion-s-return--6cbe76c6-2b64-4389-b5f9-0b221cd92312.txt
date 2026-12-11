@@ -1,0 +1,10 @@
+name: Minion's Return
+oracle_id: 6cbe76c6-2b64-4389-b5f9-0b221cd92312
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  When enchanted creature dies, return that card to the battlefield under your control.
+keywords: Enchant, Flash

@@ -1,0 +1,14 @@
+(card "Tishana, Voice of Thunder"
+  (oracle-id "479dd04b-0048-446a-9202-a4dc9472e5c3")
+  (cost {5}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk shaman)
+  (pt 0 0)
+  ; Tishana's power and toughness are each equal to the number of cards in your hand.
+  (static (affect this (cda-pt (count (cards-in you hand)) (count (cards-in you hand)))))
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size)))
+  ; When Tishana enters, draw a card for each creature you control.
+  (triggered (enters _ (is this))
+    (draw you (count (permanents (and creature (controlled-by you)))))))

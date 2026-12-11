@@ -1,0 +1,17 @@
+(card "Battlemage's Bracers"
+  (oracle-id "bd56225e-8c80-4328-9ca0-0fff4969573d")
+  (cost {2}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has haste.
+  (static (affect (enchanted) (add-ability (keyword haste))))
+  ; Whenever an ability of equipped creature is activated, if it isn't a mana ability, you may pay {1}. If you do, copy that ability. You may choose new targets for the copy.
+  (triggered (activates a :source (_ (is (enchanted))))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (as c (copy-spell a))
+      (choose-new-targets c)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

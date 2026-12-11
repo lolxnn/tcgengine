@@ -1,0 +1,9 @@
+name: Ezuri, Claw of Progress
+oracle_id: 40eacdae-fae5-46b9-a9e5-9211469f74fc
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Phyrexian Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever a creature you control with power 2 or less enters, you get an experience counter.
+  At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is the number of experience counters you have.

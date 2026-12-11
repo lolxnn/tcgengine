@@ -1,0 +1,14 @@
+(card "Ivora, Insatiable Heir"
+  (oracle-id "d847542b-7522-43ec-91b0-f0aba5d7dddd")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; When Ivora enters and whenever it deals combat damage to a player, create a Blood token. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")
+  (triggered (enters _ (is this)) (create-blood 1))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) (create-blood 1))
+  ; Whenever you discard a card, put a +1/+1 counter on Ivora.
+  (triggered (discarded _ (owned-by you)) (put-counters this +1/+1 1)))

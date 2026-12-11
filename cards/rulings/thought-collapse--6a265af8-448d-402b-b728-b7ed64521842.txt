@@ -1,0 +1,5 @@
+name: Thought Collapse
+oracle_id: 6a265af8-448d-402b-b728-b7ed64521842
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): A spell that can’t be countered is a legal target for Thought Collapse. The spell won’t be countered when Thought Collapse resolves, but its controller will still put the top three cards of their library into their graveyard.

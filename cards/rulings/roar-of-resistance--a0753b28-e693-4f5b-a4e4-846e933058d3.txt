@@ -1,0 +1,5 @@
+name: Roar of Resistance
+oracle_id: a0753b28-e693-4f5b-a4e4-846e933058d3
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Roar of Resistance's last ability triggers whenever any creatures attack, not just whenever creatures you control attack.

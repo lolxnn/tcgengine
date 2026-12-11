@@ -1,0 +1,7 @@
+name: Jodah, Archmage Eternal
+oracle_id: 8be4745e-36d8-430f-945e-c8a7fde9b4f6
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): If you apply Jodah's alternative cost to a spell with {X} in its mana cost, X is 0.
+- 2018-04-27 (wotc): If you cast a spell for which mana may be spent as though it were mana of any color, you may cast it for Jodah's alternative cost and still spend mana as though it were mana of any color.
+- 2018-04-27 (wotc): Jodah's ability is an alternative cost to cast a spell. You can't combine this with other alternative costs, such as flashback. You can pay additional costs, such as kicker, in addition to this alternative cost.

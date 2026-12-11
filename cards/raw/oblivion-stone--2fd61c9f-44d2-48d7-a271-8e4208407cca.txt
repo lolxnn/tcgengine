@@ -1,0 +1,8 @@
+name: Oblivion Stone
+oracle_id: 2fd61c9f-44d2-48d7-a271-8e4208407cca
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {4}, {T}: Put a fate counter on target permanent.
+  {5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents.

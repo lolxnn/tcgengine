@@ -1,0 +1,7 @@
+(card "Price of Glory"
+  (oracle-id "35064a72-c052-496f-8f1a-6dbc5e617d3f")
+  (cost {2}{R})
+  (types enchantment)
+  ; Whenever a player taps a land for mana, if it's not that player's turn, destroy that land.
+  (triggered (becomes-tapped x land :for-mana :by (_ (except (players) (active-player))))
+    (destroy x)))

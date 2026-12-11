@@ -1,0 +1,5 @@
+name: Thromok the Insatiable
+oracle_id: fbb6ec41-3017-4d8d-bca0-c93040f1b291
+source: Scryfall rulings API
+
+- 2012-06-01 (wotc): For example, if Thromok devours one creature, it will enter with one +1/+1 counter on it. If it devours two creatures, it will enter with two +1/+1 counters for each of them, for a total of four +1/+1 counters. Devouring three creatures will produce nine +1/+1 counters, and so on.

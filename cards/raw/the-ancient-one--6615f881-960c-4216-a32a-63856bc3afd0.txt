@@ -1,0 +1,10 @@
+name: The Ancient One
+oracle_id: 6615f881-960c-4216-a32a-63856bc3afd0
+layout: normal
+mana_cost: {U}{B}
+type_line: Legendary Creature — Spirit God
+power/toughness: 8/8
+oracle_text:
+  Descend 8 — The Ancient One can't attack or block unless there are eight or more permanent cards in your graveyard.
+  {2}{U}{B}: Draw a card, then discard a card. When you discard a card this way, target player mills cards equal to its mana value.
+keywords: Descend, Mill

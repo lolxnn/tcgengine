@@ -1,0 +1,10 @@
+name: Eradicator Valkyrie
+oracle_id: 06b7987d-c876-4369-9c2d-ce1d35a01097
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): A boast ability can be activated at any point after the creature with that ability has been declared as an attacker. This can be before blockers are declared, after blockers are declared but before combat damage is dealt, during combat after combat damage is dealt, during the postcombat main phase, during the end step, or, in some unusual cases, during the cleanup step.
+- 2021-02-05 (wotc): As the boast ability resolves, first the next opponent in turn order chooses a creature or planeswalker they control. Then each other opponent in turn order chooses a creature or planeswalker they control, knowing the choices made before their choice. Then all chosen creatures and planeswalkers are sacrificed at the same time.
+- 2021-02-05 (wotc): Eradicator Valkyrie can't be the target of abilities whose source is a planeswalker an opponent controls.
+- 2021-02-05 (wotc): If a creature with a boast ability is put onto the battlefield attacking, it was never declared as an attacker. Its boast ability can't be activated that turn.
+- 2021-02-05 (wotc): If an effect adds additional combat phases to a turn and a creature with a boast ability attacks more than once during that turn, its boast ability can still be activated only once.
+- 2021-02-05 (wotc): If it's not your turn and you gain control of a creature with a boast ability after that creature attacked, you can activate that creature's boast ability if it hasn't been activated yet that turn.

@@ -1,0 +1,8 @@
+name: Enhanced Surveillance
+oracle_id: bfb5104b-01e3-4d37-ac93-1dc342121531
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  You may look at an additional two cards each time you surveil.
+  Exile this enchantment: Shuffle your graveyard into your library.

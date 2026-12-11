@@ -1,0 +1,10 @@
+(card "Savage Ventmaw"
+  (oracle-id "f743d85f-754e-4e70-9907-af54acb9e8d4")
+  (cost {4}{R}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, add {R}{R}{R}{G}{G}{G}. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (attacks _ (is this)) (add-mana you {R}{R}{R}{G}{G}{G} :until end-of-turn)))

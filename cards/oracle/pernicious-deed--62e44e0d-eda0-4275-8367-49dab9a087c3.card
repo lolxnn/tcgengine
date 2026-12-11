@@ -1,0 +1,7 @@
+(card "Pernicious Deed"
+  (oracle-id "62e44e0d-eda0-4275-8367-49dab9a087c3")
+  (cost {1}{B}{G})
+  (types enchantment)
+  ; {X}, Sacrifice this enchantment: Destroy each artifact, creature, and enchantment with mana value X or less.
+  (activated (cost {X} (sacrifice _ (permanents (is this))))
+    (destroy (permanents (and (or artifact creature enchantment) (mana-value <= x))))))

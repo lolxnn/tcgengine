@@ -1,0 +1,5 @@
+name: Sage of the Maze
+oracle_id: d82618e7-494a-46d0-a19e-9cc647f96cfe
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): The value of X is calculated only once, as Sage of the Maze's second ability resolves.

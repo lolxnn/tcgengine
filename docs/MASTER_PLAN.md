@@ -83,8 +83,13 @@ single player, so 13 cards drop the `(except (players) (except (players) q))` wo
 of 4,989). **Gap round 5 done 2026-12-10** (`crates/tcg-harness/tests/it/gap_round_5.rs`): 8 rows built: umbra
 armor, squad (`optional-cost :repeatable`), devour, miracle (`draws … :as-it-happens`, 603.11), hexproof from a
 quality, mana that doesn't empty (`add-mana :until`, `keep-mana`), firebending, rad counters (729.1). Left open:
-`prose/unspent-mana-becomes`, `prose/hexproof-from-abilities`. Next: batch 9, the cards they unlock at any rank
-and then gap-free cards by rank; not started |
+`prose/unspent-mana-becomes`, `prose/hexproof-from-abilities`. **Batch 9 done 2026-12-11**
+(`docs/reports/2026-12-10-batch-9.md`): the 160 cards that round unlocked and 240 gap-free ones to rank 5,980; 364
+written, 36 blocked (10 new rows); 23 wrong found and fixed or blocked before commit; six new lints, nine engine
+fixes. **The top 5,000 is 88.1% playable** (4,394 of 4,989; `scripts/rank-status.py`), and every other card there
+waits for a known gap or is quarantined. **Its review found 13 committed cards wrong in ordinary play (fixed): the
+escape rule is tripped, so conversion batches pause for the owner's call.** Proposed next: a gap round starting with
+611.2e (`prose/enters-with-characteristics`, which 7 played cards approximate) |
 
 ## Starting a session on this plan
 

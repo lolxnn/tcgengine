@@ -1,0 +1,6 @@
+name: Shelob, Dread Weaver
+oracle_id: 7eade76f-92e4-4d26-9eb8-d3d954845c04
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Cards exiled with Shelob, Dread Weaver that would go to the graveyard but have that replaced by an effect such as Leyline of the Void are considered new objects. They are no longer considered to have been exiled with Shelob, Dread Weaver for the purposes of its activated abilities.
+- 2023-06-16 (wotc): If Shelob, Dread Weaver and a nontoken creature an opponent controls die at the same time, the opponent's creature will be exiled.

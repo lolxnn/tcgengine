@@ -1,0 +1,11 @@
+name: Iymrith, Desert Doom
+oracle_id: d5efba91-8400-41a3-91c6-cb5e81f07976
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Iymrith has ward {4} as long as it's untapped.
+  Whenever Iymrith deals combat damage to a player, draw a card. Then if you have fewer than three cards in hand, draw cards equal to the difference.
+keywords: Flying

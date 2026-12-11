@@ -13,9 +13,8 @@
       (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
           (draw you 1)
           (choose c (cards-in you hand) :by you)
-          (if (exists c)
-            (discard c)
-            (lose-life p (mana-value c)))))))
+          (as gone (discard c))
+          (if (exists gone) (lose-life p (sum-over d gone (mana-value d))))))))
   ; Mutsunokami — Equip {2}
   (activated (cost {2}) :sorcery
     (target t (permanents (and creature (controlled-by you))))

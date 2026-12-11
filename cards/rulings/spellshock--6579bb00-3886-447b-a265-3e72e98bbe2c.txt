@@ -1,0 +1,5 @@
+name: Spellshock
+oracle_id: 6579bb00-3886-447b-a265-3e72e98bbe2c
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It affects all players, including you.

@@ -1,0 +1,15 @@
+(card "Thada Adel, Acquisitor"
+  (oracle-id "a9a84fbb-0972-4a3d-bdae-a3b01219b35d")
+  (cost {1}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 2 2)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk)
+  ; Whenever Thada Adel deals combat damage to a player, search that player's library for an artifact card and exile it. Then that player shuffles. Until end of turn, you may play that card.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (search-of c you p library artifact 1)
+    (as e (exile c))
+    (shuffle p)
+    (effect :end-of-turn (affect e (may-play)))))

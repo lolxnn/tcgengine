@@ -1,0 +1,12 @@
+(card "Zhao, Ruthless Admiral"
+  (oracle-id "d6b0198a-c1f2-4142-b5e2-8205adf14d0a")
+  (cost {2}{B/R}{B/R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 4)
+  ; Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  (keyword firebending 2)
+  ; Whenever you sacrifice another permanent, creatures you control get +1/+0 until end of turn.
+  (triggered (sacrificed _ (and other (controlled-by you)))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

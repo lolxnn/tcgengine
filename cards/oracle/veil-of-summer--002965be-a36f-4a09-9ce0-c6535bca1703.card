@@ -1,0 +1,13 @@
+(card "Veil of Summer"
+  (oracle-id "002965be-a36f-4a09-9ce0-c6535bca1703")
+  (cost {G})
+  (types instant)
+  ; Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)
+  ; (A rule effect, not a characteristic: it covers spells cast later this turn too, 611.2c.)
+  (spell
+    (if (> (this-turn (casts _ (or (color blue) (color black)) :by (opponents))) 0) (draw you 1))
+    (effect :end-of-turn (affect (spells (controlled-by you)) (cant-be-countered)))
+    (effect :end-of-turn
+      (affect (permanents (controlled-by you))
+        (add-ability (keyword hexproof-from (or (color blue) (color black))))))
+    (effect :end-of-turn (affect you (hexproof (or (color blue) (color black)))))))

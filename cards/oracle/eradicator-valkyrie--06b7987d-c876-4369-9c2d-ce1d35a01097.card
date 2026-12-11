@@ -1,0 +1,19 @@
+(card "Eradicator Valkyrie"
+  (oracle-id "06b7987d-c876-4369-9c2d-ce1d35a01097")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes angel berserker)
+  (pt 4 3)
+  ; Flying, lifelink, hexproof from planeswalkers
+  (keyword flying)
+  (keyword lifelink)
+  (keyword hexproof-from planeswalker)
+  ; Boast — {1}{B}, Sacrifice a creature: Each opponent sacrifices a creature or planeswalker. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{B} (sacrifice _ (permanents (and creature (controlled-by you)))))
+    :once-each-turn
+    :if (> (this-turn (attacks _ (is this))) 0)
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)
+        (sacrifice c)))))

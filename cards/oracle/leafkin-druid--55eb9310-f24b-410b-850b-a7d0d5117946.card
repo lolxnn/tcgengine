@@ -1,0 +1,11 @@
+(card "Leafkin Druid"
+  (oracle-id "55eb9310-f24b-410b-850b-a7d0d5117946")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elemental druid)
+  (pt 0 3)
+  ; {T}: Add {G}. If you control four or more creatures, add {G}{G} instead.
+  (activated (cost (tap))
+    (if (>= (count (permanents (and creature (controlled-by you)))) 4)
+      (add-mana you {G}{G})
+      :else (add-mana you {G}))))

@@ -1,0 +1,5 @@
+name: Vona, Butcher of Magan
+oracle_id: b1c56e23-eae6-47a1-a1cd-3a2d01621768
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Vona's last ability can be activated during any step or phase of your turn, including the combat phase. It's possible to attack with Vona and then activate its ability before blockers are declared. Doing so won't remove Vona from combat.

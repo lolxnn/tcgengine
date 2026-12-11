@@ -1,0 +1,8 @@
+name: Final Vengeance
+oracle_id: cdba7f43-df9e-4bfb-9480-721c787ad051
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature or enchantment.
+  Exile target creature.

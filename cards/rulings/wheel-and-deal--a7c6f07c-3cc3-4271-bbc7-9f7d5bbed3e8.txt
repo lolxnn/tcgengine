@@ -1,0 +1,6 @@
+name: Wheel and Deal
+oracle_id: a7c6f07c-3cc3-4271-bbc7-9f7d5bbed3e8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can choose to target zero opponents.
+- 2004-10-04 (wotc): You can't target yourself.

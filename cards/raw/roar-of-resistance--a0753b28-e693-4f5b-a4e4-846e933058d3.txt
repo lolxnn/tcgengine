@@ -1,0 +1,8 @@
+name: Roar of Resistance
+oracle_id: a0753b28-e693-4f5b-a4e4-846e933058d3
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  Creature tokens you control have haste.
+  Whenever one or more creatures attack, you may pay {1}{R}. If you do, creatures attacking your opponents and/or planeswalkers they control get +2/+0 until end of turn.

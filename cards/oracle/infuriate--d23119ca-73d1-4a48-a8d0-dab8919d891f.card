@@ -1,0 +1,8 @@
+(card "Infuriate"
+  (oracle-id "d23119ca-73d1-4a48-a8d0-dab8919d891f")
+  (cost {R})
+  (types instant)
+  ; Target creature gets +3/+2 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 2)))))

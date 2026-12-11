@@ -1,0 +1,13 @@
+(card "Arco-Flagellant"
+  (oracle-id "b48e7e87-3adf-417d-b93b-bf67ad6cbf1d")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human)
+  (pt 3 1)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Endurant — Pay 3 life: This creature gains indestructible until end of turn.
+  (activated (cost (pay-life 3))
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))))

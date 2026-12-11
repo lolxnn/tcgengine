@@ -1,0 +1,12 @@
+(card "Hylda's Crown of Winter"
+  (oracle-id "a8291d04-240e-456b-8c86-1fb4eb460476")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  ; {1}, {T}: Tap target creature. This ability costs {1} less to activate during your turn.
+  (activated (cost (mana-x (- 1 (count (when (your-turn) you)))) (tap))
+    (target t (permanents creature))
+    (tap t))
+  ; {3}, Sacrifice Hylda's Crown of Winter: Draw a card for each tapped creature your opponents control.
+  (activated (cost {3} (sacrifice _ (permanents (is this))))
+    (draw you (count (permanents (and creature tapped (controlled-by (opponents))))))))

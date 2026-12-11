@@ -1,0 +1,25 @@
+(card "Ulvenwald Oddity"
+  (oracle-id "90379825-1894-4b79-bf72-445175e97ffb")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; {5}{G}{G}: Transform this creature.
+  (activated (cost {5}{G}{G}) (transform this))
+  (back-face "Ulvenwald Behemoth"
+    (types creature)
+    (subtypes beast horror)
+    (colors green)
+    (pt 8 8)
+    ; Trample, haste
+    (keyword trample)
+    (keyword haste)
+    ; Other creatures you control get +1/+1 and have trample and haste.
+    (static
+      (affect (permanents (and creature other (controlled-by you)))
+        (modify-pt 1 1)
+        (add-ability (keyword trample))
+        (add-ability (keyword haste))))))

@@ -1,0 +1,10 @@
+name: Grand Warlord Radha
+oracle_id: 0fb90df6-a62b-4a9f-ae79-db71d40466ce
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 3/4
+oracle_text:
+  Haste
+  Whenever one or more creatures you control attack, add that much mana in any combination of {R} and/or {G}. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Haste

@@ -1,0 +1,9 @@
+name: Thunder-Thrash Elder
+oracle_id: aef6c5b3-824f-4b7d-9671-1ed61d547717
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 1/1
+oracle_text:
+  Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)
+keywords: Devour

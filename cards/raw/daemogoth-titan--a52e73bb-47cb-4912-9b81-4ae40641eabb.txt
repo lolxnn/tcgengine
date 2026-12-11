@@ -1,0 +1,8 @@
+name: Daemogoth Titan
+oracle_id: a52e73bb-47cb-4912-9b81-4ae40641eabb
+layout: normal
+mana_cost: {B/G}{B/G}{B/G}{B/G}
+type_line: Creature — Demon
+power/toughness: 11/10
+oracle_text:
+  Whenever this creature attacks or blocks, sacrifice a creature.

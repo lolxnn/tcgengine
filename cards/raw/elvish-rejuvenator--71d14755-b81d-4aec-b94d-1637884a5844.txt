@@ -1,0 +1,8 @@
+name: Elvish Rejuvenator
+oracle_id: 71d14755-b81d-4aec-b94d-1637884a5844
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.

@@ -1,0 +1,9 @@
+name: Karn, Legacy Reforged
+oracle_id: bc8802db-8c94-4eb4-817f-5f4f5408b7a4
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact Creature — Golem
+power/toughness: */*
+oracle_text:
+  Karn's power and toughness are each equal to the greatest mana value among artifacts you control.
+  At the beginning of your upkeep, add {C} for each artifact you control. This mana can't be spent to cast nonartifact spells. Until end of turn, you don't lose this mana as steps and phases end.

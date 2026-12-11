@@ -1,0 +1,11 @@
+(card "Eland Umbra"
+  (oracle-id "836fdd4b-98f8-4615-ae81-9bf63205c37d")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +0/+4.
+  (static (affect (enchanted) (modify-pt 0 4)))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

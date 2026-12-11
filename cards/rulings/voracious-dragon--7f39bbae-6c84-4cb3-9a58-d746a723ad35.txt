@@ -1,0 +1,6 @@
+name: Voracious Dragon
+oracle_id: 7f39bbae-6c84-4cb3-9a58-d746a723ad35
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): "The number of Goblins it devoured" means "The number of Goblins sacrificed as a result of its devour ability as it entered." For each creature that Voracious Dragon devoured, this ability checks its creature type as it last existed on the battlefield to see if it was a Goblin at that time.
+- 2009-02-01 (wotc): Voracious Dragon can devour any type of creatures, not just Goblins.

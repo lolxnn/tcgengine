@@ -1,0 +1,6 @@
+name: Pernicious Deed
+oracle_id: 62e44e0d-eda0-4275-8367-49dab9a087c3
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): A token has a mana value of 0 unless it is copying something else.
+- 2018-03-16 (wotc): If a permanent has {X} in its mana cost, X is considered to be 0.

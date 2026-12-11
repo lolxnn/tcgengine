@@ -7,7 +7,7 @@
     (choose s (permanents (and artifact (controlled-by you))) :by you)
     (as d (sacrifice s))
     (if (exists d)
-      (let n (max-over q d (mana-value q)))
+      (let n (mana-value s))
       (search c you library artifact 1)
       (if (exists c)
         (let cv (max-over x c (mana-value x)))

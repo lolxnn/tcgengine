@@ -1,0 +1,20 @@
+(card "Azula, Cunning Usurper"
+  (oracle-id "7c9e351d-2e6c-4050-9c3d-b15bb9255a4d")
+  (cost {2}{U}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble rogue)
+  (pt 4 4)
+  ; Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  (keyword firebending 2)
+  ; When Azula enters, target opponent exiles a nontoken creature they control, then they exile a nonland card from their graveyard.
+  (triggered (enters _ (is this))
+    (target p (opponents))
+    (choose c (permanents (and creature (not token) (controlled-by p))) :by p)
+    (exile-linked c)
+    (choose d (cards-in p graveyard (not land)) :by p)
+    (exile-linked d))
+  ; During your turn, you may cast cards exiled with Azula and you may cast them as though they had flash. Mana of any type can be spent to cast those spells.
+  (static :if (your-turn)
+    (affect (linked) (may-cast :from exile) (spend-mana-as any-type))
+    (affect you (flash-for (is (linked))))))

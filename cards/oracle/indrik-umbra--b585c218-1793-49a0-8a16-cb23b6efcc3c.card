@@ -1,0 +1,11 @@
+(card "Indrik Umbra"
+  (oracle-id "b585c218-1793-49a0-8a16-cb23b6efcc3c")
+  (cost {4}{G}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so.
+  (static (affect (enchanted) (modify-pt 4 4) (add-ability (keyword first-strike)) (lure)))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

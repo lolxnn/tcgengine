@@ -1,0 +1,8 @@
+name: Firebending Lesson
+oracle_id: a9282f91-638e-414b-8b3d-9a99e30aec96
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If a spell's kicker cost was paid, the spell is "kicked."
+- 2025-10-02 (wotc): If you copy a kicked spell on the stack, the copy is also kicked.
+- 2025-10-02 (wotc): The kicker ability doesn't let you pay a kicker cost more than once.
+- 2025-10-02 (wotc): To determine a spell's total cost, start with the mana cost (or an alternative cost if another card's effect allows you to pay one instead), add any cost increases (such as kicker), then apply any cost reductions. The spell's mana value remains unchanged, no matter what the total cost to cast it was.

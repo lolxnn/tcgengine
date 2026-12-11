@@ -1,0 +1,12 @@
+(card "Mirkwood Spider"
+  (oracle-id "07fb2903-b239-43d0-864b-c4437b7a5230")
+  (cost {G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature attacks, target legendary creature you control gains deathtouch until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (supertype legendary) (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword deathtouch))))))

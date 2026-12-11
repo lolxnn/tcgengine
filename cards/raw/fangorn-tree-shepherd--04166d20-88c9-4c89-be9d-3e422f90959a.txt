@@ -1,0 +1,10 @@
+name: Fangorn, Tree Shepherd
+oracle_id: 04166d20-88c9-4c89-be9d-3e422f90959a
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Legendary Creature — Treefolk
+power/toughness: 4/10
+oracle_text:
+  Treefolk you control have vigilance.
+  Whenever one or more Treefolk you control attack, add twice that much {G}.
+  You don't lose unspent green mana as steps and phases end.

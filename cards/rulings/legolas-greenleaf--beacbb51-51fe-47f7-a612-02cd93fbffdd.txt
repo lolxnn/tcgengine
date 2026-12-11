@@ -1,0 +1,6 @@
+name: Legolas Greenleaf
+oracle_id: beacbb51-51fe-47f7-a612-02cd93fbffdd
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If Legolas Greenleaf enters the battlefield at the same time as another legendary creature you control, Legolas's Greenleaf's third ability will trigger and put a +1/+1 counter on it.
+- 2023-06-16 (wotc): Reducing a creature's power after it has blocked Legolas Greenleaf will not remove that blocking creature from combat or make Legolas Greenleaf unblocked.

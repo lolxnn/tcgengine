@@ -1,0 +1,8 @@
+(card "Thunder-Thrash Elder"
+  (oracle-id "aef6c5b3-824f-4b7d-9671-1ed61d547717")
+  (cost {2}{R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 1 1)
+  ; Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)
+  (keyword devour creature 3))

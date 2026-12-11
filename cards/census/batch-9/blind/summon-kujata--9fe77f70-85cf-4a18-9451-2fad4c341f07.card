@@ -1,0 +1,23 @@
+(card "Summon: Kujata"
+  (oracle-id "9fe77f70-85cf-4a18-9451-2fad4c341f07")
+  (cost {5}{R})
+  (types enchantment creature)
+  (subtypes saga ox)
+  (pt 7 5)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Lightning — This creature deals 3 damage to each of up to two target creatures.
+  (chapter 1 (target ts (permanents creature) :up-to 2)
+    (together (for-each t ts (damage this 3 t))))
+  ; II — Ice — Up to three target creatures can't block this turn.
+  (chapter 2 (target ts (permanents creature) :up-to 3)
+    (effect :end-of-turn (affect ts (cant-block))))
+  ; III — Fire — Discard a card, then draw two cards. When you discard a card this way, this creature deals damage equal to that card's mana value to each opponent.
+  (chapter 3 (choose c (cards-in you hand) :by you :hidden)
+    (as d (discard c))
+    (draw you 2)
+    (if (exists d)
+      (reflexive (let n (sum-over x d (mana-value x)))
+        (together (for-each p (opponents) (damage this n p))))))
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste))

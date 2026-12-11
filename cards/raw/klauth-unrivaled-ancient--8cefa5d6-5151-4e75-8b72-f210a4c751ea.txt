@@ -1,0 +1,10 @@
+name: Klauth, Unrivaled Ancient
+oracle_id: 8cefa5d6-5151-4e75-8b72-f210a4c751ea
+layout: normal
+mana_cost: {5}{R}{G}
+type_line: Legendary Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  Whenever Klauth attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Flying, Haste

@@ -1,0 +1,16 @@
+(card "Yuffie, Materia Hunter"
+  (oracle-id "acdcbb49-9d71-4c36-8ccb-650fb11c3a58")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja)
+  (pt 3 3)
+  ; Ninjutsu {1}{R} ({1}{R}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {1}{R})
+  ; When Yuffie enters, gain control of target noncreature artifact for as long as you control Yuffie. Then you may attach an Equipment you control to Yuffie.
+  (triggered (enters _ (is this))
+    (target t (permanents (and artifact (not creature))))
+    (effect (:while (holds this (controlled-by you))) (affect t (control you)))
+    (may :by you
+      (choose eq (permanents (and (subtype equipment) (controlled-by you))) :by you)
+      (attach eq this))))

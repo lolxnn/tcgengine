@@ -1,0 +1,9 @@
+name: Endless Foot Assault
+oracle_id: 77ccafd9-6d76-4658-81ab-bde0454fcc15
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Squad {1}{W} (As an additional cost to cast this spell, you may pay {1}{W} any number of times. When this enchantment enters, create that many tokens that are copies of it.)
+  Whenever you attack, for each opponent, create a 1/1 black Ninja creature token that's tapped and attacking that player.
+keywords: Squad

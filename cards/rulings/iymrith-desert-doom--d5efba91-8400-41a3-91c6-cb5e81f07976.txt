@@ -1,0 +1,6 @@
+name: Iymrith, Desert Doom
+oracle_id: d5efba91-8400-41a3-91c6-cb5e81f07976
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.
+- 2021-07-23 (wotc): If a spell or ability an opponent controls targets Iymrith, Desert Doom while it is tapped, finding a way to untap it in response will not cause its ward ability to trigger.

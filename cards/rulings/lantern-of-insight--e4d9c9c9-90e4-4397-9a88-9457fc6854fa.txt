@@ -1,0 +1,7 @@
+name: Lantern of Insight
+oracle_id: e4d9c9c9-90e4-4397-9a88-9457fc6854fa
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If the top card of your library changes while you're casting a spell, playing a land, or activating an ability, the new top card won't be revealed until you finish doing so.
+- 2013-04-15 (wotc): The top card of your library isn't in your hand, so you can't suspend it, cycle it, discard it, or activate any of its activated abilities.
+- 2013-04-15 (wotc): When playing with the top card of your library revealed, if an effect tells you to draw several cards, reveal each one before you draw it.

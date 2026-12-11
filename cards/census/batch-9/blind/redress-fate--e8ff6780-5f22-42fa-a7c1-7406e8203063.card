@@ -1,0 +1,8 @@
+(card "Redress Fate"
+  (oracle-id "e8ff6780-5f22-42fa-a7c1-7406e8203063")
+  (cost {6}{W}{W})
+  (types sorcery)
+  ; Return all artifact and enchantment cards from your graveyard to the battlefield.
+  (spell (move (cards-in you graveyard (or artifact enchantment)) :to battlefield))
+  ; Miracle {3}{W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle {3}{W}))

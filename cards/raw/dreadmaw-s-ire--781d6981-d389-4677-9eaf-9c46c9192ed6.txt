@@ -1,0 +1,7 @@
+name: Dreadmaw's Ire
+oracle_id: 781d6981-d389-4677-9eaf-9c46c9192ed6
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Until end of turn, target attacking creature gets +2/+2 and gains trample and "Whenever this creature deals combat damage to a player, destroy target artifact that player controls."

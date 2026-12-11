@@ -1,0 +1,9 @@
+name: Devastation Tide
+oracle_id: 4245ee98-2d4c-49d1-8d07-80760cae2bf9
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return all nonland permanents to their owners' hands.
+  Miracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

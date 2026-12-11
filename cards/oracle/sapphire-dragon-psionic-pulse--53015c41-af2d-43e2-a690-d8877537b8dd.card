@@ -1,0 +1,19 @@
+(card "Sapphire Dragon"
+  (oracle-id "53015c41-af2d-43e2-a690-d8877537b8dd")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 6)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks or blocks, scry 2.
+  (triggered (attacks _ (is this)) (scry you 2))
+  (triggered (blocks _ (is this)) (scry you 2))
+  (adventure "Psionic Pulse"
+    (cost {2}{U})
+    (types instant)
+    (subtypes adventure)
+    ; Counter target noncreature spell.
+    (spell
+      (target t (spells (not creature)))
+      (counter t))))

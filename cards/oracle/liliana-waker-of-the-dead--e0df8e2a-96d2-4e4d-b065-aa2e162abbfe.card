@@ -1,0 +1,25 @@
+(card "Liliana, Waker of the Dead"
+  (oracle-id "e0df8e2a-96d2-4e4d-b065-aa2e162abbfe")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes liliana)
+  (loyalty 4)
+  ; +1: Each player discards a card. Each opponent who can't loses 3 life.
+  (loyalty-ability +1
+    (as ds (together (for-each p (players) (choose d (cards-in p hand) :by p :hidden) (discard d))))
+    (together
+      (for-each p (opponents)
+        (if (not (exists (objects any (and (is ds) (owned-by p))))) (lose-life p 3)))))
+  ; −3: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard.
+  (loyalty-ability -3
+    (target t creature-permanent)
+    (let n (count (cards-in you graveyard)))
+    (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n)))))
+  ; −7: You get an emblem with "At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste."
+  (loyalty-ability -7
+    (create-emblem (emblem "Liliana, Waker of the Dead Emblem"
+        (triggered (step-begins beginning-of-combat :of you)
+          (target c (objects graveyard creature))
+          (as e (move c :to battlefield :under you))
+          (effect :forever (affect e (add-ability (keyword haste)))))))))

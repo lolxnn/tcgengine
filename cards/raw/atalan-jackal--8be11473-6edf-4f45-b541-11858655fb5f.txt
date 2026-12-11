@@ -1,0 +1,10 @@
+name: Atalan Jackal
+oracle_id: 8be11473-6edf-4f45-b541-11858655fb5f
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Creature — Human Tyranid Scout
+power/toughness: 2/2
+oracle_text:
+  Trample, haste
+  Skilled Outrider — Whenever this creature deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+keywords: Haste, Trample, Skilled Outrider

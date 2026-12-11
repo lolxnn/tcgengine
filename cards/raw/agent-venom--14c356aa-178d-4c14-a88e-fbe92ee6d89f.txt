@@ -1,0 +1,11 @@
+name: Agent Venom
+oracle_id: 14c356aa-178d-4c14-a88e-fbe92ee6d89f
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Symbiote Soldier Hero
+power/toughness: 2/3
+oracle_text:
+  Flash
+  Menace
+  Whenever another nontoken creature you control dies, you draw a card and lose 1 life.
+keywords: Menace, Flash

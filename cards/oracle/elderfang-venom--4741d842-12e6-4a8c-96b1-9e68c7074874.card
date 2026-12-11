@@ -1,0 +1,12 @@
+(card "Elderfang Venom"
+  (oracle-id "4741d842-12e6-4a8c-96b1-9e68c7074874")
+  (cost {2}{B}{G})
+  (types enchantment)
+  ; Attacking Elves you control have deathtouch.
+  (static
+    (affect (permanents (and (subtype elf) attacking (controlled-by you)))
+      (add-ability (keyword deathtouch))))
+  ; Whenever an Elf you control dies, each opponent loses 1 life and you gain 1 life.
+  (triggered (dies _ (and (subtype elf) (controlled-by you)))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)))

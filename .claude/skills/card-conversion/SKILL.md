@@ -269,7 +269,7 @@ total: `(one-or-more (counters-put x PRED :by you) :each-object :total n)`. "Eac
 cost: `(remove-counters-from SET N [:one])`; "pay A or B" in an activation cost: `(one-of (cost …) (cost …))`;
 "target opponent or …": `(players-or SET (opponents))`. `(as g (proliferate you))` is what got counters.
 
-**Sagas** (714): each chapter ability is `(chapter 1 2 BODY…)` (chapters I and II) or
+**Sagas** (715): each chapter ability is `(chapter 1 2 BODY…)` (chapters I and II) or
 `(chapter 3 BODY…)`. See The Sea Devils.
 
 ## 6. Abilities
@@ -666,6 +666,22 @@ tokens and often hundreds of commands per card).
      turn" on a "whenever"): `:when COND` on the pattern, never `:if` (rechecked on resolution, 603.4).
    - A condition judged only as the event happens ("attacks with X and another …", "during your untap
      step"): `:when COND` on the pattern; `:if` is rechecked on resolution (603.4).
+   - "Whenever **this creature or another TYPE** …": `(or (is this) TYPE)`: this one counts whatever it has
+     become (lint `this-or-another`).
+   - "For the first time each turn": `:nth 1`, which counts events from before the card was there (lint `first-time`).
+   - An intervening "if" on this card's own status ("if this creature is untapped/suspected"): `(was this STATUS)`:
+     `holds` fails once it has left, where last known information answers (603.4, 608.2h; lint `status-in-if`).
+   - The mana value, power or types of what you **sacrificed, discarded or destroyed**: read the binding as it last
+     existed, not the card in the graveyard (a copy, a token; lints `sacrificed-read`, `discarded-read`).
+   - "Becomes an artifact creature" / "becomes a N/N … artifact creature": `add-types`: it keeps its other types
+     (205.1b; lint `artifact-creature`).
+   - "Nonland permanent (card)": the `or` of permanent types needs `(not land)` beside it: Dryad Arbor and the
+     artifact lands match the `or`.
+   - "Return / put … onto the battlefield. It **is** a black Zombie / a 1/1": the characteristic applies as it
+     enters (611.2e): blocked (`prose/enters-with-characteristics`), never an effect after the move.
+   - A printed keyword with a computed number ("firebending X, where X is …") is the keyword's ability written
+     out (the compiler refuses the keyword).
+   - Before you call a card blocked, look once more: 8 of the cards batch 9's converters set aside could be written.
    - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and
      more than half of them were wrong.
 5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet

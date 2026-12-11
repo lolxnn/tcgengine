@@ -1,0 +1,18 @@
+(card "Neheb, Dreadhorde Champion"
+  (oracle-id "ed8e9a2e-5fb8-4f39-b954-dbcbc96d909f")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie minotaur warrior)
+  (pt 5 4)
+  ; Trample
+  (keyword trample)
+  ; Whenever Neheb deals combat damage to a player or planeswalker, you may discard any number of cards. If you do, draw that many cards and add that much {R}. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players))
+      :to-object (_ planeswalker)
+      :combat)
+    (may :by you
+      (choose cs (cards-in you hand) :by you :up-to (count (cards-in you hand)))
+      (as d (discard cs))
+      (draw you (count d))
+      (add-mana you {R} :times (count d) :until end-of-turn))))

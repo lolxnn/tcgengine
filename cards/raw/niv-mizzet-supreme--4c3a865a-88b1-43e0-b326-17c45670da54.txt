@@ -1,0 +1,10 @@
+name: Niv-Mizzet, Supreme
+oracle_id: 4c3a865a-88b1-43e0-b326-17c45670da54
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — Dragon Avatar
+power/toughness: 5/5
+oracle_text:
+  Flying, hexproof from monocolored
+  Each instant and sorcery card in your graveyard that's exactly two colors has jump-start. (You may cast that card from your graveyard by discarding a card in addition to paying its other costs. Then exile it.)
+keywords: Flying, Hexproof from, Hexproof

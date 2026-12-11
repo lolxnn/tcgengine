@@ -1,0 +1,11 @@
+(card "Combine Chrysalis"
+  (oracle-id "a1cee8d7-f619-47b4-ba8c-faf3106d4e41")
+  (cost {G}{U})
+  (types artifact)
+  ; Creature tokens you control have flying.
+  (static
+    (affect (permanents (and creature token (controlled-by you))) (add-ability (keyword flying))))
+  ; {2}{G}{U}, {T}, Sacrifice a token: Create a 4/4 green Beast creature token. Activate only as a sorcery.
+  (activated (cost {2}{G}{U} (tap) (sacrifice _ (permanents (and token (controlled-by you)))))
+    :sorcery
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4)))))

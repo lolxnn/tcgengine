@@ -1,0 +1,15 @@
+(card "Slimefoot, the Stowaway"
+  (oracle-id "fd541139-de13-4b32-93ba-070ecf711d33")
+  (cost {1}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes fungus)
+  (pt 2 3)
+  ; Whenever a Saproling you control dies, Slimefoot deals 1 damage to each opponent and you gain 1 life.
+  (triggered (dies _ (and (subtype saproling) (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))
+    (gain-life you 1))
+  ; {4}: Create a 1/1 green Saproling creature token.
+  (activated (cost {4})
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

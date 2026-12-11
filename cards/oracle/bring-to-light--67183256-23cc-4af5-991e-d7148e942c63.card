@@ -1,0 +1,11 @@
+(card "Bring to Light"
+  (oracle-id "67183256-23cc-4af5-991e-d7148e942c63")
+  (cost {3}{G}{U})
+  (types sorcery)
+  ; Converge — Search your library for a creature, instant, or sorcery card with mana value less than or equal to the number of colors of mana spent to cast this spell, exile that card, then shuffle. You may cast that card without paying its mana cost.
+  (spell
+    (let n (colors-spent this))
+    (search c you library (and (or creature instant sorcery) (mana-value <= n)) 1)
+    (as e (exile c))
+    (shuffle you)
+    (may :by you (for-each o e (play-free o)))))

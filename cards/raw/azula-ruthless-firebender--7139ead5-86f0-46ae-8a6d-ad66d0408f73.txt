@@ -1,0 +1,11 @@
+name: Azula, Ruthless Firebender
+oracle_id: 7139ead5-86f0-46ae-8a6d-ad66d0408f73
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Noble
+power/toughness: 3/3
+oracle_text:
+  Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  Whenever Azula attacks, you may discard a card. Then you get an experience counter for each player who discarded a card this turn.
+  {2}{B}: Until end of turn, Azula gets +1/+1 for each experience counter you have and gains menace.
+keywords: Firebending

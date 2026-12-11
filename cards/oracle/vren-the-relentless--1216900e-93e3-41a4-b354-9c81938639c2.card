@@ -1,0 +1,26 @@
+(card "Vren, the Relentless"
+  (oracle-id "1216900e-93e3-41a4-b354-9c81938639c2")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rat rogue)
+  (pt 3 4)
+  ; Ward {2}
+  (keyword ward {2})
+  ; If a creature an opponent controls would die, exile it instead.
+  (static
+    (replace (moves _ (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+      (modify (to exile))))
+  ; At the beginning of each end step, create X 1/1 black Rat creature tokens with "This token gets +1/+1 for each other Rat you control," where X is the number of creatures that were exiled under your opponents' control this turn.
+  (triggered (step-begins end)
+    (create-tokens (this-turn (moves _ (and creature (controlled-by (opponents)))
+          :from battlefield :to exile))
+      (token "Rat"
+        (types creature)
+        (subtypes rat)
+        (colors black)
+        (pt 1 1)
+        (static
+          (affect this
+            (modify-pt (count (permanents (and (subtype rat) other (controlled-by you))))
+              (count (permanents (and (subtype rat) other (controlled-by you)))))))))))

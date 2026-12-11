@@ -1,0 +1,14 @@
+(card "Elenda, Saint of Dusk"
+  (oracle-id "bfd614d5-4c7f-416b-9cb2-bb167c0893a0")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire knight)
+  (pt 4 4)
+  ; Lifelink, hexproof from instants
+  (keyword lifelink)
+  (keyword hexproof-from instant)
+  ; As long as your life total is greater than your starting life total, Elenda gets +1/+1 and has menace. Elenda gets an additional +5/+5 as long as your life total is at least 10 greater than your starting life total.
+  (static :if (> (life you) (starting-life you))
+    (affect this (modify-pt 1 1) (add-ability (keyword menace))))
+  (static :if (>= (life you) (+ (starting-life you) 10)) (affect this (modify-pt 5 5))))

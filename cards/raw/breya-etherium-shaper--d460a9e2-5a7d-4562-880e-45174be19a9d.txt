@@ -1,0 +1,12 @@
+name: Breya, Etherium Shaper
+oracle_id: d460a9e2-5a7d-4562-880e-45174be19a9d
+layout: normal
+mana_cost: {W}{U}{B}{R}
+type_line: Legendary Artifact Creature — Human
+power/toughness: 4/4
+oracle_text:
+  When Breya enters, create two 1/1 blue Thopter artifact creature tokens with flying.
+  {2}, Sacrifice two artifacts: Choose one —
+  • Breya deals 3 damage to target player or planeswalker.
+  • Target creature gets -4/-4 until end of turn.
+  • You gain 5 life.

@@ -1,0 +1,10 @@
+name: Dalkovan Packbeasts
+oracle_id: cdd1a043-bd47-4197-be26-e2f7d3f1d209
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Ox
+power/toughness: 0/4
+oracle_text:
+  Vigilance
+  Mobilize 3 (Whenever this creature attacks, create three tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)
+keywords: Vigilance, Mobilize

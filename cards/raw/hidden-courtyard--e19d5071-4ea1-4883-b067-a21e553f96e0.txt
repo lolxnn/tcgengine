@@ -1,0 +1,10 @@
+name: Hidden Courtyard
+oracle_id: e19d5071-4ea1-4883-b067-a21e553f96e0
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}.
+  {4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+keywords: Discover

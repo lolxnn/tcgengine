@@ -1,0 +1,8 @@
+name: Warlord's Fury
+oracle_id: 7340199d-60c7-4c27-9a0f-047790273db0
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Creatures you control gain first strike until end of turn.
+  Draw a card.

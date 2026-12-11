@@ -1,0 +1,8 @@
+name: Intelligence Bobblehead
+oracle_id: 16e6bd4b-fbf1-4bbe-9271-a74f59320e0d
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Bobblehead
+oracle_text:
+  {T}: Add one mana of any color.
+  {5}, {T}: Draw X cards, where X is the number of Bobbleheads you control.

@@ -1,0 +1,9 @@
+name: Coral Atoll
+oracle_id: 3f347ebf-e0d2-4ae0-ad84-df7a460404e0
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, sacrifice it unless you return an untapped Island you control to its owner's hand.
+  {T}: Add {C}{U}.

@@ -1,0 +1,10 @@
+name: Gluttonous Slime
+oracle_id: 5797684a-a022-45d2-aa2e-4d375b33017e
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Ooze
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+keywords: Flash, Devour

@@ -1,0 +1,5 @@
+name: Cavalier of Dawn
+oracle_id: 7c520355-1ab8-4d6d-9a29-0f63d6b60024
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): You may put this creature’s enters ability onto the stack without choosing any target. It will resolve with no effect. However, if you do choose a target and the target permanent is an illegal target by the time that ability tries to resolve, the ability won’t resolve. No player will create a Golem token. If the target is legal but not destroyed (most likely because it has indestructible), its controller will create a Golem token.

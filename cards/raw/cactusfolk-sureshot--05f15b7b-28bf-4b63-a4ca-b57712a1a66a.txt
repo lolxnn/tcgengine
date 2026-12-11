@@ -1,0 +1,11 @@
+name: Cactusfolk Sureshot
+oracle_id: 05f15b7b-28bf-4b63-a4ca-b57712a1a66a
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Plant Mercenary
+power/toughness: 4/4
+oracle_text:
+  Reach
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  At the beginning of combat on your turn, other creatures you control with power 4 or greater gain trample and haste until end of turn.
+keywords: Reach, Ward

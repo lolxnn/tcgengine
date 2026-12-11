@@ -1,0 +1,8 @@
+(card "Aberrant Return"
+  (oracle-id "3a92b235-196b-4f46-9d20-06f4d3653d36")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; Put one, two, or three target creature cards from graveyards onto the battlefield under your control. Each of them enters with an additional -1/-1 counter on it.
+  (spell
+    (target ts (cards-in (players) graveyard creature) :up-to 3 :min 1)
+    (move ts :to battlefield :under you :with-counters -1/-1 1)))

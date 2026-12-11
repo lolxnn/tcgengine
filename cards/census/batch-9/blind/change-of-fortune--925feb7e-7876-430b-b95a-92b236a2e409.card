@@ -1,0 +1,9 @@
+(card "Change of Fortune"
+  (oracle-id "925feb7e-7876-430b-b95a-92b236a2e409")
+  (cost {3}{R})
+  (types sorcery)
+  ; Discard your hand, then draw a card for each card you've discarded this turn.
+  ; (Every card discarded this turn counts, whatever the reason: ruling.)
+  (spell
+    (discard (cards-in you hand))
+    (draw you (this-turn (discarded _ (owned-by you))))))

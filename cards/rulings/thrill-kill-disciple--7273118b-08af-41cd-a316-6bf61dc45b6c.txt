@@ -1,0 +1,12 @@
+name: Thrill-Kill Disciple
+oracle_id: 7273118b-08af-41cd-a316-6bf61dc45b6c
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If the spell is countered, the squad ability will not trigger, and no tokens will be created.
+- 2024-03-08 (wotc): If the spell resolves but the creature with squad leaves the battlefield before its squad ability resolves, you’ll still create the token copies.
+- 2024-03-08 (wotc): If, for some reason, the creature doesn’t have the squad ability when it’s on the battlefield, the ability won’t trigger, even if you’ve paid the squad cost one or more times.
+- 2024-03-08 (wotc): Some spells and abilities that create Junk tokens may require targets. If each target chosen is illegal as that spell or ability tries to resolve, it won’t resolve and none of its effects happen. You won’t create any Junk tokens.
+- 2024-03-08 (wotc): The tokens created by the squad ability aren’t “cast,” so any abilities that trigger when a spell is cast won’t trigger for the copies.
+- 2024-03-08 (wotc): You can’t sacrifice a Junk token to pay multiple costs. For example, you can’t sacrifice a Junk token to activate its own ability and also to activate the second ability of Junk Jet.
+- 2024-03-08 (wotc): You may pay the squad cost any number of times. You will create a token that is a copy of that permanent for each time you paid the squad cost. If you paid the squad cost multiple times, the tokens will all enter the battlefield simultaneously.
+- 2024-03-08 (wotc): You pay all costs and follow all normal timing rules for the card played from exile with a Junk token’s ability. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

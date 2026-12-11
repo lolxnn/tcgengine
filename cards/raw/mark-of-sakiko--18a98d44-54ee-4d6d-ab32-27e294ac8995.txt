@@ -1,0 +1,9 @@
+name: Mark of Sakiko
+oracle_id: 18a98d44-54ee-4d6d-ab32-27e294ac8995
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
+keywords: Enchant

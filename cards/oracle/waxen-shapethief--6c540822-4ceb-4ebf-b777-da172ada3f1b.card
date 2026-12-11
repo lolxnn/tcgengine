@@ -1,0 +1,17 @@
+(card "Waxen Shapethief"
+  (oracle-id "6c540822-4ceb-4ebf-b777-da172ada3f1b")
+  (cost {3}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 0 0)
+  ; Flash
+  (keyword flash)
+  ; You may have this creature enter as a copy of an artifact or creature you control.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and (or artifact creature) (controlled-by you))) :by you)
+          (effect :forever (affect this (copy-of c)))))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

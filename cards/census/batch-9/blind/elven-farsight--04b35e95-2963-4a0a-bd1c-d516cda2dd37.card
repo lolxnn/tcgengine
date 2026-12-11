@@ -1,0 +1,11 @@
+(card "Elven Farsight"
+  (oracle-id "04b35e95-2963-4a0a-bd1c-d516cda2dd37")
+  (cost {G})
+  (types sorcery)
+  ; Scry 3, then you may reveal the top card of your library. If a creature card is revealed this way, draw a card.
+  (spell
+    (scry you 3)
+    (may :by you
+      (let top (top-of-library you 1))
+      (reveal top)
+      (if (exists (objects library (and (is top) creature))) (draw you 1)))))

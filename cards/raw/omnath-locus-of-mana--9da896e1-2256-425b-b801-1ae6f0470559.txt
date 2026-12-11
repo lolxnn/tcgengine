@@ -1,0 +1,9 @@
+name: Omnath, Locus of Mana
+oracle_id: 9da896e1-2256-425b-b801-1ae6f0470559
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Elemental
+power/toughness: 1/1
+oracle_text:
+  You don't lose unspent green mana as steps and phases end.
+  Omnath gets +1/+1 for each unspent green mana you have.

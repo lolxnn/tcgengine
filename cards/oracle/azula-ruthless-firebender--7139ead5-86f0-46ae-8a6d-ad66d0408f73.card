@@ -1,0 +1,20 @@
+(card "Azula, Ruthless Firebender"
+  (oracle-id "7139ead5-86f0-46ae-8a6d-ad66d0408f73")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 3 3)
+  ; Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  (keyword firebending 1)
+  ; Whenever Azula attacks, you may discard a card. Then you get an experience counter for each player who discarded a card this turn.
+  (triggered (attacks _ (is this))
+    (may :by you
+      (choose d (cards-in you hand) :by you :hidden)
+      (discard d))
+    (put-counters you experience
+      (sum-over q (players) (count (when (> (this-turn (discarded _ (owned-by q))) 0) q)))))
+  ; {2}{B}: Until end of turn, Azula gets +1/+1 for each experience counter you have and gains menace.
+  (activated (cost {2}{B})
+    (let n (counters you experience))
+    (effect :end-of-turn (affect this (modify-pt n n) (add-ability (keyword menace))))))

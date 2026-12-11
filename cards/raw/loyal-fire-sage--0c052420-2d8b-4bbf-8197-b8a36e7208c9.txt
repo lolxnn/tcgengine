@@ -1,0 +1,10 @@
+name: Loyal Fire Sage
+oracle_id: 0c052420-2d8b-4bbf-8197-b8a36e7208c9
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Cleric Ally
+power/toughness: 3/3
+oracle_text:
+  Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  {5}: Create a 1/1 white Ally creature token.
+keywords: Firebending

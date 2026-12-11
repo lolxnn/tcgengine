@@ -1,0 +1,11 @@
+name: Fell Beast of Mordor
+oracle_id: 3b64e0a8-7d11-41c5-b439-edec19928b7d
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Drake Beast
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  Whenever this creature enters or attacks, target opponent loses X life and you gain X life, where X is the number of +1/+1 counters on it.
+keywords: Flying, Devour

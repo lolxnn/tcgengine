@@ -1,0 +1,10 @@
+name: Jeong Jeong, the Deserter
+oracle_id: 2158c73d-421b-4c94-af06-dd89cb8d3126
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Rebel Ally
+power/toughness: 2/3
+oracle_text:
+  Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  Exhaust — {3}: Put a +1/+1 counter on Jeong Jeong. When you next cast a Lesson spell this turn, copy it and you may choose new targets for the copy. (Activate each exhaust ability only once.)
+keywords: Exhaust, Firebending

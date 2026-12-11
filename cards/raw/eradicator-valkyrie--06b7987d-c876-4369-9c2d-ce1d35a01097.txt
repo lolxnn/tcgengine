@@ -1,0 +1,10 @@
+name: Eradicator Valkyrie
+oracle_id: 06b7987d-c876-4369-9c2d-ce1d35a01097
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Angel Berserker
+power/toughness: 4/3
+oracle_text:
+  Flying, lifelink, hexproof from planeswalkers
+  Boast — {1}{B}, Sacrifice a creature: Each opponent sacrifices a creature or planeswalker. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Flying, Lifelink, Hexproof from, Hexproof, Boast

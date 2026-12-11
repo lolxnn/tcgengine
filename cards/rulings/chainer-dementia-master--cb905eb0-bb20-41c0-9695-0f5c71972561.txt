@@ -1,0 +1,5 @@
+name: Chainer, Dementia Master
+oracle_id: cb905eb0-bb20-41c0-9695-0f5c71972561
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): The creature put onto the battlefield by Chainer's activated ability is black only, not black in addition to its other colors. It is, however, a Nightmare in addition to its other creature types. As it enters the battlefield, it is already a black Nightmare (and perhaps some other creature types); it doesn't enter and then become a black Nightmare.

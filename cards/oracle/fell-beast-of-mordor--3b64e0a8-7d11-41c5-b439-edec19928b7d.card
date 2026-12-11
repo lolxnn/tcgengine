@@ -1,0 +1,21 @@
+(card "Fell Beast of Mordor"
+  (oracle-id "3b64e0a8-7d11-41c5-b439-edec19928b7d")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes drake beast)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  (keyword devour creature 1)
+  ; Whenever this creature enters or attacks, target opponent loses X life and you gain X life, where X is the number of +1/+1 counters on it.
+  (triggered (enters _ (is this))
+    (target p (opponents))
+    (let n (counters this +1/+1))
+    (lose-life p n)
+    (gain-life you n))
+  (triggered (attacks _ (is this))
+    (target p (opponents))
+    (let n (counters this +1/+1))
+    (lose-life p n)
+    (gain-life you n)))

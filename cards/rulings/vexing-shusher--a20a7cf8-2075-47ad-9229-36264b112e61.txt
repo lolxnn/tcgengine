@@ -1,0 +1,5 @@
+name: Vexing Shusher
+oracle_id: a20a7cf8-2075-47ad-9229-36264b112e61
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A spell or ability that counters spells can still target spells that can't be countered. When that spell or ability resolves, the uncounterable spell won't be countered, but any additional effects of the countering spell or ability will still happen.

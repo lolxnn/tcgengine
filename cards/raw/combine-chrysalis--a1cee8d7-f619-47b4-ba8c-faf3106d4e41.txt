@@ -1,0 +1,8 @@
+name: Combine Chrysalis
+oracle_id: a1cee8d7-f619-47b4-ba8c-faf3106d4e41
+layout: normal
+mana_cost: {G}{U}
+type_line: Artifact
+oracle_text:
+  Creature tokens you control have flying.
+  {2}{G}{U}, {T}, Sacrifice a token: Create a 4/4 green Beast creature token. Activate only as a sorcery.

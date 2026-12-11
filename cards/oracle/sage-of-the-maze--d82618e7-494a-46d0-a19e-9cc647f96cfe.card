@@ -1,0 +1,20 @@
+(card "Sage of the Maze"
+  (oracle-id "d82618e7-494a-46d0-a19e-9cc647f96cfe")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf wizard)
+  (pt 1 3)
+  ; {T}: Add two mana in any combination of colors.
+  (activated (cost (tap)) (for-each _ 2 (add-mana you (one-of W U B R G))))
+  ; {T}: Until end of turn, target land you control becomes an X/X Citizen creature with haste in addition to its other types, where X is twice the number of Gates you control. Activate only as a sorcery.
+  (activated (cost (tap)) :sorcery
+    (target t (permanents (and land (controlled-by you))))
+    (let n (* 2 (count (permanents (and (subtype gate) (controlled-by you))))))
+    (effect :end-of-turn
+      (affect t (add-types creature)
+        (add-subtypes citizen)
+        (set-base-pt n n)
+        (add-ability (keyword haste)))))
+  ; Tap an untapped Gate you control: Untap this creature.
+  (activated (cost (tap-untapped _ (permanents (and (subtype gate) (controlled-by you)))))
+    (untap this)))

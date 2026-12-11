@@ -1,0 +1,9 @@
+(card "Shizuko, Caller of Autumn"
+  (oracle-id "c4984e18-9caf-4dd0-9c24-e60ccb27e2a0")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes snake shaman)
+  (pt 2 3)
+  ; At the beginning of each player's upkeep, that player adds {G}{G}{G}. Until end of turn, they don't lose this mana as steps and phases end.
+  (triggered (step-begins upkeep) (add-mana (active-player) {G}{G}{G} :until end-of-turn)))

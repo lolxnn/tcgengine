@@ -1,0 +1,38 @@
+(card "The Rise of Sozin"
+  (oracle-id "9b0b217d-cc9d-4187-89cb-f13160ed2983")
+  (cost {4}{B}{B})
+  (types enchantment)
+  (subtypes saga)
+  ; (The Rise of Sozin)
+  ; I — Destroy all creatures.
+  (chapter 1 (destroy (permanents creature)))
+  ; II — Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles.
+  (chapter 2 (target p (opponents))
+    (choose-card-name n :by you)
+    (let found
+      (union (cards-in p graveyard (named n))
+        (cards-in p hand (named n))
+        (cards-in (when (some-player _ (can-search you) true) p) library (named n))))
+    (choose cs found :by you :up-to 4 :hidden)
+    (exile cs)
+    (shuffle p))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (as e (exile this)) (move e :to battlefield :transformed :under you))
+  (back-face "Fire Lord Sozin"
+    (supertypes legendary)
+    (types creature)
+    (subtypes human noble)
+    (colors black)
+    (pt 5 5)
+    ; (Fire Lord Sozin)
+    ; Menace, firebending 3 (Whenever this creature attacks, add {R}{R}{R}. This mana lasts until end of combat.)
+    (keyword menace)
+    (keyword firebending 3)
+    ; Whenever Fire Lord Sozin deals combat damage to a player, you may pay {X}. When you do, put any number of target creature cards with total mana value X or less from that player's graveyard onto the battlefield under your control.
+    (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+      (choose-number n :by you :max (mana-potential you))
+      (as paid (pay (cost (mana-x n)) :by you :optional))
+      (if paid
+        (reflexive (target ts (cards-in p graveyard creature)
+            :any-number :total-mana-value-at-most n)
+          (move ts :to battlefield :under you))))))

@@ -1,0 +1,16 @@
+(card "Mirelurk Queen"
+  (oracle-id "116ef9ea-d199-49b8-89c7-d61dd92711f5")
+  (cost {4}{U})
+  (types creature)
+  (subtypes crab mutant)
+  (pt 4 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, target player gets two rad counters.
+  (triggered (enters _ (is this))
+    (target p (players))
+    (put-counters p rad 2))
+  ; Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.
+  (triggered (one-or-more (performs _ (not land) :action mill)) :once-each-turn
+    (draw you 1)
+    (put-counters this +1/+1 1)))

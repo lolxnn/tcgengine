@@ -1,0 +1,7 @@
+name: Finale of Promise
+oracle_id: d6fafb50-9531-4fbf-bb1e-ebb4dd39281c
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Sorcery
+oracle_text:
+  You may cast up to one target instant card and/or up to one target sorcery card from your graveyard each with mana value X or less without paying their mana costs. If a spell cast this way would be put into your graveyard, exile it instead. If X is 10 or more, copy each of those spells twice. You may choose new targets for the copies.

@@ -1,0 +1,14 @@
+(card "Squirming Emergence"
+  (oracle-id "e468f1fe-d99c-4034-a94f-91c41a129092")
+  (cost {1}{B}{G})
+  (types sorcery)
+  ; Fathomless descent — Return to the battlefield target nonland permanent card in your graveyard with mana value less than or equal to the number of permanent cards in your graveyard.
+  (spell
+    (target t
+      (cards-in you graveyard
+        (and (or creature artifact enchantment planeswalker battle)
+          (not land)
+          (mana-value <=
+            (count (cards-in you graveyard
+                (or creature artifact enchantment land planeswalker battle)))))))
+    (move t :to battlefield)))

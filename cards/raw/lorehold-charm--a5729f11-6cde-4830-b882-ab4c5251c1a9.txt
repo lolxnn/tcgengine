@@ -1,0 +1,10 @@
+name: Lorehold Charm
+oracle_id: a5729f11-6cde-4830-b882-ab4c5251c1a9
+layout: normal
+mana_cost: {R}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Each opponent sacrifices a nontoken artifact of their choice.
+  • Return target artifact or creature card with mana value 2 or less from your graveyard to the battlefield.
+  • Creatures you control get +1/+1 and gain trample until end of turn.

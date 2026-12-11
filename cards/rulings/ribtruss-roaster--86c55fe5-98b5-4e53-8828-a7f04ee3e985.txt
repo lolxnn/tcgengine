@@ -1,0 +1,6 @@
+name: Ribtruss Roaster
+oracle_id: 86c55fe5-98b5-4e53-8828-a7f04ee3e985
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If Ribtruss Roaster is no longer on the battlefield when its last ability resolves, use the number of +1/+1 counters that were on it as it last existed on the battlefield to determine how many tokens to create.
+- 2026-03-20 (wotc): Ribtruss Roaster can't devour creatures entering at the same time as it.

@@ -1,0 +1,10 @@
+name: Rosa, Resolute White Mage
+oracle_id: 9c4fdd20-0396-40b7-8687-43b1035b6956
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Noble Cleric
+power/toughness: 2/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. It gains lifelink until end of turn. (Damage dealt by the creature also causes you to gain that much life.)
+keywords: Reach

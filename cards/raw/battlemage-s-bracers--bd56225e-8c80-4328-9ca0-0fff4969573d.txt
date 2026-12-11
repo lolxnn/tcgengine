@@ -1,0 +1,10 @@
+name: Battlemage's Bracers
+oracle_id: bd56225e-8c80-4328-9ca0-0fff4969573d
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has haste.
+  Whenever an ability of equipped creature is activated, if it isn't a mana ability, you may pay {1}. If you do, copy that ability. You may choose new targets for the copy.
+  Equip {2}
+keywords: Equip

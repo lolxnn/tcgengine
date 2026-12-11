@@ -1,0 +1,23 @@
+(card "Assassin Gauntlet"
+  (oracle-id "85d06533-3c0b-46a8-8fdb-379db9ae7e2e")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to up to one target creature you control. Tap all creatures target opponent controls.
+  (triggered (enters _ (is this))
+    (target cs (permanents (and creature (controlled-by you))) :up-to 1)
+    (target o (opponents))
+    (for-each c cs (attach this c))
+    (tap (permanents (and creature (controlled-by o)))))
+  ; Equipped creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, draw a card, then discard a card."
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+          (draw you 1)
+          (choose d (cards-in you hand) :by you)
+          (discard d)))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

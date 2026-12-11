@@ -1,0 +1,16 @@
+(card "Iymrith, Desert Doom"
+  (oracle-id "d5efba91-8400-41a3-91c6-cb5e81f07976")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Iymrith has ward {4} as long as it's untapped.
+  (static :if (holds this untapped) (affect this (add-ability (keyword ward {4}))))
+  ; Whenever Iymrith deals combat damage to a player, draw a card. Then if you have fewer than three cards in hand, draw cards equal to the difference.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (draw you 1)
+    (let h (count (cards-in you hand)))
+    (if (< h 3) (draw you (- 3 h)))))

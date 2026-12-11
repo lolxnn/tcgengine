@@ -1,0 +1,9 @@
+name: Varina, Lich Queen
+oracle_id: 9859fbca-60c3-4a57-a377-51b56f03894f
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Legendary Creature — Zombie Wizard
+power/toughness: 4/4
+oracle_text:
+  Whenever you attack with one or more Zombies, draw that many cards, then discard that many cards. You gain that much life.
+  {2}, Exile two cards from your graveyard: Create a tapped 2/2 black Zombie creature token.

@@ -1,0 +1,8 @@
+name: The Ancient One
+oracle_id: 6615f881-960c-4216-a32a-63856bc3afd0
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Cards with the ability word "descend N" have abilities that care if you have at least N permanent cards in your graveyard.
+- 2023-11-10 (wotc): Once The Ancient One has legally attacked or blocked, removing permanent cards from your graveyard so the descend 8 ability no longer applies won't remove The Ancient One from combat.
+- 2023-11-10 (wotc): Some descend triggered abilities include intervening "if" clauses (i.e. "if you have [four or eight] permanent cards in your graveyard" in the middle of the ability). Each of these abilities checks your graveyard at the moment it would trigger to see if it does. If you don't have the required number of permanent cards in your graveyard at that time, the ability doesn't trigger at all. If it does trigger, it will check again as it tries to resolve. If you don't have the required number of permanent cards in your graveyard at that time, the ability won't resolve and none of its effects will happen.
+- 2023-11-10 (wotc): You don't choose a target for The Ancient One's activated ability at the time you activate it. Rather, a second "reflexive" ability triggers when you discard a card this way. You choose a target for that ability as it goes on the stack. Each player may respond to this triggered ability as normal.

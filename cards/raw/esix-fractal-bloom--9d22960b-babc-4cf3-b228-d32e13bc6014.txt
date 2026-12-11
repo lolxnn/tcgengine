@@ -1,0 +1,10 @@
+name: Esix, Fractal Bloom
+oracle_id: 9d22960b-babc-4cf3-b228-d32e13bc6014
+layout: normal
+mana_cost: {4}{G}{U}
+type_line: Legendary Creature — Fractal
+power/toughness: 4/4
+oracle_text:
+  Flying
+  The first time you would create one or more tokens during each of your turns, you may instead choose a creature other than Esix and create that many tokens that are copies of that creature.
+keywords: Flying

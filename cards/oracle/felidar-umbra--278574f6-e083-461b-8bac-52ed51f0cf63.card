@@ -1,0 +1,15 @@
+(card "Felidar Umbra"
+  (oracle-id "278574f6-e083-461b-8bac-52ed51f0cf63")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has lifelink.
+  (static (affect (enchanted) (add-ability (keyword lifelink))))
+  ; {1}{W}: Attach this Aura to target creature you control.
+  (activated (cost {1}{W})
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

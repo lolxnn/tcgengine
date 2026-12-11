@@ -1,0 +1,29 @@
+(card "Duskwatch Recruiter"
+  (oracle-id "87c43776-dd98-4e12-9b95-82d2b8f4f1ab")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human warrior werewolf)
+  (pt 2 2)
+  ; {2}{G}: Look at the top three cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  (activated (cost {2}{G})
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (choose cs (objects library (and (is top) creature)) :by you :up-to 1)
+    (reveal cs)
+    (move cs :to hand)
+    (let rest (objects library (is top)))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom))
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Krallenhorde Howler"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 3 3)
+    ; Creature spells you cast cost {1} less to cast.
+    (static (cost-reduction (and spell creature (controlled-by you)) 1))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

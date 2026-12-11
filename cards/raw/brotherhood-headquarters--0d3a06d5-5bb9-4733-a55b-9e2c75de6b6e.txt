@@ -1,0 +1,8 @@
+name: Brotherhood Headquarters
+oracle_id: 0d3a06d5-5bb9-4733-a55b-9e2c75de6b6e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast an Assassin spell or a spell that has freerunning, or to activate an ability of an Assassin source.

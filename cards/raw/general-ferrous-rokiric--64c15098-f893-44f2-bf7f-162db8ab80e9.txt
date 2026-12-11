@@ -1,0 +1,10 @@
+name: General Ferrous Rokiric
+oracle_id: 64c15098-f893-44f2-bf7f-162db8ab80e9
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/1
+oracle_text:
+  Hexproof from monocolored
+  Whenever you cast a multicolored spell, create a 4/4 red and white Golem artifact creature token.
+keywords: Hexproof from, Hexproof

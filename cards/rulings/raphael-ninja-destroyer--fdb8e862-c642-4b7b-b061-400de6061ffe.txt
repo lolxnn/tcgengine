@@ -1,0 +1,6 @@
+name: Raphael, Ninja Destroyer
+oracle_id: fdb8e862-c642-4b7b-b061-400de6061ffe
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): If lethal damage is dealt to Raphael, his enrage ability will still trigger.
+- 2026-01-27 (wotc): If multiple sources deal damage to Raphael at the same time, most likely because multiple creatures blocked him, his enrage ability will trigger only once.

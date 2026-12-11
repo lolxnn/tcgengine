@@ -1,0 +1,8 @@
+name: Mirror of Galadriel
+oracle_id: 7695ef41-fa58-4890-b3fe-de5751831d8e
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact
+oracle_text:
+  {5}, {T}: Scry 1, then draw a card. This ability costs {1} less to activate for each legendary creature you control.
+keywords: Scry

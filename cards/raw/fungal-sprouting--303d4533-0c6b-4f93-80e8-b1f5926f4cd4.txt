@@ -1,0 +1,7 @@
+name: Fungal Sprouting
+oracle_id: 303d4533-0c6b-4f93-80e8-b1f5926f4cd4
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Create X 1/1 green Saproling creature tokens, where X is the greatest power among creatures you control.

@@ -1,0 +1,18 @@
+(card "Pest Rescuer"
+  (oracle-id "02be0b99-d40b-4287-989b-12eb2701115c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes dryad druid)
+  (pt 2 2)
+  ; At the beginning of each upkeep, if you don't control a Pest creature token, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+  (triggered (step-begins upkeep)
+    :if (not (exists (permanents (and creature token (subtype pest) (controlled-by you)))))
+    (create-tokens 1
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
+        (triggered (dies _ (is this)) (gain-life you 1)))))
+  ; If you would gain life, you gain that much life plus 1 instead.
+  (static (replace (gains-life you :amount n) (modify (amount (+ n 1))))))

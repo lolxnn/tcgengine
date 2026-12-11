@@ -1,0 +1,12 @@
+(card "Firbolg Flutist"
+  (oracle-id "5bf88cac-5997-4254-8349-2473de854c50")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes giant bard)
+  (pt 4 4)
+  ; Enthralling Performance — When this creature enters, gain control of target creature you don't control until end of turn. Untap it. It gains haste and myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (effect :end-of-turn (affect t (control you)))
+    (untap t)
+    (effect :end-of-turn (affect t (add-ability (keyword haste)) (add-ability (keyword myriad))))))

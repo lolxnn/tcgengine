@@ -1,0 +1,11 @@
+name: Nevinyrral, Urborg Tyrant
+oracle_id: 3ddde895-12aa-488a-94fb-27a1064bdb72
+layout: normal
+mana_cost: {3}{W}{U}{B}
+type_line: Legendary Creature — Zombie Wizard
+power/toughness: 3/6
+oracle_text:
+  Hexproof from artifacts, creatures, and enchantments
+  When Nevinyrral enters, create a tapped 2/2 black Zombie creature token for each creature that died this turn.
+  When Nevinyrral dies, you may pay {1}. When you do, destroy all artifacts, creatures, and enchantments.
+keywords: Hexproof from, Hexproof

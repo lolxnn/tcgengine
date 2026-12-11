@@ -1,0 +1,10 @@
+name: Ravenous Tyrannosaurus
+oracle_id: 9cfac390-4638-4654-8b50-65c0f0886b18
+layout: normal
+mana_cost: {4}{R}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/6
+oracle_text:
+  Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)
+  Whenever this creature attacks, it deals damage equal to its power to up to one other target creature. Excess damage is dealt to that creature's controller instead.
+keywords: Devour

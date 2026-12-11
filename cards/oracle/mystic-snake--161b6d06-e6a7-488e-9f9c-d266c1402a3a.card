@@ -1,0 +1,12 @@
+(card "Mystic Snake"
+  (oracle-id "161b6d06-e6a7-488e-9f9c-d266c1402a3a")
+  (cost {1}{G}{U}{U})
+  (types creature)
+  (subtypes snake)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, counter target spell.
+  (triggered (enters _ (is this))
+    (target t (spells))
+    (counter t)))

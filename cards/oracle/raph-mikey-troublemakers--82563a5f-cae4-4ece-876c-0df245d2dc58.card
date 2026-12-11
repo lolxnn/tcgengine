@@ -1,0 +1,18 @@
+(card "Raph & Mikey, Troublemakers"
+  (oracle-id "82563a5f-cae4-4ece-876c-0df245d2dc58")
+  (cost {5}{R/G}{R/G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 7 7)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; Whenever Raph & Mikey attack, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield tapped and attacking and the rest on the bottom of your library in a random order.
+  (triggered (attacks _ (is this))
+    (let cs (library-until you creature))
+    (reveal cs)
+    (move (objects library (and (is cs) creature)) :to battlefield :tapped :attacking)
+    (let rest (objects library (and (is cs) (not creature))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

@@ -1,0 +1,5 @@
+name: Slimefoot, the Stowaway
+oracle_id: fd541139-de13-4b32-93ba-070ecf711d33
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If one or more Saprolings you control die at the same time as Slimefoot, Slimefoot's first ability will still trigger once for each Saproling that died.

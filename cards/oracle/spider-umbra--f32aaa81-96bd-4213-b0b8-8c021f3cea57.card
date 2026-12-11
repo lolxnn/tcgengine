@@ -1,0 +1,11 @@
+(card "Spider Umbra"
+  (oracle-id "f32aaa81-96bd-4213-b0b8-8c021f3cea57")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1 and has reach. (It can block creatures with flying.)
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword reach))))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

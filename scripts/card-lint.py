@@ -37,6 +37,21 @@ Exits 1 when there are findings.
   create-apart        a for-each whose body only creates tokens, outside `together`: "for each …, create …"
                       is one action, so the tokens enter at once (101.4, 608.2e; the Mirror-Style Master
                       ruling). Wrap it in `together` (step 5: Grist's blind conversion)
+  discarded-read      a characteristic of a discarded card read after the discard through the name it had in
+                      the hand: a new object now (400.7), and a hand keeps no last known information, so it
+                      reads 0 or false. (as gone (discard d)), then read `gone` (batch 9: Summon: Kujata)
+  sacrificed-read     a characteristic of a sacrificed permanent read through the result's name,
+                      (as d (sacrifice s)) then (mana-value d): that is the card in the graveyard, not the
+                      permanent as it last existed (608.2h: a copy, a token). Read `s`
+  status-in-if        `:if (holds this tapped)` (untapped, attacking, token, designated …) on a trigger: false on
+                      resolution once the source has left, though the ability reads it as it last existed
+                      (603.4, 608.2h). (was this …)
+  first-time          "for the first time each turn" written `:once-each-turn`, which counts only the times this
+                      ability triggered, not what happened before its source arrived. `:nth 1`
+  this-or-another     "Whenever this creature or another [type] …" whose pattern has no (is this): the source
+                      counts whatever it is as the event happens. (or (is this) TYPE)
+  artifact-creature   "becomes a … artifact creature" written with `set-types`: it keeps its other card types
+                      (205.1b). `add-types`, with `set-subtypes` for the creature types
 """
 import glob, os, re, sys
 
@@ -112,6 +127,17 @@ def bound(trigger):
     return []
 
 
+READS = {'mana-value', 'power', 'toughness', 'holds', 'was', 'colors-among', 'card-types-among', 'mana-cost-of'}
+
+
+def reads(x, name):
+    """Whether a form reads a characteristic of what `name` is bound to, directly or through a loop over it."""
+    return any(head(y) in READS and len(y) > 1 and y[1] == name
+               or head(y) in ('max-over', 'sum-over', 'for-each') and len(y) > 3 and y[2] == name
+               and isinstance(y[1], str) and any(reads(z, y[1]) for z in y[3:])
+               for y, _ in walk(x))
+
+
 def findings(src):
     text = oracle_text(src)
     only_cast = re.search(r'spend this mana only to cast (?![^.]*\bactivate\b)', text, re.I)
@@ -126,6 +152,19 @@ def findings(src):
         yield 'delayed-if'
     if re.search(r'damage to each (opponent|player)', text, re.I):
         each.add('damage')
+    if re.search(r'for the first time each turn', text, re.I) and any(
+            h in ('triggered', 'delayed') and ':once-each-turn' in x
+            for top in parse(src) for x, _ in walk(top) for h in [head(x)]):
+        yield 'first-time'
+    # "this or another": as many such sentences as patterns with (is this), or patterns that restrict no type.
+    both = re.findall(r'\bWhen(?:ever)? (?!you |enchanted |equipped )[^,.]*? or another [^,.]*', text)
+    if both:
+        pats = [x[1] for top in parse(src) for x, _ in walk(top) if head(x) == 'triggered' and len(x) > 1]
+        named = [p for p in pats if any(y == ['is', 'this'] for y, _ in walk(p))]
+        typed = [p for p in pats if p not in named and any(
+            a in ('creature', 'artifact', 'enchantment', 'land', 'subtype', 'supertype', 'token') for a in atoms(p))]
+        if len(named) < len(both) and typed:
+            yield 'this-or-another'
     for top in parse(src):
         for x, path in walk(top):
             h = head(x)
@@ -170,6 +209,25 @@ def findings(src):
                 pat = next((y for y, _ in walk(trig[1]) if head(y) == 'attacks'), None) if trig else None
                 if pat is not None and (head(pat[2] if len(pat) > 2 else None) == 'or' or 'enchanted' in atoms(pat)):
                     yield 'bare-defender'
+            # Among the statements of one body: `(discard d)` or `(as NAME (discard d))`, then a read of d.
+            for i, s in enumerate(x):
+                s = s[2] if head(s) == 'as' and len(s) == 3 and s[1] != flat(s[2][1:2]) else s
+                if head(s) == 'discard' and len(s) == 2 and isinstance(s[1], str) \
+                        and any(reads(y, s[1]) for y in x[i + 1:]):
+                    yield 'discarded-read'
+            for i, s in enumerate(x):
+                if head(s) == 'as' and len(s) == 3 and head(s[2]) == 'sacrifice' and s[1] != flat(s[2][1:2]) \
+                        and any(reads(y, s[1]) for y in x[i + 1:]):
+                    yield 'sacrificed-read'
+            if h == 'triggered' and any(
+                    head(y) == 'holds' and y[1:2] == ['this']
+                    and any(a in ('tapped', 'untapped', 'attacking', 'blocking', 'token', 'suspected') for a in atoms(y))
+                    for y, _ in walk(option(x, ':if') or [])):
+                yield 'status-in-if'
+            if h == 'set-types' and {'artifact', 'creature'} <= set(x) \
+                    and re.search(r'\bbecomes? an? [^.]*\bartifact creature', text) \
+                    and not re.search(r'loses all other[^.]* card types', text):
+                yield 'artifact-creature'
             if h == 'for-each' and head(x[2] if len(x) > 2 else None) in ('opponents', 'players'):
                 body = x[3] if len(x) == 4 else None
                 if head(body) == 'if' and len(body) == 3:

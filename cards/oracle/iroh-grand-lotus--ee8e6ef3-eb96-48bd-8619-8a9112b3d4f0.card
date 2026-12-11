@@ -1,0 +1,16 @@
+(card "Iroh, Grand Lotus"
+  (oracle-id "ee8e6ef3-eb96-48bd-8619-8a9112b3d4f0")
+  (cost {3}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 5 5)
+  ; Firebending 2
+  (keyword firebending 2)
+  ; During your turn, each non-Lesson instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost. (You may cast a card from your graveyard for its flashback cost. Then exile it.)
+  (static :if (your-turn)
+    (affect (cards-in you graveyard (and (or instant sorcery) (not (subtype lesson))))
+      (add-ability (keyword flashback (mana-cost-of it)))))
+  ; During your turn, each Lesson card in your graveyard has flashback {1}.
+  (static :if (your-turn)
+    (affect (cards-in you graveyard (subtype lesson)) (add-ability (keyword flashback {1})))))

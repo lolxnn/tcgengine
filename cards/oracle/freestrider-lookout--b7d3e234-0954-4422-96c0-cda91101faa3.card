@@ -1,0 +1,17 @@
+(card "Freestrider Lookout"
+  (oracle-id "b7d3e234-0954-4422-96c0-cda91101faa3")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 3)
+  ; Reach
+  (keyword reach)
+  ; Whenever you commit a crime, look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)
+  (triggered (acts you :action commit-crime) :once-each-turn
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose c (objects library (and (is top) land)) :by you :up-to 1)
+    (move c :to battlefield :tapped)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

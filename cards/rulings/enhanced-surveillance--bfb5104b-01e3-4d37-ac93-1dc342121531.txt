@@ -1,0 +1,7 @@
+name: Enhanced Surveillance
+oracle_id: bfb5104b-01e3-4d37-ac93-1dc342121531
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Enhanced Surveillance's last ability can be activated only while it's on the battlefield.
+- 2018-10-05 (wotc): If you control a second Enhanced Surveillance, their effects both apply and you may look at an additional four cards. If you control a third, may look at an additional six cards, and so on.
+- 2018-10-05 (wotc): The additional cards you look at due to Enhanced Surveillance's ability are part of what you surveil. You may put those cards into your graveyard or back on top in any order along with the others.

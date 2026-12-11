@@ -1,0 +1,11 @@
+(card "Firebending Lesson"
+  (oracle-id "a9282f91-638e-414b-8b3d-9a99e30aec96")
+  (cost {R})
+  (types instant)
+  (subtypes lesson)
+  ; Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  (keyword kicker {4})
+  ; Firebending Lesson deals 2 damage to target creature. If this spell was kicked, it deals 5 damage to that creature instead.
+  (spell
+    (target t creature-permanent)
+    (if (kicked) (damage this 5 t) :else (damage this 2 t))))

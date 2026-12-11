@@ -1,0 +1,5 @@
+name: Nylea's Intervention
+oracle_id: acf388b2-c4e3-4f1b-a16c-88f991d5c17b
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): The second mode of Nylea’s Intervention has it deal damage to each creature with flying equal to twice X. It doesn’t deal X damage to them then deal X damage again.

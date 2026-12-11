@@ -1,0 +1,9 @@
+name: Dread Tiller
+oracle_id: ffcffad7-6c33-4265-82c9-04045fdf371b
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, put a -1/-1 counter on target creature.
+  Whenever a creature with a -1/-1 counter on it dies, you may put a land card from your hand or graveyard onto the battlefield tapped.

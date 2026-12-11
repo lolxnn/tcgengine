@@ -1,0 +1,15 @@
+(card "Agent Venom"
+  (oracle-id "14c356aa-178d-4c14-a88e-fbe92ee6d89f")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes symbiote soldier hero)
+  (pt 2 3)
+  ; Flash
+  (keyword flash)
+  ; Menace
+  (keyword menace)
+  ; Whenever another nontoken creature you control dies, you draw a card and lose 1 life.
+  (triggered (dies _ (and creature (not token) other (controlled-by you)))
+    (draw you 1)
+    (lose-life you 1)))

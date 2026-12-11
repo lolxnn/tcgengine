@@ -1,0 +1,11 @@
+name: Galazeth Prismari
+oracle_id: f9217532-f7cf-4436-b476-72d97a3147dc
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Creature — Elder Dragon
+power/toughness: 3/4
+oracle_text:
+  Flying
+  When Galazeth Prismari enters, create a Treasure token.
+  Artifacts you control have "{T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell."
+keywords: Flying, Treasure

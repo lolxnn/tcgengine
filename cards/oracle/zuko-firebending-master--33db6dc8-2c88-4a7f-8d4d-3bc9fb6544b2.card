@@ -1,0 +1,22 @@
+(card "Zuko, Firebending Master"
+  (oracle-id "33db6dc8-2c88-4a7f-8d4d-3bc9fb6544b2")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Firebending X, where X is the number of experience counters you have. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)
+  ; (702.189a, written out: a printed keyword's argument is a constant, and X is counted as the ability resolves.)
+  (triggered (attacks _ (is this))
+    (add-mana you {R} :times (counters you experience) :until end-of-combat)
+    (keyword-action you firebend))
+  ; Whenever you cast a spell during combat, you get an experience counter.
+  (triggered (casts _ any :by you
+      :when (or (during beginning-of-combat)
+        (during declare-attackers)
+        (during declare-blockers)
+        (during combat-damage)
+        (during end-of-combat)))
+    (put-counters you experience 1)))

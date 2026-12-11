@@ -1,0 +1,11 @@
+name: Zuko, Seeking Honor
+oracle_id: 6e737c52-cbe0-493f-ae46-7bf068e04882
+layout: normal
+mana_cost: {2}{B/R}
+type_line: Legendary Creature — Human Noble
+power/toughness: 2/2
+oracle_text:
+  Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  Whenever you cast a noncreature spell, Zuko gains first strike until end of turn.
+  Whenever Zuko deals combat damage to a player, put a +1/+1 counter on him.
+keywords: Firebending

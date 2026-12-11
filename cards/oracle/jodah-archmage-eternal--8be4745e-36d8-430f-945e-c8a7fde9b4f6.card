@@ -1,0 +1,11 @@
+(card "Jodah, Archmage Eternal"
+  (oracle-id "8be4745e-36d8-430f-945e-c8a7fde9b4f6")
+  (cost {1}{U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.
+  (static (affect you (alternative-cost any (cost {W}{U}{B}{R}{G})))))

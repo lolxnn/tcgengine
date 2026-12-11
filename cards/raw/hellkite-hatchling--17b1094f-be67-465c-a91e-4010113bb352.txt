@@ -1,0 +1,10 @@
+name: Hellkite Hatchling
+oracle_id: 17b1094f-be67-465c-a91e-4010113bb352
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Dragon
+power/toughness: 2/2
+oracle_text:
+  Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  This creature has flying and trample if it devoured a creature.
+keywords: Devour

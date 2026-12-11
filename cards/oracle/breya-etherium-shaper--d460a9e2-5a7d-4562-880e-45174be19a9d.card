@@ -1,0 +1,26 @@
+(card "Breya, Etherium Shaper"
+  (oracle-id "d460a9e2-5a7d-4562-880e-45174be19a9d")
+  (cost {W}{U}{B}{R})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes human)
+  (pt 4 4)
+  ; When Breya enters, create two 1/1 blue Thopter artifact creature tokens with flying.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Thopter"
+        (types artifact creature)
+        (subtypes thopter)
+        (colors blue)
+        (pt 1 1)
+        (keyword flying))))
+  ; {2}, Sacrifice two artifacts: Choose one —
+  ; • Breya deals 3 damage to target player or planeswalker.
+  ; • Target creature gets -4/-4 until end of turn.
+  ; • You gain 5 life.
+  (activated (cost {2} (sacrifice _ (permanents (and artifact (controlled-by you))) :count 2))
+    (choose-one (mode (target p (players-or (permanents planeswalker))) (damage this 3 p))
+      (mode
+        (target t (permanents creature))
+        (effect :end-of-turn (affect t (modify-pt -4 -4))))
+      (mode (gain-life you 5)))))

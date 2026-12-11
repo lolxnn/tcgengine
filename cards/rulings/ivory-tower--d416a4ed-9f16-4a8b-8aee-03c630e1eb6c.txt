@@ -1,0 +1,5 @@
+name: Ivory Tower
+oracle_id: d416a4ed-9f16-4a8b-8aee-03c630e1eb6c
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you have four or fewer cards in your hand when Ivory Tower's ability resolves, the ability has no effect.

@@ -1,0 +1,7 @@
+name: Mind Grind
+oracle_id: 8965ca34-5ea2-4797-9093-5a8ee02bfa43
+layout: normal
+mana_cost: {X}{U}{B}
+type_line: Sorcery
+oracle_text:
+  Each opponent reveals cards from the top of their library until they reveal X land cards, then puts all cards revealed this way into their graveyard. X can't be 0.

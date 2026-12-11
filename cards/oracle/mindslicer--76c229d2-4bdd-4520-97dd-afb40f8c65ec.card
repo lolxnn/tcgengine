@@ -1,0 +1,8 @@
+(card "Mindslicer"
+  (oracle-id "76c229d2-4bdd-4520-97dd-afb40f8c65ec")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 4 3)
+  ; When this creature dies, each player discards their hand.
+  (triggered (dies _ (is this)) (each-player p (discard (cards-in p hand)))))

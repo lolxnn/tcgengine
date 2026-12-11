@@ -1,0 +1,6 @@
+name: Garruk's Harbinger
+oracle_id: 2dbe384b-71c4-43f9-be35-ba2894021b85
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Hexproof from black means that Garruk's Harbinger can't be the target of black spells your opponents control or abilities your opponents control of black sources.
+- 2020-06-23 (wotc): If Garruk's Harbinger deals damage to a planeswalker greater than their loyalty or to a player greater than their life total, you look at a number of cards equal to that full amount of damage dealt, not just that loyalty or life total.

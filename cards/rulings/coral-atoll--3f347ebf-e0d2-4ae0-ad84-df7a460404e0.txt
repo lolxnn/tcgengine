@@ -1,0 +1,5 @@
+name: Coral Atoll
+oracle_id: 3f347ebf-e0d2-4ae0-ad84-df7a460404e0
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): This has a triggered ability when it enters, not a replacement effect, as previously worded.

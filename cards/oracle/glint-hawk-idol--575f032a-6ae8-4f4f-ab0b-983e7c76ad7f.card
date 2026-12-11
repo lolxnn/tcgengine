@@ -6,14 +6,14 @@
   (triggered (enters _ (and artifact (controlled-by you) other))
     (may :by you
       (effect :end-of-turn
-        (affect this (set-types artifact creature)
+        (affect this (add-types artifact creature)
           (set-subtypes bird)
           (set-base-pt 2 2)
           (add-ability (keyword flying))))))
   ; {W}: This artifact becomes a 2/2 Bird artifact creature with flying until end of turn.
   (activated (cost {W})
     (effect :end-of-turn
-      (affect this (set-types artifact creature)
+      (affect this (add-types artifact creature)
         (set-subtypes bird)
         (set-base-pt 2 2)
         (add-ability (keyword flying))))))

@@ -1,0 +1,12 @@
+(card "Photon, Mighty Marvel"
+  (oracle-id "c46d6f42-5e50-4c0d-8908-360337285f83")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human hero)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever Photon deals combat damage to a player, add that much mana of any one color. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (add-mana you (one-of W U B R G) :times n :until end-of-turn)))

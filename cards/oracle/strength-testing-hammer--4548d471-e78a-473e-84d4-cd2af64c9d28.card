@@ -1,0 +1,15 @@
+(card "Strength-Testing Hammer"
+  (oracle-id "4548d471-e78a-473e-84d4-cd2af64c9d28")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks, roll a six-sided die. That creature gets +X/+0 until end of turn, where X is the result. Then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.
+  (triggered (attacks x (is (enchanted)))
+    (as r (roll-die you 6))
+    (effect :end-of-turn (affect x (modify-pt r 0)))
+    (if (and (holds x creature) (>= (power x) (max-over c (permanents creature) (power c))))
+      (draw you 1)))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

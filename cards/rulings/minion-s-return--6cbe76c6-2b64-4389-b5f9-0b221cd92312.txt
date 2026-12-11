@@ -1,0 +1,6 @@
+name: Minion's Return
+oracle_id: 6cbe76c6-2b64-4389-b5f9-0b221cd92312
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If Minion’s Return enchants a token creature, that creature won’t return to the battlefield when it dies. Choose your minions wisely.
+- 2020-01-24 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, the creature you control from Minion’s Return is exiled if you don’t own it.

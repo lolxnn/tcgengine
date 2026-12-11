@@ -1,0 +1,16 @@
+(card "Octopus Umbra"
+  (oracle-id "6d2ce0ba-f2ff-4c2b-ba85-f6c011ebda6c")
+  (cost {3}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has base power and toughness 8/8 and has "Whenever this creature attacks, you may tap target creature with power 8 or less."
+  (static
+    (affect (enchanted)
+      (set-base-pt 8 8)
+      (add-ability (triggered (attacks _ (is this))
+          (target t (permanents (and creature (power <= 8))))
+          (may :by you (tap t))))))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

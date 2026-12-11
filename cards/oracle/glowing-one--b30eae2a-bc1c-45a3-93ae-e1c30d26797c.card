@@ -1,0 +1,13 @@
+(card "Glowing One"
+  (oracle-id "b30eae2a-bc1c-45a3-93ae-e1c30d26797c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes zombie mutant)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature deals combat damage to a player, they get four rad counters.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (put-counters p rad 4))
+  ; Whenever a player mills a nonland card, you gain 1 life.
+  (triggered (performs _ (not land) :action mill) (gain-life you 1)))

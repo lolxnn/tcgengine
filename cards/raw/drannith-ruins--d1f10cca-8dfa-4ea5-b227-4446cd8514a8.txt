@@ -1,0 +1,8 @@
+name: Drannith Ruins
+oracle_id: d1f10cca-8dfa-4ea5-b227-4446cd8514a8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn.

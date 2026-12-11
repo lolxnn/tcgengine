@@ -1,0 +1,7 @@
+name: Sadistic Shell Game
+oracle_id: 88c3fc46-f2f5-440c-80a6-fed5b42cd340
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Starting with the next opponent in turn order, each player chooses a creature you don't control. Destroy the chosen creatures.

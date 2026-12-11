@@ -1,0 +1,16 @@
+(card "Molten Primordial"
+  (oracle-id "8d8c9f7b-92c7-4284-ad9c-304ce42edba5")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes avatar)
+  (pt 6 4)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, for each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.
+  (triggered (enters _ (is this))
+    (target ts (permanents (and creature (controlled-by (opponents))))
+      :up-to (count (opponents))
+      :one-each controller)
+    (effect :end-of-turn (affect ts (control you)))
+    (untap ts)
+    (effect :end-of-turn (affect ts (add-ability (keyword haste))))))

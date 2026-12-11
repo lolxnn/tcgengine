@@ -1,0 +1,10 @@
+name: Sporeweb Weaver
+oracle_id: 2e7c3881-6fa6-4fd2-ae86-9e3a0fcecdbd
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Spider
+power/toughness: 1/4
+oracle_text:
+  Reach, hexproof from blue
+  Whenever this creature is dealt damage, you gain 1 life and create a 1/1 green Saproling creature token.
+keywords: Reach, Hexproof from, Hexproof

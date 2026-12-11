@@ -1,0 +1,31 @@
+(card "The Legend of Roku"
+  (oracle-id "2f26f270-26d9-46d3-957f-19f52d51eb03")
+  (cost {2}{R}{R})
+  (types enchantment)
+  (subtypes saga)
+  ; (The Legend of Roku)
+  ; I — Exile the top three cards of your library. Until the end of your next turn, you may play those cards.
+  (chapter 1 (as e (exile (top-of-library you 3)))
+    (effect :until-end-of-your-next-turn (affect e (may-play))))
+  ; II — Add one mana of any color.
+  (chapter 2 (add-mana you (one-of W U B R G)))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (as e (exile this)) (move e :to battlefield :transformed :under you))
+  (back-face "Avatar Roku"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar)
+    (pt 4 4)
+    ; (Avatar Roku)
+    ; Firebending 4 (Whenever this creature attacks, add {R}{R}{R}{R}. This mana lasts until end of combat.)
+    (keyword firebending 4)
+    ; {8}: Create a 4/4 red Dragon creature token with flying and firebending 4.
+    (activated (cost {8})
+      (create-tokens 1
+        (token "Dragon"
+          (types creature)
+          (subtypes dragon)
+          (colors red)
+          (pt 4 4)
+          (keyword flying)
+          (keyword firebending 4))))))

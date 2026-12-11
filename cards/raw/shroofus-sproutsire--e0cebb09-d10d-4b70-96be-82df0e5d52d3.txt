@@ -1,0 +1,10 @@
+name: Shroofus Sproutsire
+oracle_id: e0cebb09-d10d-4b70-96be-82df0e5d52d3
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Saproling
+power/toughness: 1/1
+oracle_text:
+  Trample
+  Whenever a Saproling you control deals combat damage to a player, create that many 1/1 green Saproling creature tokens.
+keywords: Trample

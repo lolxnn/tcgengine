@@ -1,0 +1,11 @@
+(card "Raucous Audience"
+  (oracle-id "5be6f245-31cf-4294-ace0-ca6ce3463fed")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human citizen)
+  (pt 2 1)
+  ; {T}: Add {G}. If you control a creature with power 4 or greater, add {G}{G} instead.
+  (activated (cost (tap))
+    (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+      (add-mana you {G}{G})
+      :else (add-mana you {G}))))

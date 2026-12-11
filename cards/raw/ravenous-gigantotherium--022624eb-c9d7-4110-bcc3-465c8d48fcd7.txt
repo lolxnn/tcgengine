@@ -1,0 +1,10 @@
+name: Ravenous Gigantotherium
+oracle_id: 022624eb-c9d7-4110-bcc3-465c8d48fcd7
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Beast
+power/toughness: 3/3
+oracle_text:
+  Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)
+  When this creature enters, it deals X damage divided as you choose among up to X target creatures, where X is its power. Each of those creatures deals damage equal to its power to this creature.
+keywords: Devour

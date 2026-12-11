@@ -1,0 +1,10 @@
+name: Bear Umbra
+oracle_id: 44661108-d72f-4d02-9303-7e4b0ecf7e9c
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and has "Whenever this creature attacks, untap all lands you control."
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

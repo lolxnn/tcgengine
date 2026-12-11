@@ -1,0 +1,5 @@
+name: Skullmulcher
+oracle_id: 66cdbd34-a864-4c39-acac-9fb26ef4adf9
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Because devour applies as Skullmulcher enters the battlefield, it can't devour creatures that enter the battlefield at the same time as it.

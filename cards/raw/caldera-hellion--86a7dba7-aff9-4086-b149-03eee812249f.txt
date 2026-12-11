@@ -1,0 +1,10 @@
+name: Caldera Hellion
+oracle_id: 86a7dba7-aff9-4086-b149-03eee812249f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Hellion
+power/toughness: 3/3
+oracle_text:
+  Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  When this creature enters, it deals 3 damage to each creature.
+keywords: Devour

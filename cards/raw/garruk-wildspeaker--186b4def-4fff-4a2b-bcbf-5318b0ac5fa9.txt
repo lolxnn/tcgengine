@@ -1,0 +1,10 @@
+name: Garruk Wildspeaker
+oracle_id: 186b4def-4fff-4a2b-bcbf-5318b0ac5fa9
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Planeswalker — Garruk
+loyalty: 3
+oracle_text:
+  +1: Untap two target lands.
+  −1: Create a 3/3 green Beast creature token.
+  −4: Creatures you control get +3/+3 and gain trample until end of turn.

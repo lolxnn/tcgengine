@@ -1,0 +1,6 @@
+name: Grand Warlord Radha
+oracle_id: 0fb90df6-a62b-4a9f-ae79-db71d40466ce
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): After Radha’s triggered ability resolves, you can cast spells and activate abilities before blockers are declared.
+- 2018-04-27 (wotc): The amount of mana you’ll add is the number of creatures you attack with. Creatures that are put onto the battlefield attacking before Radha’s triggered ability resolves don’t count, and creatures that attacked but left combat before the triggered ability resolves do count.

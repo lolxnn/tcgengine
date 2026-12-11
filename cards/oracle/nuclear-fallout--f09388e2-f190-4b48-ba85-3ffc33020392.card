@@ -1,0 +1,8 @@
+(card "Nuclear Fallout"
+  (oracle-id "f09388e2-f190-4b48-ba85-3ffc33020392")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Each creature gets twice -X/-X until end of turn. Each player gets X rad counters.
+  (spell
+    (effect :end-of-turn (affect (permanents creature) (modify-pt (- 0 (* 2 x)) (- 0 (* 2 x)))))
+    (together (for-each p (players) (put-counters p rad x)))))

@@ -1,0 +1,10 @@
+(card "Flood Plain"
+  (oracle-id "9043d8d5-b38a-406f-a44c-49f579c644f0")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (search c you library (or (subtype plains) (subtype island)) 1)
+    (move c :to battlefield)
+    (shuffle you)))

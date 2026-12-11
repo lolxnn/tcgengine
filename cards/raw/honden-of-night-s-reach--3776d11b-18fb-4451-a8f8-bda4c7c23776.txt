@@ -1,0 +1,7 @@
+name: Honden of Night's Reach
+oracle_id: 3776d11b-18fb-4451-a8f8-bda4c7c23776
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Enchantment — Shrine
+oracle_text:
+  At the beginning of your upkeep, target opponent discards a card for each Shrine you control.

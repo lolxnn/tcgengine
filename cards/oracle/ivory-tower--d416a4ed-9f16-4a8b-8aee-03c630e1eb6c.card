@@ -1,0 +1,8 @@
+(card "Ivory Tower"
+  (oracle-id "d416a4ed-9f16-4a8b-8aee-03c630e1eb6c")
+  (cost {1})
+  (types artifact)
+  ; At the beginning of your upkeep, you gain X life, where X is the number of cards in your hand minus 4.
+  (triggered (step-begins upkeep :of you)
+    (let n (count (cards-in you hand any)))
+    (if (> n 4) (gain-life you (- n 4)))))

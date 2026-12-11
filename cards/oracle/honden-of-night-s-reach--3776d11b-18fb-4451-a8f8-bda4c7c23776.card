@@ -1,0 +1,12 @@
+(card "Honden of Night's Reach"
+  (oracle-id "3776d11b-18fb-4451-a8f8-bda4c7c23776")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; At the beginning of your upkeep, target opponent discards a card for each Shrine you control.
+  (triggered (step-begins upkeep :of you)
+    (target o (opponents))
+    (let n (count (permanents (and (subtype shrine) (controlled-by you)))))
+    (choose ds (cards-in o hand) :by o :count n)
+    (discard ds)))

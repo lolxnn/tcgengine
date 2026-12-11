@@ -1,0 +1,19 @@
+(card "The Master of Keys"
+  (oracle-id "37dc566e-a91a-448c-9967-b178a93ffb62")
+  (cost {X}{W}{U}{B})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes horror)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When The Master of Keys enters, put X +1/+1 counters on it and mill twice X cards.
+  (triggered (enters _ (is this))
+    (put-counters this +1/+1 x)
+    (mill you (* 2 x)))
+  ; Each enchantment card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)
+  (static
+    (affect (cards-in you graveyard enchantment)
+      (add-ability (keyword escape
+          (cost (mana (mana-cost-of it))
+            (exile-from _ (cards-in you graveyard (not (is it))) :count 3)))))))

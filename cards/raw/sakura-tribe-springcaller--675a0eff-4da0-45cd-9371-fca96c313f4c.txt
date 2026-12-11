@@ -1,0 +1,8 @@
+name: Sakura-Tribe Springcaller
+oracle_id: 675a0eff-4da0-45cd-9371-fca96c313f4c
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Snake Shaman
+power/toughness: 2/4
+oracle_text:
+  At the beginning of your upkeep, add {G}. Until end of turn, you don't lose this mana as steps and phases end.

@@ -1,0 +1,8 @@
+name: Dunes of the Dead
+oracle_id: c761f71c-785c-4533-a2b7-2da3667688b8
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  {T}: Add {C}.
+  When this land is put into a graveyard from the battlefield, create a 2/2 black Zombie creature token.

@@ -1,0 +1,24 @@
+(card "Sungold Sentinel"
+  (oracle-id "410f5067-3380-4afb-9881-4b3bf0268493")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; Whenever this creature enters or attacks, exile up to one target card from a graveyard.
+  (triggered (enters _ (is this))
+    (target t (cards-in (players) graveyard any) :up-to 1)
+    (exile t))
+  (triggered (attacks _ (is this))
+    (target t (cards-in (players) graveyard any) :up-to 1)
+    (exile t))
+  ; Coven — {1}{W}: Choose a color. This creature gains hexproof from that color until end of turn and can't be blocked by creatures of that color this turn. Activate only if you control three or more creatures with different powers.
+  ; (Three different powers among them: some creature's power is neither the least nor the greatest.)
+  (activated (cost {1}{W})
+    :if (exists (permanents (and creature (controlled-by you)
+          (power < (max-over q (permanents (and creature (controlled-by you))) (power q)))
+          (power >
+            (- 0 (max-over q (permanents (and creature (controlled-by you))) (- 0 (power q))))))))
+    (choose-color c :by you)
+    (effect :end-of-turn
+      (affect this (add-ability (keyword hexproof-from (color-is c)))
+        (block-restriction (not (color-is c)))))))

@@ -1,0 +1,11 @@
+name: Eel Umbra
+oracle_id: 4be1ecd0-ee41-4ac0-9155-0fcae7a4d337
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature gets +1/+1.
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant, Flash

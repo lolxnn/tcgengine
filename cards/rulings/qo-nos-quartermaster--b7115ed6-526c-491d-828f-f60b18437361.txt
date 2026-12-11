@@ -1,0 +1,5 @@
+name: Qo'noS Quartermaster
+oracle_id: b7115ed6-526c-491d-828f-f60b18437361
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Qo'noS Quartermaster's triggered ability isn't a mana ability. It uses the stack and can be responded to.

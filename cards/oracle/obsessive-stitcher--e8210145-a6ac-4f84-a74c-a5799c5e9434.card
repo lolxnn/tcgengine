@@ -1,0 +1,15 @@
+(card "Obsessive Stitcher"
+  (oracle-id "e8210145-a6ac-4f84-a74c-a5799c5e9434")
+  (cost {1}{U}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 0 3)
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; {2}{U}{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield.
+  (activated (cost {2}{U}{B} (tap) (sacrifice _ (permanents (is this))))
+    (target t (cards-in you graveyard creature))
+    (move t :to battlefield)))

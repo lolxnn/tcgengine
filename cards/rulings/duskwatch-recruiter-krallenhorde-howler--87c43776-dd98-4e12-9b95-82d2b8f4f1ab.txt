@@ -1,0 +1,9 @@
+name: Duskwatch Recruiter // Krallenhorde Howler
+oracle_id: 87c43776-dd98-4e12-9b95-82d2b8f4f1ab
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Krallenhorde Howler's first ability can only reduce the generic mana portion of a creature spell's cost.
+- 2016-04-08 (wotc): Krallenhorde Howler's first ability can reduce alternative costs such as madness costs.
+- 2016-04-08 (wotc): The abilities that transform a Werewolf back and forth look at the entire previous turn, even if the Werewolf with that ability wasn't on the battlefield for some or all of that turn.
+- 2016-04-08 (wotc): To trigger the Werewolf's back face's transform ability, a single player must have cast two or more spells during the previous turn. If multiple players each cast just one spell during the previous turn, the ability won't trigger.
+- 2016-04-08 (wotc): You can activate Duskwatch Recruiter's first ability in response to its triggered ability.

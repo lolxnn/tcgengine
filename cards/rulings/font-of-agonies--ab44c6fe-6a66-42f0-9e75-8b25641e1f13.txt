@@ -1,0 +1,6 @@
+name: Font of Agonies
+oracle_id: ab44c6fe-6a66-42f0-9e75-8b25641e1f13
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): An effect that causes you to pay life uses the word “pay.” If an effect allows you to choose to lose life or to be dealt damage without using the word “pay,” you’re not paying life.
+- 2019-01-25 (wotc): The first ability of Font of Agonies is a triggered ability, not an activated ability. It doesn’t allow you to pay life whenever you want; rather, you need some other way of paying life, such as with Blood Crypt’s ability.

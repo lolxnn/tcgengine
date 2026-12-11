@@ -1,0 +1,11 @@
+name: Benevolent Blessing
+oracle_id: 9472c96a-2827-4af6-a6a1-b6749a5e9069
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  As this Aura enters, choose a color.
+  Enchanted creature has protection from the chosen color. This effect doesn't remove Auras and Equipment you control that are already attached to it.
+keywords: Enchant, Flash

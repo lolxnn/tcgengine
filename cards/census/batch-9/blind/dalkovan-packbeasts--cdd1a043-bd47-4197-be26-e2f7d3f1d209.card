@@ -1,0 +1,10 @@
+(card "Dalkovan Packbeasts"
+  (oracle-id "cdd1a043-bd47-4197-be26-e2f7d3f1d209")
+  (cost {2}{W})
+  (types creature)
+  (subtypes ox)
+  (pt 0 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Mobilize 3 (Whenever this creature attacks, create three tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)
+  (keyword mobilize 3))

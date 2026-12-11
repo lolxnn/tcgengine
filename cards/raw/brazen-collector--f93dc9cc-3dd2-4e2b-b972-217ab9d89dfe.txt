@@ -1,0 +1,10 @@
+name: Brazen Collector
+oracle_id: f93dc9cc-3dd2-4e2b-b972-217ab9d89dfe
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Raccoon Rogue
+power/toughness: 2/1
+oracle_text:
+  First strike
+  Whenever this creature attacks, add {R}. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: First strike

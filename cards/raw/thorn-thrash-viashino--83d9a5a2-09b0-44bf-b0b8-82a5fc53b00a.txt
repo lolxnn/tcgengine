@@ -1,0 +1,10 @@
+name: Thorn-Thrash Viashino
+oracle_id: 83d9a5a2-09b0-44bf-b0b8-82a5fc53b00a
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 2/2
+oracle_text:
+  Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  {G}: This creature gains trample until end of turn.
+keywords: Devour

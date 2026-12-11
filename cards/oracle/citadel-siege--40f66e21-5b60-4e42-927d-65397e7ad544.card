@@ -1,0 +1,23 @@
+(card "Citadel Siege"
+  (oracle-id "40f66e21-5b60-4e42-927d-65397e7ad544")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; As this enchantment enters, choose Khans or Dragons.
+  ; (The anchor word is remembered as a number: 1 Khans, 2 Dragons; 614.12c.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("Khans" "Dragons"))
+        (remember (+ k 1)))))
+  ; • Khans — At the beginning of combat on your turn, put two +1/+1 counters on target creature you control.
+  (hidden khans
+    (triggered (step-begins beginning-of-combat :of you)
+      (target t (permanents (and creature (controlled-by you))))
+      (put-counters t +1/+1 2)))
+  (static :if (= (chosen) 1) (affect this (grant-own khans)))
+  ; • Dragons — At the beginning of combat on each opponent's turn, tap target creature that player controls.
+  (hidden dragons
+    (triggered (step-begins beginning-of-combat :of (opponents))
+      (target t (permanents (and creature (controlled-by (active-player)))))
+      (tap t)))
+  (static :if (= (chosen) 2) (affect this (grant-own dragons))))

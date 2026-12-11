@@ -1,0 +1,7 @@
+name: Static Orb
+oracle_id: 0004ebd0-dfd6-4276-b4a6-de0003e94237
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  As long as this artifact is untapped, players can't untap more than two permanents during their untap steps.

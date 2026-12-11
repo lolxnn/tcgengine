@@ -1,0 +1,9 @@
+(card "Synapse Sliver"
+  (oracle-id "b76f123d-7b78-42a1-a66e-0dee6f773687")
+  (cost {4}{U})
+  (types creature)
+  (subtypes sliver)
+  (pt 3 3)
+  ; Whenever a Sliver deals combat damage to a player, its controller may draw a card.
+  (triggered (dealt-damage :source (s (subtype sliver)) :to-player (_ (players)) :combat)
+    (may :by (controller-of s) (draw (controller-of s) 1))))

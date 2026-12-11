@@ -1,0 +1,10 @@
+name: Mycoloth
+oracle_id: d7fd16ce-282d-49cd-b2b4-0d25935e7a72
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Fungus
+power/toughness: 4/4
+oracle_text:
+  Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  At the beginning of your upkeep, create a 1/1 green Saproling creature token for each +1/+1 counter on this creature.
+keywords: Devour

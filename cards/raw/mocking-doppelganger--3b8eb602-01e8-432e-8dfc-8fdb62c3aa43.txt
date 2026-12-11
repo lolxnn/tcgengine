@@ -1,0 +1,10 @@
+name: Mocking Doppelganger
+oracle_id: 3b8eb602-01e8-432e-8dfc-8fdb62c3aa43
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Shapeshifter
+power/toughness: 0/0
+oracle_text:
+  Flash
+  You may have this creature enter as a copy of a creature an opponent controls, except it has "Other creatures with the same name as this creature are goaded." (They attack each combat if able and attack a player other than you if able.)
+keywords: Goad, Flash

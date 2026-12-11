@@ -1,0 +1,6 @@
+name: Varina, Lich Queen
+oracle_id: 9859fbca-60c3-4a57-a377-51b56f03894f
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): The number of cards you discard and the amount of life you gain are both equal to the number of Zombies you attack with, even if you draw a different number of cards somehow.
+- 2018-07-13 (wotc): Varina's first ability counts the number of Zombies you attacked with, even if some of those Zombies leave combat before the triggered ability resolves.

@@ -1,0 +1,6 @@
+name: Breya, Etherium Shaper
+oracle_id: d460a9e2-5a7d-4562-880e-45174be19a9d
+source: Scryfall rulings API
+
+- 2017-04-17 (scryfall): Breya, Etherium Shaper is banned as a commander in Duel Commander format, but it may be part of your deck.
+- 2020-08-07 (wotc): Breya can be one of the two artifacts sacrificed to pay the cost of its last ability.

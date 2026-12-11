@@ -5,5 +5,5 @@
   (subtypes zombie)
   (pt 1 4)
   ; Constellation — Whenever this creature or another enchantment you control enters, each opponent loses 1 life.
-  (triggered (enters _ (and enchantment (controlled-by you)))
+  (triggered (enters _ (and (or (is this) enchantment) (controlled-by you)))
     (together (for-each p (opponents) (lose-life p 1)))))

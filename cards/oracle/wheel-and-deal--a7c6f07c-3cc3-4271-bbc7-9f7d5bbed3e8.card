@@ -1,0 +1,11 @@
+(card "Wheel and Deal"
+  (oracle-id "a7c6f07c-3cc3-4271-bbc7-9f7d5bbed3e8")
+  (cost {3}{U})
+  (types instant)
+  ; Any number of target opponents each discard their hands, then draw seven cards.
+  (spell
+    (target ts (opponents) :any-number)
+    (together (for-each p ts (discard (cards-in p hand))))
+    (for-each p ts (draw p 7))
+    ; Draw a card.
+    (draw you 1)))

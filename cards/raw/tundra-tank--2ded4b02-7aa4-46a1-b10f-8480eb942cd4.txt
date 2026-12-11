@@ -1,0 +1,11 @@
+name: Tundra Tank
+oracle_id: 2ded4b02-7aa4-46a1-b10f-8480eb942cd4
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  When this Vehicle enters, target creature you control gains indestructible until end of turn.
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew, Firebending

@@ -1,0 +1,7 @@
+name: Tishana, Voice of Thunder
+oracle_id: 479dd04b-0048-446a-9202-a4dc9472e5c3
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Because damage remains marked on a creature until it's removed as the turn ends, the damage Tishana takes during combat may become lethal if cards leave your hand later in the turn, such as by casting them in your postcombat main phase.
+- 2017-09-29 (wotc): If Tishana enters the battlefield while you have no cards in hand, it will be put into your graveyard for having 0 toughness before its triggered ability resolves.
+- 2017-09-29 (wotc): The number of creatures you control is counted only as Tishana's last ability resolves. If Tishana is still on the battlefield, it'll count itself.

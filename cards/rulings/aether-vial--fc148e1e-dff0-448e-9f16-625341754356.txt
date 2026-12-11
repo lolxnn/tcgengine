@@ -1,0 +1,6 @@
+name: Aether Vial
+oracle_id: fc148e1e-dff0-448e-9f16-625341754356
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If Aether Vial leaves the battlefield while its second ability is on the stack, use its last known number of charge counters to determine what you may put from your hand onto the battlefield.
+- 2017-11-17 (wotc): If a card in a player's hand has {X} in its mana cost, X is considered to be 0.

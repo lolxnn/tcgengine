@@ -1,0 +1,16 @@
+(card "Legolas Greenleaf"
+  (oracle-id "beacbb51-51fe-47f7-a612-02cd93fbffdd")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf archer)
+  (pt 2 2)
+  ; Reach
+  (keyword reach)
+  ; Legolas can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Whenever another legendary creature you control enters, put a +1/+1 counter on Legolas.
+  (triggered (enters _ (and creature (supertype legendary) (controlled-by you) other))
+    (put-counters this +1/+1 1))
+  ; Whenever Legolas deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) (draw you 1)))

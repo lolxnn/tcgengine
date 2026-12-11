@@ -1,0 +1,10 @@
+name: Armadillo Cloak
+oracle_id: 15397a59-70a8-441f-abf7-230405a1602b
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and has trample.
+  Whenever enchanted creature deals damage, you gain that much life.
+keywords: Enchant

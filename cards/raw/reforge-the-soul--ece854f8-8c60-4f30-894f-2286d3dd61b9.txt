@@ -1,0 +1,9 @@
+name: Reforge the Soul
+oracle_id: ece854f8-8c60-4f30-894f-2286d3dd61b9
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Each player discards their hand, then draws seven cards.
+  Miracle {1}{R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

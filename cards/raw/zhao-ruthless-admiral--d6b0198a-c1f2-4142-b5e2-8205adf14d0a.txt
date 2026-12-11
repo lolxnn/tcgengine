@@ -1,0 +1,10 @@
+name: Zhao, Ruthless Admiral
+oracle_id: d6b0198a-c1f2-4142-b5e2-8205adf14d0a
+layout: normal
+mana_cost: {2}{B/R}{B/R}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/4
+oracle_text:
+  Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  Whenever you sacrifice another permanent, creatures you control get +1/+0 until end of turn.
+keywords: Firebending

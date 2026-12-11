@@ -1,0 +1,10 @@
+name: Qo'noS Quartermaster
+oracle_id: b7115ed6-526c-491d-828f-f60b18437361
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Klingon Warrior
+power/toughness: 2/2
+oracle_text:
+  Menace
+  Whenever this creature attacks, add one mana of any color. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Menace

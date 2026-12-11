@@ -1,0 +1,8 @@
+name: Vren, the Relentless
+oracle_id: 1216900e-93e3-41a4-b354-9c81938639c2
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Cards that would go to your opponent's graveyard for reasons other than dying, such as being discarded or milled, will still go to the graveyard and will not be exiled instead.
+- 2024-07-26 (wotc): If Vren would leave the battlefield at the same time as one or more creatures an opponent controls would die, those creatures will still be exiled.
+- 2024-07-26 (wotc): Vren's last ability counts any creatures your opponents controlled that were exiled this turn, including creature tokens.
+- 2024-07-26 (wotc): While Vren is on the battlefield, creatures your opponents control are exiled instead of dying, and abilities that trigger when a creature dies won't trigger.

@@ -1,0 +1,8 @@
+(card "Unspeakable Symbol"
+  (oracle-id "a5690d5f-633c-4a1e-afba-5fd79dcbf20e")
+  (cost {1}{B}{B})
+  (types enchantment)
+  ; Pay 3 life: Put a +1/+1 counter on target creature.
+  (activated (cost (pay-life 3))
+    (target t (permanents creature))
+    (put-counters t +1/+1 1)))

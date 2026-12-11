@@ -1,0 +1,11 @@
+name: Caprichrome
+oracle_id: 27831489-b444-4b7b-91db-feb54281bca9
+layout: normal
+mana_cost: {3}{W}
+type_line: Artifact Creature — Goat
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Vigilance
+  Devour artifact 1 (As this creature enters, you may sacrifice any number of artifacts. It enters with that many +1/+1 counters on it.)
+keywords: Vigilance, Flash, Devour

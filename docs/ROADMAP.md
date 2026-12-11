@@ -152,8 +152,19 @@ events are batches of their own; an as-enters `choose` offers the entering objec
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only; 609.7a's
   sources include objects referred to elsewhere (`prose/choose-damage-source`, left loose on purpose: these
   played cards are the approximation the row describes; check or withdraw them).
-- Grimoire of the Dead uses the approximation `prose/enters-with-characteristics` describes (611.2e): check
-  or withdraw it.
+- Seven played cards use the approximation `prose/enters-with-characteristics` describes (611.2e: the
+  characteristic is applied after the permanent entered, so enters triggers see it without): Grimoire of the Dead,
+  Liliana, Death's Majesty, Grave Betrayal, Necromantic Selection, Afterlife from the Loam, Ghost Vacuum,
+  Valkyrie's Call (found 2026-12-10, batch 9's review). Build the construct (49 cards match the row, 12 wait for it
+  alone) or withdraw them: the next gap round's first item.
+- From batch 9's review (2026-12-10), not yet swept: 9 cards write a mill as a move from the library (701.17: no
+  mill event); about 14 put counters on "each" permanent outside `together`; Tifa, Martial Artist lacks
+  `:each-player`, Wildwood Scourge `:each-object`; War-Trained Slasher's condition (`:when`); four cards with mana
+  `:only (not spell)`.
+- Squad's offered maximum (`times_payable`) doesn't subtract the spell's own cost: a number too high is undone
+  (734). The X offered for "spend only black mana on X" counts all mana, the same way.
+- `amass` names its token "Army" whatever the subtype (111.4: "Orc Army Token").
+- A modal double-faced card given escape at "its mana cost" is offered as its front face only.
 - An Aura's choice as it enters (303.4f) reads the printed card: a copy of an Aura entering (Copy
   Enchantment) isn't recognized as one, so it enters unattached.
 - 14 cards read `(holds X PRED)` on an object that may have left its zone; "if it was a …" needs

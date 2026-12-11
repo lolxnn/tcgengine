@@ -1,0 +1,13 @@
+(card "Zephyrim"
+  (oracle-id "d29551ab-e314-4872-9fc5-fe9a442dc8a9")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Miracle {1}{W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {1}{W})))

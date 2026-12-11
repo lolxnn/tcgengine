@@ -1,0 +1,12 @@
+(card "Knight of Malice"
+  (oracle-id "b89d912a-65a0-4bc9-9e1d-ff8317458a72")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike)
+  ; Hexproof from white (This creature can't be the target of white spells or abilities your opponents control.)
+  (keyword hexproof-from (color white))
+  ; This creature gets +1/+0 as long as any player controls a white permanent.
+  (static :if (exists (permanents (color white))) (affect this (modify-pt 1 0))))

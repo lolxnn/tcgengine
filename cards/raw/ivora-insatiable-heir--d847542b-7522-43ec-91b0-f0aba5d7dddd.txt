@@ -1,0 +1,11 @@
+name: Ivora, Insatiable Heir
+oracle_id: d847542b-7522-43ec-91b0-f0aba5d7dddd
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Vampire Warrior
+power/toughness: 1/1
+oracle_text:
+  Trample
+  When Ivora enters and whenever it deals combat damage to a player, create a Blood token. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")
+  Whenever you discard a card, put a +1/+1 counter on Ivora.
+keywords: Trample

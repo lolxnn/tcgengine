@@ -1,0 +1,10 @@
+name: Loyal Inventor
+oracle_id: eff22b28-88b8-4251-937f-4c06b6ca7bd2
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Artificer
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  When this creature enters, you may search your library for an artifact card, reveal it, then shuffle. Put that card into your hand if you control an Assassin. Otherwise, put that card on top of your library.
+keywords: Vigilance

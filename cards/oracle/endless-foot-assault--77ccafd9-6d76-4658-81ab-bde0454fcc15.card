@@ -1,0 +1,12 @@
+(card "Endless Foot Assault"
+  (oracle-id "77ccafd9-6d76-4658-81ab-bde0454fcc15")
+  (cost {2}{W})
+  (types enchantment)
+  ; Squad {1}{W} (As an additional cost to cast this spell, you may pay {1}{W} any number of times. When this enchantment enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {1}{W}))
+  ; Whenever you attack, for each opponent, create a 1/1 black Ninja creature token that's tapped and attacking that player.
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (together
+      (for-each o (opponents)
+        (create-tokens 1 (token "Ninja" (types creature) (subtypes ninja) (colors black) (pt 1 1))
+          :attacks o)))))

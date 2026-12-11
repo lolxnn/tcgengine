@@ -1,0 +1,16 @@
+(card "Verge Rangers"
+  (oracle-id "aece819e-3678-48bc-9677-d06ebfa58b4e")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human scout ranger)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; As long as an opponent controls more lands than you, you may play lands from the top of your library. (You can play a land this way only if you have an available land play remaining.)
+  (static
+    :if (some-player q (opponents)
+      (> (count (permanents (and land (controlled-by q))))
+        (count (permanents (and land (controlled-by you))))))
+    (affect you (lands-from-top))))

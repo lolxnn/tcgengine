@@ -1,0 +1,10 @@
+(card "Sozin's Comet"
+  (oracle-id "bc0da02c-2b85-4ddc-9ce0-63934dd14164")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Each creature you control gains firebending 5 until end of turn. (Whenever it attacks, add {R}{R}{R}{R}{R}. This mana lasts until end of combat.)
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword firebending 5)))))
+  ; Foretell {2}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+  (keyword foretell (cost {2}{R})))

@@ -1,0 +1,16 @@
+(card "Iroh, Dragon of the West"
+  (oracle-id "98f9b97b-4c15-4d24-895a-a9bebb68e79b")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  (keyword mentor)
+  ; At the beginning of combat on your turn, each creature you control with a counter on it gains firebending 2 until end of turn. (Whenever it attacks, add {R}{R}. This mana lasts until end of combat.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (counters any >= 1)))
+        (add-ability (keyword firebending 2))))))

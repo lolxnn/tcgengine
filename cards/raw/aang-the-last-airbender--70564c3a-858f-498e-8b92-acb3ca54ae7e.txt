@@ -1,0 +1,11 @@
+name: Aang, the Last Airbender
+oracle_id: 70564c3a-858f-498e-8b92-acb3ca54ae7e
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Avatar Ally
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When Aang enters, airbend up to one other target nonland permanent. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)
+  Whenever you cast a Lesson spell, Aang gains lifelink until end of turn.
+keywords: Flying, Airbend

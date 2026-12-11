@@ -1,0 +1,6 @@
+name: Shriekwood Devourer
+oracle_id: 56314980-5f18-4b93-a9a0-6002ee8a880c
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Creatures that enter attacking were never declared as attackers, so Shriekwood Devourer's last ability won't take them into account.
+- 2024-09-20 (wotc): The value of X is calculated only once, as Shriekwood Devourer's last ability resolves. This means that the value of X may be different than you had hoped when attackers were declared if attacking creatures have left the battlefield or their power has changed.

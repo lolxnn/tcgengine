@@ -1,0 +1,17 @@
+(card "Sadistic Shell Game"
+  (oracle-id "88c3fc46-f2f5-440c-80a6-fed5b42cd340")
+  (cost {4}{B})
+  (types sorcery)
+  ; Starting with the next opponent in turn order, each player chooses a creature you don't control. Destroy the chosen creatures.
+  ; (Turn order from the next opponent is turn order from you with you moved to the end; each knows
+  ; the earlier choices, and the same creature may be chosen again: ruling. They are destroyed at once.)
+  (spell
+    (as theirs
+      (for-each p (except (players-from you) you)
+        (choose c (permanents (and creature (not (controlled-by you)))) :by p)
+        (yield c)))
+    (as mine
+      (for-each _ 1
+        (choose c (permanents (and creature (not (controlled-by you)))) :by you)
+        (yield c)))
+    (destroy (union theirs mine))))

@@ -1,0 +1,10 @@
+name: Niv-Mizzet, Guildpact
+oracle_id: 46570366-5e58-40b7-b725-833321a3b7b1
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — Dragon Avatar
+power/toughness: 6/6
+oracle_text:
+  Flying, hexproof from multicolored
+  Whenever Niv-Mizzet deals combat damage to a player, it deals X damage to any target, target player draws X cards, and you gain X life, where X is the number of different color pairs among permanents you control that are exactly two colors.
+keywords: Flying, Hexproof from, Hexproof

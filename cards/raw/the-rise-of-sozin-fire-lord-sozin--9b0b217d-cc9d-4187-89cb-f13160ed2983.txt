@@ -1,0 +1,21 @@
+name: The Rise of Sozin // Fire Lord Sozin
+oracle_id: 9b0b217d-cc9d-4187-89cb-f13160ed2983
+layout: transform
+faces: 2
+face 1: The Rise of Sozin
+  mana_cost: {4}{B}{B}
+  type_line: Enchantment — Saga
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — Destroy all creatures.
+    II — Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles.
+    III — Exile this Saga, then return it to the battlefield transformed under your control.
+face 2: Fire Lord Sozin
+  mana_cost: 
+  type_line: Legendary Creature — Human Noble
+  power/toughness: 5/5
+  color_indicator: B
+  oracle_text:
+    Menace, firebending 3 (Whenever this creature attacks, add {R}{R}{R}. This mana lasts until end of combat.)
+    Whenever Fire Lord Sozin deals combat damage to a player, you may pay {X}. When you do, put any number of target creature cards with total mana value X or less from that player's graveyard onto the battlefield under your control.
+keywords: Transform, Firebending, Menace

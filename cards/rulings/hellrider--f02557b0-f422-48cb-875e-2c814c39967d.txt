@@ -1,0 +1,5 @@
+name: Hellrider
+oracle_id: f02557b0-f422-48cb-875e-2c814c39967d
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): Creatures you control may attack multiple players and/or planeswalkers. For each attacking creature, Hellrider will deal damage to the corresponding player or planeswalker.

@@ -1,0 +1,12 @@
+(card "Feral Ghoul"
+  (oracle-id "284db94d-e583-4355-89fd-6c0906f9d17e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie mutant)
+  (pt 2 2)
+  ; Menace
+  (keyword menace)
+  ; Whenever another creature you control dies, put a +1/+1 counter on this creature.
+  (triggered (dies _ (and creature (controlled-by you) other)) (put-counters this +1/+1 1))
+  ; When this creature dies, each opponent gets a number of rad counters equal to its power.
+  (triggered (dies x (is this)) (put-counters (opponents) rad (power x))))

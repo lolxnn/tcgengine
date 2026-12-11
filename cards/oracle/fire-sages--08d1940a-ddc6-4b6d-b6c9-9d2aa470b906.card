@@ -1,0 +1,10 @@
+(card "Fire Sages"
+  (oracle-id "08d1940a-ddc6-4b6d-b6c9-9d2aa470b906")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  (keyword firebending 1)
+  ; {1}{R}{R}: Put a +1/+1 counter on this creature.
+  (activated (cost {1}{R}{R}) (put-counters this +1/+1 1)))

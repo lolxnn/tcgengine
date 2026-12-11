@@ -1,0 +1,9 @@
+name: Caprichrome
+oracle_id: 27831489-b444-4b7b-91db-feb54281bca9
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): All artifacts devoured this way are sacrificed at the same time.
+- 2021-06-18 (wotc): Devour artifact is a variant of the devour ability. It allows you to sacrifice artifacts rather than creatures, but otherwise functions identically to devour.
+- 2021-06-18 (wotc): If you cast this as a spell, you choose how many and which artifacts to devour as part of the resolution of the spell. (It can't be countered at this point.) The same is true of a spell or ability that lets you put a creature with devour artifact onto the battlefield.
+- 2021-06-18 (wotc): You may choose not to sacrifice any artifacts for the devour artifact ability.
+- 2021-06-18 (wotc): You may sacrifice only artifacts that are already on the battlefield. If multiple creatures with devour abilities are entering the battlefield under your control at the same time, they can't devour the same objects. They can't devour each other, themselves, or any other objects entering the battlefield at the same time.

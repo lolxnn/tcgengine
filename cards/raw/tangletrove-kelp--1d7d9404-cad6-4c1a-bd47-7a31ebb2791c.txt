@@ -1,0 +1,11 @@
+name: Tangletrove Kelp
+oracle_id: 1d7d9404-cad6-4c1a-bd47-7a31ebb2791c
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Artifact Creature — Clue Plant
+power/toughness: 6/6
+oracle_text:
+  Ward {2}
+  At the beginning of each combat, other Clues you control become 6/6 Plant creatures in addition to their other types until end of turn.
+  {2}, Sacrifice this creature: Draw a card.
+keywords: Ward

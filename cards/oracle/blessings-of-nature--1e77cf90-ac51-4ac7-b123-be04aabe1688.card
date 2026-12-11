@@ -1,0 +1,10 @@
+(card "Blessings of Nature"
+  (oracle-id "1e77cf90-ac51-4ac7-b123-be04aabe1688")
+  (cost {4}{G})
+  (types sorcery)
+  ; Distribute four +1/+1 counters among any number of target creatures.
+  (spell
+    (target ts (permanents creature) :any-number :divide 4)
+    (together (for-each t ts (put-counters t +1/+1 (share ts t)))))
+  ; Miracle {G} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {G})))

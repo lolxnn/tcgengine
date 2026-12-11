@@ -1,0 +1,7 @@
+name: Change of Fortune
+oracle_id: 925feb7e-7876-430b-b95a-92b236a2e409
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Discard your hand, then draw a card for each card you've discarded this turn.

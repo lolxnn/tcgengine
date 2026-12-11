@@ -1,0 +1,11 @@
+name: Voracious Dragon
+oracle_id: 7f39bbae-6c84-4cb3-9a58-d746a723ad35
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  When this creature enters, it deals damage to any target equal to twice the number of Goblins it devoured.
+keywords: Flying, Devour

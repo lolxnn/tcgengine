@@ -1,0 +1,12 @@
+(card "Colossal Plow"
+  (oracle-id "4cdf524a-1a99-4143-823b-d3c5c867c580")
+  (cost {2})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 6 3)
+  ; Whenever this Vehicle attacks, add {W}{W}{W} and you gain 3 life. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (attacks _ (is this))
+    (add-mana you {W}{W}{W} :until end-of-turn)
+    (gain-life you 3))
+  ; Crew 6 (Tap any number of creatures you control with total power 6 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 6))

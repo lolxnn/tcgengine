@@ -1,0 +1,10 @@
+(card "Thorn-Thrash Viashino"
+  (oracle-id "83d9a5a2-09b0-44bf-b0b8-82a5fc53b00a")
+  (cost {3}{R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 2 2)
+  ; Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  (keyword devour creature 2)
+  ; {G}: This creature gains trample until end of turn.
+  (activated (cost {G}) (effect :end-of-turn (affect this (add-ability (keyword trample))))))

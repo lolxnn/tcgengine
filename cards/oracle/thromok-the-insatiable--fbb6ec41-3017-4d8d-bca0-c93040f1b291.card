@@ -1,0 +1,17 @@
+(card "Thromok the Insatiable"
+  (oracle-id "fbb6ec41-3017-4d8d-bca0-c93040f1b291")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes hellion)
+  (pt 0 0)
+  ; Devour X, where X is the number of creatures devoured this way (As this creature enters, you may sacrifice any number of creatures. It enters with X +1/+1 counters on it for each of those creatures.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose ds (permanents (and creature other (controlled-by you)))
+          :by you
+          :up-to (count (permanents (and creature other (controlled-by you)))))
+        (as gone (sacrifice ds))
+        (for-each o ds (if (not (holds o any)) (remember o)))
+        (enter-with-counters +1/+1 (* (count gone) (count gone)))))))

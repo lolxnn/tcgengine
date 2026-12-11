@@ -1,0 +1,9 @@
+name: Treason of Isengard
+oracle_id: b04ef0bd-5e96-45d4-afa8-1f3bc8544e1a
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Put up to one target instant or sorcery card from your graveyard on top of your library.
+  Amass Orcs 2. (To amass Orcs 2, put two +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+keywords: Amass

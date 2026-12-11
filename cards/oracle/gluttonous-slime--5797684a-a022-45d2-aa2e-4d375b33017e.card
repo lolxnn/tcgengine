@@ -1,0 +1,10 @@
+(card "Gluttonous Slime"
+  (oracle-id "5797684a-a022-45d2-aa2e-4d375b33017e")
+  (cost {2}{G})
+  (types creature)
+  (subtypes ooze)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  (keyword devour creature 1))

@@ -1,0 +1,13 @@
+(card "Daemogoth Titan"
+  (oracle-id "a52e73bb-47cb-4912-9b81-4ae40641eabb")
+  (cost {B/G}{B/G}{B/G}{B/G})
+  (types creature)
+  (subtypes demon)
+  (pt 11 10)
+  ; Whenever this creature attacks or blocks, sacrifice a creature.
+  (triggered (attacks _ (is this))
+    (choose s (permanents (and creature (controlled-by you))) :by you)
+    (sacrifice s))
+  (triggered (blocks _ (is this))
+    (choose s (permanents (and creature (controlled-by you))) :by you)
+    (sacrifice s)))

@@ -1,0 +1,11 @@
+name: Ran and Shaw
+oracle_id: a728685f-8670-4db2-ae02-3cf74eb3c402
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, firebending 2
+  When Ran and Shaw enter, if you cast them and there are three or more Dragon and/or Lesson cards in your graveyard, create a token that's a copy of Ran and Shaw, except it's not legendary.
+  {3}{R}: Dragons you control get +2/+0 until end of turn.
+keywords: Flying, Firebending

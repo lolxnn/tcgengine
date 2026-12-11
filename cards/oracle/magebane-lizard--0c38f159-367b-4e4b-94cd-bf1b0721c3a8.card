@@ -1,0 +1,9 @@
+(card "Magebane Lizard"
+  (oracle-id "0c38f159-367b-4e4b-94cd-bf1b0721c3a8")
+  (cost {1}{R})
+  (types creature)
+  (subtypes lizard)
+  (pt 1 4)
+  ; Whenever a player casts a noncreature spell, this creature deals damage to that player equal to the number of noncreature spells they've cast this turn.
+  (triggered (casts _ (not creature) :caster p)
+    (damage this (this-turn (casts _ (not creature) :by p)) p)))

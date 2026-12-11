@@ -1,0 +1,10 @@
+(card "Hellrider"
+  (oracle-id "f02557b0-f422-48cb-875e-2c814c39967d")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.
+  (triggered (attacks x (and creature (controlled-by you))) (damage this 1 (attack-target x))))

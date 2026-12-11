@@ -1,0 +1,10 @@
+name: Serra the Benevolent
+oracle_id: 8b0e2382-dd91-42e6-aba3-5e8a15418a49
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Planeswalker — Serra
+loyalty: 4
+oracle_text:
+  +2: Creatures you control with flying get +1/+1 until end of turn.
+  −3: Create a 4/4 white Angel creature token with flying and vigilance.
+  −6: You get an emblem with "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead."

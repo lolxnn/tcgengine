@@ -1,0 +1,8 @@
+name: Crystal Quarry
+oracle_id: ca68648f-fe3a-4770-9842-a3dc2310f099
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {5}, {T}: Add {W}{U}{B}{R}{G}.

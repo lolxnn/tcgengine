@@ -1,0 +1,9 @@
+name: Caldera Hellion
+oracle_id: 86a7dba7-aff9-4086-b149-03eee812249f
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Caldera Hellion will deal 3 damage to itself (as well as to each other creature) when its "enters" ability resolves. This damage will be lethal if Caldera Hellion hasn't devoured any creatures and its toughness hasn't been increased by any other means.
+- 2008-10-01 (wotc): If multiple creatures with devour are entering under your control at the same time, you may use each one's devour ability. A creature you already control can be devoured by only one of them, however. (In other words, you can't sacrifice the same creature to satisfy multiple devour abilities.) All creatures devoured this way are sacrificed at the same time.
+- 2008-10-01 (wotc): If you cast this as a spell, you choose how many and which creatures to devour as part of the resolution of that spell. (It can't be countered at this point.) The same is true of a spell or ability that lets you put a creature with devour onto the battlefield.
+- 2008-10-01 (wotc): You may choose not to sacrifice any creatures for the Devour ability.
+- 2008-10-01 (wotc): You may sacrifice only creatures that are already on the battlefield. If a creature with devour and another creature are entering under your control at the same time, the creature with devour can't devour that other creature. The creature with devour also can't devour itself.

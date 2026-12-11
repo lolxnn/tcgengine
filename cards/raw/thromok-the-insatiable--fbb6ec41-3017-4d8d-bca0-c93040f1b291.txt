@@ -1,0 +1,9 @@
+name: Thromok the Insatiable
+oracle_id: fbb6ec41-3017-4d8d-bca0-c93040f1b291
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Hellion
+power/toughness: 0/0
+oracle_text:
+  Devour X, where X is the number of creatures devoured this way (As this creature enters, you may sacrifice any number of creatures. It enters with X +1/+1 counters on it for each of those creatures.)
+keywords: Devour

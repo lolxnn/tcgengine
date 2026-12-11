@@ -1,0 +1,12 @@
+(card "Oblivion Stone"
+  (oracle-id "2fd61c9f-44d2-48d7-a271-8e4208407cca")
+  (cost {3})
+  (types artifact)
+  ; {4}, {T}: Put a fate counter on target permanent.
+  (activated (cost {4} (tap))
+    (target t (permanents any))
+    (put-counters t fate 1))
+  ; {5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents.
+  (activated (cost {5} (tap) (sacrifice _ (permanents (is this))))
+    (destroy (permanents (and (not land) (counters fate = 0))))
+    (for-each p (permanents any) (remove-counters p fate (counters p fate)))))

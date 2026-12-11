@@ -1,0 +1,11 @@
+name: Sphinx of the Guildpact
+oracle_id: 5b410473-1df9-4d16-9b4d-c3ca8e4635b7
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Sphinx
+power/toughness: 5/5
+oracle_text:
+  Sphinx of the Guildpact is all colors.
+  Flying
+  Hexproof from monocolored (This creature can't be the target of monocolored spells or abilities your opponents control.)
+keywords: Flying, Hexproof from, Hexproof

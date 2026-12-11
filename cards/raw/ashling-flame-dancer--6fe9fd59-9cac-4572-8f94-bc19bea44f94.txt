@@ -1,0 +1,10 @@
+name: Ashling, Flame Dancer
+oracle_id: 6fe9fd59-9cac-4572-8f94-bc19bea44f94
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Elemental Shaman
+power/toughness: 4/4
+oracle_text:
+  You don't lose unspent red mana as steps and phases end.
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, discard a card, then draw a card. If this is the second time this ability has resolved this turn, Ashling deals 2 damage to each opponent and each creature they control. If it's the third time, add {R}{R}{R}{R}.
+keywords: Magecraft

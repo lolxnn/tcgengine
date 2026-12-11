@@ -1,0 +1,11 @@
+(card "Dawnglade Regent"
+  (oracle-id "bb1c6266-5e25-4a5b-b15a-faeda3ce04dc")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes elk)
+  (pt 8 8)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; As long as you're the monarch, permanents you control have hexproof.
+  (static :if (is-monarch you)
+    (affect (permanents (controlled-by you)) (add-ability (keyword hexproof)))))

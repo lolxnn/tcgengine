@@ -1,0 +1,7 @@
+name: Ivory Tower
+oracle_id: d416a4ed-9f16-4a8b-8aee-03c630e1eb6c
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep, you gain X life, where X is the number of cards in your hand minus 4.

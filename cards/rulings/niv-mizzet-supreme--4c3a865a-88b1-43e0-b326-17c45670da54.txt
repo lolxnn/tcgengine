@@ -1,0 +1,8 @@
+name: Niv-Mizzet, Supreme
+oracle_id: 4c3a865a-88b1-43e0-b326-17c45670da54
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): A spell cast using jump-start will always be exiled afterward, whether it resolves, it's countered, or it leaves the stack in some other way.
+- 2023-05-12 (wotc): If an effect allows you to pay an alternative cost rather than a spell's mana cost, you may pay that alternative cost when you jump-start a spell. You'll still discard a card as an additional cost to cast it.
+- 2023-05-12 (wotc): If an instant or sorcery card is put into your graveyard during your turn, you'll be able to cast it right away if it's legal to do so, before any player may attempt to remove that card from your graveyard.
+- 2023-05-12 (wotc): You must still follow any timing restrictions and permissions, including those based on the card's type. For instance, you can cast a sorcery using jump-start only when you could normally cast a sorcery.

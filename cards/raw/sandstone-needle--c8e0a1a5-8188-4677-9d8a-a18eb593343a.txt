@@ -1,0 +1,8 @@
+name: Sandstone Needle
+oracle_id: c8e0a1a5-8188-4677-9d8a-a18eb593343a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped with two depletion counters on it.
+  {T}, Remove a depletion counter from this land: Add {R}{R}. If there are no depletion counters on this land, sacrifice it.

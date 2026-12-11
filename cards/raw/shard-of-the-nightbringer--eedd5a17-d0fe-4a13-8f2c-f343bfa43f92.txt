@@ -1,0 +1,10 @@
+name: Shard of the Nightbringer
+oracle_id: eedd5a17-d0fe-4a13-8f2c-f343bfa43f92
+layout: normal
+mana_cost: {5}{B}{B}{B}
+type_line: Creature — C'tan
+power/toughness: 8/8
+oracle_text:
+  Flying
+  Drain Life — When this creature enters, if you cast it, target opponent loses half their life, rounded up. You gain life equal to the life lost this way.
+keywords: Flying, Drain Life

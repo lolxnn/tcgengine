@@ -1,0 +1,12 @@
+name: Electro, Assaulting Battery
+oracle_id: 3db16fb8-5650-4568-b975-42ad3d44ebcd
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Legendary Creature — Human Villain
+power/toughness: 2/3
+oracle_text:
+  Flying
+  You don't lose unspent red mana as steps and phases end.
+  Whenever you cast an instant or sorcery spell, add {R}.
+  When Electro leaves the battlefield, you may pay {X}. When you do, he deals X damage to target player.
+keywords: Flying

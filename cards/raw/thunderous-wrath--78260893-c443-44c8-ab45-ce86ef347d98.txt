@@ -1,0 +1,9 @@
+name: Thunderous Wrath
+oracle_id: 78260893-c443-44c8-ab45-ce86ef347d98
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Instant
+oracle_text:
+  Thunderous Wrath deals 5 damage to any target.
+  Miracle {R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

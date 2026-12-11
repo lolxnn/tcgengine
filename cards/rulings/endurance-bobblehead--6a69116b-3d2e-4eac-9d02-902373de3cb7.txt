@@ -1,0 +1,5 @@
+name: Endurance Bobblehead
+oracle_id: 6a69116b-3d2e-4eac-9d02-902373de3cb7
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): You choose how many targets Endurance Bobblehead’s last ability has as you activate the ability. Once you do, it doesn’t matter what happens to any Bobbleheads you control.

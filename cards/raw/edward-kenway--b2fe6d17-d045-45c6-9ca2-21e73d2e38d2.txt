@@ -1,0 +1,10 @@
+name: Edward Kenway
+oracle_id: b2fe6d17-d045-45c6-9ca2-21e73d2e38d2
+layout: normal
+mana_cost: {2}{U}{B}{R}
+type_line: Legendary Creature — Human Assassin Pirate
+power/toughness: 5/5
+oracle_text:
+  At the beginning of your end step, create a Treasure token for each tapped Assassin, Pirate, and/or Vehicle you control.
+  Whenever a Vehicle you control deals combat damage to a player, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled.
+keywords: Treasure

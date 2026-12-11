@@ -1,0 +1,10 @@
+name: Skullmulcher
+oracle_id: 66cdbd34-a864-4c39-acac-9fb26ef4adf9
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elemental
+power/toughness: 3/3
+oracle_text:
+  Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  When this creature enters, draw a card for each creature it devoured.
+keywords: Devour

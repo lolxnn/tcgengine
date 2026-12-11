@@ -1,0 +1,10 @@
+name: Radioactive Spider
+oracle_id: f15bd5c0-99ff-42c6-8eed-48de6df81b61
+layout: normal
+mana_cost: {G}
+type_line: Creature — Spider
+power/toughness: 1/1
+oracle_text:
+  Reach, deathtouch
+  Fateful Bite — {2}, Sacrifice this creature: Search your library for a Spider Hero card, reveal it, put it into your hand, then shuffle. Activate only as a sorcery.
+keywords: Reach, Fateful Bite, Deathtouch

@@ -1,0 +1,5 @@
+name: Goblin Spymaster
+oracle_id: ec08df88-3c13-4940-a090-0c502b9b12f1
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): If, during your declare attackers step, a creature you control is tapped or is affected by a spell or ability that says it can't attack, then it doesn't attack, even if you control one of Goblin Spymaster's tokens. If there's a cost associated with having a creature attack, you aren't forced to pay that cost, so it doesn't have to attack in that case either.

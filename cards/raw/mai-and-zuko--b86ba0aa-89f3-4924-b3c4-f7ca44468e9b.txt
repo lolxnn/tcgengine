@@ -1,0 +1,10 @@
+name: Mai and Zuko
+oracle_id: b86ba0aa-89f3-4924-b3c4-f7ca44468e9b
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 3/5
+oracle_text:
+  Firebending 3
+  You may cast Ally spells and artifact spells as though they had flash.
+keywords: Firebending

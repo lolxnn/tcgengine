@@ -1,0 +1,11 @@
+name: Preyseizer Dragon
+oracle_id: 1b36eb85-0b1e-41fb-8ecd-dda13c4feffc
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  Whenever this creature attacks, it deals damage to any target equal to the number of +1/+1 counters on this creature.
+keywords: Flying, Devour

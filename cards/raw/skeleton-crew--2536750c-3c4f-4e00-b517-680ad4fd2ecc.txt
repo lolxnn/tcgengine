@@ -1,0 +1,10 @@
+name: Skeleton Crew
+oracle_id: 2536750c-3c4f-4e00-b517-680ad4fd2ecc
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Skeleton Pirate
+power/toughness: 3/3
+oracle_text:
+  Each other creature you control that's a Skeleton or Pirate gets +1/+1.
+  Whenever one or more creature cards leave your graveyard, create a 2/2 black Skeleton Pirate creature token. (This ability triggers only from the battlefield.)
+  {5}{B}: Return this card from your graveyard to the battlefield tapped.

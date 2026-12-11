@@ -1,0 +1,14 @@
+(card "Cast into the Fire"
+  (oracle-id "b24ed296-e17d-4e36-8a86-a370868b0136")
+  (cost {1}{R})
+  (types instant)
+  ; Choose one —
+  ; • Cast into the Fire deals 1 damage to each of up to two target creatures.
+  ; • Exile target artifact.
+  (spell
+    (choose-one (mode
+        (target ts (permanents creature) :up-to 2)
+        (together (for-each t ts (damage this 1 t))))
+      (mode
+        (target t (permanents artifact))
+        (exile t)))))

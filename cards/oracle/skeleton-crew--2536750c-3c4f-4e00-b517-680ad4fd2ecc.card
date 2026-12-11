@@ -1,0 +1,18 @@
+(card "Skeleton Crew"
+  (oracle-id "2536750c-3c4f-4e00-b517-680ad4fd2ecc")
+  (cost {3}{B})
+  (types creature)
+  (subtypes skeleton pirate)
+  (pt 3 3)
+  ; Each other creature you control that's a Skeleton or Pirate gets +1/+1.
+  (static
+    (affect (permanents (and creature (controlled-by you)
+          other
+          (or (subtype skeleton) (subtype pirate))))
+      (modify-pt 1 1)))
+  ; Whenever one or more creature cards leave your graveyard, create a 2/2 black Skeleton Pirate creature token. (This ability triggers only from the battlefield.)
+  (triggered (one-or-more (moves _ (and creature (owned-by you)) :from graveyard))
+    (create-tokens 1
+      (token "Skeleton Pirate" (types creature) (subtypes skeleton pirate) (colors black) (pt 2 2))))
+  ; {5}{B}: Return this card from your graveyard to the battlefield tapped.
+  (activated (cost {5}{B}) :zone graveyard (move this :to battlefield :tapped)))

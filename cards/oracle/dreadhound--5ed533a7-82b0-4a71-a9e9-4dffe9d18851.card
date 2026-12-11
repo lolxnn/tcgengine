@@ -1,0 +1,12 @@
+(card "Dreadhound"
+  (oracle-id "5ed533a7-82b0-4a71-a9e9-4dffe9d18851")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes demon dog)
+  (pt 6 6)
+  ; When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)
+  (triggered (enters _ (is this)) (mill you 3))
+  ; Whenever a creature dies or a creature card is put into a graveyard from a library, each opponent loses 1 life.
+  (triggered (dies _ creature) (together (for-each p (opponents) (lose-life p 1))))
+  (triggered (moves _ (and creature (not token)) :from library :to graveyard)
+    (together (for-each p (opponents) (lose-life p 1)))))

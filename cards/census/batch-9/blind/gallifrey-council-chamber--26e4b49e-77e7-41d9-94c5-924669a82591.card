@@ -1,0 +1,13 @@
+(card "Gallifrey Council Chamber"
+  (oracle-id "26e4b49e-77e7-41d9-94c5-924669a82591")
+  (supertypes legendary)
+  (types land)
+  ; When Gallifrey Council Chamber enters, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)
+  (triggered (enters _ (is this)) (surveil you 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Time Lord or Alien spell or activate an ability of a Time Lord or Alien.
+  ; (An ability of a Time Lord or Alien is one of a permanent, not of a card in another zone.)
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G)
+      :only (and (or (subtype time-lord) (subtype alien)) (or spell (in-zone battlefield))))))

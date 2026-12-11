@@ -1,0 +1,13 @@
+(card "The Seedcore"
+  (oracle-id "249fdd3e-376c-4ec2-a612-4353e0e61ee2")
+  (types land)
+  (subtypes sphere)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast Phyrexian creature spells.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and spell creature (subtype phyrexian))))
+  ; Corrupted — {T}: Target 1/1 creature gets +2/+1 until end of turn. Activate only if an opponent has three or more poison counters.
+  (activated (cost (tap)) :if (some-player q (opponents) (>= (counters q poison) 3))
+    (target t (permanents (and creature (power = 1) (toughness = 1))))
+    (effect :end-of-turn (affect t (modify-pt 2 1)))))

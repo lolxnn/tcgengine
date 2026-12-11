@@ -1,0 +1,37 @@
+(card "Kaya the Inexorable"
+  (oracle-id "13a4f88b-6832-43a1-b4fa-c1ee60560bad")
+  (cost {3}{W}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes kaya)
+  (loyalty 5)
+  ; +1: Put a ghostform counter on up to one target nontoken creature. It gains "When this creature dies or is put into exile, return it to its owner's hand and create a 1/1 white Spirit creature token with flying."
+  ; lint: delayed-new-object (new-object x) is read in the granted trigger as it fires, the turn the creature changes zones
+  (loyalty-ability +1
+    (target t (permanents (and creature (not token))) :up-to 1)
+    (put-counters t ghostform 1)
+    (effect :forever
+      (affect t
+        (add-ability (triggered (moves x (is this) :from battlefield :to (or graveyard exile))
+            (move (new-object x) :to hand)
+            (create-tokens 1
+              (token "Spirit"
+                (types creature)
+                (subtypes spirit)
+                (colors white)
+                (pt 1 1)
+                (keyword flying))))))))
+  ; −3: Exile target nonland permanent.
+  (loyalty-ability -3
+    (target t (permanents (not land)))
+    (exile t))
+  ; −7: You get an emblem with "At the beginning of your upkeep, you may cast a legendary spell from your hand, from your graveyard, or from among cards you own in exile without paying its mana cost."
+  (loyalty-ability -7
+    (create-emblem (emblem "Kaya the Inexorable Emblem"
+        (triggered (step-begins upkeep :of you)
+          (choose c
+            (union (cards-in you hand (as-spell (supertype legendary)))
+              (cards-in you graveyard (as-spell (supertype legendary)))
+              (cards-in you exile (as-spell (supertype legendary))))
+            :by you :up-to 1)
+          (for-each o c (play-free o :as-spell (supertype legendary))))))))

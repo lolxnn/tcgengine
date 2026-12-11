@@ -1,0 +1,9 @@
+name: Bonfire of the Damned
+oracle_id: 13822dcf-0639-4852-9a7f-e1d55719e82c
+layout: normal
+mana_cost: {X}{X}{R}
+type_line: Sorcery
+oracle_text:
+  Bonfire of the Damned deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.
+  Miracle {X}{R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

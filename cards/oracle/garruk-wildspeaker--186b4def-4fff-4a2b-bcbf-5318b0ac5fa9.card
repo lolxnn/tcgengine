@@ -1,0 +1,20 @@
+(card "Garruk Wildspeaker"
+  (oracle-id "186b4def-4fff-4a2b-bcbf-5318b0ac5fa9")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes garruk)
+  (loyalty 3)
+  ; +1: Untap two target lands.
+  (loyalty-ability +1
+    (target ts (permanents land) :count 2)
+    (untap ts))
+  ; −1: Create a 3/3 green Beast creature token.
+  (loyalty-ability -1
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
+  ; −4: Creatures you control get +3/+3 and gain trample until end of turn.
+  (loyalty-ability -4
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 3 3)
+        (add-ability (keyword trample))))))

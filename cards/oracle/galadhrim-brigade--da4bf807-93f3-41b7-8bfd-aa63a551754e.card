@@ -1,0 +1,10 @@
+(card "Galadhrim Brigade"
+  (oracle-id "da4bf807-93f3-41b7-8bfd-aa63a551754e")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf soldier)
+  (pt 2 2)
+  ; Squad {1}{G} (As an additional cost to cast this spell, you may pay {1}{G} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {1}{G}))
+  ; Other Elves you control get +1/+1.
+  (static (affect (permanents (and (subtype elf) other (controlled-by you))) (modify-pt 1 1))))

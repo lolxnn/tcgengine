@@ -1,0 +1,9 @@
+(card "Wrong Turn"
+  (oracle-id "d1cfbbcc-4aee-4400-b5a8-18713829ae72")
+  (cost {2}{U})
+  (types instant)
+  ; Target opponent gains control of target creature. (If an attacking or blocking creature changes controllers, it's removed from combat.)
+  (spell
+    (target p (opponents))
+    (target t (permanents creature))
+    (effect :forever (affect t (control p)))))

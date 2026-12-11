@@ -1,0 +1,17 @@
+(card "Loyal Inventor"
+  (oracle-id "eff22b28-88b8-4251-937f-4c06b6ca7bd2")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, you may search your library for an artifact card, reveal it, then shuffle. Put that card into your hand if you control an Assassin. Otherwise, put that card on top of your library.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library artifact 1)
+      (reveal c)
+      (shuffle you)
+      (if (exists (permanents (and (subtype assassin) (controlled-by you))))
+        (move c :to hand)
+        :else (move c :to library)))))

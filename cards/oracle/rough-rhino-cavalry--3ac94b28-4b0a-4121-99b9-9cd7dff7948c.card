@@ -1,0 +1,12 @@
+(card "Rough Rhino Cavalry"
+  (oracle-id "3ac94b28-4b0a-4121-99b9-9cd7dff7948c")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human mercenary)
+  (pt 5 5)
+  ; Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)
+  (keyword firebending 2)
+  ; Exhaust — {8}: Put two +1/+1 counters on this creature. It gains trample until end of turn. (Activate each exhaust ability only once.)
+  (activated (cost {8}) :exhaust
+    (put-counters this +1/+1 2)
+    (effect :end-of-turn (affect this (add-ability (keyword trample))))))

@@ -1,0 +1,6 @@
+name: Niv-Mizzet, Guildpact
+oracle_id: 46570366-5e58-40b7-b725-833321a3b7b1
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): A "color pair" is exactly two colors. There are ten color pairs in Magic: white-blue, white-black, blue-black, blue-red, black-red, black-green, red-green, red-white, green-white, and green-blue.
+- 2024-02-02 (wotc): The value of X is checked only once, as Niv-Mizzet, Guildpact's triggered ability resolves.

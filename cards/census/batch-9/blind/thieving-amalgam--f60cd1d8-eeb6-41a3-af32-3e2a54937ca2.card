@@ -1,0 +1,12 @@
+(card "Thieving Amalgam"
+  (oracle-id "f60cd1d8-eeb6-41a3-af32-3e2a54937ca2")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes ape snake)
+  (pt 6 7)
+  ; At the beginning of each opponent's upkeep, you manifest the top card of that player's library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)
+  (triggered (step-begins upkeep :of (opponents)) (manifest (top-of-library (active-player) 1)))
+  ; Whenever a creature you control but don't own dies, its owner loses 2 life and you gain 2 life.
+  (triggered (dies x (and creature (controlled-by you) (not (owned-by you))))
+    (lose-life (owner-of x) 2)
+    (gain-life you 2)))

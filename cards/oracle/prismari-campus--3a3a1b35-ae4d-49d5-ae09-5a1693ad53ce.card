@@ -1,0 +1,9 @@
+(card "Prismari Campus"
+  (oracle-id "3a3a1b35-ae4d-49d5-ae09-5a1693ad53ce")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {U} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of U R)))
+  ; {4}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (activated (cost {4} (tap)) (scry you 1)))

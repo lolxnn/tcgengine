@@ -1,0 +1,13 @@
+(card "General Ferrous Rokiric"
+  (oracle-id "64c15098-f893-44f2-bf7f-162db8ab80e9")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 1)
+  ; Hexproof from monocolored
+  (keyword hexproof-from monocolored)
+  ; Whenever you cast a multicolored spell, create a 4/4 red and white Golem artifact creature token.
+  (triggered (casts _ multicolored :by you)
+    (create-tokens 1
+      (token "Golem" (types artifact creature) (subtypes golem) (colors red white) (pt 4 4)))))

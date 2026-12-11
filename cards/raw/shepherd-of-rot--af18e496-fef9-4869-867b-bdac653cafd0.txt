@@ -1,0 +1,8 @@
+name: Shepherd of Rot
+oracle_id: af18e496-fef9-4869-867b-bdac653cafd0
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Zombie Cleric
+power/toughness: 1/1
+oracle_text:
+  {T}: Each player loses 1 life for each Zombie on the battlefield.

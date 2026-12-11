@@ -1,0 +1,11 @@
+(card "Sun Warriors"
+  (oracle-id "513a2fca-fea4-434e-9b25-b0c0d7f322b2")
+  (cost {2}{R}{W})
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 5)
+  ; Firebending X, where X is the number of creatures you control. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)
+  (keyword firebending (count (permanents (and creature (controlled-by you)))))
+  ; {5}: Create a 1/1 white Ally creature token.
+  (activated (cost {5})
+    (create-tokens 1 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1)))))

@@ -1,0 +1,8 @@
+(card "Dream Harvest"
+  (oracle-id "70b9497f-0dd6-4b66-9675-57c7041fe3c0")
+  (cost {5}{U/B}{U/B})
+  (types sorcery)
+  ; Each opponent exiles cards from the top of their library until they have exiled cards with total mana value 5 or greater this way. Until end of turn, you may cast cards exiled this way without paying their mana costs.
+  (spell
+    (as ex (together (for-each p (opponents) (exile (library-until p :total-mana-value 5)))))
+    (effect :end-of-turn (affect ex (may-cast :from exile :cost (cost {0}))))))

@@ -1,0 +1,8 @@
+name: Fractured Powerstone
+oracle_id: af4f192a-9565-4377-b359-835fe4396e85
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Roll the planar die. Activate only as a sorcery.

@@ -1,0 +1,5 @@
+name: Pre-War Formalwear
+oracle_id: c5782f70-05c6-4df9-812d-7ecbe2dbaaff
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If Pre-War Formalwear can't be attached to the permanent returned to the battlefield by its first ability (perhaps because it's not currently a creature), Pre-War Formalwear will remain on the battlefield unattached.

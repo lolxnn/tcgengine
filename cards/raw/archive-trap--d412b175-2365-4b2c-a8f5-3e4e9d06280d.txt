@@ -1,0 +1,9 @@
+name: Archive Trap
+oracle_id: d412b175-2365-4b2c-a8f5-3e4e9d06280d
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant — Trap
+oracle_text:
+  If an opponent searched their library this turn, you may pay {0} rather than pay this spell's mana cost.
+  Target opponent mills thirteen cards.
+keywords: Mill

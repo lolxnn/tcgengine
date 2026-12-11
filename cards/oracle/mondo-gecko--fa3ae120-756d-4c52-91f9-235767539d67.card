@@ -1,0 +1,20 @@
+(card "Mondo Gecko"
+  (oracle-id "fa3ae120-756d-4c52-91f9-235767539d67")
+  (cost {1}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes lizard mutant)
+  (pt 2 3)
+  ; {1}, Discard a card: Until end of turn, Mondo Gecko becomes the color of your choice and gains hexproof from that color.
+  ; (A chosen color is a number: white 0, blue 1, black 2, red 3, green 4.)
+  (activated (cost {1} (discard _ (cards-in you hand)))
+    (choose-color c :by you)
+    (if (= c 0) (effect :end-of-turn (affect this (set-colors white))))
+    (if (= c 1) (effect :end-of-turn (affect this (set-colors blue))))
+    (if (= c 2) (effect :end-of-turn (affect this (set-colors black))))
+    (if (= c 3) (effect :end-of-turn (affect this (set-colors red))))
+    (if (= c 4) (effect :end-of-turn (affect this (set-colors green))))
+    (effect :end-of-turn (affect this (add-ability (keyword hexproof-from (color-is c))))))
+  ; Whenever Mondo Gecko deals combat damage to a player, draw a card for each color among permanents you control.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (draw you (colors-among (permanents (controlled-by you))))))

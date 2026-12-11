@@ -1,0 +1,6 @@
+name: Condescend
+oracle_id: 96cf3c10-733d-4110-9dab-43d0cd4e6629
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): You must be able to target another spell to cast Condescend. Condescend can’t target itself.
+- 2017-11-17 (wotc): You scry 2 even if the spell’s controller pays {X}.

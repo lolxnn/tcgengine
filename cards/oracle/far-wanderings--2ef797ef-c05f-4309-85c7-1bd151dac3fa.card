@@ -1,0 +1,14 @@
+(card "Far Wanderings"
+  (oracle-id "2ef797ef-c05f-4309-85c7-1bd151dac3fa")
+  (cost {2}{G})
+  (types sorcery)
+  ; Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  ; Threshold — If there are seven or more cards in your graveyard, instead search your library for up to three basic land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (if (>= (count (cards-in you graveyard)) 7)
+      (search c you library (and land (supertype basic)) 3)
+      (move c :to battlefield :tapped)
+      (shuffle you)
+      :else (search d you library (and land (supertype basic)) 1)
+      (move d :to battlefield :tapped)
+      (shuffle you))))

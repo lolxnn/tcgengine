@@ -1,0 +1,15 @@
+(card "The Last Agni Kai"
+  (oracle-id "fd1998c0-c18e-4310-82de-b6320be5fe10")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature you control fights target creature an opponent controls. If the creature the opponent controls is dealt excess damage this way, add that much {R}.
+  ; Until end of turn, you don't lose unspent red mana as steps and phases end.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by (opponents)))))
+    ; ("This way": only if the fight dealt it damage; `excess-damage` alone reads an earlier damage's.)
+    (let before (this-turn (dealt-damage :to-object (_ (is b)))))
+    (fight a b)
+    (if (> (this-turn (dealt-damage :to-object (_ (is b)))) before)
+      (add-mana you {R} :times (excess-damage b)))
+    (effect :end-of-turn (affect you (keep-mana red)))))

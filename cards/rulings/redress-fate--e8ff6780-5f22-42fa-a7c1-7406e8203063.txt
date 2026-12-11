@@ -1,0 +1,6 @@
+name: Redress Fate
+oracle_id: e8ff6780-5f22-42fa-a7c1-7406e8203063
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If an Aura is being put onto the battlefield at the same time as a creature, that Aura can't enchant that creature.
+- 2024-09-20 (wotc): If an Aura is put onto the battlefield without being cast, the Aura's controller-to-be chooses what it will enchant as it comes back onto the battlefield. An Aura put onto the battlefield this way doesn't target anything (so it could be attached to an opponent's permanent with hexproof, for example), but the Aura's enchant ability restricts what it can be attached to. If the Aura can't legally be attached to anything, it remains in its current zone.

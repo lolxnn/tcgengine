@@ -1,0 +1,15 @@
+(card "Leyline Tyrant"
+  (oracle-id "f92aaa00-6ece-4033-b3df-b2fc2c4718d9")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; You don't lose unspent red mana as steps and phases end.
+  (static (affect you (keep-mana red)))
+  ; When this creature dies, you may pay any amount of {R}. When you do, it deals that much damage to any target.
+  (triggered (dies _ (is this))
+    (choose-number n :by you :max (mana-potential you))
+    (as paid (pay (cost (mana (mana-times {R} n))) :by you :optional))
+    (if paid (reflexive (target t any-target) (damage this n t)))))

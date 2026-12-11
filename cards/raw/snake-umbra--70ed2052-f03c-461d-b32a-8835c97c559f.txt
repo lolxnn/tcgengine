@@ -1,0 +1,10 @@
+name: Snake Umbra
+oracle_id: 70ed2052-f03c-461d-b32a-8835c97c559f
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and has "Whenever this creature deals damage to an opponent, you may draw a card."
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

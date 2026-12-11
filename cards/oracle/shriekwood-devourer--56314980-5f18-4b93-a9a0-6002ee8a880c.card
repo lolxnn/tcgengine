@@ -1,0 +1,13 @@
+(card "Shriekwood Devourer"
+  (oracle-id "56314980-5f18-4b93-a9a0-6002ee8a880c")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 7 5)
+  ; Trample
+  (keyword trample)
+  ; Whenever you attack with one or more creatures, untap up to X lands, where X is the greatest power among those creatures.
+  (triggered (one-or-more (attacks _ (controlled-by you)) :objects cs)
+    (let n (max-over c cs (power c)))
+    (choose ls (permanents land) :by you :up-to n)
+    (untap ls)))

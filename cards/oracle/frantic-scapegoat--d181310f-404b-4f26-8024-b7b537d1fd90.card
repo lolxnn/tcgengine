@@ -10,7 +10,7 @@
   (triggered (enters _ (is this)) (suspect this))
   ; Whenever one or more other creatures you control enter, if this creature is suspected, you may suspect one of the other creatures. If you do, this creature is no longer suspected.
   (triggered (one-or-more (enters _ (and creature other (controlled-by you))) :objects cs)
-    :if (holds this (designated suspected))
+    :if (was this (designated suspected))
     (may :by you
       (choose c cs :by you)
       (suspect c)

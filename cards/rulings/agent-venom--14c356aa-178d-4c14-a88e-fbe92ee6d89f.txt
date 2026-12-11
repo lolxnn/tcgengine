@@ -1,0 +1,5 @@
+name: Agent Venom
+oracle_id: 14c356aa-178d-4c14-a88e-fbe92ee6d89f
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): If your Agent Venom dies at the same time as one or more other nontoken creatures you control, his ability triggers for each of those creatures.

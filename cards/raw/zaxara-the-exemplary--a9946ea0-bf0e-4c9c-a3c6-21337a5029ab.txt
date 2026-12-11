@@ -1,0 +1,11 @@
+name: Zaxara, the Exemplary
+oracle_id: a9946ea0-bf0e-4c9c-a3c6-21337a5029ab
+layout: normal
+mana_cost: {1}{B}{G}{U}
+type_line: Legendary Creature — Nightmare Hydra
+power/toughness: 2/3
+oracle_text:
+  Deathtouch
+  {T}: Add two mana of any one color.
+  Whenever you cast a spell with {X} in its mana cost, create a 0/0 green Hydra creature token, then put X +1/+1 counters on it.
+keywords: Deathtouch

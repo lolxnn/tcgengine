@@ -1,0 +1,11 @@
+name: Verge Rangers
+oracle_id: aece819e-3678-48bc-9677-d06ebfa58b4e
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Scout Ranger
+power/toughness: 3/3
+oracle_text:
+  First strike
+  You may look at the top card of your library any time.
+  As long as an opponent controls more lands than you, you may play lands from the top of your library. (You can play a land this way only if you have an available land play remaining.)
+keywords: First strike

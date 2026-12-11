@@ -1,0 +1,12 @@
+(card "Pollenbright Druid"
+  (oracle-id "828fe0c0-e280-4a8b-9e49-68cb34c2da97")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; When this creature enters, choose one —
+  ; • Put a +1/+1 counter on target creature.
+  ; • Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (enters _ (is this))
+    (choose-one (mode (target t (permanents creature)) (put-counters t +1/+1 1))
+      (mode (proliferate you)))))

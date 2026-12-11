@@ -1,0 +1,11 @@
+(card "Crab Umbra"
+  (oracle-id "7d3d1c90-a5fb-44ff-a85b-27c037ca6753")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; {2}{U}: Untap enchanted creature.
+  (activated (cost {2}{U}) (untap (enchanted)))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

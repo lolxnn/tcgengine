@@ -1,0 +1,10 @@
+name: Go-Shintai of Ancient Wars
+oracle_id: d145e4d4-a190-4c0b-8dfd-401c0111e995
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Enchantment Creature — Shrine
+power/toughness: 2/2
+oracle_text:
+  First strike
+  At the beginning of your end step, you may pay {1}. When you do, Go-Shintai of Ancient Wars deals X damage to target player or planeswalker, where X is the number of Shrines you control.
+keywords: First strike

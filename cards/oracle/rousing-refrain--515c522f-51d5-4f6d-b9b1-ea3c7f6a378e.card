@@ -1,0 +1,11 @@
+(card "Rousing Refrain"
+  (oracle-id "515c522f-51d5-4f6d-b9b1-ea3c7f6a378e")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Add {R} for each card in target opponent's hand. Until end of turn, you don't lose this mana as steps and phases end. Exile Rousing Refrain with three time counters on it.
+  (spell
+    (target o (opponents))
+    (add-mana you {R} :times (count (cards-in o hand)) :until end-of-turn)
+    (move this :to exile :with-counters time 3))
+  ; Suspend 3—{1}{R} (Rather than cast this card from your hand, you may pay {1}{R} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+  (keyword suspend 3 (cost {1}{R})))

@@ -1,0 +1,18 @@
+(card "Oona's Blackguard"
+  (oracle-id "b72cedc2-73b3-4e7f-8b58-8db532a69f6e")
+  (cost {1}{B})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Each other Rogue creature you control enters with an additional +1/+1 counter on it.
+  (static
+    (replace (enters _ (and creature (subtype rogue) other (controlled-by you)))
+      (modify (with-counters +1/+1 1))))
+  ; Whenever a creature you control with a +1/+1 counter on it deals combat damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      :to-player (p (players))
+      :combat)
+    (choose d (cards-in p hand) :by p)
+    (discard d)))

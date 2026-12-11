@@ -1,0 +1,11 @@
+name: Iroh, Grand Lotus
+oracle_id: ee8e6ef3-eb96-48bd-8619-8a9112b3d4f0
+layout: normal
+mana_cost: {3}{G}{U}{R}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 5/5
+oracle_text:
+  Firebending 2
+  During your turn, each non-Lesson instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost. (You may cast a card from your graveyard for its flashback cost. Then exile it.)
+  During your turn, each Lesson card in your graveyard has flashback {1}.
+keywords: Firebending

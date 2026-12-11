@@ -1,0 +1,15 @@
+(card "Zuko, Seeking Honor"
+  (oracle-id "6e737c52-cbe0-493f-ae46-7bf068e04882")
+  (cost {2}{B/R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 2 2)
+  ; Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  (keyword firebending 1)
+  ; Whenever you cast a noncreature spell, Zuko gains first strike until end of turn.
+  (triggered (casts _ (not creature) :by you)
+    (effect :end-of-turn (affect this (add-ability (keyword first-strike)))))
+  ; Whenever Zuko deals combat damage to a player, put a +1/+1 counter on him.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (put-counters this +1/+1 1)))

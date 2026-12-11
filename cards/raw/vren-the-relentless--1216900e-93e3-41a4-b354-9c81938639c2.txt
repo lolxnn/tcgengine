@@ -1,0 +1,11 @@
+name: Vren, the Relentless
+oracle_id: 1216900e-93e3-41a4-b354-9c81938639c2
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Rat Rogue
+power/toughness: 3/4
+oracle_text:
+  Ward {2}
+  If a creature an opponent controls would die, exile it instead.
+  At the beginning of each end step, create X 1/1 black Rat creature tokens with "This token gets +1/+1 for each other Rat you control," where X is the number of creatures that were exiled under your opponents' control this turn.
+keywords: Ward

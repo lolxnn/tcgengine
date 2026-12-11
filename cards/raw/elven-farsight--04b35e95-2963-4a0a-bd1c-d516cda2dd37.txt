@@ -1,0 +1,8 @@
+name: Elven Farsight
+oracle_id: 04b35e95-2963-4a0a-bd1c-d516cda2dd37
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Scry 3, then you may reveal the top card of your library. If a creature card is revealed this way, draw a card.
+keywords: Scry

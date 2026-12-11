@@ -1,0 +1,10 @@
+name: Mirkwood Spider
+oracle_id: 07fb2903-b239-43d0-864b-c4437b7a5230
+layout: normal
+mana_cost: {G}
+type_line: Creature — Spider
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  Whenever this creature attacks, target legendary creature you control gains deathtouch until end of turn.
+keywords: Deathtouch

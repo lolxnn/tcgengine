@@ -1,0 +1,12 @@
+(card "Knight of Grace"
+  (oracle-id "7b51a979-47e0-4b98-8ec5-8064c83422e1")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike)
+  ; Hexproof from black (This creature can't be the target of black spells or abilities your opponents control.)
+  (keyword hexproof-from (color black))
+  ; This creature gets +1/+0 as long as any player controls a black permanent.
+  (static :if (exists (permanents (color black))) (affect this (modify-pt 1 0))))

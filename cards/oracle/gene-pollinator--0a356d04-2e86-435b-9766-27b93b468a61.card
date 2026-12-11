@@ -1,0 +1,9 @@
+(card "Gene Pollinator"
+  (oracle-id "0a356d04-2e86-435b-9766-27b93b468a61")
+  (cost {G})
+  (types artifact creature)
+  (subtypes robot insect)
+  (pt 1 2)
+  ; {T}, Tap an untapped permanent you control: Add one mana of any color.
+  (activated (cost (tap) (tap-untapped _ (permanents (controlled-by you))))
+    (add-mana you (one-of W U B R G))))

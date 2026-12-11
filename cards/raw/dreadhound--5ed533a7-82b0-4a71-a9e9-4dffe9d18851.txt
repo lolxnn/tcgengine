@@ -1,0 +1,10 @@
+name: Dreadhound
+oracle_id: 5ed533a7-82b0-4a71-a9e9-4dffe9d18851
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Demon Dog
+power/toughness: 6/6
+oracle_text:
+  When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)
+  Whenever a creature dies or a creature card is put into a graveyard from a library, each opponent loses 1 life.
+keywords: Mill

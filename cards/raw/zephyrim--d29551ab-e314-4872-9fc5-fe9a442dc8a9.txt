@@ -1,0 +1,11 @@
+name: Zephyrim
+oracle_id: d29551ab-e314-4872-9fc5-fe9a442dc8a9
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Flying, vigilance
+  Miracle {1}{W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Flying, Miracle, Vigilance, Squad

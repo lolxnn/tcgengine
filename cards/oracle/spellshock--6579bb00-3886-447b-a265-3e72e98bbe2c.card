@@ -1,0 +1,6 @@
+(card "Spellshock"
+  (oracle-id "6579bb00-3886-447b-a265-3e72e98bbe2c")
+  (cost {2}{R})
+  (types enchantment)
+  ; Whenever a player casts a spell, this enchantment deals 2 damage to that player.
+  (triggered (casts _ any :caster q) (damage this 2 q)))

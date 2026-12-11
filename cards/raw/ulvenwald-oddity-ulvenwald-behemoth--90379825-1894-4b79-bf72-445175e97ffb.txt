@@ -1,0 +1,20 @@
+name: Ulvenwald Oddity // Ulvenwald Behemoth
+oracle_id: 90379825-1894-4b79-bf72-445175e97ffb
+layout: transform
+faces: 2
+face 1: Ulvenwald Oddity
+  mana_cost: {2}{G}{G}
+  type_line: Creature — Beast
+  power/toughness: 4/4
+  oracle_text:
+    Trample, haste
+    {5}{G}{G}: Transform this creature.
+face 2: Ulvenwald Behemoth
+  mana_cost: 
+  type_line: Creature — Beast Horror
+  power/toughness: 8/8
+  color_indicator: G
+  oracle_text:
+    Trample, haste
+    Other creatures you control get +1/+1 and have trample and haste.
+keywords: Transform, Haste, Trample

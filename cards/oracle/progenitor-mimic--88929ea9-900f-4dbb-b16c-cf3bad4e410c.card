@@ -12,4 +12,4 @@
           (choose c creature-permanent :by you)
           (effect :forever (affect this (copy-of c :except (grant-own mimic-upkeep))))))))
   (hidden mimic-upkeep
-    (triggered (step-begins upkeep :of you) :if (not (holds this token)) (create-token-copy this))))
+    (triggered (step-begins upkeep :of you) :if (not (was this token)) (create-token-copy this))))

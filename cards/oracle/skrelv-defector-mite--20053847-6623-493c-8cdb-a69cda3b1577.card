@@ -1,0 +1,19 @@
+(card "Skrelv, Defector Mite"
+  (oracle-id "20053847-6623-493c-8cdb-a69cda3b1577")
+  (cost {W})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes phyrexian mite)
+  (pt 1 1)
+  ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
+  (keyword toxic 1)
+  ; Skrelv can't block.
+  (static (affect this (cant-block)))
+  ; {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn. ({W/P} can be paid with either {W} or 2 life.)
+  (activated (cost {W/P} (tap))
+    (target t (permanents (and creature other (controlled-by you))))
+    (choose-color c :by you)
+    (effect :end-of-turn
+      (affect t (add-ability (keyword toxic 1))
+        (add-ability (keyword hexproof-from (color-is c)))
+        (block-restriction (not (color-is c)))))))

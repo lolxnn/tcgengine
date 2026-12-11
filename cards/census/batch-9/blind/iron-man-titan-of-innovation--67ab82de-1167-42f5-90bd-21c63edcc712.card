@@ -1,0 +1,21 @@
+(card "Iron Man, Titan of Innovation"
+  (oracle-id "67ab82de-1167-42f5-90bd-21c63edcc712")
+  (cost {3}{U}{R})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes human hero)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Genius Industrialist — Whenever Iron Man attacks, create a Treasure token, then you may sacrifice a noncreature artifact. If you do, search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield tapped, then shuffle.
+  (triggered (attacks _ (is this))
+    (create-treasures 1)
+    (as paid
+      (pay (cost (sacrifice a (permanents (and artifact (not creature) (controlled-by you)))))
+        :by you :optional))
+    (if paid
+      (let n (+ 1 (mana-value a)))
+      (search f you library (and artifact (mana-value = n)) 1)
+      (move f :to battlefield :tapped)
+      (shuffle you))))

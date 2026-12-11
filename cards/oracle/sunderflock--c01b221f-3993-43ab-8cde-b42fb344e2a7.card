@@ -1,0 +1,15 @@
+(card "Sunderflock"
+  (oracle-id "c01b221f-3993-43ab-8cde-b42fb344e2a7")
+  (cost {7}{U}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 5)
+  ; This spell costs {X} less to cast, where X is the greatest mana value among Elementals you control.
+  (static :zone stack
+    (cost-reduction (is this)
+      (max-over c (permanents (and (subtype elemental) (controlled-by you))) (mana-value c))))
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, if you cast it, return all non-Elemental creatures to their owners' hands.
+  (triggered (enters _ (and (is this) (not token)) :from stack)
+    (move (permanents (and creature (not (subtype elemental)))) :to hand)))

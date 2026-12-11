@@ -1,0 +1,9 @@
+(card "Become the Avalanche"
+  (oracle-id "e5fcbbaf-9431-4fa8-ac11-12ace1f2054c")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; Draw a card for each creature you control with power 4 or greater. Then creatures you control get +X/+X until end of turn, where X is the number of cards in your hand.
+  (spell
+    (draw you (count (permanents (and creature (controlled-by you) (power >= 4)))))
+    (let n (count (cards-in you hand)))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt n n)))))

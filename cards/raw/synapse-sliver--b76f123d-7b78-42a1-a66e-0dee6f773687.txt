@@ -1,0 +1,8 @@
+name: Synapse Sliver
+oracle_id: b76f123d-7b78-42a1-a66e-0dee6f773687
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Sliver
+power/toughness: 3/3
+oracle_text:
+  Whenever a Sliver deals combat damage to a player, its controller may draw a card.

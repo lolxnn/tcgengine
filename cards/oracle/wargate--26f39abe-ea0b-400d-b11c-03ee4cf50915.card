@@ -1,0 +1,11 @@
+(card "Wargate"
+  (oracle-id "26f39abe-ea0b-400d-b11c-03ee4cf50915")
+  (cost {X}{G}{W}{U})
+  (types sorcery)
+  ; Search your library for a permanent card with mana value X or less, put it onto the battlefield, then shuffle.
+  (spell
+    (search c you library
+      (and (or creature artifact enchantment land planeswalker battle) (mana-value <= x))
+      1)
+    (move c :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,138 @@
+; Engine fixes found by the review of conversion batch 9: one or two cases for each.
+
+; 120.10: "excess damage dealt this way" is what this spell dealt, not an earlier one.
+(test "Windswift Slice: an earlier spell's excess damage isn't dealt this way"
+  (player A (hand "Lightning Bolt" "Windswift Slice")
+    (battlefield "Ornithopter" "Mountain" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Darksteel Myr"))
+  (action 1 precombat-main A cast "Lightning Bolt" ("Darksteel Myr"))
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A cast "Windswift Slice" ("Ornithopter" "Darksteel Myr"))
+  (assert permanents A "Elf Warrior Token" 0)
+  (stop 1 end))
+
+(test "Windswift Slice: the excess damage it deals counts"
+  (player A (hand "Windswift Slice") (battlefield "Grizzly Bears" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A cast "Windswift Slice" ("Grizzly Bears" "Memnite"))
+  (assert permanents A - 5)
+  (assert permanents B "Memnite" 0)
+  (stop 1 end))
+
+; 107.3, 601.2f: "Spend only black mana on X" on an activated ability.
+(test "Crypt Rats: X is paid with black mana only"
+  (player A (battlefield "Crypt Rats" "Mountain" "Mountain" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{X}" ())
+  (choice A 3)
+  (assert life B 20)
+  (stop 1 end))
+
+(test "Crypt Rats: black mana pays X"
+  (player A (battlefield "Crypt Rats" "Mountain" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{X}" ())
+  (choice A 2)
+  (assert life A 18)
+  (assert life B 18)
+  (stop 1 end))
+
+; 118.12a: an optional payment by the ability's own source, on resolution.
+(test "Sun Droplet: a charge counter is removed for 1 life"
+  (player A (battlefield "Sun Droplet"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Lightning Bolt" ((player A)))
+  (choice A yes)
+  (assert life A 18)
+  (assert counters "Sun Droplet" charge 2)
+  (stop 2 precombat-main))
+
+(test "Sun Droplet: with no counter there is nothing to pay"
+  (player A (battlefield "Sun Droplet"))
+  (player B)
+  (choice A yes)
+  (assert life A 20)
+  (assert asked A may 0)
+  (stop 2 precombat-main))
+
+; 301.5c: an Equipment that's also a creature can't be attached unless it has reconfigure.
+(test "Yuffie, Materia Hunter: an Equipment that is a creature can't be attached to it"
+  (player A (hand "Yuffie, Materia Hunter" "Ensoul Artifact")
+    (battlefield "Mountain" "Mountain" "Mountain" "Island" "Island" "Bonesplitter"))
+  (player B (battlefield "Sol Ring"))
+  (action 1 precombat-main A cast "Ensoul Artifact" ("Bonesplitter"))
+  (action 1 precombat-main A wait)
+  (target A "Sol Ring")
+  (action 1 postcombat-main A cast "Yuffie, Materia Hunter" ())
+  (choice A yes)
+  (assert pt A "Bonesplitter" 5 5)
+  (assert pt A "Yuffie, Materia Hunter" 3 3)
+  (stop 1 end))
+
+; 305.9, 702.37c, 708.4: a land card with morph or disguise is cast only face down, judged as that 2/2 creature.
+(test "Zoetic Cavern: cast face down for three mana, at a creature's timing"
+  (player A (hand "Zoetic Cavern") (battlefield "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 upkeep A check "Cast Zoetic Cavern" no)
+  (action 1 precombat-main A cast "Zoetic Cavern using Morph" ())
+  (check 1 postcombat-main A (assert permanents A - 4))
+  (check 1 postcombat-main A (assert permanents A "Zoetic Cavern" 0))
+  (assert tapped-count "Plains" yes 3)
+  (stop 1 end))
+
+(test "Zoetic Cavern: with two mana it can't be cast at all"
+  (player A (hand "Zoetic Cavern") (battlefield "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A check "Cast Zoetic Cavern" no)
+  (stop 1 end))
+
+; 613.1a, 201.2:"the same name" inside a static ability reads the names after copy effects.
+(test "Mocking Doppelganger: the creature it copied is goaded"
+  (player A (hand "Mocking Doppelganger") (battlefield "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Silvercoat Lion"))
+  (player C)
+  (action 1 precombat-main A cast "Mocking Doppelganger" ())
+  (choice A yes)
+  (choice A "Silvercoat Lion")
+  (assert life C 18)
+  (stop 2 end))
+
+; 709.3a, 716.3: an escape cost equal to "its mana cost" is that of the half or the face being cast.
+(test "The Master of Keys: one half of a Room escapes for that half's cost"
+  (player A (battlefield "The Master of Keys" "Island")
+    (graveyard "Bottomless Pool // Locker Room" "Shock" "Memnite" "Ornithopter"))
+  (player B)
+  (action 1 precombat-main A check "Cast Locker Room" no)
+  (action 1 precombat-main A cast "Bottomless Pool" ())
+  (choice A "Shock" "Memnite" "Ornithopter")
+  (assert exile A - 3)
+  (stop 1 end))
+
+(test "The Master of Keys: the other half for its own cost"
+  (player A (battlefield "The Master of Keys" "Island" "Island" "Island" "Island" "Island")
+    (graveyard "Bottomless Pool // Locker Room" "Shock" "Memnite" "Ornithopter"))
+  (player B)
+  (choice A "Shock" "Memnite" "Ornithopter")
+  (action 1 precombat-main A cast "Locker Room" ())
+  (assert exile A - 3)
+  (stop 1 end))
+
+(test "The Master of Keys: an adventurer card escapes as its Adventure"
+  (player A (battlefield "The Master of Keys" "Plains" "Plains")
+    (graveyard "Virtue of Loyalty" "Shock" "Memnite" "Ornithopter"))
+  (player B)
+  (choice A "Shock" "Memnite" "Ornithopter")
+  (action 1 precombat-main A cast "Ardenvale Fealty" ())
+  (assert permanents A "Knight" 1)
+  (assert exile A - 4)
+  (stop 1 end))
+
+(test "The Master of Keys: an adventurer card escapes as itself"
+  (player A (battlefield "The Master of Keys" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Virtue of Loyalty" "Shock" "Memnite" "Ornithopter"))
+  (player B)
+  (choice A "Shock" "Memnite" "Ornithopter")
+  (action 1 precombat-main A cast "Virtue of Loyalty" ())
+  (assert permanents A "Virtue of Loyalty" 1)
+  (assert exile A - 3)
+  (stop 1 end))

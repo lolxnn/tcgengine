@@ -1,0 +1,10 @@
+(card "Defiant Strike"
+  (oracle-id "f8c2d9c5-6fe6-4698-9972-83cdd625d94b")
+  (cost {W})
+  (types instant)
+  ; Target creature gets +1/+0 until end of turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 1 0)))
+    (draw you 1)))

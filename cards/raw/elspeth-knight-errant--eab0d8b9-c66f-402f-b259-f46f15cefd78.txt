@@ -1,0 +1,10 @@
+name: Elspeth, Knight-Errant
+oracle_id: eab0d8b9-c66f-402f-b259-f46f15cefd78
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Planeswalker — Elspeth
+loyalty: 4
+oracle_text:
+  +1: Create a 1/1 white Soldier creature token.
+  +1: Target creature gets +3/+3 and gains flying until end of turn.
+  −8: You get an emblem with "Artifacts, creatures, enchantments, and lands you control have indestructible."

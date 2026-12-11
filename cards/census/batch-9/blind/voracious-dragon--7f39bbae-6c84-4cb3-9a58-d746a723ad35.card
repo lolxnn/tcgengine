@@ -1,0 +1,15 @@
+(card "Voracious Dragon"
+  (oracle-id "7f39bbae-6c84-4cb3-9a58-d746a723ad35")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  (keyword devour creature 1)
+  ; When this creature enters, it deals damage to any target equal to twice the number of Goblins it devoured.
+  ; (Each is judged as it last existed on the battlefield: ruling.)
+  (triggered (enters _ (is this))
+    (target t any-target)
+    (damage this (* 2 (sum-over o (devoured this) (count (when (was o (subtype goblin)) o)))) t)))

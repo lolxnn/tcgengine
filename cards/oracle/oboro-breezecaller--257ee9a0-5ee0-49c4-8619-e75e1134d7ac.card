@@ -1,0 +1,12 @@
+(card "Oboro Breezecaller"
+  (oracle-id "257ee9a0-5ee0-49c4-8619-e75e1134d7ac")
+  (cost {1}{U})
+  (types creature)
+  (subtypes moonfolk wizard)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {2}, Return a land you control to its owner's hand: Untap target land.
+  (activated (cost {2} (return-to-hand _ (permanents (and land (controlled-by you)))))
+    (target t (permanents land))
+    (untap t)))

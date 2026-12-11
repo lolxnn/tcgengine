@@ -1,0 +1,5 @@
+name: Vraska, the Silencer
+oracle_id: e7c5a568-3855-4a20-9edf-01a8a6a4ba97
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): The returned card will lose any other subtypes and card types and will be only a Treasure artifact. It will retain its supertypes as well as its abilities.

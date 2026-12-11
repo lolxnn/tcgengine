@@ -5,6 +5,6 @@
   (subtypes human scout ally)
   (pt 2 2)
   ; Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.
-  (triggered (enters _ (and (subtype ally) (controlled-by you)))
+  (triggered (enters _ (and (or (is this) (subtype ally)) (controlled-by you)))
     (gain-life you 1)
     (if (= (times-resolved-this-turn) 2) (draw you 1))))

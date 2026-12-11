@@ -1,6 +1,7 @@
 # XMage tests failing for a known reason we haven't fixed yet: our bug (engine or runner),
 # with the reason. TEST<TAB>REASON. scripts/xmage-ratchet.py allows these failures and lists
 # them; fix them and delete the line. (A test XMage gets wrong goes in xmage-disputed.txt.)
+continuous/BecomesCreatureTargetEffectTest.java::test_BecomeArtifactCreature_WelcomeTo	runner: a Saga starting on the battlefield already has the lore counter it enters with (715.3a), so turn 1 gives chapter II; XMage's starts with none
 single/msh/RobotDominationTest.java::test_ThirdCounter_SourceRemovedInResponse_TokensAnyway	runner: a cast `on-stack` a triggered ability named by its text ("When the third plan counter …") waits for any triggered ability, so Disenchant is cast in response to the first plan-counter trigger, before the third counter
 copy/PhantasmalImageTest.java::testCopiedSteelHellkite	runner: the scripted "X=0" isn't applied to the activation's X
 abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: the trigger-order choice "Soulbond" is ignored
@@ -30,7 +31,6 @@ abilities/keywords/PrototypeTest.java::testChainer	engine: a graveyard permissio
 single/iko/KinnanBonderProdigyTest.java::testSacrificedToken	runner: the Treasure's activation is scripted while Strike It Rich is still on the stack (XMage resolves it first); the case itself passes in testSacrificedPermanent and cards/scenarios/mana-produced.sx
 mana/AddManaOfAnyTypeProducedTest.java::testGemstoneCavern	runner: scenarios start without the opening-hand procedure (103.6): Gemstone Caverns isn't put onto the battlefield
 mana/AddManaOfAnyTypeProducedTest.java::testCastWithGemstoneCavern	runner: scenarios start without the opening-hand procedure (103.6): Gemstone Caverns isn't put onto the battlefield
-cost/modification/CostModificationTest.java::ReduceCostToCastZoeticCavern	engine: a land card with morph (Zoetic Cavern) isn't offered to be cast face down; 702.37c and 708.4 judge that cast by the 2/2 face-down creature card's characteristics, so 305.9 doesn't stop it
 abilities/keywords/ProliferateTest.java::testValidTargets	runner: an unscripted proliferate choice takes the first permanent (the opponent's Sporeback Troll), where XMage's AI player chooses none of the opponent's; the counts the script makes are right (2 + 1 from Grim Affliction's proliferate)
 abilities/keywords/SpectacleTest.java::testWithoutSpectacleBasic	runner: a check "Cast X with spectacle" isn't mapped to the spectacle cost (only overload, Warp, Blitz, Dash, Impending are)
 single/acr/SigurdJarlOfRavensthorpeTest.java::testSigurd	runner: the ability text "Boast &mdash; {1}:" carries an HTML entity, so the activation isn't found; the two checks after it fail with it

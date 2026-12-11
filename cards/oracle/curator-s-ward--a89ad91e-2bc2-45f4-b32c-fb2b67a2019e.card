@@ -1,0 +1,13 @@
+(card "Curator's Ward"
+  (oracle-id "a89ad91e-2bc2-45f4-b32c-fb2b67a2019e")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant permanent
+  (enchant any)
+  ; Enchanted permanent has hexproof.
+  (static (affect (enchanted) (add-ability (keyword hexproof))))
+  ; When enchanted permanent leaves the battlefield, if it was historic, draw two cards. (Artifacts, legendaries, and Sagas are historic.)
+  (triggered (moves x (is (enchanted)) :from battlefield)
+    :if (was x (or artifact (supertype legendary) (subtype saga)))
+    (draw you 2)))

@@ -1,0 +1,22 @@
+(card "Lorehold Charm"
+  (oracle-id "a5729f11-6cde-4830-b882-ab4c5251c1a9")
+  (cost {R}{W})
+  (types instant)
+  ; Choose one —
+  ; • Each opponent sacrifices a nontoken artifact of their choice.
+  ; • Return target artifact or creature card with mana value 2 or less from your graveyard to the battlefield.
+  ; • Creatures you control get +1/+1 and gain trample until end of turn.
+  (spell
+    (choose-one (mode
+        (together
+          (for-each o (opponents)
+            (choose c (permanents (and artifact (not token) (controlled-by o))) :by o)
+            (sacrifice c))))
+      (mode
+        (target c (cards-in you graveyard (and (or artifact creature) (mana-value <= 2))))
+        (move c :to battlefield))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you)))
+            (modify-pt 1 1)
+            (add-ability (keyword trample))))))))

@@ -1,0 +1,12 @@
+(card "Vindictive Warden"
+  (oracle-id "43b339ec-4d7d-41ac-a5ab-96c6a6de00e2")
+  (cost {2}{B/R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  (keyword firebending 1)
+  ; {3}: This creature deals 1 damage to each opponent.
+  (activated (cost {3}) (together (for-each p (opponents) (damage this 1 p)))))

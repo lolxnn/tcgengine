@@ -1,0 +1,12 @@
+(card "Soulstone Sanctuary"
+  (oracle-id "3c0f99b8-0222-4fac-932a-eb5d77826564")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {4}: This land becomes a 3/3 creature with vigilance and all creature types. It's still a land.
+  (activated (cost {4})
+    (effect :forever
+      (affect this (add-types creature)
+        (all-creature-types)
+        (set-base-pt 3 3)
+        (add-ability (keyword vigilance))))))

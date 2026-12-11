@@ -1,0 +1,10 @@
+name: Molten Primordial
+oracle_id: 8d8c9f7b-92c7-4284-ad9c-304ce42edba5
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Avatar
+power/toughness: 6/4
+oracle_text:
+  Haste
+  When this creature enters, for each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.
+keywords: Haste

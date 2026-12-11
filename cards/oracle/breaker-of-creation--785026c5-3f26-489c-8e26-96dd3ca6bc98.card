@@ -1,0 +1,13 @@
+(card "Breaker of Creation"
+  (oracle-id "785026c5-3f26-489c-8e26-96dd3ca6bc98")
+  (cost {6}{C}{C})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 8 4)
+  ; When you cast this spell, you gain 1 life for each colorless permanent you control.
+  (triggered (casts _ (is this)) :zone stack
+    (gain-life you (count (permanents (and colorless (controlled-by you))))))
+  ; Hexproof from each color
+  (keyword hexproof-from (not colorless))
+  ; Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)
+  (keyword annihilator 2))

@@ -1,0 +1,10 @@
+name: Hollowhenge Overlord
+oracle_id: 0e2418f8-2f32-4f79-8ce7-44eae8e764cb
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wolf
+power/toughness: 4/4
+oracle_text:
+  Flash
+  At the beginning of your upkeep, for each creature you control that's a Wolf or a Werewolf, create a 2/2 green Wolf creature token.
+keywords: Flash

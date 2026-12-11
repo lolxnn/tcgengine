@@ -1,0 +1,10 @@
+name: Radiant Destiny
+oracle_id: 068cbbe3-43c3-425e-80ec-d1ce5c02ea9b
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  As this enchantment enters, choose a creature type.
+  Creatures you control of the chosen type get +1/+1. As long as you have the city's blessing, they also have vigilance.
+keywords: Ascend

@@ -1,0 +1,5 @@
+name: Staff of Eden, Vault's Key
+oracle_id: c4fe63e7-bb4c-4aff-b74f-d385d0128def
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): The owner of a token is the player who created that token or, in the case of a resolving copy of a permanent spell that became a token, the player who controlled that spell as it resolved.

@@ -1,0 +1,18 @@
+(card "Goblin Spymaster"
+  (oracle-id "ec08df88-3c13-4940-a090-0c502b9b12f1")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of each opponent's end step, that player creates a 1/1 red Goblin creature token with "Creatures you control attack each combat if able."
+  (triggered (step-begins end :of (opponents))
+    (create-tokens 1
+      (token "Goblin"
+        (types creature)
+        (subtypes goblin)
+        (colors red)
+        (pt 1 1)
+        (static (affect (permanents (and creature (controlled-by you))) (must-attack))))
+      :under (active-player))))

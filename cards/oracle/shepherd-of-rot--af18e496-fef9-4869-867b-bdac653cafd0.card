@@ -1,0 +1,10 @@
+(card "Shepherd of Rot"
+  (oracle-id "af18e496-fef9-4869-867b-bdac653cafd0")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie cleric)
+  (pt 1 1)
+  ; {T}: Each player loses 1 life for each Zombie on the battlefield.
+  (activated (cost (tap))
+    (let n (count (permanents (subtype zombie))))
+    (together (for-each p (players) (lose-life p n)))))

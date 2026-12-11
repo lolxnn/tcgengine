@@ -1,0 +1,10 @@
+name: Go-Shintai of Hidden Cruelty
+oracle_id: ff8cf669-a38a-44ae-baff-420f59492371
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Enchantment Creature — Shrine
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  At the beginning of your end step, you may pay {1}. When you do, destroy target creature with toughness X or less, where X is the number of Shrines you control.
+keywords: Deathtouch

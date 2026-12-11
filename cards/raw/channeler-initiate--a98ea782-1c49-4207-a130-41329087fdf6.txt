@@ -1,0 +1,9 @@
+name: Channeler Initiate
+oracle_id: a98ea782-1c49-4207-a130-41329087fdf6
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Druid
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, put three -1/-1 counters on target creature you control.
+  {T}, Remove a -1/-1 counter from this creature: Add one mana of any color.

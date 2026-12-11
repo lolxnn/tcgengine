@@ -1,0 +1,9 @@
+(card "Horrid Vigor"
+  (oracle-id "bef3f0a9-4d5c-4469-81df-adbeedeed768")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature gains deathtouch and indestructible until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t (add-ability (keyword deathtouch)) (add-ability (keyword indestructible))))))

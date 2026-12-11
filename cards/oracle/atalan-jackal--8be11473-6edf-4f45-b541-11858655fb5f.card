@@ -1,0 +1,15 @@
+(card "Atalan Jackal"
+  (oracle-id "8be11473-6edf-4f45-b541-11858655fb5f")
+  (cost {1}{R}{G})
+  (types creature)
+  (subtypes human tyranid scout)
+  (pt 2 2)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; Skilled Outrider — Whenever this creature deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

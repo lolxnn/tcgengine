@@ -1,0 +1,11 @@
+name: Cemetery Prowler
+oracle_id: fa53cc50-f06f-44b0-850f-cfa6e0caa4c5
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Wolf
+power/toughness: 3/4
+oracle_text:
+  Vigilance
+  Whenever this creature enters or attacks, exile a card from a graveyard.
+  Spells you cast cost {1} less to cast for each card type they share with cards exiled with this creature.
+keywords: Vigilance

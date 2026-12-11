@@ -1,0 +1,8 @@
+name: Display of Power
+oracle_id: 99140891-face-4015-aacd-1309e87d8f9f
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Instant
+oracle_text:
+  This spell can't be copied.
+  Copy any number of target instant and/or sorcery spells. You may choose new targets for the copies.

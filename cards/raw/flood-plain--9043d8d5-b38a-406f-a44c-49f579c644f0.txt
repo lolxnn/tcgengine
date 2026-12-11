@@ -1,0 +1,8 @@
+name: Flood Plain
+oracle_id: 9043d8d5-b38a-406f-a44c-49f579c644f0
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.

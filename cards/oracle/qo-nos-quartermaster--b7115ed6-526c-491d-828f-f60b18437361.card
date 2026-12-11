@@ -1,0 +1,10 @@
+(card "Qo'noS Quartermaster"
+  (oracle-id "b7115ed6-526c-491d-828f-f60b18437361")
+  (cost {1}{R})
+  (types creature)
+  (subtypes klingon warrior)
+  (pt 2 2)
+  ; Menace
+  (keyword menace)
+  ; Whenever this creature attacks, add one mana of any color. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (attacks _ (is this)) (add-mana you (one-of W U B R G) :until end-of-turn)))

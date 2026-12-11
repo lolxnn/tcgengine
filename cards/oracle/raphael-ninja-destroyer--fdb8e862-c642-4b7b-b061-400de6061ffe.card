@@ -1,0 +1,12 @@
+(card "Raphael, Ninja Destroyer"
+  (oracle-id "fdb8e862-c642-4b7b-b061-400de6061ffe")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 4 4)
+  ; Raphael must be blocked if able.
+  (static (affect this (must-be-blocked)))
+  ; Enrage — Whenever Raphael is dealt damage, add that much {R}. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))) :total n)
+    (add-mana you {R} :times n :until end-of-turn)))

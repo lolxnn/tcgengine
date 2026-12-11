@@ -1,0 +1,18 @@
+(card "Dragon Broodmother"
+  (oracle-id "a9a6c2ba-30ba-4e45-9ea0-ea9833342069")
+  (cost {2}{R}{R}{R}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of each upkeep, create a 1/1 red and green Dragon creature token with flying and devour 2. (As the token enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  (triggered (step-begins upkeep)
+    (create-tokens 1
+      (token "Dragon"
+        (types creature)
+        (subtypes dragon)
+        (colors red green)
+        (pt 1 1)
+        (keyword flying)
+        (keyword devour creature 2)))))

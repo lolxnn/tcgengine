@@ -1,0 +1,11 @@
+(card "Armadillo Cloak"
+  (oracle-id "15397a59-70a8-441f-abf7-230405a1602b")
+  (cost {1}{G}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and has trample.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword trample))))
+  ; Whenever enchanted creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :amount n) (gain-life you n)))

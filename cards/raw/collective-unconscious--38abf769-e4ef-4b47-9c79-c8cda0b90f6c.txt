@@ -1,0 +1,7 @@
+name: Collective Unconscious
+oracle_id: 38abf769-e4ef-4b47-9c79-c8cda0b90f6c
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Draw a card for each creature you control.

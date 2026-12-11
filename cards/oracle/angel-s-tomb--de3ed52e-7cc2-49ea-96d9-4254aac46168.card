@@ -6,7 +6,7 @@
   (triggered (enters _ (and creature (controlled-by you)))
     (may :by you
       (effect :end-of-turn
-        (affect this (set-types artifact creature)
+        (affect this (add-types artifact creature)
           (set-subtypes angel)
           (set-colors white)
           (set-base-pt 3 3)

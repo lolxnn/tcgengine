@@ -1,0 +1,10 @@
+name: Tishana, Voice of Thunder
+oracle_id: 479dd04b-0048-446a-9202-a4dc9472e5c3
+layout: normal
+mana_cost: {5}{G}{U}
+type_line: Legendary Creature — Merfolk Shaman
+power/toughness: */*
+oracle_text:
+  Tishana's power and toughness are each equal to the number of cards in your hand.
+  You have no maximum hand size.
+  When Tishana enters, draw a card for each creature you control.

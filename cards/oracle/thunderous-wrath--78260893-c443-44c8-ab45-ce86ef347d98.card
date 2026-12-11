@@ -1,0 +1,10 @@
+(card "Thunderous Wrath"
+  (oracle-id "78260893-c443-44c8-ab45-ce86ef347d98")
+  (cost {4}{R}{R})
+  (types instant)
+  ; Thunderous Wrath deals 5 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 5 t))
+  ; Miracle {R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {R})))

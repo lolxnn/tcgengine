@@ -1,0 +1,10 @@
+(card "Caldera Hellion"
+  (oracle-id "86a7dba7-aff9-4086-b149-03eee812249f")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes hellion)
+  (pt 3 3)
+  ; Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)
+  (keyword devour creature 1)
+  ; When this creature enters, it deals 3 damage to each creature.
+  (triggered (enters _ (is this)) (together (for-each c (permanents creature) (damage this 3 c)))))

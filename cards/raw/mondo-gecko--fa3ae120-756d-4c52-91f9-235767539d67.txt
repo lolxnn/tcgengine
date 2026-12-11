@@ -1,0 +1,9 @@
+name: Mondo Gecko
+oracle_id: fa3ae120-756d-4c52-91f9-235767539d67
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Lizard Mutant
+power/toughness: 2/3
+oracle_text:
+  {1}, Discard a card: Until end of turn, Mondo Gecko becomes the color of your choice and gains hexproof from that color.
+  Whenever Mondo Gecko deals combat damage to a player, draw a card for each color among permanents you control.

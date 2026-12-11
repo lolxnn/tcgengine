@@ -1,0 +1,6 @@
+name: Louisoix's Sacrifice
+oracle_id: 42d8ab49-703a-4fd3-84d0-0a3ac1eafca8
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities (such as equip) are activated abilities and will have a colon in their reminder text.
+- 2025-06-06 (wotc): Triggered abilities use the word "when," "whenever," or "at." They're often written as "[Trigger condition], [effect]." Some keywords (such as prowess) are triggered abilities and will use "when," "whenever," or "at" in their reminder text.

@@ -1,0 +1,8 @@
+(card "Blood Celebrant"
+  (oracle-id "695ce90b-a5a2-4d8c-ac05-07f04010603e")
+  (cost {B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; {B}, Pay 1 life: Add one mana of any color.
+  (activated (cost {B} (pay-life 1)) (add-mana you (one-of W U B R G))))

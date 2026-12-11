@@ -1,0 +1,7 @@
+name: Offer Immortality
+oracle_id: be4499e6-616a-4c11-b37e-9201d2492682
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Target creature gains deathtouch and indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)

@@ -1,0 +1,14 @@
+(card "Sling-Gang Lieutenant"
+  (oracle-id "4e93b23c-a7f7-4bdd-bbca-0dc48bb5c223")
+  (cost {3}{B})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; When this creature enters, create two 1/1 red Goblin creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
+  ; Sacrifice a Goblin: Target player loses 1 life and you gain 1 life.
+  (activated (cost (sacrifice _ (permanents (and (subtype goblin) (controlled-by you)))))
+    (target p (players))
+    (lose-life p 1)
+    (gain-life you 1)))

@@ -1,0 +1,11 @@
+(card "Hyena Umbra"
+  (oracle-id "354affb3-1be7-4a9e-91da-2989eb54f62d")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1 and has first strike.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword first-strike))))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

@@ -1,0 +1,9 @@
+name: Pest Rescuer
+oracle_id: 02be0b99-d40b-4287-989b-12eb2701115c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Dryad Druid
+power/toughness: 2/2
+oracle_text:
+  At the beginning of each upkeep, if you don't control a Pest creature token, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+  If you would gain life, you gain that much life plus 1 instead.

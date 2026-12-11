@@ -1,0 +1,6 @@
+name: Molten Primordial
+oracle_id: 8d8c9f7b-92c7-4284-ad9c-304ce42edba5
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): Molten Primordial’s triggered ability can target a creature that’s already untapped.
+- 2013-01-24 (wotc): You can choose a number of targets up to the number of opponents you have, one target per opponent.

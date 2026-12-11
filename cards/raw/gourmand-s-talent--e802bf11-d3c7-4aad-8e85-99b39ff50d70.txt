@@ -1,0 +1,12 @@
+name: Gourmand's Talent
+oracle_id: e802bf11-d3c7-4aad-8e85-99b39ff50d70
+layout: class
+mana_cost: {G}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  During your turn, artifacts you control are Foods in addition to their other types and have "{2}, {T}, Sacrifice this artifact: You gain 3 life."
+  {2}{G}: Level 2
+  Whenever you gain life for the first time each turn, create a 3/3 green Raccoon creature token.
+  {3}{G}: Level 3
+  Whenever you gain life for the first time each turn, put a +1/+1 counter on each creature you control.

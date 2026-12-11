@@ -1,0 +1,5 @@
+name: Intelligence Bobblehead
+oracle_id: 16e6bd4b-fbf1-4bbe-9271-a74f59320e0d
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): The value of X is determined only once, as Intelligence Bobblehead’s last ability resolves.

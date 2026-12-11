@@ -1,0 +1,7 @@
+name: Price of Glory
+oracle_id: 35064a72-c052-496f-8f1a-6dbc5e617d3f
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a player taps a land for mana, if it's not that player's turn, destroy that land.

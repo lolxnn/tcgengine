@@ -1,0 +1,5 @@
+name: Blessings of Nature
+oracle_id: 1e77cf90-ac51-4ac7-b123-be04aabe1688
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): You may choose up to four target creatures. You declare how many counters will be placed on each target creature as you cast Blessings of Nature. Each target must receive at least one counter.

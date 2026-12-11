@@ -1,0 +1,12 @@
+(card "Powder Ganger"
+  (oracle-id "b34507d3-55ba-4629-9581-7983d0025e89")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 2)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; When this creature enters, destroy up to one target artifact.
+  (triggered (enters _ (is this))
+    (target t (permanents artifact) :up-to 1)
+    (destroy t)))

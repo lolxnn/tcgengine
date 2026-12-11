@@ -1,0 +1,6 @@
+name: Soulstone Sanctuary
+oracle_id: 3c0f99b8-0222-4fac-932a-eb5d77826564
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If this becomes a creature but you haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it that turn.
+- 2024-11-08 (wotc): Soulstone Sanctuary's last ability doesn't have a duration. Once it resolves, it will remain in effect until the game ends, Soulstone Sanctuary leaves the battlefield, or some subsequent effect changes its characteristics, whichever comes first.

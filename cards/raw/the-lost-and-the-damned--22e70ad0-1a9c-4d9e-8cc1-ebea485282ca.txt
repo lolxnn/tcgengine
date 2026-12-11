@@ -1,0 +1,7 @@
+name: The Lost and the Damned
+oracle_id: 22e70ad0-1a9c-4d9e-8cc1-ebea485282ca
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a land you control enters from anywhere other than your hand or you cast a spell from anywhere other than your hand, create a 3/3 red Spawn creature token.

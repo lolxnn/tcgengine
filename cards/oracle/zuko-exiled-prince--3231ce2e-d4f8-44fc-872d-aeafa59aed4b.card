@@ -1,0 +1,13 @@
+(card "Zuko, Exiled Prince"
+  (oracle-id "3231ce2e-d4f8-44fc-872d-aeafa59aed4b")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 4 3)
+  ; Firebending 3 (Whenever this creature attacks, add {R}{R}{R}. This mana lasts until end of combat.)
+  (keyword firebending 3)
+  ; {3}: Exile the top card of your library. You may play that card this turn.
+  (activated (cost {3})
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))))

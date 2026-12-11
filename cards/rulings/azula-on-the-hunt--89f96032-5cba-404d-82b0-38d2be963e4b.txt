@@ -1,0 +1,11 @@
+name: Azula, On the Hunt
+oracle_id: 89f96032-5cba-404d-82b0-38d2be963e4b
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): "Firebending N" is a keyword that represents the ability "Whenever this creature attacks, add N {R}. Until end of combat, you don't lose this mana as steps end."
+- 2025-10-02 (wotc): Any other mana you add during combat will still be lost as normal when moving between steps of combat.
+- 2025-10-02 (wotc): Clue tokens are artifact tokens with "{2}, Sacrifice this token: Draw a card."
+- 2025-10-02 (wotc): Creating a Clue token this way isn't the same thing as investigating. Notably, an ability that triggers whenever you investigate won't trigger because of creating a Clue token this way.
+- 2025-10-02 (wotc): Firebending abilities aren't mana abilities. They use the stack and can be responded to.
+- 2025-10-02 (wotc): Mana from firebending abilities isn't lost until you leave combat and go to your second main phase. It can be used at any time during combat, even after combat damage has been dealt.
+- 2025-10-02 (wotc): Multiple instances of firebending on the same creature trigger separately, each granting you the appropriate amount of mana.

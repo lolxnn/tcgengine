@@ -1,0 +1,18 @@
+(card "Rogue Class"
+  (oracle-id "76f0f39a-ce1b-4935-a6b8-5c4e1a27ab24")
+  (cost {U}{B})
+  (types enchantment)
+  (subtypes class)
+  ; Whenever a creature you control deals combat damage to a player, exile the top card of that player's library face down. You may look at it for as long as it remains exiled.
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (p (players))
+      :combat)
+    (as e (exile-linked (top-of-library p 1) :face-down))
+    (look-at you e))
+  ; {1}{U}{B}: Level 2
+  (class-level 2 (cost {1}{U}{B})
+    ; Creatures you control have menace.
+    (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword menace)))))
+  ; {2}{U}{B}: Level 3
+  (class-level 3 (cost {2}{U}{B})
+    ; You may play cards exiled with this Class, and you may spend mana as though it were mana of any color to cast those spells.
+    (static (affect (linked) (may-play) (spend-mana-as any-color)))))

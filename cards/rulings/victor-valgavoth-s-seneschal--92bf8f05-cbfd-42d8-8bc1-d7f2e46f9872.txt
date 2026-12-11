@@ -1,0 +1,7 @@
+name: Victor, Valgavoth's Seneschal
+oracle_id: 92bf8f05-cbfd-42d8-8bc1-d7f2e46f9872
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): An ability that triggers "whenever you fully unlock a Room" triggers when a door becomes unlocked and the other door of that Room is already unlocked, or when both doors of that Room become unlocked simultaneously.
+- 2024-09-20 (wotc): If a permanent with an eerie ability enters at the same time as one or more enchantments, its ability will trigger for each of those enchantments.
+- 2024-09-20 (wotc): Victor's ability has no effect beyond the third time it resolves in a turn.

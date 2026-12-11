@@ -1,0 +1,9 @@
+name: Dawnglade Regent
+oracle_id: bb1c6266-5e25-4a5b-b15a-faeda3ce04dc
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Elk
+power/toughness: 8/8
+oracle_text:
+  When this creature enters, you become the monarch.
+  As long as you're the monarch, permanents you control have hexproof.

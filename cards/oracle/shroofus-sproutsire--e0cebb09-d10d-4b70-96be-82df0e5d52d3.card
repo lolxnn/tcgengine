@@ -1,0 +1,15 @@
+(card "Shroofus Sproutsire"
+  (oracle-id "e0cebb09-d10d-4b70-96be-82df0e5d52d3")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes saproling)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; Whenever a Saproling you control deals combat damage to a player, create that many 1/1 green Saproling creature tokens.
+  (triggered (dealt-damage :source (_ (and (subtype saproling) (controlled-by you)))
+      :to-player (_ (players))
+      :combat :amount n)
+    (create-tokens n
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

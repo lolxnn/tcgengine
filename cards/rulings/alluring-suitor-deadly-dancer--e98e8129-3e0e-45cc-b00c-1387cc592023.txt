@@ -1,0 +1,5 @@
+name: Alluring Suitor // Deadly Dancer
+oracle_id: e98e8129-3e0e-45cc-b00c-1387cc592023
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): A creature put onto the battlefield attacking didn't "attack" and won't be counted to determine whether Alluring Suitor's ability should trigger.

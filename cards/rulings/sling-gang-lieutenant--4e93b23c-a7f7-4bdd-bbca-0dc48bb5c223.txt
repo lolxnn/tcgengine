@@ -1,0 +1,5 @@
+name: Sling-Gang Lieutenant
+oracle_id: 4e93b23c-a7f7-4bdd-bbca-0dc48bb5c223
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): You can sacrifice any Goblin you control to activate Sling-Gang Lieutenant’s activated ability, not just the ones its triggered ability creates. You can even sacrifice Sling-Gang Lieutenant itself.

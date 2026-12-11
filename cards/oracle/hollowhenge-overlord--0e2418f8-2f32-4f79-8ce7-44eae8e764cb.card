@@ -1,0 +1,13 @@
+(card "Hollowhenge Overlord"
+  (oracle-id "0e2418f8-2f32-4f79-8ce7-44eae8e764cb")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 4 4)
+  ; Flash
+  (keyword flash)
+  ; At the beginning of your upkeep, for each creature you control that's a Wolf or a Werewolf, create a 2/2 green Wolf creature token.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens (count (permanents (and creature (or (subtype wolf) (subtype werewolf))
+            (controlled-by you))))
+      (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))))

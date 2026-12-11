@@ -1,0 +1,6 @@
+name: Magebane Lizard
+oracle_id: 0c38f159-367b-4e4b-94cd-bf1b0721c3a8
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Magebane Lizard’s ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2024-04-12 (wotc): Noncreature spells that were cast before Magebane Lizard entered the battlefield count. If Magebane Lizard enters the battlefield after a player has already cast a noncreature spell in the same turn, that spell will be counted by Magebane Lizard’s triggered ability if that player casts another noncreature spell that turn.

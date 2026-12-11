@@ -7,6 +7,7 @@
   (pt 2 2)
   ; Whenever Arbaaz Mir or another nontoken historic permanent you control enters, Arbaaz Mir deals 1 damage to each opponent and you gain 1 life. (Artifacts, legendaries, and Sagas are historic.)
   (triggered (enters _
-      (and (not token) (controlled-by you) (or (supertype legendary) artifact (subtype saga))))
+      (and (controlled-by you)
+        (or (is this) (and (not token) (or (supertype legendary) artifact (subtype saga))))))
     (together (for-each p (opponents) (damage this 1 p)))
     (gain-life you 1)))

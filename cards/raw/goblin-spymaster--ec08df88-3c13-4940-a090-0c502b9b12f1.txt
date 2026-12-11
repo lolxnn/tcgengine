@@ -1,0 +1,10 @@
+name: Goblin Spymaster
+oracle_id: ec08df88-3c13-4940-a090-0c502b9b12f1
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 2/1
+oracle_text:
+  First strike
+  At the beginning of each opponent's end step, that player creates a 1/1 red Goblin creature token with "Creatures you control attack each combat if able."
+keywords: First strike

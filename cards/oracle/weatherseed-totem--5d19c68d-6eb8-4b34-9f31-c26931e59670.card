@@ -7,7 +7,7 @@
   ; {2}{G}{G}{G}: This artifact becomes a 5/3 green Treefolk artifact creature with trample until end of turn.
   (activated (cost {2}{G}{G}{G})
     (effect :end-of-turn
-      (affect this (set-types artifact creature)
+      (affect this (add-types artifact creature)
         (set-subtypes treefolk)
         (set-colors green)
         (set-base-pt 5 3)

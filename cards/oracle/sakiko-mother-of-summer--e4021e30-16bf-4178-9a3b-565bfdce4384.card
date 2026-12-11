@@ -1,0 +1,11 @@
+(card "Sakiko, Mother of Summer"
+  (oracle-id "e4021e30-16bf-4178-9a3b-565bfdce4384")
+  (cost {4}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes snake shaman)
+  (pt 3 3)
+  ; Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))
+      :combat :amount n)
+    (add-mana you {G} :times n :until end-of-turn)))

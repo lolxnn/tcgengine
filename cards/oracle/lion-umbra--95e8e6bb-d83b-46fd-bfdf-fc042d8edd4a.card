@@ -1,0 +1,15 @@
+(card "Lion Umbra"
+  (oracle-id "95e8e6bb-d83b-46fd-bfdf-fc042d8edd4a")
+  (cost {G}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant modified creature (Equipment, Auras its controller controls, and counters are modifications.)
+  (enchant (and creature modified))
+  ; Enchanted creature gets +3/+3 and has reach and vigilance.
+  (static
+    (affect (enchanted)
+      (modify-pt 3 3)
+      (add-ability (keyword reach))
+      (add-ability (keyword vigilance))))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

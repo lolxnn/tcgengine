@@ -1,0 +1,24 @@
+(card "Alluring Suitor"
+  (oracle-id "e98e8129-3e0e-45cc-b00c-1387cc592023")
+  (cost {2}{R})
+  (types creature)
+  (subtypes vampire)
+  (pt 2 3)
+  ; When you attack with exactly two creatures, transform this creature.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n) :if (= n 2)
+    (transform this))
+  (back-face "Deadly Dancer"
+    (types creature)
+    (subtypes vampire)
+    (colors red)
+    (pt 3 3)
+    ; Trample
+    (keyword trample)
+    ; When this creature transforms into Deadly Dancer, add {R}{R}. Until end of turn, you don't lose this mana as steps and phases end.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (add-mana you {R}{R} :until end-of-turn))
+    ; {R}{R}: This creature and another target creature each get +1/+0 until end of turn.
+    (activated (cost {R}{R})
+      (target t (permanents (and creature other)))
+      (effect :end-of-turn
+        (affect (union (permanents (is this)) (permanents (is t))) (modify-pt 1 0))))))

@@ -1,0 +1,10 @@
+(card "Intelligence Bobblehead"
+  (oracle-id "16e6bd4b-fbf1-4bbe-9271-a74f59320e0d")
+  (cost {3})
+  (types artifact)
+  (subtypes bobblehead)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {5}, {T}: Draw X cards, where X is the number of Bobbleheads you control.
+  (activated (cost {5} (tap))
+    (draw you (count (permanents (and (subtype bobblehead) (controlled-by you)))))))

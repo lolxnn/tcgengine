@@ -1,0 +1,10 @@
+name: Firebending Student
+oracle_id: 1ad3be51-f68b-46d6-b58e-400b50e384f1
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Monk
+power/toughness: 1/2
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Firebending X, where X is this creature's power. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)
+keywords: Prowess, Firebending

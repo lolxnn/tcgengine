@@ -1,0 +1,12 @@
+(card "Grand Warlord Radha"
+  (oracle-id "0fb90df6-a62b-4a9f-ae79-db71d40466ce")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf warrior)
+  (pt 3 4)
+  ; Haste
+  (keyword haste)
+  ; Whenever one or more creatures you control attack, add that much mana in any combination of {R} and/or {G}. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n)
+    (for-each _ n (add-mana you (one-of R G) :until end-of-turn))))

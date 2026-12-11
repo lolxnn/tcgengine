@@ -1,0 +1,17 @@
+name: Sapphire Dragon // Psionic Pulse
+oracle_id: 53015c41-af2d-43e2-a690-d8877537b8dd
+layout: adventure
+faces: 2
+face 1: Sapphire Dragon
+  mana_cost: {5}{U}{U}
+  type_line: Creature — Dragon
+  power/toughness: 5/6
+  oracle_text:
+    Flying
+    Whenever this creature attacks or blocks, scry 2.
+face 2: Psionic Pulse
+  mana_cost: {2}{U}
+  type_line: Instant — Adventure
+  oracle_text:
+    Counter target noncreature spell. (Then exile this card. You may cast the creature later from exile.)
+keywords: Scry, Flying

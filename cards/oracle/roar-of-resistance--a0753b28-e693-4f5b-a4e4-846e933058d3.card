@@ -1,0 +1,17 @@
+(card "Roar of Resistance"
+  (oracle-id "a0753b28-e693-4f5b-a4e4-846e933058d3")
+  (cost {1}{R})
+  (types enchantment)
+  ; Creature tokens you control have haste.
+  (static
+    (affect (permanents (and creature token (controlled-by you))) (add-ability (keyword haste))))
+  ; Whenever one or more creatures attack, you may pay {1}{R}. If you do, creatures attacking your opponents and/or planeswalkers they control get +2/+0 until end of turn.
+  ; (Any player's creatures: ruling. A creature attacking a battle an opponent protects gets nothing.)
+  (triggered (one-or-more (attacks _ creature))
+    (as paid (pay (cost {1}{R}) :by you :optional))
+    (if paid
+      (for-each c (permanents (and creature attacking))
+        (if (or (holds c (attacking (opponents)))
+            (exists (permanents (and planeswalker (controlled-by (opponents))
+                  (is (attack-target c))))))
+          (effect :end-of-turn (affect c (modify-pt 2 0))))))))

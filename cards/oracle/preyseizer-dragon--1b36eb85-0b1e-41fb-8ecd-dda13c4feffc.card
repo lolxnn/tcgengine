@@ -1,0 +1,14 @@
+(card "Preyseizer Dragon"
+  (oracle-id "1b36eb85-0b1e-41fb-8ecd-dda13c4feffc")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  (keyword devour creature 2)
+  ; Whenever this creature attacks, it deals damage to any target equal to the number of +1/+1 counters on this creature.
+  (triggered (attacks _ (is this))
+    (target t any-target)
+    (damage this (counters this +1/+1) t)))

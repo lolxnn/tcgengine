@@ -1,0 +1,14 @@
+(card "Wasteland Raider"
+  (oracle-id "29439669-c9be-46f3-a62f-16de51fefe88")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes human mercenary)
+  (pt 4 3)
+  ; Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {2}))
+  ; When this creature enters, each player sacrifices a creature of their choice.
+  (triggered (enters _ (is this))
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))))

@@ -1,0 +1,20 @@
+(card "Higure, the Still Wind"
+  (oracle-id "01197456-62f1-4bc0-9f2f-127f97f9b05d")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja)
+  (pt 3 4)
+  ; Ninjutsu {2}{U}{U} ({2}{U}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {2}{U}{U})
+  ; Whenever Higure deals combat damage to a player, you may search your library for a Ninja card, reveal it, put it into your hand, then shuffle.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (may :by you
+      (search c you library (subtype ninja) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you)))
+  ; {2}: Target Ninja creature can't be blocked this turn.
+  (activated (cost {2})
+    (target t (permanents (and creature (subtype ninja))))
+    (effect :end-of-turn (affect t (unblockable)))))

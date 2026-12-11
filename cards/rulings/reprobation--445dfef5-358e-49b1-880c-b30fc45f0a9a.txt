@@ -1,0 +1,9 @@
+name: Reprobation
+oracle_id: 445dfef5-358e-49b1-880c-b30fc45f0a9a
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Effects that modify the enchanted creature’s power or toughness (such as the effects of Force of Virtue or Giant Growth) will apply no matter when they started to take effect. The same is true for counters that change the creature’s power or toughness (such as +1/+1 counters).
+- 2019-06-14 (wotc): If a noncreature permanent becomes a creature and is enchanted with Reprobation, it will remain a creature thanks to Reprobation’s effect, even when the original effect that made it a creature expires.
+- 2019-06-14 (wotc): If the enchanted creature gains an ability after Reprobation becomes attached to it, it will keep that ability.
+- 2019-06-14 (wotc): Reprobation overwrites all previous effects that set the enchanted creature’s creature types, card types, power, and/or toughness to specific values. Other effects that set these characteristics to specific values that start to apply after Reprobation becomes attached will overwrite that portion of the effect.
+- 2019-06-14 (wotc): The enchanted creature retains any supertypes it had, such as legendary or snow.

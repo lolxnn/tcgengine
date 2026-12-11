@@ -1,0 +1,11 @@
+name: Kangee, Sky Warden
+oracle_id: 6a344d2e-fbd7-4ff9-9e2a-97ae69d60c66
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Legendary Creature — Bird Wizard
+power/toughness: 3/3
+oracle_text:
+  Flying, vigilance
+  Whenever Kangee attacks, attacking creatures with flying get +2/+0 until end of turn.
+  Whenever Kangee blocks, blocking creatures with flying get +0/+2 until end of turn.
+keywords: Flying, Vigilance

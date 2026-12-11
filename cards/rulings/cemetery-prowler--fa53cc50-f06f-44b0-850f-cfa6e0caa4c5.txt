@@ -1,0 +1,6 @@
+name: Cemetery Prowler
+oracle_id: fa53cc50-f06f-44b0-850f-cfa6e0caa4c5
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Card types that can be exiled from a graveyard include artifact, creature, enchantment, land, planeswalker, instant, and sorcery. Legendary, basic, and snow are supertypes, not card types. Human, Equipment, and Aura are subtypes, not card types.
+- 2021-11-19 (wotc): Cemetery Prowler's last ability checks the number of card types among cards exiled with it, not the number of cards exiled. For example, if Cemetery Prowler has exiled two creature cards, creature spells you cast cost {1} less, not {2} less.

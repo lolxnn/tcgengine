@@ -1,0 +1,17 @@
+(card "Kratos, God of War"
+  (oracle-id "42e55b84-8250-441d-a09e-7c61bf7661cc")
+  (cost {R}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god warrior)
+  (pt 2 3)
+  ; Double strike
+  (keyword double-strike)
+  ; All creatures have haste.
+  (static (affect (permanents creature) (add-ability (keyword haste))))
+  ; At the beginning of each player's end step, Kratos deals damage to that player equal to the number of creatures that player controls that didn't attack this turn.
+  (triggered (step-begins end)
+    (as idle
+      (for-each c (permanents (and creature (controlled-by (active-player))))
+        (if (= (this-turn (attacks _ (is c))) 0) (yield c))))
+    (damage this (count idle) (active-player))))

@@ -1,0 +1,9 @@
+name: Vexing Shusher
+oracle_id: a20a7cf8-2075-47ad-9229-36264b112e61
+layout: normal
+mana_cost: {R/G}{R/G}
+type_line: Creature — Goblin Shaman
+power/toughness: 2/2
+oracle_text:
+  This spell can't be countered.
+  {R/G}: Target spell can't be countered.

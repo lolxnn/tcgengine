@@ -1,0 +1,12 @@
+(card "Securitron Squadron"
+  (oracle-id "96312b75-3110-4506-9f95-0c6c17d9da11")
+  (cost {1}{W})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 2 2)
+  ; Squad {3} (As an additional cost to cast this spell, you may pay {3} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  (keyword squad (cost {3}))
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever a creature token you control enters, put a +1/+1 counter on it.
+  (triggered (enters t (and creature token (controlled-by you))) (put-counters t +1/+1 1)))

@@ -1,0 +1,8 @@
+name: Hanna, Ship's Navigator
+oracle_id: 3b008c71-e2a0-4f56-83d3-655c5dd58e0e
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 1/2
+oracle_text:
+  {1}{W}{U}, {T}: Return target artifact or enchantment card from your graveyard to your hand.

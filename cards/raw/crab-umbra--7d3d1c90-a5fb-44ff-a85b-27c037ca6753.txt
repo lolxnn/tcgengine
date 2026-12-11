@@ -1,0 +1,10 @@
+name: Crab Umbra
+oracle_id: 7d3d1c90-a5fb-44ff-a85b-27c037ca6753
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  {2}{U}: Untap enchanted creature.
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

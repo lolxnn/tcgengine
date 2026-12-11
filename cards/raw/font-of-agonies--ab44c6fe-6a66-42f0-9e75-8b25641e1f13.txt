@@ -1,0 +1,8 @@
+name: Font of Agonies
+oracle_id: ab44c6fe-6a66-42f0-9e75-8b25641e1f13
+layout: normal
+mana_cost: {B}
+type_line: Enchantment
+oracle_text:
+  Whenever you pay life, put that many blood counters on this enchantment.
+  {1}{B}, Remove four blood counters from this enchantment: Destroy target creature.

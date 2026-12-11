@@ -1,0 +1,10 @@
+name: Will, Scion of Peace
+oracle_id: 4ecb8653-db8c-468a-853d-420ff62a7a8a
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+  {T}: Spells you cast this turn that are white and/or blue cost {X} less to cast, where X is the amount of life you gained this turn. Activate only as a sorcery.
+keywords: Vigilance

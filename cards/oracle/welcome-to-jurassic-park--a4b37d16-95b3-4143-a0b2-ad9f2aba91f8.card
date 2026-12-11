@@ -1,0 +1,43 @@
+(card "Welcome to . . ."
+  (oracle-id "a4b37d16-95b3-4143-a0b2-ad9f2aba91f8")
+  (cost {1}{G}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; I — For each opponent, up to one target noncreature artifact they control becomes a 0/4 Wall artifact creature with defender for as long as you control this Saga.
+  ; (205.1b: "becomes a Wall artifact creature" keeps its other card types and subtypes, but not its creature types.)
+  (chapter 1
+    (target ts (permanents (and artifact (not creature) (controlled-by (opponents))))
+      :up-to (count (opponents))
+      :one-each controller)
+    (effect (:while (holds this (controlled-by you)))
+      (affect ts (add-types artifact creature)
+        (set-subtypes wall)
+        (set-base-pt 0 4)
+        (add-ability (keyword defender)))))
+  ; II — Create a 3/3 green Dinosaur creature token with trample. It gains haste until end of turn.
+  (chapter 2
+    (as t
+      (create-tokens 1
+        (token "Dinosaur"
+          (types creature)
+          (subtypes dinosaur)
+          (colors green)
+          (pt 3 3)
+          (keyword trample))))
+    (effect :end-of-turn (affect t (add-ability (keyword haste)))))
+  ; III — Destroy all Walls. Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (destroy (permanents (subtype wall)))
+    (as e (exile this))
+    (move e :to battlefield :transformed :under you))
+  (back-face "Jurassic Park"
+    (supertypes legendary)
+    (types land)
+    ; Each Dinosaur card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)
+    (static
+      (affect (cards-in you graveyard (subtype dinosaur))
+        (add-ability (keyword escape
+            (cost (mana (mana-cost-of it))
+              (exile-from _ (cards-in you graveyard (not (is it))) :count 3))))))
+    ; {T}: Add {G} for each Dinosaur you control.
+    (activated (cost (tap))
+      (add-mana you {G} :times (count (permanents (and (subtype dinosaur) (controlled-by you))))))))

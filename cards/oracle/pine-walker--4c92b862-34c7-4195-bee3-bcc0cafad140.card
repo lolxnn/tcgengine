@@ -7,4 +7,4 @@
   ; Morph {4}{G}
   (keyword morph {4}{G})
   ; Whenever this creature or another creature you control is turned face up, untap that creature.
-  (triggered (turned-face-up x (and creature (controlled-by you))) (untap x)))
+  (triggered (turned-face-up x (and (or (is this) creature) (controlled-by you))) (untap x)))

@@ -1,0 +1,10 @@
+name: Sigarda, Host of Herons
+oracle_id: e55104e2-4900-48de-b288-d3e6abd5e09e
+layout: normal
+mana_cost: {2}{G}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying, hexproof
+  Spells and abilities your opponents control can't cause you to sacrifice permanents.
+keywords: Flying, Hexproof

@@ -3,6 +3,6 @@
   (cost {2})
   (types artifact)
   ; Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token.
-  (triggered (enters x (and creature (not token))) :if (holds this untapped)
+  (triggered (enters x (and creature (not token))) :if (was this untapped)
     (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1))
       :under (controller-of x))))

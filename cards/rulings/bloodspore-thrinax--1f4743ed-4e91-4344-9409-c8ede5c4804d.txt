@@ -1,0 +1,5 @@
+name: Bloodspore Thrinax
+oracle_id: 1f4743ed-4e91-4344-9409-c8ede5c4804d
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If Bloodspore Thrinax enters the battlefield at the same time as other creatures you control, those creatures won't get additional +1/+1 counters from Bloodspore Thrinax's last ability. Those creatures also can't be devoured by Bloodspore Thrinax.

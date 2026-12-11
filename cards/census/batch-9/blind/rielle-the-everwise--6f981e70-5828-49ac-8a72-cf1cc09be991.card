@@ -1,0 +1,12 @@
+(card "Rielle, the Everwise"
+  (oracle-id "6f981e70-5828-49ac-8a72-cf1cc09be991")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 0 3)
+  ; Rielle gets +1/+0 for each instant and sorcery card in your graveyard.
+  (static (affect this (modify-pt (count (cards-in you graveyard (or instant sorcery))) 0)))
+  ; Whenever you discard one or more cards for the first time each turn, draw that many cards.
+  ; (The first time of the turn, counting discards before Rielle was there.)
+  (triggered (one-or-more (discarded _ (owned-by you)) :count n) :nth 1 (draw you n)))

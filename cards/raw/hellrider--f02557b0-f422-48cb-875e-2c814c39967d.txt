@@ -1,0 +1,10 @@
+name: Hellrider
+oracle_id: f02557b0-f422-48cb-875e-2c814c39967d
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Devil
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.
+keywords: Haste

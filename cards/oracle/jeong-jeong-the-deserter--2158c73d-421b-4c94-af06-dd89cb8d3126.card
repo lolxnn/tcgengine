@@ -1,0 +1,15 @@
+(card "Jeong Jeong, the Deserter"
+  (oracle-id "2158c73d-421b-4c94-af06-dd89cb8d3126")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rebel ally)
+  (pt 2 3)
+  ; Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  (keyword firebending 1)
+  ; Exhaust — {3}: Put a +1/+1 counter on Jeong Jeong. When you next cast a Lesson spell this turn, copy it and you may choose new targets for the copy. (Activate each exhaust ability only once.)
+  (activated (cost {3}) :exhaust
+    (put-counters this +1/+1 1)
+    (delayed (casts s (subtype lesson) :by you) :once :this-turn
+      (as c (copy-spell s))
+      (choose-new-targets c))))

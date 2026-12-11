@@ -1,0 +1,10 @@
+name: Galadhrim Brigade
+oracle_id: da4bf807-93f3-41b7-8bfd-aa63a551754e
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Soldier
+power/toughness: 2/2
+oracle_text:
+  Squad {1}{G} (As an additional cost to cast this spell, you may pay {1}{G} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Other Elves you control get +1/+1.
+keywords: Squad

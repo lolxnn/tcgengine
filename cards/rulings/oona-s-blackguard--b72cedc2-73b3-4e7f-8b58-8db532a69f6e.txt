@@ -1,0 +1,8 @@
+name: Oona's Blackguard
+oracle_id: b72cedc2-73b3-4e7f-8b58-8db532a69f6e
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): If Oona's Blackguard enters at the same time as another Rogue (due to Living End, for example), that creature doesn't get a +1/+1 counter.
+- 2008-04-01 (wotc): If a Rogue would normally enter with a certain number of +1/+1 counters on it, it enters with that many +1/+1 counters plus one on it instead. If a Rogue would normally enter with no +1/+1 counters on it, it enters with one +1/+1 counter on it instead.
+- 2008-04-01 (wotc): The creature gets the counter if it would enter under your control. It doesn't matter who owns the creature or what zone it enters from (such as your opponent's graveyard, for example).
+- 2008-04-01 (wotc): The effects from more than one of these cards are cumulative. That is, if you have two Oona's Blackguard on the battlefield, Rogue creatures you control enter with two additional +1/+1 counters on them.

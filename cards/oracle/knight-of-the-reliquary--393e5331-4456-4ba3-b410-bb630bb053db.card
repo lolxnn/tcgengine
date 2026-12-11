@@ -1,0 +1,16 @@
+(card "Knight of the Reliquary"
+  (oracle-id "393e5331-4456-4ba3-b410-bb630bb053db")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; This creature gets +1/+1 for each land card in your graveyard.
+  (static
+    (affect this
+      (modify-pt (count (cards-in you graveyard land)) (count (cards-in you graveyard land)))))
+  ; {T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap)
+      (sacrifice _ (permanents (and (or (subtype forest) (subtype plains)) (controlled-by you)))))
+    (search c you library land 1)
+    (move c :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,11 @@
+name: Securitron Squadron
+oracle_id: 96312b75-3110-4506-9f95-0c6c17d9da11
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact Creature — Robot
+power/toughness: 2/2
+oracle_text:
+  Squad {3} (As an additional cost to cast this spell, you may pay {3} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Vigilance
+  Whenever a creature token you control enters, put a +1/+1 counter on it.
+keywords: Vigilance, Squad

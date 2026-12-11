@@ -1,0 +1,10 @@
+(card "Blinkmoth Urn"
+  (oracle-id "08497e8f-3521-48e4-a1e7-c192b485d891")
+  (cost {5})
+  (types artifact)
+  ; At the beginning of each player's first main phase, if this artifact is untapped, that player adds {C} for each artifact they control.
+  ; (On resolution, as it last existed if it has left, 608.2h.)
+  (triggered (step-begins precombat-main) :if (was this untapped)
+    (add-mana (active-player)
+      {C}
+      :times (count (permanents (and artifact (controlled-by (active-player))))))))

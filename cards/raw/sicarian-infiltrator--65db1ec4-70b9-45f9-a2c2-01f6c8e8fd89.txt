@@ -1,0 +1,11 @@
+name: Sicarian Infiltrator
+oracle_id: 65db1ec4-70b9-45f9-a2c2-01f6c8e8fd89
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Flash
+  Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Benediction of the Omnissiah — When this creature enters, draw a card.
+keywords: Benediction of the Omnissiah, Flash, Squad

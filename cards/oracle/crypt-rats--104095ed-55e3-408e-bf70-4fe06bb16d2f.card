@@ -1,0 +1,12 @@
+(card "Crypt Rats"
+  (oracle-id "104095ed-55e3-408e-bf70-4fe06bb16d2f")
+  (cost {2}{B})
+  (types creature)
+  (subtypes rat)
+  (pt 1 1)
+  ; {X}: This creature deals X damage to each creature and each player. Spend only black mana on X.
+  (activated (cost {X})
+    (x-color B)
+    (together
+      (for-each c (permanents creature) (damage this x c))
+      (for-each p (players) (damage this x p)))))

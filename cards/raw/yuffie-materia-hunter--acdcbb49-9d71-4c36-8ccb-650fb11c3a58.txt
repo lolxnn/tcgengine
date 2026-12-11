@@ -1,0 +1,10 @@
+name: Yuffie, Materia Hunter
+oracle_id: acdcbb49-9d71-4c36-8ccb-650fb11c3a58
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Ninja
+power/toughness: 3/3
+oracle_text:
+  Ninjutsu {1}{R} ({1}{R}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  When Yuffie enters, gain control of target noncreature artifact for as long as you control Yuffie. Then you may attach an Equipment you control to Yuffie.
+keywords: Ninjutsu

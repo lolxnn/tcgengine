@@ -1,0 +1,17 @@
+(card "Incandescent Soulstoke"
+  (oracle-id "934bd9f9-937b-4c6b-a849-012ae6bd3321")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental shaman)
+  (pt 2 2)
+  ; Other Elemental creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (subtype elemental) other (controlled-by you)))
+      (modify-pt 1 1)))
+  ; {1}{R}, {T}: You may put an Elemental creature card from your hand onto the battlefield. That creature gains haste until end of turn. Sacrifice it at the beginning of the next end step.
+  (activated (cost {1}{R} (tap))
+    (choose c (cards-in you hand (and creature (subtype elemental))) :by you :up-to 1)
+    (as m (move c :to battlefield))
+    (effect :end-of-turn (affect m (add-ability (keyword haste))))
+    (if (exists m)
+      (delayed (step-begins end) :once (sacrifice (permanents (and (is m) (controlled-by you))))))))

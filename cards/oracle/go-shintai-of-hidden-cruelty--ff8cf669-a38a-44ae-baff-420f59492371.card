@@ -1,0 +1,17 @@
+(card "Go-Shintai of Hidden Cruelty"
+  (oracle-id "ff8cf669-a38a-44ae-baff-420f59492371")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes shrine)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; At the beginning of your end step, you may pay {1}. When you do, destroy target creature with toughness X or less, where X is the number of Shrines you control.
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (reflexive (target t
+          (permanents (and creature
+              (toughness <= (count (permanents (and (subtype shrine) (controlled-by you))))))))
+        (destroy t)))))

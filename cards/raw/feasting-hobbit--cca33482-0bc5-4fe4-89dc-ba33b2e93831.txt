@@ -1,0 +1,10 @@
+name: Feasting Hobbit
+oracle_id: cca33482-0bc5-4fe4-89dc-ba33b2e93831
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Halfling Citizen
+power/toughness: 2/2
+oracle_text:
+  Devour Food 3 (As this creature enters, you may sacrifice any number of Foods. It enters with three times that many +1/+1 counters on it.)
+  Creatures with power less than this creature's power can't block it.
+keywords: Devour

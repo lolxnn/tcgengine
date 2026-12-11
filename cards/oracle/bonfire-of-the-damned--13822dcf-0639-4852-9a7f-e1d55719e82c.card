@@ -1,0 +1,13 @@
+(card "Bonfire of the Damned"
+  (oracle-id "13822dcf-0639-4852-9a7f-e1d55719e82c")
+  (cost {X}{X}{R})
+  (types sorcery)
+  ; Bonfire of the Damned deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.
+  (spell
+    (target t (players-or (permanents planeswalker)))
+    (let p (controller-of t))
+    (together
+      (damage this x t)
+      (for-each c (permanents (and creature (controlled-by p))) (damage this x c))))
+  ; Miracle {X}{R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {X}{R})))

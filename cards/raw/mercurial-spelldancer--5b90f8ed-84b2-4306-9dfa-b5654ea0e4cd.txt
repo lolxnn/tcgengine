@@ -1,0 +1,10 @@
+name: Mercurial Spelldancer
+oracle_id: 5b90f8ed-84b2-4306-9dfa-b5654ea0e4cd
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Phyrexian Rogue
+power/toughness: 2/1
+oracle_text:
+  This creature can't be blocked.
+  Whenever you cast a noncreature spell, put an oil counter on this creature.
+  Whenever this creature deals combat damage to a player, you may remove two oil counters from it. If you do, when you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.

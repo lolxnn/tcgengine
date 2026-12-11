@@ -1,0 +1,15 @@
+(card "Needle Spires"
+  (oracle-id "e7bb8160-0a4b-4e46-b196-7a19fb388d8e")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W)))
+  ; {2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.
+  (activated (cost {2}{R}{W})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes elemental)
+        (set-colors red white)
+        (set-base-pt 2 1)
+        (add-ability (keyword double-strike))))))

@@ -1,0 +1,5 @@
+name: Wrong Turn
+oracle_id: d1cfbbcc-4aee-4400-b5a8-18713829ae72
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): A player gaining control of a creature doesn't cause that player to gain control of any Auras or Equipment attached to that creature.

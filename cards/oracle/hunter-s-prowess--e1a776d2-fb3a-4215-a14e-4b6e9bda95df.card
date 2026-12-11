@@ -1,0 +1,13 @@
+(card "Hunter's Prowess"
+  (oracle-id "e1a776d2-fb3a-4215-a14e-4b6e9bda95df")
+  (cost {4}{G})
+  (types sorcery)
+  ; Until end of turn, target creature gets +3/+3 and gains trample and "Whenever this creature deals combat damage to a player, draw that many cards."
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t (modify-pt 3 3)
+        (add-ability (keyword trample))
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat
+              :amount n)
+            (draw you n)))))))

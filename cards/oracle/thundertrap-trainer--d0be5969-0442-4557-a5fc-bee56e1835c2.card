@@ -1,0 +1,18 @@
+(card "Thundertrap Trainer"
+  (oracle-id "d0be5969-0442-4557-a5fc-bee56e1835c2")
+  (cost {1}{U})
+  (types creature)
+  (subtypes otter wizard)
+  (pt 1 2)
+  ; Offspring {4} (You may pay an additional {4} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  (keyword offspring {4})
+  ; When this creature enters, look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (triggered (enters _ (is this))
+    (let top (top-of-library you 4))
+    (look-at you top)
+    (choose c (objects library (and (is top) (not creature) (not land))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

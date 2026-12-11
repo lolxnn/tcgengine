@@ -1,0 +1,9 @@
+name: Victor, Valgavoth's Seneschal
+oracle_id: 92bf8f05-cbfd-42d8-8bc1-d7f2e46f9872
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 3/3
+oracle_text:
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, surveil 2 if this is the first time this ability has resolved this turn. If it's the second time, each opponent discards a card. If it's the third time, put a creature card from a graveyard onto the battlefield under your control.
+keywords: Surveil, Eerie

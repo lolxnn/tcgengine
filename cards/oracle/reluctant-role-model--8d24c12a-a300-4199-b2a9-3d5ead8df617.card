@@ -11,6 +11,6 @@
       (mode (put-counters this lifelink 1))
       (mode (put-counters this +1/+1 1))))
   ; Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.
-  (triggered (dies x (and creature (controlled-by you) (counters any >= 1)))
+  (triggered (dies x (and (or (is this) creature) (controlled-by you) (counters any >= 1)))
     (target t creature-permanent :up-to 1)
     (for-each u t (put-counters-of x u))))

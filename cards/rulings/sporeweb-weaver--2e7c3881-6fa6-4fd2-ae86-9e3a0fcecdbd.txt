@@ -1,0 +1,8 @@
+name: Sporeweb Weaver
+oracle_id: 2e7c3881-6fa6-4fd2-ae86-9e3a0fcecdbd
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Hexproof from blue means that Sporeweb Weaver can't be the target of blue spells your opponents control or abilities your opponents control of blue sources.
+- 2020-06-23 (wotc): If your life total is brought to 0 or less at the same time that Sporeweb Weaver is dealt damage, you lose the game before the ability goes on the stack.
+- 2020-06-23 (wotc): Sporeweb Weaver's last ability triggers even if the damage causes it to die.
+- 2020-06-23 (wotc): Sporeweb Weaver's last ability triggers just once, no matter how many things deal how much damage to it at once (most likely because two or more creatures blocked it).

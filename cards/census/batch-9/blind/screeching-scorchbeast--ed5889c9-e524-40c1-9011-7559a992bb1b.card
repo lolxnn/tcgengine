@@ -1,0 +1,16 @@
+(card "Screeching Scorchbeast"
+  (oracle-id "ed5889c9-e524-40c1-9011-7559a992bb1b")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes bat mutant)
+  (pt 5 5)
+  ; Flying, menace
+  (keyword flying)
+  (keyword menace)
+  ; Whenever this creature attacks, each player gets two rad counters.
+  (triggered (attacks _ (is this)) (together (for-each p (players) (put-counters p rad 2))))
+  ; Whenever one or more nonland cards are milled, you may create that many 2/2 black Zombie Mutant creature tokens. Do this only once each turn.
+  (triggered (one-or-more (performs _ (not land) :action mill) :count n) :do-once-each-turn
+    (may :by you
+      (create-tokens n
+        (token "Zombie Mutant" (types creature) (subtypes zombie mutant) (colors black) (pt 2 2))))))

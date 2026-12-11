@@ -1,0 +1,8 @@
+name: Endurance Bobblehead
+oracle_id: 6a69116b-3d2e-4eac-9d02-902373de3cb7
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Bobblehead
+oracle_text:
+  {T}: Add one mana of any color.
+  {3}, {T}: Up to X target creatures you control get +1/+0 and gain indestructible until end of turn, where X is the number of Bobbleheads you control as you activate this ability. Activate only as a sorcery.

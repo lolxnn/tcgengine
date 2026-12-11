@@ -1,0 +1,10 @@
+(card "Thought Collapse"
+  (oracle-id "6a265af8-448d-402b-b728-b7ed64521842")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. Its controller mills three cards.
+  (spell
+    (target s (spells any))
+    (let p (controller-of s))
+    (counter s)
+    (mill p 3)))

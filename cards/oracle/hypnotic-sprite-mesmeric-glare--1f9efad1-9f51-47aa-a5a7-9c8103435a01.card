@@ -1,0 +1,17 @@
+(card "Hypnotic Sprite"
+  (oracle-id "1f9efad1-9f51-47aa-a5a7-9c8103435a01")
+  (cost {U}{U})
+  (types creature)
+  (subtypes faerie)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Mesmeric Glare {2}{U} — Instant — Adventure
+  (adventure "Mesmeric Glare"
+    (cost {2}{U})
+    (types instant)
+    (subtypes adventure)
+    ; Counter target spell with mana value 3 or less. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (target t (spells (mana-value <= 3)))
+      (counter t))))

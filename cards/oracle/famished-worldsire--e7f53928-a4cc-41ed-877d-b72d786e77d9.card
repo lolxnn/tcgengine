@@ -1,0 +1,20 @@
+(card "Famished Worldsire"
+  (oracle-id "e7f53928-a4cc-41ed-877d-b72d786e77d9")
+  (cost {5}{G}{G}{G})
+  (types creature)
+  (subtypes leviathan)
+  (pt 0 0)
+  ; Ward {3}
+  (keyword ward {3})
+  ; Devour land 3 (As this creature enters, you may sacrifice any number of lands. It enters with three times that many +1/+1 counters on it.)
+  (keyword devour land 3)
+  ; When this creature enters, look at the top X cards of your library, where X is this creature's power. Put any number of land cards from among them onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (let n (power this))
+    (let top (top-of-library you n))
+    (look-at you top)
+    (choose c (objects library (and (is top) land))
+      :by you
+      :up-to (count (objects library (and (is top) land))))
+    (move c :to battlefield :tapped)
+    (shuffle you)))

@@ -1,0 +1,9 @@
+(card "Fungal Sprouting"
+  (oracle-id "303d4533-0c6b-4f93-80e8-b1f5926f4cd4")
+  (cost {3}{G})
+  (types sorcery)
+  ; Create X 1/1 green Saproling creature tokens, where X is the greatest power among creatures you control.
+  (spell
+    (let x (max-over c (permanents (and creature (controlled-by you))) (power c)))
+    (create-tokens x
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

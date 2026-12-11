@@ -1,0 +1,11 @@
+name: Kratos, God of War
+oracle_id: 42e55b84-8250-441d-a09e-7c61bf7661cc
+layout: normal
+mana_cost: {R}{R}{R}
+type_line: Legendary Creature — God Warrior
+power/toughness: 2/3
+oracle_text:
+  Double strike
+  All creatures have haste.
+  At the beginning of each player's end step, Kratos deals damage to that player equal to the number of creatures that player controls that didn't attack this turn.
+keywords: Double strike

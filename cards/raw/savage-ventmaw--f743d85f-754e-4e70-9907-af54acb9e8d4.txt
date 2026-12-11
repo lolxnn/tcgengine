@@ -1,0 +1,10 @@
+name: Savage Ventmaw
+oracle_id: f743d85f-754e-4e70-9907-af54acb9e8d4
+layout: normal
+mana_cost: {4}{R}{G}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever this creature attacks, add {R}{R}{R}{G}{G}{G}. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Flying

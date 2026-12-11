@@ -1,0 +1,6 @@
+name: Skeleton Crew
+oracle_id: 2536750c-3c4f-4e00-b517-680ad4fd2ecc
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If two or more creature cards leave your graveyard as a single event, Skeleton Crew's second ability will trigger once. If they leave your graveyard as separate events, it will trigger once for each event.
+- 2023-11-10 (wotc): Resolving Skeleton Crew's last ability won't cause its second ability to trigger.

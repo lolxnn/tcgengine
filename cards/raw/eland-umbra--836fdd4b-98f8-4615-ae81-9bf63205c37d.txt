@@ -1,0 +1,10 @@
+name: Eland Umbra
+oracle_id: 836fdd4b-98f8-4615-ae81-9bf63205c37d
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +0/+4.
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

@@ -1,0 +1,8 @@
+(card "Devastation Tide"
+  (oracle-id "4245ee98-2d4c-49d1-8d07-80760cae2bf9")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Return all nonland permanents to their owners' hands.
+  (spell (move (permanents (not land)) :to hand))
+  ; Miracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {1}{U})))

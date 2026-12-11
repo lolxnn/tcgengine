@@ -1,0 +1,9 @@
+name: Needle Spires
+oracle_id: e7bb8160-0a4b-4e46-b196-7a19fb388d8e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {W}.
+  {2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.

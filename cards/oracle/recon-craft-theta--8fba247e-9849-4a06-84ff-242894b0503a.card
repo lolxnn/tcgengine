@@ -1,0 +1,17 @@
+(card "Recon Craft Theta"
+  (oracle-id "8fba247e-9849-4a06-84ff-242894b0503a")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; When this Vehicle enters, create a 0/0 blue Alien creature token. Put a +1/+1 counter on it.
+  (triggered (enters _ (is this))
+    (as tok
+      (create-tokens 1 (token "Alien" (types creature) (subtypes alien) (colors blue) (pt 0 0))))
+    (put-counters tok +1/+1 1))
+  ; Whenever this Vehicle attacks, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (attacks _ (is this)) (proliferate you))
+  ; Crew 2
+  (keyword crew 2))

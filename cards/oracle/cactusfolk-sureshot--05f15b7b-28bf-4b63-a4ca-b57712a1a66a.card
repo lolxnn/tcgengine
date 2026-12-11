@@ -1,0 +1,16 @@
+(card "Cactusfolk Sureshot"
+  (oracle-id "05f15b7b-28bf-4b63-a4ca-b57712a1a66a")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes plant mercenary)
+  (pt 4 4)
+  ; Reach
+  (keyword reach)
+  ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword ward {2})
+  ; At the beginning of combat on your turn, other creatures you control with power 4 or greater gain trample and haste until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (effect :end-of-turn
+      (affect (permanents (and creature other (controlled-by you) (power >= 4)))
+        (add-ability (keyword trample))
+        (add-ability (keyword haste))))))

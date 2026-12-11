@@ -1,0 +1,11 @@
+(card "Loyal Fire Sage"
+  (oracle-id "0c052420-2d8b-4bbf-8197-b8a36e7208c9")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human cleric ally)
+  (pt 3 3)
+  ; Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)
+  (keyword firebending 1)
+  ; {5}: Create a 1/1 white Ally creature token.
+  (activated (cost {5})
+    (create-tokens 1 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1)))))

@@ -1,0 +1,7 @@
+name: Jarad's Orders
+oracle_id: 93036f4e-f553-4cc7-a747-6cd087b0994c
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two creature cards and reveal them. Put one into your hand and the other into your graveyard. Then shuffle.

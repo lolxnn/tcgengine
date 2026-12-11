@@ -1,0 +1,10 @@
+name: Wall of Blood
+oracle_id: b26c3563-d289-4ca3-8736-9d89e191a840
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Wall
+power/toughness: 0/2
+oracle_text:
+  Defender (This creature can't attack.)
+  Pay 1 life: This creature gets +1/+1 until end of turn.
+keywords: Defender

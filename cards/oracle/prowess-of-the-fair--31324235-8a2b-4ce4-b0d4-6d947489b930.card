@@ -1,0 +1,11 @@
+(card "Prowess of the Fair"
+  (oracle-id "31324235-8a2b-4ce4-b0d4-6d947489b930")
+  (cost {1}{B})
+  (types kindred enchantment)
+  (subtypes elf)
+  ; Whenever another nontoken Elf is put into your graveyard from the battlefield, you may create a 1/1 green Elf Warrior creature token.
+  (triggered (moves _ (and (subtype elf) (not token) other (owned-by you))
+      :from battlefield :to graveyard)
+    (may :by you
+      (create-tokens 1
+        (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))))

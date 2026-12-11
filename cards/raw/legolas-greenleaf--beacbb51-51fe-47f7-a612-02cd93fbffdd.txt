@@ -1,0 +1,12 @@
+name: Legolas Greenleaf
+oracle_id: beacbb51-51fe-47f7-a612-02cd93fbffdd
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Elf Archer
+power/toughness: 2/2
+oracle_text:
+  Reach
+  Legolas can't be blocked by creatures with power 2 or less.
+  Whenever another legendary creature you control enters, put a +1/+1 counter on Legolas.
+  Whenever Legolas deals combat damage to a player, draw a card.
+keywords: Reach

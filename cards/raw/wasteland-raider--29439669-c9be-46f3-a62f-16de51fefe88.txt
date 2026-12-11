@@ -1,0 +1,10 @@
+name: Wasteland Raider
+oracle_id: 29439669-c9be-46f3-a62f-16de51fefe88
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Human Mercenary
+power/toughness: 4/3
+oracle_text:
+  Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  When this creature enters, each player sacrifices a creature of their choice.
+keywords: Squad

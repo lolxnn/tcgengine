@@ -1,0 +1,9 @@
+name: Citadel Siege
+oracle_id: 40f66e21-5b60-4e42-927d-65397e7ad544
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose Khans or Dragons.
+  • Khans — At the beginning of combat on your turn, put two +1/+1 counters on target creature you control.
+  • Dragons — At the beginning of combat on each opponent's turn, tap target creature that player controls.

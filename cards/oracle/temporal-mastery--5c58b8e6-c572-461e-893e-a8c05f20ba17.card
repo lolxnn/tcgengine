@@ -1,0 +1,10 @@
+(card "Temporal Mastery"
+  (oracle-id "5c58b8e6-c572-461e-893e-a8c05f20ba17")
+  (cost {5}{U}{U})
+  (types sorcery)
+  ; Take an extra turn after this one. Exile Temporal Mastery.
+  (spell
+    (extra-turn you)
+    (move this :to exile))
+  ; Miracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+  (keyword miracle (cost {1}{U})))

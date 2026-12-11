@@ -1,0 +1,7 @@
+name: Infuriate
+oracle_id: d23119ca-73d1-4a48-a8d0-dab8919d891f
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+2 until end of turn.

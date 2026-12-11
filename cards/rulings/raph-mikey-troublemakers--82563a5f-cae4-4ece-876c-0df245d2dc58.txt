@@ -1,0 +1,6 @@
+name: Raph & Mikey, Troublemakers
+oracle_id: 82563a5f-cae4-4ece-876c-0df245d2dc58
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Although the creature you put onto the battlefield is attacking, it was never declared as an attacking creature. Abilities that trigger whenever a creature attacks won't trigger when that creature enters attacking.
+- 2026-01-27 (wotc): You choose the player, planeswalker, or battle the creature you put onto the battlefield is attacking. It doesn't have to be the same player, planeswalker, or battle that Raph & Mikey or any other attacking creatures are attacking.

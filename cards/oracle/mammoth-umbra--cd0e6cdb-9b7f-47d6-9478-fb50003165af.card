@@ -1,0 +1,11 @@
+(card "Mammoth Umbra"
+  (oracle-id "cd0e6cdb-9b7f-47d6-9478-fb50003165af")
+  (cost {4}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+3 and has vigilance.
+  (static (affect (enchanted) (modify-pt 3 3) (add-ability (keyword vigilance))))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

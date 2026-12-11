@@ -22,5 +22,6 @@
   ; −6: Return all nonland permanent cards with mana value 3 or less from your graveyard to the battlefield.
   (loyalty-ability -6
     (move (cards-in you graveyard
-        (and (or artifact creature enchantment planeswalker battle) (mana-value <= 3)))
+        (and (and (not land) (or artifact creature enchantment planeswalker battle))
+          (mana-value <= 3)))
       :to battlefield)))

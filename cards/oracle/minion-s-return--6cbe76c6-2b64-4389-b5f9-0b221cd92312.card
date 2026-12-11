@@ -1,0 +1,11 @@
+(card "Minion's Return"
+  (oracle-id "6cbe76c6-2b64-4389-b5f9-0b221cd92312")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; When enchanted creature dies, return that card to the battlefield under your control.
+  (triggered (dies d (and creature (is (enchanted)))) (move (new-object d) :to battlefield)))

@@ -1,0 +1,6 @@
+name: Mind Grind
+oracle_id: 8965ca34-5ea2-4797-9093-5a8ee02bfa43
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): If an opponent’s library contains fewer than X land cards, all cards from that library are revealed and put into their graveyard.
+- 2013-01-24 (wotc): If another spell or ability instructs you to cast Mind Grind “without paying its mana cost,” you won’t be able to. You must pick 0 as the value of X in the mana cost of a spell being cast “without paying its mana cost,” but the X in Mind Grind’s mana cost can’t be 0.

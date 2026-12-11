@@ -1,0 +1,11 @@
+(card "Mai and Zuko"
+  (oracle-id "b86ba0aa-89f3-4924-b3c4-f7ca44468e9b")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 3 5)
+  ; Firebending 3
+  (keyword firebending 3)
+  ; You may cast Ally spells and artifact spells as though they had flash.
+  (static (affect you (flash-for (or (subtype ally) artifact)))))

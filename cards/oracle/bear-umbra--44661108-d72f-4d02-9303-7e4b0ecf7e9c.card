@@ -1,0 +1,15 @@
+(card "Bear Umbra"
+  (oracle-id "44661108-d72f-4d02-9303-7e4b0ecf7e9c")
+  (cost {2}{G}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and has "Whenever this creature attacks, untap all lands you control."
+  (static
+    (affect (enchanted)
+      (modify-pt 2 2)
+      (add-ability (triggered (attacks _ (is this))
+          (untap (permanents (and land (controlled-by you))))))))
+  ; Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+  (keyword umbra-armor))

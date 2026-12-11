@@ -1,0 +1,10 @@
+name: Elenda, Saint of Dusk
+oracle_id: bfd614d5-4c7f-416b-9cb2-bb167c0893a0
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Legendary Creature — Vampire Knight
+power/toughness: 4/4
+oracle_text:
+  Lifelink, hexproof from instants
+  As long as your life total is greater than your starting life total, Elenda gets +1/+1 and has menace. Elenda gets an additional +5/+5 as long as your life total is at least 10 greater than your starting life total.
+keywords: Lifelink, Hexproof from, Hexproof

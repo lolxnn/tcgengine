@@ -1,0 +1,17 @@
+(card "Greta, Sweettooth Scourge"
+  (oracle-id "00173df7-a584-410c-af1d-ada9c791056a")
+  (cost {1}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; When Greta enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters _ (is this)) (create-food 1))
+  ; {G}, Sacrifice a Food: Put a +1/+1 counter on target creature. Activate only as a sorcery.
+  (activated (cost {G} (sacrifice _ (permanents (and (subtype food) (controlled-by you))))) :sorcery
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; {1}{B}, Sacrifice a Food: You draw a card and you lose 1 life.
+  (activated (cost {1}{B} (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
+    (draw you 1)
+    (lose-life you 1)))

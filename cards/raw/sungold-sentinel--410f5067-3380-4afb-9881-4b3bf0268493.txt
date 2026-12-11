@@ -1,0 +1,10 @@
+name: Sungold Sentinel
+oracle_id: 410f5067-3380-4afb-9881-4b3bf0268493
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature enters or attacks, exile up to one target card from a graveyard.
+  Coven — {1}{W}: Choose a color. This creature gains hexproof from that color until end of turn and can't be blocked by creatures of that color this turn. Activate only if you control three or more creatures with different powers.
+keywords: Coven

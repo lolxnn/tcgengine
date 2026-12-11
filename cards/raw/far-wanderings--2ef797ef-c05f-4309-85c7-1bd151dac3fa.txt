@@ -1,0 +1,9 @@
+name: Far Wanderings
+oracle_id: 2ef797ef-c05f-4309-85c7-1bd151dac3fa
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  Threshold — If there are seven or more cards in your graveyard, instead search your library for up to three basic land cards, put them onto the battlefield tapped, then shuffle.
+keywords: Threshold

@@ -1,0 +1,9 @@
+name: Hobbit Hole
+oracle_id: 17492186-9814-4c41-8111-1f000a96c212
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  Halflingcycling {4} ({4}, Discard this card: Search your library for a Halfling card, reveal it, put it into your hand, then shuffle.)
+keywords: Cycling, Halflingcycling

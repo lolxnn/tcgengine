@@ -1,0 +1,15 @@
+(card "Go-Shintai of Ancient Wars"
+  (oracle-id "d145e4d4-a190-4c0b-8dfd-401c0111e995")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes shrine)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of your end step, you may pay {1}. When you do, Go-Shintai of Ancient Wars deals X damage to target player or planeswalker, where X is the number of Shrines you control.
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (reflexive (target t (players-or (permanents planeswalker)))
+        (damage this (count (permanents (and (subtype shrine) (controlled-by you)))) t)))))

@@ -1,0 +1,8 @@
+name: Crypt Rats
+oracle_id: 104095ed-55e3-408e-bf70-4fe06bb16d2f
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Rat
+power/toughness: 1/1
+oracle_text:
+  {X}: This creature deals X damage to each creature and each player. Spend only black mana on X.

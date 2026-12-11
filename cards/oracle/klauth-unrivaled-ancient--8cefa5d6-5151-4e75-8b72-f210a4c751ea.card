@@ -1,0 +1,14 @@
+(card "Klauth, Unrivaled Ancient"
+  (oracle-id "8cefa5d6-5151-4e75-8b72-f210a4c751ea")
+  (cost {5}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever Klauth attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (attacks _ (is this))
+    (let n (sum-over c (permanents (and creature attacking)) (power c)))
+    (for-each _ n (add-mana you (one-of W U B R G) :only spell :until end-of-turn))))

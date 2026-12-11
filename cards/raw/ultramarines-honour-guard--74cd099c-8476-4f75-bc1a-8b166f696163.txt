@@ -1,0 +1,10 @@
+name: Ultramarines Honour Guard
+oracle_id: 74cd099c-8476-4f75-bc1a-8b166f696163
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Astartes Warrior
+power/toughness: 2/2
+oracle_text:
+  Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)
+  Other creatures you control get +1/+1.
+keywords: Squad

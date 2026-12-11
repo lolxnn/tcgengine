@@ -1,0 +1,10 @@
+(card "Wall of Blood"
+  (oracle-id "b26c3563-d289-4ca3-8736-9d89e191a840")
+  (cost {2}{B})
+  (types creature)
+  (subtypes wall)
+  (pt 0 2)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Pay 1 life: This creature gets +1/+1 until end of turn.
+  (activated (cost (pay-life 1)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

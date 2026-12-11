@@ -1,0 +1,10 @@
+(card "Branch of Vitu-Ghazi"
+  (oracle-id "7a30316b-dcd5-4a4b-b959-eecde7ca92e7")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; Disguise {3} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+  (keyword disguise {3})
+  ; When this land is turned face up, add two mana of any one color. Until end of turn, you don't lose this mana as steps and phases end.
+  (triggered (turned-face-up _ (is this))
+    (add-mana you (one-of W U B R G) :times 2 :until end-of-turn)))

@@ -1,0 +1,11 @@
+name: Defiler of Flesh
+oracle_id: 3ad002de-8be3-48d2-a0e0-865538144789
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 4/4
+oracle_text:
+  Menace
+  As an additional cost to cast black permanent spells, you may pay 2 life. Those spells cost {B} less to cast if you paid life this way. This effect reduces only the amount of black mana you pay.
+  Whenever you cast a black permanent spell, target creature you control gets +1/+1 and gains menace until end of turn.
+keywords: Menace

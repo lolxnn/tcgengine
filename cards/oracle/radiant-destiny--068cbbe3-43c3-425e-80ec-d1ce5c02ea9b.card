@@ -1,0 +1,15 @@
+(card "Radiant Destiny"
+  (oracle-id "068cbbe3-43c3-425e-80ec-d1ce5c02ea9b")
+  (cost {2}{W})
+  (types enchantment)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; As this enchantment enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Creatures you control of the chosen type get +1/+1. As long as you have the city's blessing, they also have vigilance.
+  (static
+    (affect (permanents (and creature (controlled-by you) (subtype-value (chosen))))
+      (modify-pt 1 1)))
+  (static :if (has-city-blessing you)
+    (affect (permanents (and creature (controlled-by you) (subtype-value (chosen))))
+      (add-ability (keyword vigilance)))))

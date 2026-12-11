@@ -1,0 +1,7 @@
+name: Fangorn, Tree Shepherd
+oracle_id: 04166d20-88c9-4c89-be9d-3e422f90959a
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If a green mana you add has certain restrictions or riders associated with it (for example, if it was produced by Great Hall of the Citadel), they'll apply to that mana no matter when you spend it.
+- 2023-06-16 (wotc): Once Fangorn, Tree Shepherd leaves the battlefield, you have until the end of the current step or phase to spend your unspent green mana before it is lost as normal. There is no penalty associated with this other than the loss of the mana.
+- 2023-06-16 (wotc): You can keep unspent green mana indefinitely while Fangorn, Tree Shepherd is on the battlefield. That means if you add a green mana during one step or phase, you can spend it during a later step or phase, or even a later turn. Other types of mana will be lost as normal as each step and phase ends.

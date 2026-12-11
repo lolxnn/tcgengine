@@ -1,0 +1,13 @@
+(card "Tar Fiend"
+  (oracle-id "82bc2ee1-9b51-4b3b-804b-1b4e8aab9a4f")
+  (cost {5}{B})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)
+  (keyword devour creature 2)
+  ; When this creature enters, target player discards a card for each creature it devoured.
+  (triggered (enters _ (is this))
+    (target p (players))
+    (choose ds (cards-in p hand) :by p :count (count (devoured this)) :hidden)
+    (discard ds)))
