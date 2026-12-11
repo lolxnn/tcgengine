@@ -24,16 +24,6 @@ pub(super) fn part_filter_reads_x(part: &CostPart) -> bool {
     alloc::format!("{from:?}").split(|c: char| !c.is_alphanumeric()).any(|w| w == "X")
 }
 
-/// 702.81a: what casting a card with retrace from a graveyard costs in addition: discarding a land card.
-fn retrace_cost() -> Cost {
-    let lands = tcg_ir::Expr::Objects {
-        zones: vec![tcg_ir::ZoneName::Hand],
-        owner: Some(alloc::boxed::Box::new(tcg_ir::Expr::You)),
-        pred: tcg_ir::Pred::Type(CardType::Land),
-    };
-    Cost { mana: None, parts: vec![CostPart::Discard { bind: tcg_ir::Bind::NONE, from: lands, count: 1 }] }
-}
-
 /// Puts `own`, the mana cost of what the card is cast as, where the cost says "its mana cost".
 fn own_cost(cost: &mut Cost, own: &ManaCost) {
     if cost.parts.contains(&HALF_COST) {
@@ -86,9 +76,7 @@ impl Game {
             // 601.3: a permission applies to the player it was given to (`permissions` reads
             // that), whoever owns the card (Dauthi Voidwalker; found by XMage: an opponent's
             // exiled card needed a play permission too).
-            (!self.permissions(p, o).is_empty() || st.on_adventure(o, p))
-                || self.prepare_caster(o) == Some(p)
-                || self.retraces(p, o)
+            (!self.permissions(p, o).is_empty() || st.on_adventure(o, p)) || self.prepare_caster(o) == Some(p)
         });
         // 903.8: a commander its owner may cast from the command zone.
         let from_graveyard =
@@ -102,7 +90,7 @@ impl Game {
                 // 601.3e: the card, or a face it can be cast as (an Adventure, a back face).
                 [CastFace::Front, CastFace::Adventure, CastFace::Back, CastFace::Bestow, CastFace::Prototype]
                     .into_iter()
-                    .any(|f| self.castable_from_top(p, o, f))
+                    .any(|f| !self.top_permissions(p, o, f).is_empty())
             })
             .into_iter()
             .collect();
@@ -110,10 +98,11 @@ impl Game {
         st.player(p).hand.iter().copied().chain(from_graveyard).filter(|&o| self.cast_check(p, o).is_ok()).collect()
     }
 
-    /// 601.3e: whether a rule lets `p` cast the top card of their library as this face, judged as the spell it
-    /// would become (its colors, its chosen type, changeling, not only its printed types).
-    fn castable_from_top(&self, p: PlayerId, o: ObjectId, face: CastFace) -> bool {
-        let Some(card) = self.state.object(o).map(|x| x.card) else { return false };
+    /// 601.3e: the rules that let `p` cast the top card of their library as this face, judged as the spell it
+    /// would become (its colors, its chosen type, changeling, not only its printed types): the additional
+    /// cost each sets, if any (118.8), each once.
+    fn top_permissions(&self, p: PlayerId, o: ObjectId, face: CastFace) -> Vec<Option<Cost>> {
+        let Some(card) = self.state.object(o).map(|x| x.card) else { return Vec::new() };
         let has = match face {
             CastFace::Front => true,
             CastFace::Adventure => self.db.adventure_of(card).is_some(),
@@ -122,10 +111,24 @@ impl Game {
             CastFace::Prototype => self.db.prototype_of(card).is_some(),
             _ => false,
         };
-        has && self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| {
-            matches!(m, Mod::PlayFromTop(pr) | Mod::CastFromTop(pr)
-                if self.judged_as(p, o, face, || self.matches(*ctx, env, o, pr)))
-        })
+        let mut out = Vec::new();
+        if !has {
+            return out;
+        }
+        for (m, ctx, env) in self.legal_mods_env(Subject::Player(p)) {
+            let (pred, additional) = match m {
+                Mod::PlayFromTop(pred) => (pred, None),
+                Mod::CastFromTop(pred, additional) => (pred, additional),
+                _ => continue,
+            };
+            if self.judged_as(p, o, face, || self.matches(ctx, &env, o, &pred)) {
+                let way = additional.map(|c| self.fix_cost(ctx, &env, c));
+                if !out.contains(&way) {
+                    out.push(way);
+                }
+            }
+        }
+        out
     }
 
     /// Why `p` can't begin to cast `o` now (the first rule that stops it), or `Ok` if they can:
@@ -365,12 +368,12 @@ impl Game {
             (CastFace::Bestow, Some((_, cost))) => cost.mana.is_some_and(|m| m.x > 0),
             _ => d.mana_cost.is_some_and(|m| m.x > 0),
         };
-        let some_x = || {
+        let least_x = || {
             let targets = match spell {
                 Some(prog) => prog.header.targets.clone(),
                 None => self.aura_targets(face),
             };
-            (0..=self.mana_potential(p).min(40)).any(|x| {
+            (0..=self.mana_potential(p).min(40)).find(|&x| {
                 self.x_probe.set(Some((o, x)));
                 let ok = self.targets_possible(ctx, &[], &targets)
                     && spell.is_none_or(|prog| self.some_mode_possible(ctx, &prog.header));
@@ -378,10 +381,27 @@ impl Game {
                 ok
             })
         };
-        let header_ok = header_ok || (x_cost && some_x());
+        // The least X that has the targets: the spell must be payable with it (else every attempt is rolled back:
+        // Blue Sun's Twilight, its only target of mana value 2, was offered with mana for X = 0 only).
+        let least = if header_ok {
+            Some(0)
+        } else if x_cost {
+            least_x()
+        } else {
+            None
+        };
         self.casting_probe.set(None);
-        if !header_ok {
+        let Some(least) = least else {
             return Err(Unplayable::NoTargets);
+        };
+        let x_symbols = match (way, &self.db.def(card).bestow) {
+            (CastFace::Bestow, Some((_, cost))) => cost.mana.map_or(0, |m| m.x),
+            _ => d.mana_cost.map_or(0, |m| m.x),
+        };
+        let mut extra = extra;
+        if least > 0 {
+            let c = extra.get_or_insert_with(Cost::default);
+            c.mana.get_or_insert_with(ManaCost::default).generic += least * x_symbols;
         }
         if !self.payable_modes(p, o, extra.as_ref()).iter().any(|m| m.face == way) {
             return Err(Unplayable::CantPay);
@@ -568,7 +588,7 @@ impl Game {
             sources.extend(
                 self.legal_mods_env(Subject::Player(p))
                     .into_iter()
-                    .filter(|(m, ..)| matches!(m, Mod::PlayFromTop(_) | Mod::CastFromTop(_) | Mod::LandsFromTop))
+                    .filter(|(m, ..)| matches!(m, Mod::PlayFromTop(_) | Mod::CastFromTop(..) | Mod::LandsFromTop))
                     .map(|(_, ctx, _)| ctx.this),
             );
         }
@@ -667,7 +687,9 @@ impl Game {
         self.legal_mods_env(Subject::Object(o))
             .into_iter()
             .filter_map(|(m, ctx, env)| match m {
-                Mod::MayCast { from, cost, exile, .. } if crate::interp::zone_of(from) == zone && ctx.you == p => {
+                Mod::MayCast { from, cost, exile, additional, .. }
+                    if crate::interp::zone_of(from) == zone && ctx.you == p =>
+                {
                     Some(CastMode {
                         alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
                         exile,
@@ -676,11 +698,11 @@ impl Game {
                         down_as: crate::state::FaceDown::Plain,
                         face: CastFace::Front,
                         label: None,
-                        extra: None,
+                        extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
                         under: None,
                     })
                 }
-                Mod::MayCastNamed { from, cost, exile, label }
+                Mod::MayCastNamed { from, cost, exile, label, additional }
                     if crate::interp::zone_of(from) == zone && ctx.you == p =>
                 {
                     // The name is the cost's, or, setting none, the permission's own (`cast_modes` then
@@ -694,7 +716,7 @@ impl Game {
                         down_as: crate::state::FaceDown::Plain,
                         face: CastFace::Front,
                         label,
-                        extra: None,
+                        extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
                         under,
                     })
                 }
@@ -836,10 +858,20 @@ impl Game {
         ok.then(|| self.controller(perm))
     }
 
-    /// 702.81a: whether `o` is a card in `p`'s graveyard with retrace.
-    fn retraces(&self, p: PlayerId, o: ObjectId) -> bool {
-        self.state.object(o).is_some_and(|x| x.zone == Zone::Graveyard && x.owner == p)
-            && self.chars(o).is_some_and(|c| c.has("retrace"))
+    /// 601.3: the additional costs of the card's own permissions ("you may cast this card from your graveyard",
+    /// not "you may cast creature spells …") that cover every face it could be cast as.
+    fn own_permissions(&self, p: PlayerId, o: ObjectId, zone: Zone) -> Vec<Option<Cost>> {
+        self.legal_mods_env(Subject::Object(o))
+            .into_iter()
+            .filter_map(|(m, ctx, env)| match m {
+                Mod::MayCast { from, cost: None, exile: false, additional, .. }
+                    if ctx.this == o && ctx.you == p && crate::interp::zone_of(from) == zone =>
+                {
+                    Some(additional.map(|c| self.fix_cost(ctx, &env, c)))
+                }
+                _ => None,
+            })
+            .collect()
     }
 
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
@@ -961,22 +993,13 @@ impl Game {
             // 601.3e: a permission to cast spells matching PRED from the top of the library is
             // judged by the face each way casts: Melek casts Treats to Share (an instant), not
             // Curious Pair (a creature). Both were offered or refused together; found by XMage.
-            let ok = |f: CastFace| self.castable_from_top(p, o, f);
-            if ok(CastFace::Front) {
-                out.extend(normal(false));
+            for extra in self.top_permissions(p, o, CastFace::Front) {
+                out.extend(normal(false).map(|w| CastMode { extra: extra.clone(), ..w }));
             }
-            if ok(CastFace::Prototype) {
-                out.extend(proto.clone());
-            }
-            if ok(CastFace::Adventure) {
-                out.extend(adventure.clone());
-            }
-            // 702.103d: judged by the characteristics it would have bestowed.
-            if ok(CastFace::Bestow) {
-                out.extend(bestow.clone());
-            }
-            if ok(CastFace::Back) {
-                out.extend(back.clone());
+            // (702.103d: bestowed, judged by the characteristics it would have so.)
+            for way in [&proto, &adventure, &bestow, &back].into_iter().flatten() {
+                let extras = self.top_permissions(p, o, way.face);
+                out.extend(extras.into_iter().map(|extra| CastMode { extra, ..way.clone() }));
             }
         }
         // 903.8: a commander may be cast from the command zone by its owner.
@@ -996,7 +1019,7 @@ impl Game {
             ctx.you == p
                 && match m {
                     Mod::MayPlay => true,
-                    Mod::MayCast { from, cost: None, exile: false, .. } => {
+                    Mod::MayCast { from, cost: None, exile: false, additional: None, .. } => {
                         obj.zone == Zone::Exile && crate::interp::zone_of(*from) == Zone::Exile
                     }
                     _ => false,
@@ -1011,18 +1034,19 @@ impl Game {
         // The same at a cost the permission sets, whichever face: not bestowed, whose cost is an
         // alternative cost of its own (118.9a).
         for (m, ctx, env) in mine {
-            let cost = match m {
-                Mod::MayPlayFree if ctx.you == p => Cost::default(),
-                Mod::MayCast { from, cost: Some(c), exile: false, .. }
+            let (cost, extra) = match m {
+                Mod::MayPlayFree if ctx.you == p => (Cost::default(), None),
+                Mod::MayCast { from, cost: Some(c), exile: false, additional, .. }
                     if ctx.you == p && obj.zone == Zone::Exile && crate::interp::zone_of(from) == Zone::Exile =>
                 {
-                    self.fix_cost(ctx, &env, c)
+                    (self.fix_cost(ctx, &env, c), additional.map(|c| self.fix_cost(ctx, &env, c)))
                 }
                 _ => continue,
             };
             out.extend([&adventure, &back, &proto].into_iter().flatten().map(|w| CastMode {
                 alt: Some(cost.clone()),
                 coupled: true,
+                extra: extra.clone(),
                 ..w.clone()
             }));
         }
@@ -1038,19 +1062,23 @@ impl Game {
             match perm.alt {
                 Some(_) => out.push(perm),
                 None => {
-                    // (A named permission from exile covers every face, as an unnamed one does above.)
-                    let any_face = obj.zone == Zone::Exile && !perm.exile && perm.under.is_some();
+                    // (A named permission from exile, or one with an additional cost, covers every face, as a
+                    // plain one does above.)
+                    let any_face =
+                        obj.zone == Zone::Exile && !perm.exile && (perm.under.is_some() || perm.extra.is_some());
                     let faces = [&adventure, &back, &proto, &bestow].into_iter().flatten().filter(|_| any_face);
                     let ways = normal(perm.exile).chain(faces.cloned());
-                    out.extend(ways.map(|w| CastMode { under: perm.under.clone(), ..w }));
+                    out.extend(ways.map(|w| CastMode { under: perm.under.clone(), extra: perm.extra.clone(), ..w }));
                 }
             }
         }
-        // 702.81a: "you may cast this card from your graveyard", as any face it could be cast as, with a land
-        // card discarded as an additional cost.
-        if self.retraces(p, o) {
-            let ways = normal(false).chain([&adventure, &back, &proto, &bestow].into_iter().flatten().cloned());
-            out.extend(ways.map(|w| CastMode { extra: Some(retrace_cost()), ..w }));
+        // 702.81a: "you may cast this card from your graveyard" (retrace): as any face it could be cast as, not
+        // only its front one.
+        if obj.zone == Zone::Graveyard && [&adventure, &back, &proto, &bestow].into_iter().any(Option::is_some) {
+            for extra in self.own_permissions(p, o, Zone::Graveyard) {
+                let faces = [&adventure, &back, &proto, &bestow].into_iter().flatten();
+                out.extend(faces.map(|w| CastMode { extra: extra.clone(), ..w.clone() }));
+            }
         }
         // 305.9: a land card is cast only face down (702.37c).
         if self.db.def(obj.card).has_type(CardType::Land) {
@@ -1236,7 +1264,8 @@ impl Game {
                     cost.parts.extend(oc.parts.iter().cloned());
                 }
                 let mut added = ManaCost::default();
-                for oc in optional.iter().map(|o| &o.1).chain(&mode.extra) {
+                // (The mana of `extra` too: the least X with targets, from `cast_check`.)
+                for oc in optional.iter().map(|o| &o.1).chain(&mode.extra).chain(extra) {
                     if let Some(om) = &oc.mana {
                         added.add(om);
                     }

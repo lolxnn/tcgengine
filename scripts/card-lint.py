@@ -65,6 +65,10 @@ Exits 1 when there are findings.
   rule-not-ability    a permanent that "gains hexproof" or "has hexproof" written as the bare rule `(hexproof)`, which
                       only players take: nothing would see it has hexproof, or make it lose it (702.11b, 113.10).
                       `(add-ability (keyword hexproof))` (batch 10)
+  damage-per-event    a trigger on damage a source deals to anything (no `:to-player` or `:to-object`) outside
+                      `one-or-more`: damage dealt to several things at once is one event for the trigger, so it
+                      triggers once, its amount the total (603.2c; the Vessel of the All-Consuming ruling).
+                      `(one-or-more (dealt-damage :source …) :total n)` (gap round 8: 15 cards)
 """
 import glob, os, re, sys
 
@@ -202,6 +206,9 @@ def findings(src):
                     and head(x[1]) not in ('players', 'opponents') \
                     and re.search(r'\b(?:gains|has) [^.]*\bhexproof\b', text):
                 yield 'rule-not-ability'
+            if h == 'triggered' and len(x) > 1 and head(x[1]) == 'dealt-damage' and ':source' in x[1] \
+                    and not any(o in x[1] for o in (':to-player', ':to-object')):
+                yield 'damage-per-event'
             if h == 'card' and len(x) > 1 and ' // ' in flat(x[1]) and not any(head(y) == 'half' for y in x):
                 yield 'both-names'
             if h == 'target' and ':any-number' in x and option(x, ':min') not in (None, '0') \

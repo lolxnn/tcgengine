@@ -1,0 +1,8 @@
+name: Rona, Sheoldred's Faithful
+oracle_id: 52e92296-7af9-4e68-8045-40b6d6b73910
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If Rona is countered or dies after being cast from your graveyard, it returns to the graveyard. It may be cast this way again later.
+- 2022-09-09 (wotc): Once you begin casting a spell from your graveyard, it immediately moves to the stack. Players can't take any other actions until you've finished casting the spell.
+- 2022-09-09 (wotc): Rona, Sheoldred's Faithful's triggered ability resolves before the spell that caused it to trigger. The ability will resolve even if that spell is countered.
+- 2022-09-09 (wotc): The casting permission granted by Rona's last ability doesn't change when you may cast it from your graveyard.

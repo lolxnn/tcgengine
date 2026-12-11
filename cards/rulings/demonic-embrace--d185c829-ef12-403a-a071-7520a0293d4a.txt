@@ -1,0 +1,7 @@
+name: Demonic Embrace
+oracle_id: d185c829-ef12-403a-a071-7520a0293d4a
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Casting Demonic Embrace with the permission granted by its last ability doesn't change when you can cast it.
+- 2020-06-23 (wotc): If another effect gives you permission to cast Demonic Embrace from your graveyard, you don't pay the additional cost imposed by its last ability if you use that permission.
+- 2020-06-23 (wotc): If the enchanted creature dies during your turn, you receive priority before any other player does. If you're allowed to cast Demonic Embrace at that time, you may do so before any player can attempt to remove it from your graveyard.

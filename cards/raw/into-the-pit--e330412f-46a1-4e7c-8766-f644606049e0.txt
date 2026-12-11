@@ -1,0 +1,8 @@
+name: Into the Pit
+oracle_id: e330412f-46a1-4e7c-8766-f644606049e0
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  You may look at the top card of your library any time.
+  You may cast spells from the top of your library by sacrificing a nonland permanent in addition to paying their other costs.

@@ -1,0 +1,8 @@
+(card "Radical Idea"
+  (oracle-id "fd51dce2-8e8a-4686-910e-1bbc2825d190")
+  (cost {1}{U})
+  (types instant)
+  ; Draw a card.
+  (spell (draw you 1))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

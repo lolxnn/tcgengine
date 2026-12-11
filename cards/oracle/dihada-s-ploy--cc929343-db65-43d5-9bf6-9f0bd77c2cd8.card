@@ -1,0 +1,12 @@
+(card "Dihada's Ploy"
+  (oracle-id "cc929343-db65-43d5-9bf6-9f0bd77c2cd8")
+  (cost {1}{U}{B})
+  (types instant)
+  ; Draw two cards, then discard a card. You gain life equal to the number of cards you've discarded this turn.
+  (spell
+    (draw you 2)
+    (choose d (cards-in you hand) :by you)
+    (discard d)
+    (gain-life you (this-turn (discarded _ (owned-by you)))))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

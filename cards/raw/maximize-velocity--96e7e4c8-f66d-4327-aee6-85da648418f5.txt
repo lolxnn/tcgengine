@@ -1,0 +1,9 @@
+name: Maximize Velocity
+oracle_id: 96e7e4c8-f66d-4327-aee6-85da648418f5
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Target creature gets +1/+1 and gains haste until end of turn.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

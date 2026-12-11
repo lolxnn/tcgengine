@@ -100,8 +100,11 @@ comparisons approved (built, 8 cards), conversion batches resume. **Batch 10 don
 (`docs/reports/2026-12-11-batch-10.md`): 400 gap-free cards of rank 5,058–6,586; 353 written, 47 blocked (13 new rows); 29
 wrong found and fixed or blocked before commit, none by the blind check; eight engine fixes; two new lints. **The top 5,000
 is 88.7% playable** (4,427 of 4,989). **Its review found 9 committed cards wrong (8 fixed, 1 blocked; limit 3): the escape
-rule is tripped, so conversion batches pause for the owner's call.** Waiting for the owner: that call, and the syntax
-`:additional (cost …)` on `may-cast` and `cast-from-top` |
+rule is tripped, so conversion batches pause for the owner's call.** **Gap round 8 done 2026-12-11**
+(`docs/reports/2026-12-11-gap-round-8.md`, syntax approved by the owner): `:additional (cost …)` on `may-cast` and
+`cast-from-top`, jump-start, retrace in the prelude, `:each-object` on a damage source; 23 written, 4 blocked; 15
+committed cards corrected (one trigger per damage event, new lint `damage-per-event`); four engine fixes. **The top 5,000
+is 88.8% playable** (4,429 of 4,989). Next: the owner's approval of gap round 9's syntax |
 
 ## Starting a session on this plan
 

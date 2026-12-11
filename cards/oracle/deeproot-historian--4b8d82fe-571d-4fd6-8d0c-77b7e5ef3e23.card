@@ -1,0 +1,10 @@
+(card "Deeproot Historian"
+  (oracle-id "4b8d82fe-571d-4fd6-8d0c-77b7e5ef3e23")
+  (cost {3}{G})
+  (types creature)
+  (subtypes merfolk druid)
+  (pt 3 3)
+  ; Merfolk and Druid cards in your graveyard have retrace. (You may cast cards with retrace from your graveyard by discarding a land card in addition to paying their other costs.)
+  (static
+    (affect (cards-in you graveyard (or (subtype merfolk) (subtype druid)))
+      (add-ability (keyword retrace)))))

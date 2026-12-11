@@ -1,0 +1,901 @@
+; Cards cast from the graveyard or the top of the library for an additional cost (jump-start 702.133,
+; retrace 702.81, "you may cast this card from your graveyard by … in addition to paying its other
+; costs", 601.2f-h), and three "whenever it deals damage, you gain that much life" triggers.
+; Written from the Oracle text, the rulings and the CR only.
+
+; ---------------------------------------------------------------- Quilled Greatwurm
+
+; "removing six counters from among creatures you control": +1/+1, -1/-1 and shield counters, from
+; three creatures.
+(test
+  "Quilled Greatwurm: six counters of three kinds from three creatures cast it from the graveyard"
+  (player A (graveyard "Quilled Greatwurm")
+    (battlefield "Triskelion" "Carnifex Demon" "Falco Spara, Pactweaver" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
+  (player B)
+  (check 1 precombat-main A (assert counters "Falco Spara, Pactweaver" "shield" 1))
+  (action 1 precombat-main A check "Cast Quilled Greatwurm" yes)
+  (action 1 precombat-main A cast "Quilled Greatwurm" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Quilled Greatwurm" 1)
+  (assert counters "Triskelion" "+1/+1" 0)
+  (assert counters "Falco Spara, Pactweaver" "shield" 0)
+  (assert pt A "Carnifex Demon" 6 6)
+  (assert tapped-count "Forest" yes 6)
+  (stop 1 end))
+
+; Only creatures I control: a planeswalker's loyalty and an opponent's shield counters don't count.
+(test "Quilled Greatwurm: five counters on my creatures aren't enough, three players"
+  (player A (graveyard "Quilled Greatwurm")
+    (battlefield "Triskelion" "Carnifex Demon" "Ajani Goldmane" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"))
+  (player B (battlefield "Sanctuary Warden"))
+  (player C)
+  (action 1 precombat-main A check "Cast Quilled Greatwurm" no)
+  (assert graveyard A "Quilled Greatwurm" 1)
+  (stop 1 precombat-main))
+
+; Ruling (Vessel of the All-Consuming): damage to several recipients at once is one trigger with the
+; total. Hardened Scales adds one per event: 7+1 for the trampler, 3+1 for the doubly blocked one.
+(test "Quilled Greatwurm: one trigger per creature with its total damage, trample and two blockers"
+  (player A (battlefield "Quilled Greatwurm" "Hardened Scales" "Centaur Courser"))
+  (player B (battlefield "Grizzly Bears" "Memnite" "Ornithopter"))
+  ; Damage assigned to the first blocker: 2 to the Bears (5 trample over), 1 to Memnite (2 to Ornithopter).
+  (choice A 2 1)
+  (action 1 declare-attackers A attack "Quilled Greatwurm" B)
+  (action 1 declare-attackers A attack "Centaur Courser" B)
+  (action 1 declare-blockers B block "Grizzly Bears" "Quilled Greatwurm")
+  (action 1 declare-blockers B block "Memnite" "Centaur Courser")
+  (action 1 declare-blockers B block "Ornithopter" "Centaur Courser")
+  (assert counters "Quilled Greatwurm" "+1/+1" 8)
+  (assert counters "Centaur Courser" "+1/+1" 4)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert graveyard B "Memnite" 1)
+  (assert graveyard B "Ornithopter" 1)
+  (assert life B 15)
+  (stop 1 end))
+
+; "during your turn": a blocker's damage in an opponent's turn gets nothing.
+(test
+  "Quilled Greatwurm: my creature blocking in an opponent's turn gets no counters, three players"
+  (player A (battlefield "Quilled Greatwurm" "Centaur Courser"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C)
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (action 2 declare-blockers A block "Centaur Courser" "Grizzly Bears")
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert counters "Centaur Courser" "+1/+1" 0)
+  (assert counters "Quilled Greatwurm" "+1/+1" 0)
+  (stop 2 end))
+
+; ---------------------------------------------------------------- Alien Symbiosis
+
+; Cast from the graveyard discarding a card; back in the graveyard (not exiled) it can be cast again.
+(test "Alien Symbiosis: from the graveyard twice, a card discarded each time"
+  (player A (graveyard "Alien Symbiosis")
+    (hand "Shock" "Forest" "Plains")
+    (battlefield "Memnite" "Ornithopter" "Swamp" "Swamp" "Swamp" "Swamp" "Mountain"))
+  (player B)
+  (choice A "Forest" "Plains")
+  (action 1 precombat-main A cast "Alien Symbiosis" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Memnite" 2 2))
+  (check 1 precombat-main A (assert subtype "Memnite" "symbiote" yes))
+  (check 1 precombat-main A (assert has A "Memnite" "menace" yes))
+  (check 1 precombat-main A (assert hand A - 2))
+  (action 1 precombat-main A cast "Shock" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert graveyard A "Alien Symbiosis" 1))
+  (action 1 precombat-main A cast "Alien Symbiosis" ("Ornithopter"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Ornithopter" 1 3)
+  (assert hand A - 0)
+  (assert graveyard A "Forest" 1)
+  (assert graveyard A "Plains" 1)
+  (assert exile A "Alien Symbiosis" 0)
+  (stop 1 end))
+
+(test "Alien Symbiosis: with an empty hand it can't be cast from the graveyard"
+  (player A (graveyard "Alien Symbiosis") (battlefield "Memnite" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A check "Cast Alien Symbiosis" no)
+  (stop 1 precombat-main))
+
+(test "Alien Symbiosis: cast from the hand, nothing is discarded"
+  (player A (hand "Alien Symbiosis" "Forest") (battlefield "Memnite" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Alien Symbiosis" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert hand A "Forest" 1)
+  (assert graveyard A - 0)
+  (assert pt A "Memnite" 2 2)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Helbrute
+
+; "another creature card from your graveyard": an instant, or an opponent's creature card, won't do.
+(test "Helbrute: no other creature card in my graveyard, no cast"
+  (player A (graveyard "Helbrute" "Shock")
+    (battlefield "Swamp" "Swamp" "Swamp" "Mountain" "Mountain"))
+  (player B (graveyard "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Helbrute" no)
+  (stop 1 precombat-main))
+
+(test
+  "Helbrute: a second Helbrute exiled to cast the first, which attacks with haste, three players"
+  (player A (graveyard "Helbrute" "Helbrute")
+    (battlefield "Swamp" "Swamp" "Swamp" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Helbrute" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Helbrute" C)
+  (assert exile A "Helbrute" 1)
+  (assert permanents A "Helbrute" 1)
+  (assert graveyard A - 0)
+  (assert life C 15)
+  (assert life B 20)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Deeproot Historian
+
+; Retrace: discard a land card; countered, it is back in the graveyard and can be cast again
+; (ruling). A creature card that is neither Merfolk nor Druid has no retrace.
+(test "Deeproot Historian: a Druid card cast with retrace, countered, then cast again"
+  (player A (graveyard "Elvish Mystic" "Grizzly Bears")
+    (hand "Shock" "Plains" "Forest")
+    (battlefield "Deeproot Historian" "Forest" "Forest" "Forest"))
+  (player B (hand "Counterspell") (battlefield "Island" "Island"))
+  (choice A "Plains" "Forest")
+  (action 1 precombat-main A check "Cast Grizzly Bears" no)
+  (action 1 precombat-main A cast "Elvish Mystic" ())
+  (action 1 precombat-main B cast "Counterspell" ("Elvish Mystic") (on-stack "Elvish Mystic"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert graveyard A "Elvish Mystic" 1))
+  (check 1 precombat-main A (assert graveyard A "Plains" 1))
+  (action 1 precombat-main A cast "Elvish Mystic" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Elvish Mystic" 1)
+  (assert hand A "Shock" 1)
+  (assert hand A - 1)
+  (assert graveyard A "Forest" 1)
+  (assert exile A "Elvish Mystic" 0)
+  (stop 1 end))
+
+; No land card in hand: no retrace. Only my graveyard. A Historian card in the graveyard has it too.
+(test "Deeproot Historian: a land card is needed; an opponent's Druid card has no retrace"
+  (player A (graveyard "Deeproot Historian" "Elvish Mystic")
+    (hand "Shock")
+    (battlefield "Deeproot Historian" "Forest" "Forest" "Forest" "Forest"))
+  (player B (graveyard "Elvish Mystic") (hand "Forest") (battlefield "Forest"))
+  (action 1 precombat-main A check "Cast Elvish Mystic" no)
+  (action 2 precombat-main B check "Cast Elvish Mystic" no)
+  ; Turn 3: A draws a Mountain.
+  (action 3 precombat-main A check "Cast Elvish Mystic" yes)
+  (action 3 precombat-main A cast "Deeproot Historian" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "Deeproot Historian" 2)
+  (assert graveyard A "Mountain" 1)
+  (stop 3 end))
+
+; ---------------------------------------------------------------- Niv-Mizzet, Supreme
+
+; "exactly two colors": a two-color instant yes (from the hand to the graveyard, then jump-started
+; and exiled); a mono-colored one, a three-color one, and a two-color creature card no.
+(test "Niv-Mizzet, Supreme: only a two-color instant or sorcery card has jump-start"
+  (player A (hand "Terminate" "Forest")
+    (graveyard "Shock" "Crackling Doom" "Gaea's Skyfolk")
+    (battlefield "Niv-Mizzet, Supreme" "Swamp" "Swamp" "Swamp" "Mountain" "Mountain" "Mountain"
+      "Plains"
+      "Forest"
+      "Island"
+      "Island"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (action 1 precombat-main A cast "Terminate" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Shock" no)
+  (action 1 precombat-main A check "Cast Crackling Doom" no)
+  (action 1 precombat-main A check "Cast Gaea's Skyfolk" no)
+  (action 1 precombat-main A check "Cast Terminate" yes)
+  (action 1 precombat-main A cast "Terminate" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert exile A "Terminate" 1)
+  (assert graveyard B "Memnite" 1)
+  (assert graveyard A "Forest" 1)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; Jump-start needs a card to discard; hexproof from monocolored.
+(test "Niv-Mizzet, Supreme: empty hand, no jump-start; a mono-black spell can't target it"
+  (player A (graveyard "Terminate") (battlefield "Niv-Mizzet, Supreme" "Swamp" "Mountain"))
+  (player B (hand "Murder" "Terminate") (battlefield "Swamp" "Swamp" "Swamp" "Mountain"))
+  (action 1 precombat-main A check "Cast Terminate" no)
+  (action 2 precombat-main B check "Cast Murder" no)
+  (action 2 precombat-main B cast "Terminate" ("Niv-Mizzet, Supreme"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Niv-Mizzet, Supreme" 1)
+  (stop 2 end))
+
+; ---------------------------------------------------------------- Rona, Sheoldred's Faithful
+
+(test "Rona, Sheoldred's Faithful: one card in hand isn't enough to discard two"
+  (player A (graveyard "Rona, Sheoldred's Faithful")
+    (hand "Forest")
+    (battlefield "Island" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A check "Cast Rona, Sheoldred's Faithful" no)
+  (stop 1 precombat-main))
+
+(test
+  "Rona, Sheoldred's Faithful: cast from the graveyard discarding two; each opponent loses 1, three players"
+  (player A (graveyard "Rona, Sheoldred's Faithful")
+    (hand "Forest" "Plains" "Shock")
+    (battlefield "Island" "Swamp" "Swamp" "Swamp" "Mountain"))
+  (player B)
+  (player C)
+  (choice A "Forest" "Plains")
+  (action 1 precombat-main A cast "Rona, Sheoldred's Faithful" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player C)))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Rona, Sheoldred's Faithful" 1)
+  (assert graveyard A "Forest" 1)
+  (assert graveyard A "Plains" 1)
+  (assert hand A - 1)
+  (assert life B 19)
+  (assert life C 17)
+  (assert life A 20)
+  (stop 1 end))
+
+; Ruling: countered after being cast from the graveyard, it returns there and may be cast again.
+(test "Rona, Sheoldred's Faithful: countered, back in the graveyard, castable again"
+  (player A (graveyard "Rona, Sheoldred's Faithful")
+    (hand "Forest" "Plains" "Island" "Swamp")
+    (battlefield "Island" "Island" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Counterspell") (battlefield "Island" "Island"))
+  (choice A "Forest" "Plains")
+  (action 1 precombat-main A cast "Rona, Sheoldred's Faithful" ())
+  (action 1 precombat-main B cast "Counterspell"
+    ("Rona, Sheoldred's Faithful")
+    (on-stack "Rona, Sheoldred's Faithful"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Rona, Sheoldred's Faithful" yes)
+  (assert graveyard A "Rona, Sheoldred's Faithful" 1)
+  (assert exile A "Rona, Sheoldred's Faithful" 0)
+  (assert hand A - 2)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Direct Current
+
+; From the hand, countered: graveyard, no discard. Jump-started, countered: exile (702.133a).
+(test
+  "Direct Current: countered from the hand to the graveyard; jump-started and countered to exile"
+  (player A (hand "Direct Current" "Forest")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Counterspell" "Counterspell") (battlefield "Island" "Island" "Island" "Island"))
+  (action 1 precombat-main A cast "Direct Current" ((player B)))
+  (action 1 precombat-main B cast "Counterspell" ("Direct Current") (on-stack "Direct Current"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert graveyard A "Direct Current" 1))
+  (check 1 precombat-main A (assert hand A "Forest" 1))
+  (action 1 postcombat-main A cast "Direct Current" ((player B)))
+  (action 1 postcombat-main B cast "Counterspell" ("Direct Current") (on-stack "Direct Current"))
+  (action 1 postcombat-main A wait)
+  (assert exile A "Direct Current" 1)
+  (assert graveyard A "Direct Current" 0)
+  (assert graveyard A "Forest" 1)
+  (assert hand A - 0)
+  (assert life B 20)
+  (stop 1 end))
+
+; Ruling: an alternative cost may be paid with jump-start; the discard is still paid.
+(test "Direct Current: jump-started for Fist of Suns' alternative cost, still discarding"
+  (player A (graveyard "Direct Current")
+    (hand "Memnite")
+    (battlefield "Fist of Suns" "Plains" "Island" "Swamp" "Mountain" "Forest"))
+  (player B)
+  ; One Mountain: {1}{R}{R} can't be paid, so the alternative cost is the only way (not asked).
+  (action 1 precombat-main A cast "Direct Current" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 18)
+  (assert hand A - 0)
+  (assert graveyard A "Memnite" 1)
+  (assert exile A "Direct Current" 1)
+  (assert tapped-count "Forest" yes 1)
+  (assert tapped-count "Plains" yes 1)
+  (assert tapped-count "Island" yes 1)
+  (assert tapped-count "Swamp" yes 1)
+  (stop 1 end))
+
+(test "Direct Current: the alternative cost doesn't replace the discard: empty hand, no cast"
+  (player A (graveyard "Direct Current")
+    (battlefield "Fist of Suns" "Plains" "Island" "Swamp" "Mountain" "Forest"))
+  (player B)
+  (action 1 precombat-main A check "Cast Direct Current" no)
+  (stop 1 precombat-main))
+
+; ---------------------------------------------------------------- Filigree Racer
+
+; Four energy on entering; attacking, pay two: only the targeted card gains jump-start.
+(test "Filigree Racer: pay two energy, the targeted instant gains jump-start, cast and exiled"
+  (player A (hand "Filigree Racer")
+    (graveyard "Shock" "Lightning Bolt")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Filigree Racer" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert player-counters A energy 4))
+  (action 3 precombat-main A activate "Crew" ())
+  (choice A "Memnite" yes)
+  (target A "Lightning Bolt")
+  (action 3 declare-attackers A attack "Filigree Racer" B)
+  (action 3 postcombat-main A check "Cast Shock" no)
+  (action 3 postcombat-main A check "Cast Lightning Bolt" yes)
+  (action 3 postcombat-main A cast "Lightning Bolt" ((player B)))
+  (action 3 postcombat-main A wait)
+  (assert player-counters A energy 2)
+  (assert life B 12)
+  (assert exile A "Lightning Bolt" 1)
+  (assert graveyard A "Shock" 1)
+  (assert hand A - 0)
+  (stop 3 end))
+
+; "until end of turn": in the next turn the card no longer has jump-start.
+(test "Filigree Racer: the jump-start lasts until end of turn"
+  (player A (hand "Filigree Racer")
+    (graveyard "Shock")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Filigree Racer" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "Crew" ())
+  (choice A "Memnite" yes)
+  (target A "Shock")
+  (action 3 declare-attackers A attack "Filigree Racer" B)
+  (action 3 end A check "Cast Shock" yes)
+  (action 4 upkeep A check "Cast Shock" no)
+  (assert player-counters A energy 2)
+  (assert graveyard A "Shock" 1)
+  (stop 4 draw))
+
+; ---------------------------------------------------------------- Maximize Altitude / Velocity
+
+; Sorcery timing for jump-start too (ruling): not in combat, not in an opponent's turn.
+(test "Maximize Altitude: jump-start only at sorcery speed; +1/+1 and flying"
+  (player A (graveyard "Maximize Altitude") (hand "Forest") (battlefield "Memnite" "Island"))
+  (player B)
+  (action 1 beginning-of-combat A check "Cast Maximize Altitude" no)
+  (action 2 upkeep A check "Cast Maximize Altitude" no)
+  (choice A "Forest")
+  (action 3 precombat-main A cast "Maximize Altitude" ("Memnite"))
+  (action 3 precombat-main A wait)
+  (check 3 precombat-main A (assert pt A "Memnite" 2 2))
+  (check 3 precombat-main A (assert has A "Memnite" "flying" yes))
+  (action 3 declare-attackers A attack "Memnite" B)
+  (assert life B 18)
+  (assert exile A "Maximize Altitude" 1)
+  (assert hand A "Mountain" 1)
+  (stop 3 end))
+
+(test "Maximize Velocity: jump-started on a creature cast this turn, which attacks"
+  (player A (graveyard "Maximize Velocity") (hand "Memnite" "Forest") (battlefield "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Maximize Velocity" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Memnite" B)
+  (assert life B 18)
+  (assert exile A "Maximize Velocity" 1)
+  (assert graveyard A "Forest" 1)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Wickerfolk Indomitable
+
+(test "Wickerfolk Indomitable: 2 life and an artifact land sacrificed"
+  (player A (graveyard "Wickerfolk Indomitable")
+    (battlefield "Darksteel Citadel" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (choice A "Darksteel Citadel")
+  (action 1 precombat-main A cast "Wickerfolk Indomitable" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Wickerfolk Indomitable" 1)
+  (assert life A 18)
+  (assert graveyard A "Darksteel Citadel" 1)
+  (assert permanents A "Memnite" 1)
+  (stop 1 end))
+
+(test "Wickerfolk Indomitable: no artifact or creature of mine to sacrifice, no cast"
+  (player A (graveyard "Wickerfolk Indomitable") (battlefield "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A check "Cast Wickerfolk Indomitable" no)
+  (stop 1 precombat-main))
+
+; 119.4: 2 life can't be paid with 1.
+(test "Wickerfolk Indomitable: at 1 life it can't be cast"
+  (player A (graveyard "Wickerfolk Indomitable")
+    (battlefield "Memnite" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Impervious Greatwurm" "Centaur Courser"))
+  (action 2 declare-attackers B attack "Impervious Greatwurm" A)
+  (action 2 declare-attackers B attack "Centaur Courser" A)
+  (check 3 precombat-main A (assert life A 1))
+  (action 3 precombat-main A check "Cast Wickerfolk Indomitable" no)
+  (stop 3 precombat-main))
+
+; ---------------------------------------------------------------- Quasiduplicate
+
+; Rulings: the token doesn't copy counters; enters triggers of the copied creature work.
+(test "Quasiduplicate: two tokens, one from the hand, one jump-started; no counters copied"
+  (player A (hand "Quasiduplicate" "Battlegrowth" "Forest")
+    (battlefield "Wall of Omens" "Island" "Island" "Island" "Island" "Island" "Island" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Battlegrowth" ("Wall of Omens"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Quasiduplicate" ("Wall of Omens"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A - 2))
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Quasiduplicate" ("Wall of Omens"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Wall of Omens" 3)
+  (assert pt A "Wall of Omens" 0 4)
+  (assert pt A "Wall of Omens" 1 5)
+  (assert hand A - 2)
+  (assert exile A "Quasiduplicate" 1)
+  (assert graveyard A "Forest" 1)
+  (stop 1 end))
+
+(test "Quasiduplicate: only a creature I control can be copied"
+  (player A (graveyard "Quasiduplicate") (hand "Forest") (battlefield "Island" "Island" "Island"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A check "Cast Quasiduplicate" no)
+  (stop 1 precombat-main))
+
+; ---------------------------------------------------------------- Risk Factor
+
+(test "Risk Factor: C refuses, I draw three; jump-started at B, who takes 4, three players"
+  (player A (hand "Risk Factor" "Forest")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (choice C no)
+  (choice B yes)
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Risk Factor" ((player C)))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A - 5))
+  (action 1 precombat-main A cast "Risk Factor" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life C 20)
+  (assert life B 16)
+  (assert hand A - 4)
+  (assert exile A "Risk Factor" 1)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Beacon Bolt
+
+; Ruling: counted while it is on the stack, it doesn't count itself; exile counts; lands, creature
+; cards and an opponent's cards don't.
+(test "Beacon Bolt: from the hand, two in the graveyard and one in exile: 3 damage"
+  (player A (hand "Beacon Bolt")
+    (graveyard "Shock" "Opt" "Forest" "Memnite")
+    (exile "Lightning Bolt" "Forest")
+    (battlefield "Island" "Mountain" "Mountain"))
+  (player B (graveyard "Shock") (exile "Lightning Bolt") (battlefield "Impervious Greatwurm"))
+  (action 1 precombat-main A cast "Beacon Bolt" ("Impervious Greatwurm"))
+  (action 1 precombat-main A wait)
+  (assert damage B "Impervious Greatwurm" 3)
+  (assert graveyard A "Beacon Bolt" 1)
+  (stop 1 precombat-main))
+
+; Ruling: the card discarded to jump-start it counts (in the graveyard); itself doesn't.
+(test "Beacon Bolt: jump-started discarding an instant: that instant and one in exile, 2 damage"
+  (player A (graveyard "Beacon Bolt")
+    (hand "Shock")
+    (exile "Lightning Bolt")
+    (battlefield "Island" "Mountain" "Mountain"))
+  (player B (battlefield "Impervious Greatwurm"))
+  (action 1 precombat-main A cast "Beacon Bolt" ("Impervious Greatwurm"))
+  (action 1 precombat-main A wait)
+  (assert damage B "Impervious Greatwurm" 2)
+  (assert exile A "Beacon Bolt" 1)
+  (assert graveyard A "Shock" 1)
+  (stop 1 precombat-main))
+
+; ---------------------------------------------------------------- Gravitic Punch
+
+; The creature deals the damage: its lifelink applies.
+(test "Gravitic Punch: jump-started, my lifelinker deals its power to the third player"
+  (player A (graveyard "Gravitic Punch")
+    (hand "Forest")
+    (battlefield "Vampire Nighthawk" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Gravitic Punch" ("Vampire Nighthawk" (player C)))
+  (action 1 precombat-main A wait)
+  (assert life C 18)
+  (assert life B 20)
+  (assert life A 22)
+  (assert exile A "Gravitic Punch" 1)
+  (stop 1 end))
+
+; Ruling: the creature an illegal target, no damage; jump-started, it is exiled anyway.
+(test "Gravitic Punch: the creature destroyed in response: no damage, exiled, three players"
+  (player A (graveyard "Gravitic Punch")
+    (hand "Forest")
+    (battlefield "Vampire Nighthawk" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
+  (player C)
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Gravitic Punch" ("Vampire Nighthawk" (player C)))
+  (action 1 precombat-main B cast "Murder" ("Vampire Nighthawk") (on-stack "Gravitic Punch"))
+  (action 1 precombat-main A wait)
+  (assert life C 20)
+  (assert life A 20)
+  (assert exile A "Gravitic Punch" 1)
+  (assert graveyard A "Gravitic Punch" 0)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Chemister's Insight
+
+(test "Chemister's Insight: jump-started in an opponent's upkeep, draws two, exiled"
+  (player A (graveyard "Chemister's Insight")
+    (hand "Forest")
+    (battlefield "Island" "Island" "Island" "Island"))
+  (player B)
+  (action 2 upkeep A cast "Chemister's Insight" ())
+  (action 2 upkeep A wait)
+  (assert hand A - 2)
+  (assert graveyard A "Forest" 1)
+  (assert exile A "Chemister's Insight" 1)
+  (stop 2 draw))
+
+(test "Chemister's Insight: cast from the hand, nothing discarded, into the graveyard"
+  (player A (hand "Chemister's Insight" "Forest") (battlefield "Island" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Chemister's Insight" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 3)
+  (assert hand A "Forest" 1)
+  (assert graveyard A "Chemister's Insight" 1)
+  (assert exile A - 0)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Falco Spara, Pactweaver
+
+; Its shield counter pays for one spell from the top; then none until a creature gets a counter.
+(test "Falco Spara, Pactweaver: each spell from the top costs a counter from a creature"
+  (player A (hand "Battlegrowth")
+    (library "Grizzly Bears" "Elvish Mystic")
+    (battlefield "Falco Spara, Pactweaver" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Elvish Mystic" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Falco Spara, Pactweaver" "shield" 0))
+  (action 1 precombat-main A check "Cast Grizzly Bears" no)
+  (action 1 precombat-main A cast "Battlegrowth" ("Falco Spara, Pactweaver"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Grizzly Bears" yes)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Elvish Mystic" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert counters "Falco Spara, Pactweaver" "+1/+1" 0)
+  (stop 1 end))
+
+; "a creature you control": not an opponent's creature, not my planeswalker.
+(test
+  "Falco Spara, Pactweaver: an opponent's creature's counters and loyalty don't pay, three players"
+  (player A (library "Grizzly Bears" "Elvish Mystic" "Forest")
+    (battlefield "Falco Spara, Pactweaver" "Ajani Goldmane" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Triskelion"))
+  (player C)
+  (action 1 precombat-main A cast "Elvish Mystic" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Grizzly Bears" no)
+  (assert counters "Triskelion" "+1/+1" 3)
+  (assert counters "Ajani Goldmane" "loyalty" 4)
+  (assert permanents A "Elvish Mystic" 1)
+  (stop 1 end))
+
+; Spells only (no land play); normal timing.
+(test "Falco Spara, Pactweaver: no land from the top; a creature not in an opponent's turn"
+  (player A (library "Forest" "Grizzly Bears")
+    (battlefield "Falco Spara, Pactweaver" "Forest" "Forest"))
+  (player B)
+  (action 1 beginning-of-combat A check "Cast Grizzly Bears" no)
+  (action 2 upkeep A check "Cast Grizzly Bears" no)
+  (action 3 precombat-main A cast "Grizzly Bears" ())
+  (action 3 precombat-main A wait)
+  (action 3 precombat-main A check "Play Forest" no)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert library-at A 1 "Forest")
+  (stop 3 end))
+
+; ---------------------------------------------------------------- Dragon Man, Reformed Robot
+
+; Greatest mana value among my noncreature permanents and noncreature cards in my graveyard.
+(test
+  "Dragon Man, Reformed Robot: power from Murder in my graveyard, not creature cards or B's Lotus"
+  (player A (graveyard "Quilled Greatwurm" "Murder" "Forest")
+    (battlefield "Dragon Man, Reformed Robot" "Mind Stone"))
+  (player B (battlefield "Gilded Lotus"))
+  (assert pt A "Dragon Man, Reformed Robot" 3 5)
+  (stop 1 precombat-main))
+
+; 604.3: the power is defined in the graveyard too: 2 there, so Alesha can return it.
+(test "Dragon Man, Reformed Robot: power 2 in the graveyard, Alesha returns it attacking"
+  (player A (graveyard "Dragon Man, Reformed Robot" "Night's Whisper")
+    (battlefield "Alesha, Who Smiles at Death" "Swamp" "Swamp"))
+  (player B)
+  (choice A yes)
+  (target A "Dragon Man, Reformed Robot")
+  (action 1 declare-attackers A attack "Alesha, Who Smiles at Death" B)
+  (assert permanents A "Dragon Man, Reformed Robot" 1)
+  (assert life B 15)
+  (stop 1 end))
+
+(test "Dragon Man, Reformed Robot: power 3 in the graveyard, Alesha can't return it"
+  (player A (graveyard "Dragon Man, Reformed Robot" "Murder")
+    (battlefield "Alesha, Who Smiles at Death" "Swamp" "Swamp"))
+  (player B)
+  (choice A yes)
+  (target A "Dragon Man, Reformed Robot")
+  (action 1 declare-attackers A attack "Alesha, Who Smiles at Death" B)
+  (assert permanents A "Dragon Man, Reformed Robot" 0)
+  (assert graveyard A "Dragon Man, Reformed Robot" 1)
+  (assert life B 17)
+  (stop 1 end))
+
+; In the hand: with power 5 Goreclaw makes it {2} cheaper; with power 3 not.
+(test "Dragon Man, Reformed Robot: its power in the hand decides Goreclaw's reduction"
+  (player A (hand "Dragon Man, Reformed Robot" "Gilded Lotus" "Forest")
+    (graveyard "Murder")
+    (battlefield "Goreclaw, Terror of Qal Sisma" "Zombie Infestation" "Plains" "Island"))
+  (player B)
+  (action 1 precombat-main A check "Cast Dragon Man, Reformed Robot" no)
+  (choice A "Gilded Lotus" "Forest")
+  (action 1 precombat-main A activate "Discard two cards" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Dragon Man, Reformed Robot" yes)
+  (action 1 precombat-main A cast "Dragon Man, Reformed Robot" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Dragon Man, Reformed Robot" 5 5)
+  (stop 1 end))
+
+; From the graveyard, discarding a noncreature card that then sets its power.
+(test "Dragon Man, Reformed Robot: cast from the graveyard discarding Gilded Lotus: a 5/5"
+  (player A (graveyard "Dragon Man, Reformed Robot")
+    (hand "Gilded Lotus")
+    (battlefield "Plains" "Plains" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Dragon Man, Reformed Robot" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Dragon Man, Reformed Robot" 5 5)
+  (assert graveyard A "Gilded Lotus" 1)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Dihada's Ploy
+
+; Ruling: all cards discarded this turn count, the one discarded to jump-start it included.
+(test "Dihada's Ploy: 1 life from the hand, then 3 more jump-started (cost, effect and earlier)"
+  (player A (hand "Dihada's Ploy" "Forest")
+    (battlefield "Island" "Island" "Island" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (choice A "Forest" "Mountain" "Mountain")
+  (action 1 precombat-main A cast "Dihada's Ploy" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert life A 21))
+  (action 1 precombat-main A cast "Dihada's Ploy" ())
+  (action 1 precombat-main A wait)
+  (assert life A 24)
+  (assert hand A - 2)
+  (assert exile A "Dihada's Ploy" 1)
+  (stop 1 end))
+
+; "cards you've discarded": another player's discard in response isn't counted.
+(test "Dihada's Ploy: an opponent's discard to jump-start doesn't count, three players"
+  (player A (hand "Dihada's Ploy" "Forest")
+    (battlefield "Island" "Island" "Island" "Swamp" "Swamp" "Swamp"))
+  (player B (graveyard "Radical Idea") (hand "Forest") (battlefield "Island" "Island"))
+  (player C)
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Dihada's Ploy" ())
+  (action 1 precombat-main B cast "Radical Idea" () (on-stack "Dihada's Ploy"))
+  (action 1 precombat-main A wait)
+  (assert life A 21)
+  (assert exile B "Radical Idea" 1)
+  (assert graveyard A "Dihada's Ploy" 1)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Demonic Embrace
+
+(test "Demonic Embrace: 3 life and a discard from the graveyard; +3/+1, flying, a Demon"
+  (player A (graveyard "Demonic Embrace")
+    (hand "Forest")
+    (battlefield "Memnite" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Demonic Embrace" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert life A 17)
+  (assert pt A "Memnite" 4 2)
+  (assert has A "Memnite" "flying" yes)
+  (assert subtype "Memnite" "demon" yes)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; 119.8: life can't be paid while my life total can't change.
+(test "Demonic Embrace: with Platinum Emperion the life can't be paid"
+  (player A (graveyard "Demonic Embrace")
+    (hand "Forest")
+    (battlefield "Platinum Emperion" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A check "Cast Demonic Embrace" no)
+  (stop 1 precombat-main))
+
+; Ruling: another permission to cast it from the graveyard doesn't impose the extra cost.
+(test "Demonic Embrace: cast under Yawgmoth's Will: no life, no discard"
+  (player A (hand "Yawgmoth's Will")
+    (graveyard "Demonic Embrace")
+    (battlefield "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Yawgmoth's Will" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Demonic Embrace" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert life A 20)
+  (assert pt A "Memnite" 4 2)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Sonic Assault
+
+; Ruling: a tapped creature can be targeted; 2 damage to its controller anyway.
+(test "Sonic Assault: twice at C's creature, the second time already tapped, three players"
+  (player A (hand "Sonic Assault")
+    (battlefield "Island" "Island" "Island" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (player C (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Sonic Assault" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert life C 18))
+  (check 1 precombat-main A (assert tapped - "Grizzly Bears" yes))
+  (action 1 precombat-main A cast "Sonic Assault" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert life C 16)
+  (assert life B 20)
+  (assert exile A "Sonic Assault" 1)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; Ruling: the target gone, nobody is dealt damage; jump-started, it is exiled.
+(test "Sonic Assault: the creature bounced in response: no damage, exiled, three players"
+  (player A (graveyard "Sonic Assault")
+    (hand "Forest")
+    (battlefield "Island" "Mountain" "Mountain"))
+  (player B (hand "Unsummon") (battlefield "Island"))
+  (player C (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Sonic Assault" ("Grizzly Bears"))
+  (action 1 precombat-main B cast "Unsummon" ("Grizzly Bears") (on-stack "Sonic Assault"))
+  (action 1 precombat-main A wait)
+  (assert life C 20)
+  (assert hand C "Grizzly Bears" 1)
+  (assert exile A "Sonic Assault" 1)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Into the Pit
+
+; Ruling: a morph card on top can be cast face down for {3} plus the sacrifice.
+(test "Into the Pit: the morph card on top cast face down for {3} and a sacrifice"
+  (player A (library "Exalted Angel")
+    (battlefield "Into the Pit" "Memnite" "Plains" "Plains" "Plains" "Plains"))
+  (player B)
+  (choice A "Memnite")
+  (action 1 precombat-main A cast "Exalted Angel using Morph" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Memnite" 0))
+  (check 1 precombat-main A (assert permanents A "Into the Pit" 1))
+  (check 1 precombat-main A (assert library A "Exalted Angel" 0))
+  (check 1 precombat-main A (assert tapped-count "Plains" yes 3))
+  (action 3 precombat-main A turn-face-up "Exalted Angel")
+  (assert pt A "Exalted Angel" 4 5)
+  (stop 3 end))
+
+; Spells only: a land on top can't be played. Three players.
+(test "Into the Pit: a land on top can't be played, three players"
+  (player A (library "Forest" "Plains") (battlefield "Into the Pit" "Memnite" "Swamp"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A check "Play Forest" no)
+  (action 1 precombat-main A land "Plains")
+  (assert library-at A 1 "Forest")
+  (stop 1 end))
+
+; A nonland permanent: Into the Pit itself; then nothing is left to sacrifice (lands don't count).
+(test "Into the Pit: sacrificed to cast the top card, the next one can't be cast"
+  (player A (library "Ornithopter" "Memnite") (battlefield "Into the Pit" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Ornithopter" no)
+  (assert permanents A "Memnite" 1)
+  (assert graveyard A "Into the Pit" 1)
+  (assert permanents A "Swamp" 2)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- Radical Idea
+
+; Ruling: exiled whenever it leaves the stack, also when Remand would return it to the hand.
+(test "Radical Idea: jump-started and Remanded: exiled, not returned"
+  (player A (graveyard "Radical Idea") (hand "Forest") (battlefield "Island" "Island"))
+  (player B (hand "Remand") (battlefield "Island" "Island"))
+  (action 1 precombat-main A cast "Radical Idea" ())
+  (action 1 precombat-main B cast "Remand" ("Radical Idea") (on-stack "Radical Idea"))
+  (action 1 precombat-main A wait)
+  (assert exile A "Radical Idea" 1)
+  (assert hand A - 0)
+  (assert hand B - 1)
+  (stop 1 end))
+
+(test "Radical Idea: from the hand nothing is discarded and it goes to the graveyard"
+  (player A (hand "Radical Idea" "Forest") (battlefield "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Radical Idea" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 2)
+  (assert hand A "Forest" 1)
+  (assert graveyard A "Radical Idea" 1)
+  (assert exile A - 0)
+  (stop 1 end))
+
+; ---------------------------------------------------------------- "you gain that much life"
+
+; Ruling (Hidetsugu Consumes All // Vessel of the All-Consuming): damage to several at once is one
+; trigger with the total. Ajani's Pridemate counts the life gain events.
+(test "Exalted Angel: blocked by two, one trigger: 4 life, one Pridemate counter"
+  (player A (battlefield "Exalted Angel" "Ajani's Pridemate"))
+  (player B (battlefield "Ornithopter" "Ornithopter"))
+  ; 2 damage to the first blocker, 2 to the second.
+  (choice A 2)
+  (action 1 declare-attackers A attack "Exalted Angel" B)
+  (action 1 declare-blockers B block "Ornithopter" "Exalted Angel")
+  (action 1 declare-blockers B block "Ornithopter" "Exalted Angel")
+  (assert graveyard B "Ornithopter" 2)
+  (assert life A 24)
+  (assert counters "Ajani's Pridemate" "+1/+1" 1)
+  (stop 1 end))
+
+(test "Armadillo Cloak: trampling over a blocker, one trigger: 5 life, one Pridemate counter"
+  (player A (hand "Armadillo Cloak")
+    (battlefield "Centaur Courser" "Ajani's Pridemate" "Forest" "Plains" "Plains"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A cast "Armadillo Cloak" ("Centaur Courser"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Centaur Courser" B)
+  (action 1 declare-blockers B block "Memnite" "Centaur Courser")
+  (assert graveyard B "Memnite" 1)
+  (assert life A 25)
+  (assert counters "Ajani's Pridemate" "+1/+1" 1)
+  (stop 1 end))
+
+; Any damage (ruling), on an opponent's creature: 1 to two creatures and three players, one trigger.
+(test
+  "Spirit Link: on B's Crypt Rats, 1 damage to each creature and player: one trigger for 5, three players"
+  (player A (hand "Spirit Link") (battlefield "Plains" "Ajani's Pridemate"))
+  (player B (battlefield "Crypt Rats" "Swamp"))
+  (player C)
+  (action 1 precombat-main A cast "Spirit Link" ("Crypt Rats"))
+  (action 1 precombat-main A wait)
+  (choice B 1)
+  (action 2 precombat-main B activate "{X}" ())
+  (action 2 precombat-main B wait)
+  (assert graveyard B "Crypt Rats" 1)
+  (assert life A 24)
+  (assert life B 19)
+  (assert life C 19)
+  (assert counters "Ajani's Pridemate" "+1/+1" 1)
+  (stop 2 end))

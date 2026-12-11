@@ -1,0 +1,9 @@
+name: Quasiduplicate
+oracle_id: 76b709ae-5765-4b7a-99c9-89eade7c8cb8
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target creature you control.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

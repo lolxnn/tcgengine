@@ -812,7 +812,6 @@ impl Walk for Mod {
             | Mod::CantCast(pred)
             | Mod::CantCastMore { pred, .. }
             | Mod::PlayFromTop(pred)
-            | Mod::CastFromTop(pred)
             | Mod::CanBlockOnly(pred)
             | Mod::Protection(pred)
             | Mod::CantBeCounteredBy(pred)
@@ -822,7 +821,14 @@ impl Walk for Mod {
             | Mod::CantSacrificeForCosts(pred) => pred.walk(p),
             Mod::MustAttack(e) => e.walk(p),
             Mod::AbilitiesOf { from, .. } => from.walk(p),
-            Mod::MayCast { cost, .. } | Mod::MayCastNamed { cost, .. } => cost.walk(p),
+            Mod::CastFromTop(pred, additional) => {
+                pred.walk(p);
+                additional.walk(p);
+            }
+            Mod::MayCast { cost, additional, .. } | Mod::MayCastNamed { cost, additional, .. } => {
+                cost.walk(p);
+                additional.walk(p);
+            }
             Mod::OptionalCost { cost, .. } => cost.walk(p),
             Mod::AltCost { spells, cost } | Mod::AltCostNamed { spells, cost, .. } => {
                 spells.walk(p);

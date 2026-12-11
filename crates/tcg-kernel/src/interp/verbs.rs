@@ -557,8 +557,7 @@ impl Game {
                 let p = ev(self, to).players().first().copied();
                 let e = match (w, p) {
                     (Some(object), Some(to)) => {
-                        let card = self.state.object(object).map(|o| o.card);
-                        let set = card.and_then(|c| self.enchant_players(c));
+                        let set = self.enchant_players(self.copied_card(object));
                         let ctx2 = Ctx { this: object, you: self.controller(object), it: None };
                         let same = self.state.object(object).and_then(|o| o.attached_player) == Some(to);
                         match set {

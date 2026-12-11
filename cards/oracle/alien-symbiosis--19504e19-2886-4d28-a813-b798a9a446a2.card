@@ -1,0 +1,13 @@
+(card "Alien Symbiosis"
+  (oracle-id "19504e19-2886-4d28-a813-b798a9a446a2")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1, has menace, and is a Symbiote in addition to its other types.
+  (static
+    (affect (enchanted) (modify-pt 1 1) (add-ability (keyword menace)) (add-subtypes symbiote)))
+  ; You may cast this card from your graveyard by discarding a card in addition to paying its other costs.
+  (static :zone graveyard
+    (affect this (may-cast :from graveyard :additional (cost (discard _ (cards-in you hand)))))))

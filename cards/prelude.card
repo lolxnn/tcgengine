@@ -127,9 +127,18 @@
       (choose-new-targets k))))
 
 ; 702.81a Retrace: "You may cast this card from your graveyard by discarding a land card as an additional cost to
-; cast it." Read as the ways to cast a card in a graveyard are listed (the kernel's `cast_modes`): for its mana cost
-; or any other cost it could be cast for, and the land card discarded.
-(defkeyword retrace ())
+; cast it": for its mana cost or any other cost it could be cast for, and the land card discarded.
+(defkeyword retrace ()
+  (static :zone graveyard
+    (affect this (may-cast :from graveyard :additional (cost (discard _ (cards-in you hand land)))))))
+
+; 702.133a Jump-start: "You may cast this card from your graveyard if the resulting spell is an instant or sorcery
+; spell by discarding a card as an additional cost to cast it" and "If this spell was cast using its jump-start
+; ability, exile this card instead of putting it anywhere else any time it would leave the stack."
+(defkeyword jump-start ()
+  (static :zone graveyard
+    (affect this
+      (may-cast :from graveyard :additional (cost (discard _ (cards-in you hand))) :exile))))
 
 ; 702.112a Renown N: "When this creature deals combat damage to a player, if it isn't renowned, put N +1/+1 counters
 ; on it and it becomes renowned." 702.112b: a designation, `(designated renowned)`, kept until it leaves the

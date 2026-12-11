@@ -6,4 +6,4 @@
   ; Enchant creature
   (enchant creature)
   ; Whenever enchanted creature deals damage, you gain that much life.
-  (triggered (dealt-damage :source (_ (is (enchanted))) :amount n) (gain-life you n)))
+  (triggered (one-or-more (dealt-damage :source (_ (is (enchanted)))) :total n) (gain-life you n)))

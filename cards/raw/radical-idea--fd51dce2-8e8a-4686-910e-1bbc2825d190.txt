@@ -1,0 +1,9 @@
+name: Radical Idea
+oracle_id: fd51dce2-8e8a-4686-910e-1bbc2825d190
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Draw a card.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

@@ -1,0 +1,5 @@
+name: Deeproot Historian
+oracle_id: 4b8d82fe-571d-4fd6-8d0c-77b7e5ef3e23
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If a spell you cast with retrace is countered, it's put back into your graveyard. You may use the retrace ability to cast it again.

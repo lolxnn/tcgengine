@@ -22,7 +22,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Event patterns: what triggers and replacements match | 39 | 0 |
 | Prelude verbs: statements defined in cards/prelude.card | 51 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 5 | 0 |
-| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 129 | 0 |
+| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 130 | 0 |
 
 ## Card fields
 
@@ -222,7 +222,7 @@ A static ability (604.1): its rules hold while the object is in the zone the abi
 
 `(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] [:as-it-happens] HEADER… STMT…)`
 
-A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched, `:total` their amounts together; `:objects` (`:players`) the objects (players) the pattern binds in the matching events, each once (a damage pattern's objects are its `:source`s, "sacrifice one of them"): "put them onto the battlefield", "for each opponent dealt damage" (those of the bound player or object with `:each-player`, `:each-object`). A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6), or a hand for the card just drawn (miracle). `:as-it-happens`, on `draws` only: not a triggered ability but the static one linked to it (603.11): the statements run as the card is drawn, before anything else, without the stack ("reveal the first card you draw each turn"), and "when you reveal it this way, …" is a `reflexive` in them. `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
+A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds (`:each-object` needs a pattern that binds one; a damage pattern that binds no damaged object is keyed on its `:source`, "whenever a creature you control deals combat damage": once for each creature, whatever it damaged); `:count` is how many events matched, `:total` their amounts together; `:objects` (`:players`) the objects (players) the pattern binds in the matching events, each once (a damage pattern's objects are its `:source`s, "sacrifice one of them"): "put them onto the battlefield", "for each opponent dealt damage" (those of the bound player or object with `:each-player`, `:each-object`). A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6), or a hand for the card just drawn (miracle). `:as-it-happens`, on `draws` only: not a triggered ability but the static one linked to it (603.11): the statements run as the card is drawn, before anything else, without the stack ("reveal the first card you draw each turn"), and "when you reveal it this way, …" is a `reflexive` in them. `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
 
 ## Rules of a static ability or an effect
 
@@ -2126,9 +2126,9 @@ Players: they can't search libraries (701.23); `(can-search)` leaves them out.
 
 ### `cast-from-top`
 
-`(cast-from-top [PRED])`
+`(cast-from-top [PRED] [:additional (cost …)])`
 
-Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), which this doesn't reveal.
+Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), which this doesn't reveal. `:additional`: by paying that cost as well ("by removing a counter from a creature you control in addition to paying their other costs"; 118.8, 601.2f).
 
 ### `cda-pt`
 
@@ -2258,9 +2258,9 @@ Players: their maximum hand size is N, which they discard down to in their clean
 
 ### `may-cast`
 
-`(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])`
+`(may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once])`
 
-Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid.
+Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid. `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card") covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3).
 
 ### `may-exert-as-attacks`
 
@@ -3440,6 +3440,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.182a Job select: "When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this Equipment to it."
 
+### `jump-start`
+
+`(keyword jump-start)`
+
+702.133a Jump-start: "You may cast this card from your graveyard if the resulting spell is an instant or sorcery spell by discarding a card as an additional cost to cast it" and "If this spell was cast using its jump-start ability, exile this card instead of putting it anywhere else any time it would leave the stack."
+
 ### `kicker`
 
 `(keyword kicker MANA)`
@@ -3654,7 +3660,7 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 `(keyword retrace)`
 
-702.81a Retrace: "You may cast this card from your graveyard by discarding a land card as an additional cost to cast it." Read as the ways to cast a card in a graveyard are listed (the kernel's `cast_modes`): for its mana cost or any other cost it could be cast for, and the land card discarded.
+702.81a Retrace: "You may cast this card from your graveyard by discarding a land card as an additional cost to cast it": for its mana cost or any other cost it could be cast for, and the land card discarded.
 
 ### `ripple`
 

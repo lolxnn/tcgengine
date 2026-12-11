@@ -306,6 +306,11 @@ impl Game {
         self.state.object(id).map_or(CardId(0), |o| self.face_of(o, self.state.stack_data(id)))
     }
 
+    /// `face_card`, or for a permanent that is a copy the card it copies (707.2): where its enchant ability is.
+    pub(crate) fn copied_card(&self, id: ObjectId) -> CardId {
+        self.chars(id).map_or_else(|| self.face_card(id), |c| c.card)
+    }
+
     /// `face_card`, of an object in hand (a spell as it last existed on the stack, 608.2h).
     pub(crate) fn face_of(&self, o: &crate::state::Object, data: Option<&crate::state::StackData>) -> CardId {
         if o.transformed

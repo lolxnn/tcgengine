@@ -1,0 +1,5 @@
+name: Alien Symbiosis
+oracle_id: 19504e19-2886-4d28-a813-b798a9a446a2
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): You must follow all normal timing rules when casting Alien Symbiosis using its last ability.

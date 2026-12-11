@@ -1,0 +1,7 @@
+# blind rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-11 at df1b5407+, kernel df1b5407, lang a8348f166c10b708
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+demonic-embrace--d185c829-ef12-403a-a071-7520a0293d4a	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	b467bd9e7ba77af9	blind	equal	-	-	gap-round-8	-	-
+dragon-man-reformed-robot--c03ca2e6-fcce-4018-952f-1c451ab92cfd	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	040bdc5bf7db4ebb	blind	equal	-	-	gap-round-8	-	-
+helbrute--4b216b4d-f9cb-4ce2-af70-c91eef3db083	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	ef88a3de38bcac04	blind	equal	-	-	gap-round-8	-	-
+into-the-pit--e330412f-46a1-4e7c-8766-f644606049e0	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	95e19bca5cdf636c	blind	equal	-	-	gap-round-8	-	-

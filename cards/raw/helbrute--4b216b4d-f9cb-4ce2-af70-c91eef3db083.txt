@@ -1,0 +1,10 @@
+name: Helbrute
+oracle_id: 4b216b4d-f9cb-4ce2-af70-c91eef3db083
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Artifact Creature — Astartes Dreadnought
+power/toughness: 5/4
+oracle_text:
+  Haste
+  Sarcophagus — You may cast this card from your graveyard by exiling another creature card from your graveyard in addition to paying its other costs.
+keywords: Haste, Sarcophagus

@@ -1,0 +1,9 @@
+name: Gravitic Punch
+oracle_id: 90ea4c57-e0ff-4697-912c-c6e2dc873529
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Target creature you control deals damage equal to its power to target player.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

@@ -1,0 +1,9 @@
+name: Festival of Embers
+oracle_id: 2de138b0-3159-4a0c-a474-a4e5600b2e51
+layout: normal
+mana_cost: {4}{R}
+type_line: Enchantment
+oracle_text:
+  During your turn, you may cast instant and sorcery spells from your graveyard by paying 1 life in addition to their other costs.
+  If a card or token would be put into your graveyard from anywhere, exile it instead.
+  {1}{R}: Sacrifice this enchantment.

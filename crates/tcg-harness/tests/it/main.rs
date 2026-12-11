@@ -1,5 +1,6 @@
 //! The harness's tests, one binary (one link instead of one per file).
 
+mod additional_cost;
 mod afford_bound;
 mod audit_paths;
 mod census_c1;

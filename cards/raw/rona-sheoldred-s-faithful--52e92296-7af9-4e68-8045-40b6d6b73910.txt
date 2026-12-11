@@ -1,0 +1,9 @@
+name: Rona, Sheoldred's Faithful
+oracle_id: 52e92296-7af9-4e68-8045-40b6d6b73910
+layout: normal
+mana_cost: {1}{U}{B}{B}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  Whenever you cast an instant or sorcery spell, each opponent loses 1 life.
+  You may cast this card from your graveyard by discarding two cards in addition to paying its other costs.

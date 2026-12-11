@@ -1,0 +1,8 @@
+name: Deeproot Historian
+oracle_id: 4b8d82fe-571d-4fd6-8d0c-77b7e5ef3e23
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Merfolk Druid
+power/toughness: 3/3
+oracle_text:
+  Merfolk and Druid cards in your graveyard have retrace. (You may cast cards with retrace from your graveyard by discarding a land card in addition to paying their other costs.)

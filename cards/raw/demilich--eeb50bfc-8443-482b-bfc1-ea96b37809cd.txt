@@ -1,0 +1,10 @@
+name: Demilich
+oracle_id: eeb50bfc-8443-482b-bfc1-ea96b37809cd
+layout: normal
+mana_cost: {U}{U}{U}{U}
+type_line: Creature — Skeleton Wizard
+power/toughness: 4/3
+oracle_text:
+  This spell costs {U} less to cast for each instant and sorcery spell you've cast this turn.
+  Whenever this creature attacks, exile up to one target instant or sorcery card from your graveyard. Copy it. You may cast the copy.
+  You may cast this card from your graveyard by exiling four instant and/or sorcery cards from your graveyard in addition to paying its other costs.

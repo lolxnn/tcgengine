@@ -1,0 +1,8 @@
+name: Maximize Velocity
+oracle_id: 96e7e4c8-f66d-4327-aee6-85da648418f5
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): A spell cast using jump-start will always be exiled afterward, whether it resolves, it's countered, or it leaves the stack in some other way.
+- 2018-10-05 (wotc): If a card with jump-start is put into your graveyard during your turn, you'll be able to cast it right away if it's legal to do so, before an opponent can take any actions.
+- 2018-10-05 (wotc): If an effect allows you to pay an alternative cost rather than a spell's mana cost, you may pay that alternative cost when you jump-start a spell. You'll still discard a card as an additional cost to cast it.
+- 2018-10-05 (wotc): You must still follow any timing restrictions and permissions when casting a spell with jump-start, including those based on the card's type. For instance, you can cast a sorcery using jump-start only when you could normally cast a sorcery.

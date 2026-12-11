@@ -161,6 +161,9 @@ events are batches of their own; an as-enters `choose` offers the entering objec
   stack (611.2b); a spell with "another target" is offered with too few different targets, then undone (734); `could-target`
   judges for the spell's controller, so a copy made by another player can't be judged (`prose/copy-with-specified-target`);
   `for-each t ts (may :by (controller-of t) …)` asks in target order, not turn order (101.4), not swept.
+- From gap round 8's review (2026-12-11): a cast is offered whose discard costs can't all be paid together (each
+  `Discard` part is judged alone: a granted jump-start on Thrill of Possibility with one card in hand), then undone
+  (734); `:additional` costs that read X, and `this` inside `:additional` (the permission's source), are not handled.
 - Squad's offered maximum (`times_payable`) doesn't subtract the spell's own cost: a number too high is undone
   (734). The X offered for "spend only black mana on X" counts all mana, the same way.
 - `amass` names its token "Army" whatever the subtype (111.4: "Orc Army Token").

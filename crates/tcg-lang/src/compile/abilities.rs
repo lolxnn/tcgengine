@@ -211,7 +211,9 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN
         //: [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of
         //: simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the
-        //: pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched,
+        //: pattern binds (`:each-object` needs a pattern that binds one; a damage pattern that binds no damaged
+        //: object is keyed on its `:source`, "whenever a creature you control deals combat damage": once for each
+        //: creature, whatever it damaged); `:count` is how many events matched,
         //: `:total` their amounts together; `:objects` (`:players`) the objects (players) the pattern binds in
         //: the matching events, each once (a damage pattern's objects are its `:source`s, "sacrifice one of
         //: them"): "put them onto the battlefield", "for each opponent dealt damage"
@@ -429,9 +431,9 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                     "in a hand only `(triggered (draws you :card (_ (is this))) :zone hand :as-it-happens …)` is listened for (113.6)",
                 );
             }
-            // 603.2c: `:each-object` keys the batch on the object the pattern binds.
-            if opts.each_object && pattern.object.is_none() {
-                return err(pat, ":each-object needs a pattern that binds an object (603.2c)");
+            // 603.2c: `:each-object` keys the batch on the object the pattern binds (else a damage pattern's source).
+            if opts.each_object && pattern.object.is_none() && pattern.source.is_none() {
+                return err(pat, ":each-object needs a pattern that binds an object or a source (603.2c)");
             }
             // 602.2b: an activated ability that has resolved is no longer matched (its stack data is
             // gone), so the turn's earlier activations can't be counted.

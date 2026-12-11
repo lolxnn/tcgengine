@@ -66,7 +66,7 @@ impl Game {
                 // the cast if it's abandoned).
                 if c.ability.is_none()
                     && c.trigger.is_none()
-                    && let Some(id) = self.once_permission(c.player, c.from)
+                    && let Some(id) = self.once_permission(c.player, c.from, c.mode.as_ref())
                 {
                     let batch = self.state.new_batch();
                     let env = self.state.envelope(batch, Cause::Procedure, Event::EndEffect { id });
@@ -627,7 +627,7 @@ impl Game {
                                 cost.parts.extend(parts);
                             }
                         }
-                        // 702.81a: the additional cost of this way of casting it (retrace).
+                        // 118.8: the additional cost of this way of casting it (retrace, 702.81a).
                         if let Some(extra) = c.mode.as_ref().and_then(|m| m.extra.as_ref()) {
                             if let Some(em) = &extra.mana {
                                 added.add(em);
@@ -1174,20 +1174,37 @@ impl Game {
 impl Game {
     /// The oldest effect giving `p` a one-spell permission (`may-cast … :once`) to cast `card`
     /// from where it is (611.2c: its set is read now).
-    fn once_permission(&self, p: PlayerId, card: ObjectId) -> Option<u32> {
+    /// The one-spell permission ("you may cast a creature spell from your graveyard this turn") that casting
+    /// `card` this way uses up: one that could give this way (no cost of its own, the same additional cost and
+    /// exile), and only if no permission without that limit could too. 601.3: another effect's permission may be
+    /// used, leaving this one for later (Chainer, Nightmare Adept's ruling).
+    fn once_permission(&self, p: PlayerId, card: ObjectId, mode: Option<&super::CastMode>) -> Option<u32> {
         let zone = self.state.object(card)?.zone;
-        self.state.effects().iter().find_map(|e| {
-            (e.ctx.you == p
-                && e.rules.iter().any(|r| match r {
-                    tcg_ir::Rule::Affect { set, mods } => {
-                        mods.iter().any(|m| {
-                            matches!(m, tcg_ir::Mod::MayCast { from, once: true, .. }
-                                if crate::interp::zone_of(*from) == zone)
-                        }) && self.eval(e.ctx, &e.env, set).objects().contains(&card)
-                    }
-                    _ => false,
-                }))
-            .then_some(e.id)
-        })
+        let gives = |m: &tcg_ir::Mod| match m {
+            tcg_ir::Mod::MayCast { from, cost: None, exile, additional, .. } => {
+                crate::interp::zone_of(*from) == zone
+                    && mode.is_none_or(|w| w.exile == *exile && w.extra.is_some() == additional.is_some())
+            }
+            _ => false,
+        };
+        let once = |m: &tcg_ir::Mod| matches!(m, tcg_ir::Mod::MayCast { once: true, .. });
+        let mut found = None;
+        for e in self.state.effects().iter().filter(|e| e.ctx.you == p) {
+            for r in &e.rules {
+                let tcg_ir::Rule::Affect { set, mods } = r else { continue };
+                if found.is_none()
+                    && mods.iter().any(|m| gives(m) && once(m))
+                    && self.eval(e.ctx, &e.env, set).objects().contains(&card)
+                {
+                    found = Some(e.id);
+                }
+            }
+        }
+        found?;
+        let unlimited = self
+            .legal_mods_env(crate::chars::Subject::Object(card))
+            .into_iter()
+            .any(|(m, ctx, _)| ctx.you == p && gives(&m) && !once(&m));
+        (!unlimited).then_some(found?)
     }
 }

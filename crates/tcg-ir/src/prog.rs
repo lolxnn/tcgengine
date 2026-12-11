@@ -1537,6 +1537,9 @@ pub enum Mod {
         /// "You may cast a creature spell from your graveyard this turn": one spell; the effect
         /// granting it ends as one is cast with it.
         once: bool,
+        /// 118.8, 601.2f: what casting it this way costs in addition (retrace, jump-start).
+        #[canon(added)]
+        additional: Option<Cost>,
     },
     /// `MayCast` with a name for its cost (`:as escape`), recorded like a named alternative cost
     /// (118.9: "if it escaped").
@@ -1545,6 +1548,9 @@ pub enum Mod {
         cost: Option<Cost>,
         exile: bool,
         label: alloc::string::String,
+        /// As `MayCast`'s.
+        #[canon(added)]
+        additional: Option<Cost>,
     },
     /// 601.2b, 601.2f: an optional additional cost of this spell (buyback, 702.27a), asked as
     /// it is cast; paid, its name is recorded on the spell (`(cast-via NAME)`).
@@ -1585,8 +1591,9 @@ pub enum Mod {
     RevealTop,
     /// 305.1, 401.5: players: they may play lands from the top of their library.
     LandsFromTop,
-    /// 601.3: players: they may cast spells matching from the top of their library (which isn't revealed).
-    CastFromTop(Pred),
+    /// 601.3: players: they may cast spells matching from the top of their library (which isn't revealed),
+    /// at this additional cost, if any (118.8).
+    CastFromTop(Pred, #[canon(added)] Option<Cost>),
     /// Players: can't search libraries (701.23; Leonin Arbiter).
     CantSearch,
     /// 702.11: hexproof: can't be the target of spells or abilities opponents control.

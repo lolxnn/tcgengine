@@ -1,0 +1,14 @@
+(card "Rona, Sheoldred's Faithful"
+  (oracle-id "52e92296-7af9-4e68-8045-40b6d6b73910")
+  (cost {1}{U}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 4)
+  ; Whenever you cast an instant or sorcery spell, each opponent loses 1 life.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (together (for-each p (opponents) (lose-life p 1))))
+  ; You may cast this card from your graveyard by discarding two cards in addition to paying its other costs.
+  (static :zone graveyard
+    (affect this
+      (may-cast :from graveyard :additional (cost (discard _ (cards-in you hand) :count 2))))))

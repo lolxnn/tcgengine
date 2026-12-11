@@ -1,0 +1,11 @@
+(card "Into the Pit"
+  (oracle-id "e330412f-46a1-4e7c-8766-f644606049e0")
+  (cost {2}{B})
+  (types enchantment)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast spells from the top of your library by sacrificing a nonland permanent in addition to paying their other costs.
+  (static
+    (affect you
+      (cast-from-top any
+        :additional (cost (sacrifice _ (permanents (and (not land) (controlled-by you)))))))))

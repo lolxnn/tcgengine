@@ -1,0 +1,8 @@
+(card "Chemister's Insight"
+  (oracle-id "a2cb30d7-c0a9-4f79-bc19-fc88c4986725")
+  (cost {3}{U})
+  (types instant)
+  ; Draw two cards.
+  (spell (draw you 2))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

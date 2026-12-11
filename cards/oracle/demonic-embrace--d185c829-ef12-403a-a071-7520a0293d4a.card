@@ -1,0 +1,13 @@
+(card "Demonic Embrace"
+  (oracle-id "d185c829-ef12-403a-a071-7520a0293d4a")
+  (cost {1}{B}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+1, has flying, and is a Demon in addition to its other types.
+  (static (affect (enchanted) (modify-pt 3 1) (add-ability (keyword flying)) (add-subtypes demon)))
+  ; You may cast this card from your graveyard by paying 3 life and discarding a card in addition to paying its other costs.
+  (static :zone graveyard
+    (affect this
+      (may-cast :from graveyard :additional (cost (pay-life 3) (discard _ (cards-in you hand)))))))

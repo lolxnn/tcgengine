@@ -1,0 +1,66 @@
+; Engine bugs found while building `:additional` (gap round 8): by the round's review and by the random games.
+
+; 603.2c, 603.2d: a trigger for each creature that dealt damage; Felix adds one only for the damage to a player.
+(test
+  "Quilled Greatwurm: Felix Five-Boots doubles only the trigger of the creature that hit a player"
+  (player A (battlefield "Quilled Greatwurm" "Felix Five-Boots" "Grizzly Bears" "Memnite"))
+  (player B (battlefield "Wall of Stone"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-attackers A attack "Memnite" B)
+  (action 1 declare-blockers B block "Wall of Stone" "Grizzly Bears")
+  (assert counters "Grizzly Bears" "+1/+1" 2)
+  (assert counters "Memnite" "+1/+1" 2)
+  (stop 1 postcombat-main))
+
+; 601.3: another effect's permission may be used, leaving the one-spell permission for later (Chainer's ruling).
+(test "Chainer, Nightmare Adept: Rona cast by her own permission leaves Chainer's"
+  (player A (hand "Forest" "Forest" "Forest")
+    (graveyard "Rona, Sheoldred's Faithful" "Grizzly Bears")
+    (battlefield "Chainer, Nightmare Adept" "Island" "Swamp" "Swamp" "Swamp" "Forest" "Forest"
+      "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "Discard a card" ())
+  (choice A "Forest")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Rona, Sheoldred's Faithful" ())
+  (choice A 0)
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Rona, Sheoldred's Faithful" 1))
+  (action 1 precombat-main A check "Cast Grizzly Bears" yes)
+  (stop 1 end))
+(test "Chainer, Nightmare Adept: the permission is used by the spell it allows"
+  (player A (hand "Forest")
+    (graveyard "Grizzly Bears" "Hill Giant")
+    (battlefield "Chainer, Nightmare Adept" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "Discard a card" ())
+  (choice A "Forest")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Hill Giant" no)
+  (stop 1 end))
+
+; 704.5m, 707.2: a land that became a copy of an Aura is an Aura attached to nothing.
+(test "Shifting Woodland: a copy of an Aura goes to the graveyard"
+  (player A (battlefield "Shifting Woodland" "Forest" "Forest" "Forest" "Forest")
+    (graveyard "Pacifism" "Grizzly Bears" "Shock" "Memnite" "Plains"))
+  (player B)
+  (action 1 precombat-main A activate "{2}{G}{G}" ("Pacifism"))
+  (assert graveyard A "Shifting Woodland" 1)
+  (stop 1 end))
+
+; 601.2b-c, 601.3: offered only if an X that has the targets can be paid.
+(test "Blue Sun's Twilight: not offered when only X = 0 can be paid"
+  (player A (hand "Blue Sun's Twilight") (battlefield "Island" "Island" "Viridescent Bog"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Blue Sun's Twilight" no)
+  (stop 1 end))
+(test "Blue Sun's Twilight: offered with mana for X = 2"
+  (player A (hand "Blue Sun's Twilight") (battlefield "Island" "Island" "Island" "Viridescent Bog"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Blue Sun's Twilight" yes)
+  (action 1 precombat-main A cast "Blue Sun's Twilight" ("Grizzly Bears"))
+  (choice A 2)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 end))

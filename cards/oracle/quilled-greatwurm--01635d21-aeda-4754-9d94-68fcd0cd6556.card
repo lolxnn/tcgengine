@@ -1,0 +1,18 @@
+(card "Quilled Greatwurm"
+  (oracle-id "01635d21-aeda-4754-9d94-68fcd0cd6556")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; Whenever a creature you control deals combat damage during your turn, put that many +1/+1 counters on it. (It must survive to get the counters.)
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :combat
+        :when (your-turn))
+      :each-object :total n)
+    (put-counters s +1/+1 n))
+  ; You may cast this card from your graveyard by removing six counters from among creatures you control in addition to paying its other costs.
+  (static :zone graveyard
+    (affect this
+      (may-cast :from graveyard
+        :additional (cost (remove-counters-from (permanents (and creature (controlled-by you))) 6))))))

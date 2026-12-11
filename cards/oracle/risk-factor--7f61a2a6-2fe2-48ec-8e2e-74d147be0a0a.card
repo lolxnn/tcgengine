@@ -1,0 +1,11 @@
+(card "Risk Factor"
+  (oracle-id "7f61a2a6-2fe2-48ec-8e2e-74d147be0a0a")
+  (cost {2}{R})
+  (types instant)
+  ; Target opponent may have Risk Factor deal 4 damage to them. If that player doesn't, you draw three cards.
+  (spell
+    (target p (opponents))
+    (as did (may :by p (damage this 4 p)))
+    (if (not did) (draw you 3)))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

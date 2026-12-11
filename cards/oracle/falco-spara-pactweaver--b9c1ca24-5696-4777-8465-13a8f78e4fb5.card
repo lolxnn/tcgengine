@@ -1,0 +1,19 @@
+(card "Falco Spara, Pactweaver"
+  (oracle-id "b9c1ca24-5696-4777-8465-13a8f78e4fb5")
+  (cost {1}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird demon)
+  (pt 3 3)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Falco Spara enters with a shield counter on it.
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1))))
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast spells from the top of your library by removing a counter from a creature you control in addition to paying their other costs.
+  (static
+    (affect you
+      (cast-from-top any
+        :additional (cost (remove-counters-from (permanents (and creature (controlled-by you))) 1))))))

@@ -1,0 +1,13 @@
+(card "Beacon Bolt"
+  (oracle-id "884686dd-515c-4484-a324-e7d126903a42")
+  (cost {1}{U}{R})
+  (types sorcery)
+  ; Beacon Bolt deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.
+  (spell
+    (target t (permanents creature))
+    (damage this
+      (+ (count (cards-in you graveyard (or instant sorcery)))
+        (count (objects exile (and (or instant sorcery) (owned-by you)))))
+      t))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

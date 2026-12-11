@@ -14,6 +14,6 @@
           (subtypes dragon spirit)
           (colors red green)
           (pt 5 4)
-          (triggered (dealt-damage :source (_ (is this))) (sacrifice this))))))
+          (triggered (one-or-more (dealt-damage :source (_ (is this)))) (sacrifice this))))))
   ; Whenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself.
   (triggered (one-or-more (acts you :action roll-die)) (may :by you (damage this 1 this))))

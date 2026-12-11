@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals damage, you gain that much life.
-  (triggered (dealt-damage :source (_ (is this)) :amount n) (gain-life you n)))
+  (triggered (one-or-more (dealt-damage :source (_ (is this))) :total n) (gain-life you n)))

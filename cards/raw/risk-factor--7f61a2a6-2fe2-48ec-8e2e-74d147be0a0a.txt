@@ -1,0 +1,9 @@
+name: Risk Factor
+oracle_id: 7f61a2a6-2fe2-48ec-8e2e-74d147be0a0a
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Target opponent may have Risk Factor deal 4 damage to them. If that player doesn't, you draw three cards.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

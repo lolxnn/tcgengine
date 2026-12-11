@@ -1,0 +1,9 @@
+name: Maximize Altitude
+oracle_id: 70e8eba9-a106-49c5-932e-b4390edb1c98
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Target creature gets +1/+1 and gains flying until end of turn.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

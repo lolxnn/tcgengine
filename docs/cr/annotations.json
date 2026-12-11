@@ -786,9 +786,10 @@
     },
     {
       "rule": "118.8",
-      "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header. Both are part of the total cost (601.2f) and of castability.",
+      "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header; one that comes with a casting permission ('by [cost] in addition to paying their other costs') is :additional of may-cast and cast-from-top (CastMode.extra): another permission for the same card is used without it. All are part of the total cost (601.2f) and of castability, beside an alternative cost too (118.9d).",
       "code": [
-        "crates/tcg-kernel/src/cast/announce.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k7"
@@ -4696,9 +4697,10 @@
     {
       "rule": "702.81",
       "status": "implemented",
-      "reasoning": "The keyword is read in cast_modes: every way to cast the card, with discarding a land card as an additional cost of that way (CastMode.extra). Works when granted to cards in a graveyard.",
+      "reasoning": "A prelude definition: a static ability in the graveyard, (may-cast :from graveyard :additional (cost (discard a land card))), so it needs no kernel procedure and works when granted. A card's own permission without :cost covers every face the card could be cast as (own_permissions), an Adventure or a back face too.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "cards/prelude.card"
       ],
       "tags": [
         "costs"
@@ -5017,6 +5019,15 @@
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "text_hash": "cdec9df76f08f2dc"
+    },
+    {
+      "rule": "702.133",
+      "status": "implemented",
+      "reasoning": "A prelude definition: (may-cast :from graveyard :additional (cost (discard a card)) :exile). Only the front face or a split card's halves are offered, which for every printed card with it are instants and sorceries ('if the resulting spell is an instant or sorcery spell').",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "1e29709f4c4a625c"
     },
     {
       "rule": "702.134a",

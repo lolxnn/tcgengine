@@ -843,12 +843,10 @@ impl Game {
         if w.is(tcg_ir::CardType::Creature) && !w.has("reconfigure") {
             return false;
         }
-        if let Some(card) = self.state.object(what).map(|_| self.face_card(what))
-            && let Some(pred) = self.db.def(card).abilities.iter().find_map(|a| match a {
-                tcg_ir::Ability::Enchant(p) => Some(p),
-                _ => None,
-            })
-        {
+        if let Some(pred) = self.db.def(self.copied_card(what)).abilities.iter().find_map(|a| match a {
+            tcg_ir::Ability::Enchant(p) => Some(p),
+            _ => None,
+        }) {
             let ctx = Ctx { this: what, you: w.controller, it: None };
             if !self.matches(ctx, &[], to, pred) {
                 return false;

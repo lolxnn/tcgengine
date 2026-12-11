@@ -691,7 +691,9 @@ impl Game {
                 // a player": rulings, each opponent dealt damage at once; census c6, Feywild
                 // Visitor). Without, once ("your opponents are dealt combat damage": Mindblade
                 // Render's ruling).
-                let per_object = opts.each_object && pattern.object.is_some();
+                // With :each-object, once per object bound, or per source of a damage pattern that binds only that.
+                let object_key = pattern.object.or(pattern.source).filter(|_| opts.each_object);
+                let per_object = object_key.is_some();
                 let per_player =
                     (pattern.kind == EventKind::AttackerDeclared || opts.each_player) && pattern.player.is_some();
                 if opts.per_batch && !per_player && !per_object && batch_done.iter().any(|(x, _)| x == l) {
@@ -768,7 +770,7 @@ impl Game {
                 // `:count N`: how many of the batch's events the pattern matches (those of the
                 // same bound player with :each-player), read by an intervening "if" and the effect.
                 if opts.count.is_some() || opts.total.is_some() || opts.objects.is_some() || opts.players.is_some() {
-                    let bound = pattern.player.filter(|_| per_player).or(pattern.object.filter(|_| per_object));
+                    let bound = pattern.player.filter(|_| per_player).or(object_key);
                     let key = bound.and_then(|p| env.get(p.0 as usize).cloned());
                     let mut objects: Vec<ObjectId> = Vec::new();
                     let mut players: Vec<PlayerId> = Vec::new();
@@ -857,7 +859,7 @@ impl Game {
                     let key = pattern
                         .player
                         .filter(|_| per_player)
-                        .or(pattern.object.filter(|_| per_object))
+                        .or(object_key)
                         .and_then(|b| env.get(b.0 as usize).cloned());
                     if (per_player || per_object) && batch_done.iter().any(|(x, k)| x == l && *k == key) {
                         continue;
@@ -869,9 +871,11 @@ impl Game {
                             let mut env2 = alloc::vec![Value::None; env.len()];
                             env2[..l.args.len()].clone_from_slice(&l.args);
                             if self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, before.seen(pattern, e2))
+                                // (Only the events of this instance's own player or object, 603.2c.)
                                 && pattern
                                     .player
                                     .filter(|_| per_player)
+                                    .or(object_key)
                                     .is_none_or(|b| env2.get(b.0 as usize) == key.as_ref())
                             {
                                 let t = self.trigger_times(rules, Some(l.source), pattern, (*c2, e2), &before, old);

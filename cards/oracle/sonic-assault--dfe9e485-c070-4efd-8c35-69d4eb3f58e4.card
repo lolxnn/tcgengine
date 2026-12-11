@@ -1,0 +1,11 @@
+(card "Sonic Assault"
+  (oracle-id "dfe9e485-c070-4efd-8c35-69d4eb3f58e4")
+  (cost {1}{U}{R})
+  (types instant)
+  ; Tap target creature. Sonic Assault deals 2 damage to that creature's controller.
+  (spell
+    (target t (permanents creature))
+    (tap t)
+    (damage this 2 (controller-of t)))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

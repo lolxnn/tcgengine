@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals damage, you gain that much life.
-  (triggered (dealt-damage :source (_ (is this)) :amount n) (gain-life you n))
+  (triggered (one-or-more (dealt-damage :source (_ (is this))) :total n) (gain-life you n))
   ; Morph {2}{W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
   (keyword morph {2}{W}{W}))

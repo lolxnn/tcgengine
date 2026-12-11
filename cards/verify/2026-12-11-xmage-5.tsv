@@ -1,0 +1,13 @@
+# xmage rows: results or hashes that changed (target/xmage/report.tsv) (tcg verify, cards/verify/README.md)
+# 2026-12-11 at df1b5407+, kernel df1b5407, lang a8348f166c10b708
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+warrior-angel--97140551-341a-40a1-93fe-0fcaa0c3be33	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	ebf0326994f93ce6	xmage	pass	-	-	-	abilities/keywords/FightTest.java::testCounterFight	-
+raven-s-crime--a21c85f3-482b-47e5-9321-0ca21e110bd8	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	6ca87253c8c5ded4	xmage	pass	-	-	-	abilities/keywords/MadnessTest.java::testMadness	-
+raven-s-crime--a21c85f3-482b-47e5-9321-0ca21e110bd8	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	6ca87253c8c5ded4	xmage	pass	-	-	-	abilities/keywords/MadnessTest.java::testNoMadness	-
+raven-s-crime--a21c85f3-482b-47e5-9321-0ca21e110bd8	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	6ca87253c8c5ded4	xmage	pass	-	-	-	abilities/keywords/RetraceTest.java::RetraceCostIncreaseCantPay	-
+armadillo-cloak--15397a59-70a8-441f-abf7-230405a1602b	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	85f4e78b2116c074	xmage	pass	-	-	-	dynamicvalue/SavedDamageValueTest.java::ArmadilloCloakTest	-
+six--dbcbdf37-c40f-4068-b4a7-a849cab1056c	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	d3e2a1cc752b6a43	xmage	pass	-	-	-	replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_LTRLegendary_Met	-
+reality-scramble--afad2e76-4b53-4884-8f96-ba68b0808990	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	a7f329c2aa46d938	xmage	pass	-	-	-	single/c18/RealityScrambleTest.java::testFirstCardIsCast	-
+demonic-embrace--d185c829-ef12-403a-a071-7520a0293d4a	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	b467bd9e7ba77af9	xmage	pass	-	-	-	single/m21/DemonicEmbraceTest.java::playFromGraveyard	-
+raven-s-crime--a21c85f3-482b-47e5-9321-0ca21e110bd8	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	6ca87253c8c5ded4	xmage	pass	-	-	-	triggers/DoctorDoomKingOfLatveriaTest.java::testDoctorDoomKingOfLatveriaLandDiscardTrigger	-
+raven-s-crime--a21c85f3-482b-47e5-9321-0ca21e110bd8	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	6ca87253c8c5ded4	xmage	pass	-	-	-	triggers/DoctorDoomKingOfLatveriaTest.java::testDoctorDoomKingOfLatveriaNonLandDiscardTrigger	-

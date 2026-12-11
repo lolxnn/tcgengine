@@ -1,0 +1,10 @@
+(card "Maximize Altitude"
+  (oracle-id "70e8eba9-a106-49c5-932e-b4390edb1c98")
+  (cost {U})
+  (types sorcery)
+  ; Target creature gets +1/+1 and gains flying until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword flying)))))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

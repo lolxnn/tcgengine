@@ -1,0 +1,9 @@
+# scenario rows: results or hashes that changed (tcg verify, cards/verify/README.md)
+# 2026-12-11 at df1b5407+, kernel df1b5407, lang a8348f166c10b708
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+quilled-greatwurm--01635d21-aeda-4754-9d94-68fcd0cd6556	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	7dd64093cd111cf4	scenario	pass	-	-	gap-round-8	cards/scenarios/engine-additional-cost.sx::Quilled Greatwurm: Felix Five-Boots doubles only the trigger of the creature that hit a player	-
+chainer-nightmare-adept--14f6fcb0-bed4-4a38-b7df-1e438d81bedb	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	77b7ffe9d6630acd	scenario	pass	-	-	gap-round-8	cards/scenarios/engine-additional-cost.sx::Chainer, Nightmare Adept: Rona cast by her own permission leaves Chainer's	-
+chainer-nightmare-adept--14f6fcb0-bed4-4a38-b7df-1e438d81bedb	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	77b7ffe9d6630acd	scenario	pass	-	-	gap-round-8	cards/scenarios/engine-additional-cost.sx::Chainer, Nightmare Adept: the permission is used by the spell it allows	-
+shifting-woodland--7c2a4fe5-43e8-4e20-bef2-0278d18afc4b	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	dce825f98a5a7056	scenario	pass	-	-	gap-round-8	cards/scenarios/engine-additional-cost.sx::Shifting Woodland: a copy of an Aura goes to the graveyard	-
+blue-sun-s-twilight--11e637b4-6ce0-4514-98d6-02a2d073f73b	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	dbf830ccc71e2b88	scenario	pass	-	-	gap-round-8	cards/scenarios/engine-additional-cost.sx::Blue Sun's Twilight: not offered when only X = 0 can be paid	-
+blue-sun-s-twilight--11e637b4-6ce0-4514-98d6-02a2d073f73b	2026-12-11	df1b5407+	df1b5407	a8348f166c10b708	dbf830ccc71e2b88	scenario	pass	-	-	gap-round-8	cards/scenarios/engine-additional-cost.sx::Blue Sun's Twilight: offered with mana for X = 2	-

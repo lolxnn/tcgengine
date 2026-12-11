@@ -702,11 +702,19 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
         //: and that top card is revealed to every player. Lands aren't played with it.
         "play-from-top" => Mod::PlayFromTop(pred_opt(l.get(1), cx)?),
-        //: (cast-from-top [PRED])
+        //: (cast-from-top [PRED] [:additional (cost …)])
         //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
-        //: which this doesn't reveal.
-        "cast-from-top" => Mod::CastFromTop(pred_opt(l.get(1), cx)?),
-        //: (may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])
+        //: which this doesn't reveal. `:additional`: by paying that cost as well ("by removing a counter from a
+        //: creature you control in addition to paying their other costs"; 118.8, 601.2f).
+        "cast-from-top" => {
+            let (pos, named) = args(&l[1..], &[]);
+            let additional = match named.get("additional").copied().flatten() {
+                Some(c) => Some(cost(c, cx)?),
+                None => None,
+            };
+            Mod::CastFromTop(pred_opt(pos.first().copied(), cx)?, additional)
+        }
+        //: (may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once])
         //: Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile
         //: (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by
         //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
@@ -715,6 +723,11 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as
         //: a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names
         //: the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid.
+        //: `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a
+        //: card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a
+        //: permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card")
+        //: covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up
+        //: only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3).
         "may-cast" => {
             let (_, named) = args(&l[1..], &["exile", "once"]);
             let once = named.contains_key("once");
@@ -731,10 +744,15 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 Some(c) => Some(cost(c, cx)?),
                 None => None,
             };
+            let additional = match named.get("additional").copied().flatten() {
+                Some(c) => Some(self::cost(c, cx)?),
+                None => None,
+            };
+            let exile = named.contains_key("exile");
             match label {
                 Some(_) if once => return err(x, ":once with :as isn't supported"),
-                Some(label) => Mod::MayCastNamed { from, cost, exile: named.contains_key("exile"), label },
-                None => Mod::MayCast { from, cost, exile: named.contains_key("exile"), once },
+                Some(label) => Mod::MayCastNamed { from, cost, exile, label, additional },
+                None => Mod::MayCast { from, cost, exile, once, additional },
             }
         }
         //: (optional-cost (cost …) :as NAME [:opponent] [:repeatable])

@@ -1,0 +1,9 @@
+name: Sonic Assault
+oracle_id: dfe9e485-c070-4efd-8c35-69d4eb3f58e4
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Instant
+oracle_text:
+  Tap target creature. Sonic Assault deals 2 damage to that creature's controller.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

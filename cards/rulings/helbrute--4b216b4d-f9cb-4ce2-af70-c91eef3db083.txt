@@ -1,0 +1,5 @@
+name: Helbrute
+oracle_id: 4b216b4d-f9cb-4ce2-af70-c91eef3db083
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): You still need to follow all normal timing restrictions when casting Helbrute from your graveyard using the permission granted by its last ability. Usually, this means you may only cast it during one of your own main phases while the stack is empty.

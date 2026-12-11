@@ -1,0 +1,9 @@
+name: Beacon Bolt
+oracle_id: 884686dd-515c-4484-a324-e7d126903a42
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Sorcery
+oracle_text:
+  Beacon Bolt deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start

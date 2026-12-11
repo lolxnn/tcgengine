@@ -1,0 +1,11 @@
+name: Dragon Man, Reformed Robot
+oracle_id: c03ca2e6-fcce-4018-952f-1c451ab92cfd
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Artifact Creature — Dragon Robot
+power/toughness: */5
+oracle_text:
+  Flying
+  Dragon Man's power is equal to the greatest mana value among noncreature permanents you control and noncreature cards in your graveyard.
+  You may cast this card from your graveyard by discarding a card in addition to paying its other costs.
+keywords: Flying

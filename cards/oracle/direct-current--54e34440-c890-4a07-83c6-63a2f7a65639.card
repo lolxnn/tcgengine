@@ -1,0 +1,10 @@
+(card "Direct Current"
+  (oracle-id "54e34440-c890-4a07-83c6-63a2f7a65639")
+  (cost {1}{R}{R})
+  (types sorcery)
+  ; Direct Current deals 2 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 2 t))
+  ; Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+  (keyword jump-start))

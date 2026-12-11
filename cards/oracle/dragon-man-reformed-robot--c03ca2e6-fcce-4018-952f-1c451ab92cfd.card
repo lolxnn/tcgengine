@@ -1,0 +1,20 @@
+(card "Dragon Man, Reformed Robot"
+  (oracle-id "c03ca2e6-fcce-4018-952f-1c451ab92cfd")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes dragon robot)
+  (pt 0 5)
+  ; Flying
+  (keyword flying)
+  ; Dragon Man's power is equal to the greatest mana value among noncreature permanents you control and noncreature cards in your graveyard.
+  (static
+    (affect this
+      (cda-pt (max-over c
+          (union (permanents (and (not creature) (controlled-by you)))
+            (cards-in you graveyard (not creature)))
+          (mana-value c))
+        5)))
+  ; You may cast this card from your graveyard by discarding a card in addition to paying its other costs.
+  (static :zone graveyard
+    (affect this (may-cast :from graveyard :additional (cost (discard _ (cards-in you hand)))))))

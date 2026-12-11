@@ -130,7 +130,9 @@ impl Game {
             {
                 continue;
             }
-            if let Some(set) = self.enchant_players(o.card) {
+            // (707.2: of what became a copy of an Aura, the copied card's enchant ability.)
+            let card = self.copied_card(id);
+            if let Some(set) = self.enchant_players(card) {
                 let ctx = crate::interp::Ctx { this: id, you: self.controller(id), it: None };
                 // 702.16j: nor to a player with protection from everything.
                 let ok = o.attached_player.is_some_and(|p| {
@@ -143,7 +145,7 @@ impl Game {
                 }
                 continue;
             }
-            let Some(pred) = self.db.def(self.face_card(id)).abilities.iter().find_map(|a| match a {
+            let Some(pred) = self.db.def(card).abilities.iter().find_map(|a| match a {
                 tcg_ir::Ability::Enchant(p) => Some(p.clone()),
                 _ => None,
             }) else {

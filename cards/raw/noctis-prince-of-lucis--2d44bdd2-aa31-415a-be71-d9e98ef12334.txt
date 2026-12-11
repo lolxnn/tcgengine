@@ -1,0 +1,10 @@
+name: Noctis, Prince of Lucis
+oracle_id: 2d44bdd2-aa31-415a-be71-d9e98ef12334
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Legendary Creature — Human Noble
+power/toughness: 4/3
+oracle_text:
+  Lifelink
+  You may cast artifact spells from your graveyard by paying 3 life in addition to paying their other costs. If you cast a spell this way, that artifact enters with a finality counter on it.
+keywords: Lifelink

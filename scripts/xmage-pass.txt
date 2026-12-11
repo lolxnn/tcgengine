@@ -1169,6 +1169,7 @@ single/m21/ConclaveMentorTest.java::testIncreaseCounters
 single/m21/ContainmentPriestTest.java::replacementEffect
 single/m21/CrashThroughTest.java::crashThrough
 single/m21/DaybreakChargerTest.java::etbTrigger
+single/m21/DemonicEmbraceTest.java::playFromGraveyard
 single/m21/DoubleVisionTest.java::testFirstInstant
 single/m21/ElderGargarothTest.java::createToken
 single/m21/ElderGargarothTest.java::drawCard

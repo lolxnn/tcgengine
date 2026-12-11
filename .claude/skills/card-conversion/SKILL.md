@@ -684,6 +684,13 @@ tokens and often hundreds of commands per card).
    - "Whenever this is dealt damage" triggers once per simultaneous batch, with the total:
      `(one-or-more (dealt-damage :to-object (_ (is this))) :total n)` (Screaming Nemesis's ruling); "whenever a
      **source** deals damage to this" is per source.
+   - "Whenever this creature deals [combat] damage, you gain that much life" triggers **once** for damage dealt to
+     several things at once, with the total (Vessel of the All-Consuming's ruling, 603.2c):
+     `(one-or-more (dealt-damage :source (_ (is this)) :combat) :total n)`, never a bare `dealt-damage` without a
+     recipient. "Whenever a creature you control deals combat damage, … that many": once per creature,
+     `(one-or-more (dealt-damage :source (s …) :combat) :each-object :total n)`.
+   - "You may cast X from Z by [cost] in addition to paying its other costs": `(may-cast :from Z :additional (cost …))`
+     (on players' top of library: `(cast-from-top PRED :additional (cost …))`); jump-start and retrace are keywords.
    - What was attached to a creature that died has left too (new objects, 400.7): count it from the history
      with last known information, `(this-turn (moves _ (and … (attached-to x)) :from battlefield))`, not
      `(permanents …)` on resolution.

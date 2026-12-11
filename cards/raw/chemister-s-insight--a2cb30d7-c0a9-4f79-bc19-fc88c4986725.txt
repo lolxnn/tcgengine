@@ -1,0 +1,9 @@
+name: Chemister's Insight
+oracle_id: a2cb30d7-c0a9-4f79-bc19-fc88c4986725
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Draw two cards.
+  Jump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)
+keywords: Jump, Jump-start
