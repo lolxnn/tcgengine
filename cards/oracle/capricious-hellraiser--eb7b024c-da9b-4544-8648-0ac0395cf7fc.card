@@ -1,0 +1,18 @@
+(card "Capricious Hellraiser"
+  (oracle-id "eb7b024c-da9b-4544-8648-0ac0395cf7fc")
+  (cost {3}{R}{R}{R})
+  (types creature)
+  (subtypes phyrexian dragon)
+  (pt 4 4)
+  ; This spell costs {3} less to cast if you have nine or more cards in your graveyard.
+  (static :zone stack :if (>= (count (cards-in you graveyard)) 9) (cost-reduction (is this) 3))
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile three cards at random from your graveyard. Choose a noncreature, nonland card from among them and copy it. You may cast the copy without paying its mana cost.
+  (triggered (enters _ (is this))
+    (choose-random r (cards-in you graveyard) :count 3)
+    (as ex (exile r))
+    (choose c (objects exile (and (is ex) (not creature) (not land))) :by you)
+    (if (exists c)
+      (as k (copy-card c))
+      (may :by you (play-free k :as-spell any)))))

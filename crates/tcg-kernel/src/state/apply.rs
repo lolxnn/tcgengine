@@ -198,6 +198,8 @@ impl State {
                 } else {
                     self.core.memory.retain(|(o, _)| *o != old);
                 }
+                // 400.7: the new object remembers no mode its abilities chose (Silent Hallcreeper's ruling).
+                self.core.modes_chosen.retain(|(o, ..)| *o != old);
                 let owner = self.core.objects.get(moved.0).map(|o| o.owner).unwrap_or(PlayerId(0));
                 // 305.2: the land play counts for the player who played it (its controller now).
                 if let Cause::PlayLand = env.cause {
@@ -442,8 +444,14 @@ impl State {
                     return Err(Limit::Objects);
                 }
                 let ts = self.timestamp();
-                let instance = self.core.next_instance;
-                self.core.next_instance += 1;
+                // 707.10: a copy of an activated or triggered ability is an ability too (113.1c), not a spell:
+                // like the original, it has no card instance.
+                let instance = if o.instance == crate::state::NO_INSTANCE {
+                    crate::state::NO_INSTANCE
+                } else {
+                    self.core.next_instance += 1;
+                    self.core.next_instance - 1
+                };
                 let id = ObjectId(
                     self.core
                         .objects
@@ -789,6 +797,15 @@ impl State {
                 }
             }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
+            Event::ModesChosen { source, ability, modes } => {
+                let turn = self.core.turn_number;
+                self.core.modes_chosen.push((*source, *ability, turn, *modes));
+            }
+            Event::PermissionUsed { source, rule } => {
+                let turn = self.core.turn_number;
+                self.core.permissions_used.retain(|x| x.2 == turn);
+                self.core.permissions_used.push((*source, *rule, turn));
+            }
             Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
             Event::CastVia { object, label } => self.stack_data_mut(*object).via = Some(label.clone()),
             Event::CastUnder { object, label } => self.stack_data_mut(*object).under = Some(label.clone()),
@@ -1230,6 +1247,7 @@ impl State {
                 // 610.3); links to it as the exiled object end.
                 self.core.links.retain(|(_, x, _)| *x != gone);
                 self.core.memory.retain(|(x, _)| *x != gone);
+                self.core.modes_chosen.retain(|(x, ..)| *x != gone);
                 self.core.phased.retain(|&x| x != gone);
                 // 702.26k: what phased out with it then phases in by itself.
                 self.core.phased_with.retain(|&(x, host)| x != gone && host != gone);

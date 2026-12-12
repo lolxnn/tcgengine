@@ -1,0 +1,10 @@
+name: Mysterious Stranger
+oracle_id: 4cd2e1c2-5f14-4ac9-9c88-899af6ad9f80
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  Flash
+  When this creature enters, for each graveyard with an instant or sorcery card in it, exile target instant or sorcery card from that graveyard. If two or more cards are exiled this way, choose one of them at random and copy it. You may cast the copy without paying its mana cost.
+keywords: Flash

@@ -1,0 +1,8 @@
+(card "Assemble the Players"
+  (oracle-id "180ba940-2b11-4953-b7ce-74847e1aebfd")
+  (cost {1}{W})
+  (types enchantment)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; Once each turn, you may cast a creature spell with power 2 or less from the top of your library.
+  (static (affect you (cast-from-top (and creature (power <= 2)) :once-each-turn))))

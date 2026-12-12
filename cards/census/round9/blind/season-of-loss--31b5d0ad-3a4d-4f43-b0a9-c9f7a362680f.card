@@ -1,0 +1,18 @@
+(card "Season of Loss"
+  (oracle-id "31b5d0ad-3a4d-4f43-b0a9-c9f7a362680f")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Choose up to five {P} worth of modes. You may choose the same mode more than once.
+  ; {P} — Each player sacrifices a creature of their choice.
+  ; {P}{P} — Draw a card for each creature that died under your control this turn.
+  ; {P}{P}{P} — Each opponent loses X life, where X is the number of creature cards in your graveyard.
+  (spell
+    (choose-one :pawprints 5 :repeat
+      (mode :pawprints 1
+        (each-player p
+          (choose c (permanents (and creature (controlled-by p))) :by p)
+          (sacrifice c)))
+      (mode :pawprints 2 (draw you (this-turn (dies _ (and creature (controlled-by you))))))
+      (mode :pawprints 3
+        (let n (count (cards-in you graveyard creature)))
+        (together (for-each o (opponents) (lose-life o n)))))))

@@ -1238,13 +1238,13 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
-            Verb::AddMana { who, mana, times, only, rider, until } => {
+            Verb::AddMana { who, mana, times, only, rider, until, when_spent } => {
                 let until = *until;
                 let p = player(self, who)?;
                 let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
-                // (A rider alone is a restriction to anything, carrying it.)
-                let only = match (only, rider) {
-                    (None, Some(_)) => Some(tcg_ir::Pred::Any),
+                // (A rider or a when-spent ability alone is a restriction to anything, carrying it.)
+                let only = match (only, rider.is_some() || when_spent.is_some()) {
+                    (None, true) => Some(tcg_ir::Pred::Any),
                     (o, _) => o.clone(),
                 };
                 let restriction = only.as_ref().map(|o| crate::state::Restriction {
@@ -1252,6 +1252,7 @@ impl Game {
                     this: ctx.this,
                     you: ctx.you,
                     rider: rider.clone(),
+                    when_spent: when_spent.clone().map(|w| (w, env.clone())),
                 });
                 match mana {
                     ManaSpec::Exactly(c) => {

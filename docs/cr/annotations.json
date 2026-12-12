@@ -227,19 +227,33 @@
     {
       "rule": "106.6",
       "status": "implemented",
-      "reasoning": "A spending restriction (:only PRED) is kept on mana of a chosen color too (Wait::Color carries it, with the amount: 'add three mana of any one color'); castability reads the card as the spell it would become (the casting probe), so 'only to cast your commander' pays for the commander. 'Only to activate abilities of artifacts' judges the ability's source as it last existed when the cost has already sacrificed it (601.2h: costs are paid in any order; batch 10). Scenario: engine-batch-10.sx.",
+      "reasoning": "A spending restriction (:only PRED) is kept on mana of a chosen color too (Wait::Color carries it, with the amount: 'add three mana of any one color'); castability reads the card as the spell it would become (the casting probe), so 'only to cast your commander' pays for the commander. 'Only to activate abilities of artifacts' judges the ability's source as it last existed when the cost has already sacrificed it (601.2h: costs are paid in any order; batch 10). Scenario: engine-batch-10.sx. Gap round 9: the delayed triggered ability is (add-mana P MANA :when-spent (PRED BODY…)), carried on each unit (Restriction.when_spent, with the adding program's bindings): spent on a spell matching PRED, it triggers with the spell as `it` (pay.rs); a unit multiplied by a replacement carries its own (106.6a). Scenario: engine-gap-round-9.sx.",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-lang/src/compile/verbs.rs"
       ],
       "tags": [
         "k7"
       ],
       "text_hash": "9654549ed32951ec"
+    },
+    {
+      "rule": "106.6a",
+      "status": "implemented",
+      "reasoning": "Each unit of mana made by an ability carries its restriction and its when-spent ability, so a replacement that adds more mana (Mana Reflection) gives each unit its own (Restriction on each AddMana event's units).",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "28a1e873f43b141c"
     },
     {
       "rule": "106.7",
@@ -459,6 +473,19 @@
         "k7"
       ],
       "text_hash": "9cf4bd4663128791"
+    },
+    {
+      "rule": "113.11",
+      "status": "implemented",
+      "reasoning": "(cant-have KEYWORD) on objects (Mod::CantHave): the keyword is removed at apply time and again after every layer-6 effect, whatever its timestamp, so a later grant doesn't give it back (Archetypes, Arcane Lighthouse). Test: cards/scenarios/engine-gap-round-9.sx 'can't have' games; lose-ability is the timestamped form.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-lang/src/compile/mods.rs"
+      ],
+      "tags": [
+        "layers"
+      ],
+      "text_hash": "99da91f044d0cf03"
     },
     {
       "rule": "114.1",
@@ -786,10 +813,11 @@
     },
     {
       "rule": "118.8",
-      "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header; one that comes with a casting permission ('by [cost] in addition to paying their other costs') is :additional of may-cast and cast-from-top (CastMode.extra): another permission for the same card is used without it. All are part of the total cost (601.2f) and of castability, beside an alternative cost too (118.9d).",
+      "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header; one that comes with a casting permission ('by [cost] in addition to paying their other costs') is :additional of may-cast and cast-from-top (CastMode.extra): another permission for the same card is used without it. All are part of the total cost (601.2f) and of castability, beside an alternative cost too (118.9d). Gap round 9: a choice between additional costs ('sacrifice an artifact or discard a card') is (one-of (cost …) (cost …)) in it: the ways affordable with the spell's mana cost are offered (Reason::CostChoice), as for activation costs (casting.rs, before 601.2b's optional costs).",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
         "k7"
@@ -1803,7 +1831,7 @@
     {
       "rule": "508.1h",
       "status": "implemented",
-      "reasoning": "(attack-tax PLAYER (cost ...)) on creatures: the total cost to attack is each attacker's taxes for the player it attacks (or whose planeswalker); it's paid in a Pay frame after the declaration (508.1i-j); unpaid, the declaration is illegal and is made again (508.1).",
+      "reasoning": "(attack-tax PLAYER (cost ...)) on creatures: the total cost to attack is each attacker's taxes for the player it attacks (or whose planeswalker); it's paid in a Pay frame after the declaration (508.1i-j); unpaid, the declaration is illegal and is made again (508.1). :player-only (Propaganda, Ghostly Prison: 'can't attack you'): not for an attack on that player's planeswalker or battle (attack_cost skips it for attackers in the planeswalker list; Propaganda's 2014-02-01 ruling).",
       "code": [
         "crates/tcg-kernel/src/frames/attack.rs",
         "crates/tcg-kernel/src/frames/mod.rs"
@@ -2212,7 +2240,7 @@
     {
       "rule": "601.3",
       "status": "implemented",
-      "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names. (may-play) lets the effect's controller play the object from where it is (an opponent's card exiled by Praetor's Grasp); it ends when the card leaves that zone (400.7). A permission with a name and no cost is kept on the spell (Event::CastUnder, StackData::under) and the permanent it becomes, for (cast-via NAME).",
+      "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names. (may-play) lets the effect's controller play the object from where it is (an opponent's card exiled by Praetor's Grasp); it ends when the card leaves that zone (400.7). A permission with a name and no cost is kept on the spell (Event::CastUnder, StackData::under) and the permanent it becomes, for (cast-via NAME). Gap round 9: :once-each-turn on may-cast, cast-from-top and alternative-cost: each way it gives carries its limit (CastMode.limit: the source and the rule's hash); casting that way records it (Event::PermissionUsed, kept for the turn), and a used one gives no way that turn. A way another permission gives too isn't limited (cast_modes drops the limited copy). 'Once during each of your turns' is the static's :if (your-turn). Scenario: engine-gap-round-9.sx.",
       "code": [
         "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
@@ -2225,9 +2253,11 @@
     {
       "rule": "601.3e",
       "status": "implemented",
-      "reasoning": "judged_as: a card judged as the spell a face of it would become (characteristics of that face, controlled by its caster); as-spell, castable_faces, way_check. Bound: continuous effects on the card where it is aren't applied to an Adventure, back face or half.",
+      "reasoning": "judged_as: a card judged as the spell a face of it would become (characteristics of that face, controlled by its caster); as-spell, castable_faces, way_check. Bound: continuous effects on the card where it is aren't applied to an Adventure, back face or half. Gap round 9: (may-cast … :as-spell PRED), 'you may cast [PRED] spells from your graveyard': each way the card has (front, alternative costs, face down with probe_down, Adventure, back face, prototype, bestow) is offered when the spell it would become matches (check.rs way_is, the :as-spell block of cast_modes); :once judges the way too (once_permission). Danitha casts an Equipment back face, Kess an Adventure, Karador a face-down creature spell (engine-gap-round-9.sx).",
       "code": [
-        "crates/tcg-kernel/src/cast/announce.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "text_hash": "d21bf988a3447866"
     },
@@ -2434,6 +2464,19 @@
         "k6"
       ],
       "text_hash": "1b4acf199f46a167"
+    },
+    {
+      "rule": "603.7a",
+      "status": "partial",
+      "reasoning": "Delayed triggers are (delayed PATTERN …) (Stmt::Delayed → DelayedTrigger, the program's bindings kept). The when-spent ability of mana (106.6) triggers as an AbilityTriggered with the adding program's bindings at the moment the mana is spent on a spell (pay.rs), not through a DelayedTrigger record. Partial: see the notes of 603.7b-c for lifetimes.",
+      "code": [
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "a28c72ab24f4d83d"
     },
     {
       "rule": "603.7b",
@@ -3293,10 +3336,12 @@
     },
     {
       "rule": "700.2",
-      "reasoning": "(choose-one :count N …): Header.modes_count; the mode choice is a bitmask (modes_any) whose legal values have exactly N bits. Test audit_paths::choose_two_modes.",
+      "reasoning": "(choose-one :count N …): Header.modes_count; the mode choice is a bitmask (modes_any) whose legal values have exactly N bits. Test audit_paths::choose_two_modes. Gap round 9: 'choose one that hasn't been chosen [this turn]' is :unchosen / :unchosen-this-turn: the modes an object's ability chose are remembered (Event::ModesChosen, Core.modes_chosen, per object and ability, with the turn), forgotten as the object changes zones (400.7, Silent Hallcreeper's ruling), and a chosen mode is refused (mode_set_legal); a triggered ability with no mode left is removed (700.2b).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/frames/mod.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "text_hash": "fb8376749e11f16c"
     },
@@ -3329,14 +3374,42 @@
     {
       "rule": "700.2d",
       "status": "implemented",
-      "reasoning": "(choose-one :one-or-more …): the mode binding is a bitmask (1..2^n−1); each chosen mode runs in order; a mode's targets apply when its bit is set (cast::mode_applies).",
+      "reasoning": "(choose-one :one-or-more …): the mode binding is a bitmask (1..2^n−1); each chosen mode runs in order; a mode's targets apply when its bit is set (cast::mode_applies). Gap round 9: :count N :repeat / :up-to N :repeat compile each mode N times as copies (Header.mode_of), copy k only with copy k−1 (mode_set_legal), each copy with its own targets (Mystic Confluence).",
       "code": [
         "crates/tcg-lang/src/compile/mod.rs",
         "crates/tcg-lang/src/compile/programs.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "text_hash": "eeefc9fa4f65990c"
+    },
+    {
+      "rule": "700.2h",
+      "status": "implemented",
+      "reasoning": "Spree: (choose-one :spree (mode :cost (cost …) …) …) with (keyword spree): each mode's additional cost (Header.mode_costs) is added to the total cost of the chosen modes (chosen_mode_costs, frame_cost_parts); castability needs some mode's cost payable with the mana cost (Three Steps Ahead).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-lang/src/compile/programs.rs"
+      ],
+      "tags": [
+        "modes"
+      ],
+      "text_hash": "676c6485428f2023"
+    },
+    {
+      "rule": "700.2i",
+      "status": "implemented",
+      "reasoning": "Pawprints: (choose-one :pawprints N :repeat (mode :pawprints P …) …): copies of each mode up to N/P; a chosen set's pawprint total is at most N (Header.pawprints, pawprint_total; mode_set_legal). Season of the Burrow.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-lang/src/compile/programs.rs"
+      ],
+      "tags": [
+        "modes"
+      ],
+      "text_hash": "006accd98244e5c1"
     },
     {
       "rule": "700.4",
@@ -4554,11 +4627,12 @@
     {
       "rule": "702.51a",
       "status": "implemented",
-      "reasoning": "Payment offers Response::Convoke {creature, color} for a spell with convoke (PayFrame.convoke, set for spells only): tapping an untapped creature you control pays one generic or one mana of one of its colors; summoning sickness doesn't matter. Castability counts each such creature as one more use of its tap (afford_env, sharing the tap with a mana ability it has).",
+      "reasoning": "Payment offers Response::Convoke {creature, color} for a spell with convoke (PayFrame.convoke, set for spells only): tapping an untapped creature you control pays one generic or one mana of one of its colors; summoning sickness doesn't matter. Castability counts each such creature as one more use of its tap (afford_env, sharing the tap with a mana ability it has). Gap round 9: '[PRED] spells you cast have convoke' is (affect you (spells-have PRED (keyword convoke))): the compiler adds the grant to the spells on the stack (abilities.rs spells_have_rules), and castability judges the card with it as the spell it would be (Mod::SpellsHave read by chars_as_cast; the probe is now set before delve, improvise and convoke are read). Affinity and replicate granted so are read by prospective_mana_cost and card_optional_costs.",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/cast/mana.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
         "keywords"
@@ -5225,6 +5299,18 @@
       "text_hash": "86523d3d1d9da3af"
     },
     {
+      "rule": "702.172a",
+      "status": "implemented",
+      "reasoning": "(keyword spree) is a marker (prelude); the costs are the modes' :cost of (choose-one :spree …): 700.2h.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "cf6a1d9b50fa2ece"
+    },
+    {
       "rule": "702.175a",
       "status": "implemented",
       "reasoning": "Prelude keyword: an optional cost :as offspring and an enters trigger creating a 1/1 token copy; 702.175b (several instances) not modeled. Test audit_paths::offspring.",
@@ -5624,7 +5710,7 @@
     {
       "rule": "707.10",
       "status": "implemented",
-      "reasoning": "A copy of a spell copies its casting decisions, kicked included: kicked() follows a copy to its original. Test audit_paths::copy_of_a_kicked_spell_is_kicked.",
+      "reasoning": "A copy of a spell copies its casting decisions, kicked included: kicked() follows a copy to its original. Test audit_paths::copy_of_a_kicked_spell_is_kicked. Gap round 9: copy-spell on an activated or triggered ability on the stack makes an ability, not a spell: the copy keeps the original's NO_INSTANCE (apply.rs CopySpell), so Pred::Spell and 'copy a spell' triggers don't see it (XMage TargetActivatedOrTriggeredAbilityTest.test_CopyAbilityNotSpell_LithoformEngine).",
       "code": [
         "crates/tcg-kernel/src/state/apply.rs",
         "crates/tcg-kernel/src/interp",

@@ -1,0 +1,14 @@
+(card "Isochron Scepter"
+  (oracle-id "ddd649f4-dbaf-48ec-8ff7-95581257772d")
+  (cost {2})
+  (types artifact)
+  ; Imprint — When this artifact enters, you may exile an instant card with mana value 2 or less from your hand.
+  (triggered (enters _ (is this))
+    (choose c (cards-in you hand (and instant (mana-value <= 2))) :by you :up-to 1)
+    (exile-linked c))
+  ; {2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying its mana cost.
+  (activated (cost {2} (tap))
+    (for-each e (linked)
+      (may :by you
+        (as k (copy-card e))
+        (may :by you (play-free k :as-spell any))))))

@@ -1,0 +1,20 @@
+(card "Lithoform Engine"
+  (oracle-id "0bf299da-1854-4153-baea-3cee2eb01ee8")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  ; {2}, {T}: Copy target activated or triggered ability you control. You may choose new targets for the copy.
+  (activated (cost {2} (tap))
+    (target a (abilities (controlled-by you)))
+    (as c (copy-spell a))
+    (choose-new-targets c))
+  ; {3}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.
+  (activated (cost {3} (tap))
+    (target s (spells (and (or instant sorcery) (controlled-by you))))
+    (as c (copy-spell s))
+    (choose-new-targets c))
+  ; {4}, {T}: Copy target permanent spell you control. (The copy becomes a token.)
+  ; (A spell is an instant, a sorcery, or has a permanent type: 110.4; kindred always has another type.)
+  (activated (cost {4} (tap))
+    (target s (spells (and (not (or instant sorcery)) (controlled-by you))))
+    (copy-spell s)))

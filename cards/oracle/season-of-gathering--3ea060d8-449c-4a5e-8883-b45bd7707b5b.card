@@ -1,0 +1,21 @@
+(card "Season of Gathering"
+  (oracle-id "3ea060d8-449c-4a5e-8883-b45bd7707b5b")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; Choose up to five {P} worth of modes. You may choose the same mode more than once.
+  ; {P} — Put a +1/+1 counter on a creature you control. It gains vigilance and trample until end of turn.
+  ; {P}{P} — Choose artifact or enchantment. Destroy all permanents of the chosen type.
+  ; {P}{P}{P} — Draw cards equal to the greatest power among creatures you control.
+  (spell
+    (choose-one :pawprints 5 :repeat
+      (mode :pawprints 1
+        (choose c (permanents (and creature (controlled-by you))) :by you)
+        (put-counters c +1/+1 1)
+        (effect :end-of-turn
+          (affect c (add-ability (keyword vigilance)) (add-ability (keyword trample)))))
+      (mode :pawprints 2
+        (choose-number k :by you :options ("artifact" "enchantment"))
+        (if (= k 0) (destroy (permanents artifact)))
+        (if (= k 1) (destroy (permanents enchantment))))
+      (mode :pawprints 3
+        (draw you (max-over c (permanents (and creature (controlled-by you))) (power c)))))))

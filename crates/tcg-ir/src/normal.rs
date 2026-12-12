@@ -131,6 +131,7 @@ impl Mod {
             Mod::SetColors(_) | Mod::AddColors(_) => Layer::Color,
             Mod::AddAbility(_)
             | Mod::LoseAbility(_)
+            | Mod::CantHave(_)
             | Mod::LoseAllAbilities
             | Mod::GrantOwn(_)
             | Mod::Grant { .. }
@@ -499,6 +500,9 @@ impl Walk for Header {
         self.mode.walk(p);
         self.modes_any_if.walk(p);
         self.cond.walk(p);
+        for c in self.mode_costs.iter_mut().flatten() {
+            c.walk(p);
+        }
     }
 }
 
@@ -797,11 +801,15 @@ impl Walk for Mod {
                 b.walk(p);
             }
             Mod::AddAbility(a) => a.walk(p),
+            Mod::SpellsHave(pred, a) => {
+                pred.walk(p);
+                a.walk(p);
+            }
             Mod::CantAttackUnless { bind, cond } => {
                 bind.walk(p);
                 cond.walk(p);
             }
-            Mod::AttackTax { player, cost } => {
+            Mod::AttackTax { player, cost, .. } => {
                 player.walk(p);
                 cost.walk(p);
             }
@@ -821,16 +829,21 @@ impl Walk for Mod {
             | Mod::CantSacrificeForCosts(pred) => pred.walk(p),
             Mod::MustAttack(e) => e.walk(p),
             Mod::AbilitiesOf { from, .. } => from.walk(p),
-            Mod::CastFromTop(pred, additional) => {
+            Mod::CastFromTop(pred, additional, _) => {
                 pred.walk(p);
                 additional.walk(p);
             }
-            Mod::MayCast { cost, additional, .. } | Mod::MayCastNamed { cost, additional, .. } => {
+            Mod::MayCast { cost, additional, as_spell, .. } => {
+                cost.walk(p);
+                additional.walk(p);
+                as_spell.walk(p);
+            }
+            Mod::MayCastNamed { cost, additional, .. } => {
                 cost.walk(p);
                 additional.walk(p);
             }
             Mod::OptionalCost { cost, .. } => cost.walk(p),
-            Mod::AltCost { spells, cost } | Mod::AltCostNamed { spells, cost, .. } => {
+            Mod::AltCost { spells, cost, .. } | Mod::AltCostNamed { spells, cost, .. } => {
                 spells.walk(p);
                 cost.walk(p);
             }
@@ -849,6 +862,7 @@ impl Walk for Mod {
             | Mod::SetColors(_)
             | Mod::AddColors(_)
             | Mod::LoseAbility(_)
+            | Mod::CantHave(_)
             | Mod::LoseAllAbilities
             | Mod::SwitchPt
             | Mod::CantAttack
@@ -1040,7 +1054,7 @@ impl Walk for Verb {
                 what.walk(p);
                 to.walk(p);
             }
-            Verb::AddMana { who, mana, times, only, rider, until: _ } => {
+            Verb::AddMana { who, mana, times, only, rider, until: _, when_spent } => {
                 who.walk(p);
                 mana.walk(p);
                 times.walk(p);
@@ -1049,6 +1063,11 @@ impl Walk for Verb {
                     pred.walk(p);
                     mods.walk(p);
                     p.mods(mods);
+                }
+                if let Some(w) = when_spent {
+                    w.spells.walk(p);
+                    w.spell.walk(p);
+                    w.program.walk(p);
                 }
             }
             Verb::BecomeSaddled(e, by) => {

@@ -1,0 +1,11 @@
+(card "Archetype of Courage"
+  (oracle-id "79b48704-480d-4905-b87a-40b127894670")
+  (cost {1}{W}{W})
+  (types enchantment creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Creatures you control have first strike.
+  (static
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword first-strike))))
+  ; Creatures your opponents control lose first strike and can't have or gain first strike.
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (cant-have first-strike))))

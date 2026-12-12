@@ -1,0 +1,8 @@
+name: Mysterious Stranger
+oracle_id: 4cd2e1c2-5f14-4ac9-9c88-899af6ad9f80
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2024-03-08 (wotc): If you cast a spell “without paying its mana cost,” you can’t choose to cast it for any alternative costs. You can, however, pay additional costs. If the spell has any mandatory additional costs, those must be paid to cast the card.
+- 2024-03-08 (wotc): If you don’t want to cast the copy, you can choose not to; the copy ceases to exist the next time state-based actions are checked.
+- 2024-03-08 (wotc): You cast the copy while Mysterious Stranger’s last ability is resolving and still on the stack. You can’t wait to cast it later in the turn.

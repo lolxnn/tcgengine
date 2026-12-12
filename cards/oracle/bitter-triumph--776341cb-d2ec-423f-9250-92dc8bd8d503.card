@@ -1,0 +1,10 @@
+(card "Bitter Triumph"
+  (oracle-id "776341cb-d2ec-423f-9250-92dc8bd8d503")
+  (cost {1}{B})
+  (types instant)
+  ; As an additional cost to cast this spell, discard a card or pay 3 life.
+  ; Destroy target creature or planeswalker.
+  (spell
+    (additional-cost (cost (one-of (cost (discard _ (cards-in you hand))) (cost (pay-life 3)))))
+    (target t (permanents (or creature planeswalker)))
+    (destroy t)))

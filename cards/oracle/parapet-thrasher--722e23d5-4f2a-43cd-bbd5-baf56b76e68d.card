@@ -1,0 +1,24 @@
+(card "Parapet Thrasher"
+  (oracle-id "722e23d5-4f2a-43cd-bbd5-baf56b76e68d")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more Dragons you control deal combat damage to an opponent, choose one that hasn't been chosen this turn —
+  ; • Destroy target artifact that opponent controls.
+  ; • This creature deals 4 damage to each other opponent.
+  ; • Exile the top card of your library. You may play it this turn.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype dragon) (controlled-by you)))
+        :to-player (p (opponents))
+        :combat)
+      :each-player)
+    (choose-one :unchosen-this-turn
+      (mode
+        (target a (permanents (and artifact (controlled-by p))))
+        (destroy a))
+      (mode (together (for-each q (except (opponents) p) (damage this 4 q))))
+      (mode
+        (as e (exile (top-of-library you 1)))
+        (effect :end-of-turn (affect e (may-play)))))))

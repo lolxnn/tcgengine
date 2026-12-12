@@ -1,0 +1,21 @@
+(card "Arcane Proxy"
+  (oracle-id "792f8235-f23b-4858-bdd4-c7a186b7a470")
+  (cost {7})
+  (types artifact creature)
+  (subtypes wizard)
+  (pt 4 3)
+  ; Prototype {1}{U}{U} — 2/1 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  (prototype {1}{U}{U} 2 1)
+  ; When this creature enters, if you cast it, exile target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard. Copy that card. You may cast the copy without paying its mana cost.
+  (triggered (enters _ (is this))
+    :if (was this
+      (or (cast-from hand)
+        (cast-from exile)
+        (cast-from graveyard)
+        (cast-from library)
+        (cast-from command)))
+    (target t (cards-in you graveyard (and (or instant sorcery) (mana-value <= (power this)))))
+    (as ex (exile t))
+    (for-each e ex
+      (as k (copy-card e))
+      (may :by you (play-free k :as-spell any)))))

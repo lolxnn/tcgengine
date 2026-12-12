@@ -1,0 +1,20 @@
+(card "Rivaz of the Claw"
+  (oracle-id "ecff46b9-fcc9-4895-8b6f-c697fd15d01a")
+  (cost {1}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes lizard warlock)
+  (pt 3 3)
+  ; Menace
+  (keyword menace)
+  ; {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells.
+  (activated (cost (tap))
+    (for-each _ 2 (add-mana you (one-of W U B R G) :only (and spell creature (subtype dragon)))))
+  ; Once during each of your turns, you may cast a Dragon creature spell from your graveyard.
+  (static :if (your-turn)
+    (affect (cards-in you graveyard)
+      (may-cast :from graveyard :once-each-turn :as-spell (and creature (subtype dragon)))))
+  ; Whenever you cast a Dragon creature spell from your graveyard, it gains "When this creature dies, exile it."
+  (hidden exile-when-dies (triggered (dies _ (is this)) (exile (new-object this))))
+  (triggered (casts s (and creature (subtype dragon)) :by you :from graveyard)
+    (effect :forever (affect s (grant-own exile-when-dies)))))

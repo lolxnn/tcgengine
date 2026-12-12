@@ -731,7 +731,7 @@ fn side_effects(before: &View, after: &View, source: ObjectId) -> bool {
 /// are those offered, and the amount is what the first adds. Mana this payment can't spend
 /// (Cavern of Souls' for another creature type) counts as nothing. Third: whether using it does
 /// more than tap the source and add mana (`side_effects`), which makes it the player's to use.
-fn probe(g: &Game, r: &Response) -> (Vec<usize>, Option<u32>, bool) {
+pub(super) fn probe(g: &Game, r: &Response) -> (Vec<usize>, Option<u32>, bool) {
     let Some(p) = g.pending() else { return (Vec::new(), Some(0), false) };
     let source = match r {
         Response::ActivateMana { source, .. } => Some(*source),
@@ -775,6 +775,7 @@ fn probe_rest(
     let mut filter = filter;
     let mut depth_seen = outer;
     let mut known: Vec<(usize, Produces)> = Vec::new();
+    let mut inner_made = 0u32;
     for _ in 0..40 {
         let Some(q) = h.pending().cloned() else { break };
         let inner = h.payments();
@@ -813,8 +814,16 @@ fn probe_rest(
                     None => return ((0..6).collect(), None, priced),
                 },
             };
+            // Mana a source tapped for the filter's own cost adds (not the filter's: it is spent on
+            // that cost).
+            let taps = matches!(answer, Response::ActivateMana { .. })
+                || matches!(q.kind, DecisionKind::ChooseNumber { reason: Reason::ManaColor { .. }, .. });
+            let units = h.mana_units(who).len();
             if h.respond(q.id, answer).is_err() {
                 return ((0..6).collect(), None, priced);
+            }
+            if taps && h.payments().len() > outer {
+                inner_made += h.mana_units(who).len().saturating_sub(units) as u32;
             }
             continue;
         }
@@ -884,10 +893,14 @@ fn probe_rest(
     }
     let after = h.paying_pool(who);
     if let Some((priced, spent)) = filter {
-        // What it added is at most the pool's growth plus the mana spent inside it (the spend may have
-        // taken mana already in the pool, of a color the filter also makes); its colors at most those
-        // offered, those the pool gained, and those it had (spent there, then made again).
-        let grew = (after.iter().sum::<u32>() + spent).saturating_sub(pool.iter().sum::<u32>());
+        // What it added is at most the pool's growth plus the mana spent inside it that was in the pool
+        // before (the spend may have taken mana already there, of a color the filter also makes); mana
+        // made inside, by the sources tapped for its cost, isn't the filter's (counted as the filter's,
+        // a "{1}, {T}: Add one mana of any color" made two, and {5}{G}{G} with one green source passed
+        // every bound: 4,000 positions, 2026-12-12). Its colors at most those offered, those the pool
+        // gained, and those it had (spent there, then made again).
+        let from_pool = spent.saturating_sub(inner_made);
+        let grew = (after.iter().sum::<u32>() + from_pool).saturating_sub(pool.iter().sum::<u32>());
         let mut made: Vec<usize> = colors.unwrap_or_default();
         made.extend((0..6).filter(|&c| (after[c] > pool[c] || pool[c] > 0) && !made.contains(&c)).collect::<Vec<_>>());
         made.sort_unstable();
@@ -914,8 +927,7 @@ pub(super) fn only_life_left(g: &Game) -> bool {
     let pool = g.paying_pool(p.decider);
     matches!(p.kind, DecisionKind::Pay { .. })
         && g.payments().len() == 1
-        && g.paying() == Some((0, [0; 5]))
-        && g.paying_hybrid().is_empty()
+        && g.paying_mana_paid()
         && !parts.is_empty()
         && parts.iter().all(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(c) if pool[*c as usize] == 0))
 }
@@ -931,8 +943,8 @@ pub(super) fn paid(h: &Game) -> bool {
     let Some(q) = h.pending() else { return false };
     h.payments().len() == 1
         && !matches!(q.kind, DecisionKind::ManaAbilities)
-        && h.paying() == Some((0, [0; 5]))
-        && h.paying_hybrid().is_empty()
+        // 107.4e: hybrid symbols stay listed once paid; the kernel matches them with the mana spent.
+        && h.paying_mana_paid()
         && !matches!(h.decision_context(), Some(DecisionContext::Pay { parts, .. })
         if parts.iter().any(|(_, x)| matches!(x, tcg_ir::CostPart::Phyrexian(_))))
 }

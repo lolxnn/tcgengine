@@ -214,6 +214,7 @@ impl Game {
             label: None,
             extra: None,
             under: None,
+            limit: Vec::new(),
         }
     }
 

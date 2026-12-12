@@ -1,0 +1,8 @@
+name: Wildfire Devils
+oracle_id: b446b485-c10b-4175-bb49-16ac2f9e7718
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Devil
+power/toughness: 4/2
+oracle_text:
+  When this creature enters and at the beginning of your upkeep, choose a player at random. That player exiles an instant or sorcery card from their graveyard. Copy that card. You may cast the copy without paying its mana cost.

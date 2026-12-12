@@ -1,0 +1,12 @@
+(card "Festival of Embers"
+  (oracle-id "2de138b0-3159-4a0c-a474-a4e5600b2e51")
+  (cost {4}{R})
+  (types enchantment)
+  ; During your turn, you may cast instant and sorcery spells from your graveyard by paying 1 life in addition to their other costs.
+  (static :if (your-turn)
+    (affect (cards-in you graveyard)
+      (may-cast :from graveyard :additional (cost (pay-life 1)) :as-spell (or instant sorcery))))
+  ; If a card or token would be put into your graveyard from anywhere, exile it instead.
+  (static (replace (moves _ (owned-by you) :to graveyard) (modify (to exile))))
+  ; {1}{R}: Sacrifice this enchantment.
+  (activated (cost {1}{R}) (sacrifice this)))

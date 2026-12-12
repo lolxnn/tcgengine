@@ -1,0 +1,12 @@
+(card "Bone Shards"
+  (oracle-id "6e760cfe-45b9-4a3f-b2e2-4ca6ec2bd13a")
+  (cost {B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature or discard a card.
+  ; Destroy target creature or planeswalker.
+  (spell
+    (additional-cost (cost (one-of (cost (sacrifice _
+              (permanents (and creature (controlled-by you)))))
+          (cost (discard _ (cards-in you hand))))))
+    (target t (permanents (or creature planeswalker)))
+    (destroy t)))

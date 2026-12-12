@@ -34,6 +34,14 @@ fn own_cost(cost: &mut Cost, own: &ManaCost) {
     }
 }
 
+/// 601.2f: `more` added to `cost`, its mana and its parts.
+pub(crate) fn add_cost(cost: &mut Cost, more: &Cost) {
+    if let Some(m) = &more.mana {
+        cost.mana.get_or_insert_with(ManaCost::default).add(m);
+    }
+    cost.parts.extend(tcg_ir::unbound(&more.parts));
+}
+
 impl Game {
     /// The card's spell program and its index, if it has one.
     pub(crate) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
@@ -76,7 +84,9 @@ impl Game {
             // 601.3: a permission applies to the player it was given to (`permissions` reads
             // that), whoever owns the card (Dauthi Voidwalker; found by XMage: an opponent's
             // exiled card needed a play permission too).
-            (!self.permissions(p, o).is_empty() || st.on_adventure(o, p)) || self.prepare_caster(o) == Some(p)
+            (!self.permissions(p, o).is_empty() || st.on_adventure(o, p))
+                || self.prepare_caster(o) == Some(p)
+                || self.spell_permission(p, o)
         });
         // 903.8: a commander its owner may cast from the command zone.
         let from_graveyard =
@@ -91,6 +101,7 @@ impl Game {
                 [CastFace::Front, CastFace::Adventure, CastFace::Back, CastFace::Bestow, CastFace::Prototype]
                     .into_iter()
                     .any(|f| !self.top_permissions(p, o, f).is_empty())
+                    || !self.top_permissions_down(p, o).is_empty()
             })
             .into_iter()
             .collect();
@@ -100,8 +111,8 @@ impl Game {
 
     /// 601.3e: the rules that let `p` cast the top card of their library as this face, judged as the spell it
     /// would become (its colors, its chosen type, changeling, not only its printed types): the additional
-    /// cost each sets, if any (118.8), each once.
-    fn top_permissions(&self, p: PlayerId, o: ObjectId, face: CastFace) -> Vec<Option<Cost>> {
+    /// cost each sets, if any (118.8), each once, with the once-each-turn limit it carries (601.3).
+    fn top_permissions(&self, p: PlayerId, o: ObjectId, face: CastFace) -> Vec<(Option<Cost>, Limits)> {
         let Some(card) = self.state.object(o).map(|x| x.card) else { return Vec::new() };
         let has = match face {
             CastFace::Front => true,
@@ -116,19 +127,63 @@ impl Game {
             return out;
         }
         for (m, ctx, env) in self.legal_mods_env(Subject::Player(p)) {
+            let limit = match &m {
+                Mod::CastFromTop(_, _, true) => match self.each_turn_limit(ctx.this, &m) {
+                    Some(l) => vec![l],
+                    None => continue,
+                },
+                _ => Vec::new(),
+            };
             let (pred, additional) = match m {
                 Mod::PlayFromTop(pred) => (pred, None),
-                Mod::CastFromTop(pred, additional) => (pred, additional),
+                Mod::CastFromTop(pred, additional, _) => (pred, additional),
                 _ => continue,
             };
             if self.judged_as(p, o, face, || self.matches(ctx, &env, o, &pred)) {
-                let way = additional.map(|c| self.fix_cost(ctx, &env, c));
+                let way = (additional.map(|c| self.fix_cost(ctx, &env, c)), limit);
                 if !out.contains(&way) {
                     out.push(way);
                 }
             }
         }
         out
+    }
+
+    /// 601.3e, 702.37c: the same for the top card cast face down (morph, disguise), judged as the face-down
+    /// spell it would be: Assemble the Players casts a 6/6 morph card face down (its ruling).
+    fn top_permissions_down(&self, p: PlayerId, o: ObjectId) -> Vec<(Option<Cost>, Limits)> {
+        let Some(x) = self.state.object(o).filter(|x| !x.face_down) else { return Vec::new() };
+        let Some((_, _, down_as)) = self.morph(x.card) else { return Vec::new() };
+        let down = self.probe_down.replace(Some(down_as));
+        let r = self.top_permissions(p, o, CastFace::Front);
+        self.probe_down.set(down);
+        r
+    }
+
+    /// 601.3e: whether `o`, cast by `p` this way (a face, face down), would be a spell matching `pred`.
+    pub(super) fn way_is(
+        &self,
+        p: PlayerId,
+        o: ObjectId,
+        way: &CastMode,
+        ctx: Ctx,
+        env: &[Value],
+        pred: &tcg_ir::Pred,
+    ) -> bool {
+        let down = self.probe_down.replace(way.face_down.then_some(way.down_as));
+        let r = self.judged_as(p, o, way.face, || self.matches(ctx, env, o, pred));
+        self.probe_down.set(down);
+        r
+    }
+
+    /// 601.3e: whether a permission "you may cast [PRED] spells from …" (`may-cast :as-spell`) covers `o` for `p`
+    /// where it is (its ways are judged in `cast_modes`).
+    fn spell_permission(&self, p: PlayerId, o: ObjectId) -> bool {
+        let Some(zone) = self.state.object(o).map(|x| x.zone) else { return false };
+        self.legal_mods_env(Subject::Object(o)).iter().any(|(m, ctx, _)| {
+            ctx.you == p
+                && matches!(m, Mod::MayCast { from, as_spell: Some(_), .. } if crate::interp::zone_of(*from) == zone)
+        })
     }
 
     /// Why `p` can't begin to cast `o` now (the first rule that stops it), or `Ok` if they can:
@@ -403,7 +458,24 @@ impl Game {
             let c = extra.get_or_insert_with(Cost::default);
             c.mana.get_or_insert_with(ManaCost::default).generic += least * x_symbols;
         }
-        if !self.payable_modes(p, o, extra.as_ref()).iter().any(|m| m.face == way) {
+        // 700.2h, 702.172a: with costs on its modes, payable with some mode's cost added.
+        let ways: Vec<Option<Cost>> = match spell.filter(|prog| !prog.header.mode_costs.is_empty()) {
+            Some(prog) => prog
+                .header
+                .mode_costs
+                .iter()
+                .map(|mc| match mc {
+                    Some(mc) => {
+                        let mut c = extra.clone().unwrap_or_default();
+                        add_cost(&mut c, mc);
+                        Some(c)
+                    }
+                    None => extra.clone(),
+                })
+                .collect(),
+            None => vec![extra],
+        };
+        if !ways.iter().any(|e| self.payable_modes(p, o, e.as_ref()).iter().any(|m| m.face == way)) {
             return Err(Unplayable::CantPay);
         }
         Ok(())
@@ -505,9 +577,103 @@ impl Game {
                     None => self.card_additional_cost(c.key.card),
                 };
                 let alternative = c.mode.as_ref().and_then(|m| m.alt.clone());
-                (additional.into_iter().chain(alternative).flat_map(|a| a.parts).collect(), true)
+                // 700.2h: and the costs of the modes chosen.
+                let modes = match (c.object, self.frame_header(c)) {
+                    (Some(o), Some(h)) => self.chosen_mode_costs(o, &h),
+                    _ => Vec::new(),
+                };
+                (additional.into_iter().chain(alternative).chain(modes).flat_map(|a| a.parts).collect(), true)
             }
         }
+    }
+
+    /// 700.2: whether `m` (a set of modes as a bitmask, or a mode's number when one mode is chosen; 0 none,
+    /// which the question's minimum allows or not) is a choice the rules allow: as many modes as it says
+    /// (700.2d), a repeated mode's copies in order, the pawprints (700.2i), no mode this object's ability chose
+    /// before when it says so, and the chosen modes' costs payable with the rest of the cost (700.2h).
+    pub(crate) fn mode_set_legal(&self, c: &super::CastFrame, h: &tcg_ir::Header, m: u32) -> bool {
+        if m == 0 {
+            return true;
+        }
+        let set = h.entwine || h.modes_any && !self.modes_single(c, h);
+        let mask = if set { m } else { 1u32 << (m - 1) };
+        if set {
+            let all = (1u32 << h.modes) - 1;
+            let ones = m.count_ones();
+            if let Some(n) = h.modes_count {
+                if !(ones == u32::from(n) || h.entwine && m == all) {
+                    return false;
+                }
+            } else if h.entwine && !(ones == 1 || m == all) {
+                return false;
+            }
+            if h.modes_up_to.is_some_and(|n| ones > u32::from(n)) {
+                return false;
+            }
+            // 700.2d: a mode chosen again is the next copy of its run.
+            if (1..h.mode_of.len())
+                .any(|k| m >> k & 1 == 1 && h.mode_of[k] == h.mode_of[k - 1] && m >> (k - 1) & 1 == 0)
+            {
+                return false;
+            }
+            if let Some(total) = h.pawprint_total {
+                let paws: u32 =
+                    h.pawprints.iter().enumerate().filter(|(k, _)| m >> k & 1 == 1).map(|(_, p)| u32::from(*p)).sum();
+                if paws > u32::from(total) {
+                    return false;
+                }
+            }
+        }
+        if let Some(this_turn) = h.unchosen
+            && self.state.modes_chosen(c.from, c.key.ability, this_turn) & mask != 0
+        {
+            return false;
+        }
+        // 700.2h: the chosen modes' costs, with the spell's mana cost (or the alternative cost) and its other
+        // additional costs.
+        if !h.mode_costs.is_empty()
+            && let Some(object) = c.object
+        {
+            let (parts, _) = self.frame_cost_parts(c);
+            let mana = match c.mode.as_ref().and_then(|w| w.alt.as_ref()) {
+                Some(a) => a.mana.unwrap_or_default(),
+                None => self.chars(object).and_then(|x| x.mana_cost).unwrap_or_default(),
+            };
+            let mut cost = Cost { mana: Some(mana), parts: tcg_ir::unbound(&parts) };
+            for (k, mc) in h.mode_costs.iter().enumerate() {
+                if let Some(mc) = mc.as_ref().filter(|_| mask >> k & 1 == 1) {
+                    add_cost(&mut cost, mc);
+                }
+            }
+            let ctx = Ctx { this: object, you: c.player, it: None };
+            if self.afford(c.player, ctx, &cost, Some(object), true) == Afford::Unpayable {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// 700.2: the answers to the mode question the rules allow, from `min` to `max` (`mode_set_legal`).
+    pub(crate) fn mode_sets(&self, c: &super::CastFrame, min: u32, max: u32) -> Vec<u32> {
+        let sets: Vec<u32> = match self.frame_header(c) {
+            Some(h) => (min..=max).filter(|&m| self.mode_set_legal(c, &h, m)).collect(),
+            None => (min..=max).collect(),
+        };
+        // A triggered ability with none is removed from the stack as it would be put there; a spell or
+        // activated ability isn't offered then (castability), and an answer is always given.
+        if sets.is_empty() && !c.is_trigger() { (min..=max).collect() } else { sets }
+    }
+
+    /// 700.2h, 702.172a: the costs of the modes chosen for this spell, once they are.
+    pub(crate) fn chosen_mode_costs(&self, object: ObjectId, h: &tcg_ir::Header) -> Vec<Cost> {
+        let Some(b) = h.mode.filter(|_| !h.mode_costs.is_empty()) else { return Vec::new() };
+        let Some(Value::Int(m)) = self.state.stack_data(object).and_then(|d| d.env.get(usize::from(b.0)).cloned())
+        else {
+            return Vec::new();
+        };
+        let m = m as u32;
+        let mask = if h.modes_any || h.entwine { m } else { 1u32.checked_shl(m.wrapping_sub(1)).unwrap_or(0) };
+        h.mode_costs.iter().enumerate().filter(|(k, _)| mask >> k & 1 == 1).filter_map(|(_, c)| c.clone()).collect()
     }
 
     pub(crate) fn mode_targets_possible(&self, c: &super::CastFrame, m: u32) -> bool {
@@ -621,6 +787,7 @@ impl Game {
                 label: Some("plot".into()),
                 extra: None,
                 under: None,
+                limit: Vec::new(),
             });
         }
         // 702.185a: a warped card's owner may cast it after the turn it was exiled.
@@ -637,6 +804,7 @@ impl Game {
                 label: None,
                 extra: None,
                 under: None,
+                limit: Vec::new(),
             });
         }
         // 702.143a: a foretold card's owner may cast it after the turn it was foretold, for its
@@ -658,6 +826,7 @@ impl Game {
                 label: Some("foretell".into()),
                 extra: None,
                 under: None,
+                limit: Vec::new(),
             });
         }
         out
@@ -686,52 +855,65 @@ impl Game {
     fn mod_permissions(&self, p: PlayerId, o: ObjectId, zone: crate::state::Zone) -> Vec<CastMode> {
         self.legal_mods_env(Subject::Object(o))
             .into_iter()
-            .filter_map(|(m, ctx, env)| match m {
-                Mod::MayCast { from, cost, exile, additional, .. }
-                    if crate::interp::zone_of(from) == zone && ctx.you == p =>
-                {
-                    Some(CastMode {
-                        alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
-                        exile,
-                        coupled: true,
+            .filter_map(|(m, ctx, env)| {
+                // 601.3: a once-each-turn permission already used this turn gives nothing.
+                let limit = match &m {
+                    Mod::MayCast { each_turn: true, .. } | Mod::MayCastNamed { each_turn: true, .. } => {
+                        vec![self.each_turn_limit(ctx.this, &m)?]
+                    }
+                    _ => Vec::new(),
+                };
+                match m {
+                    // (`:as-spell`: judged way by way, in `cast_modes`.)
+                    Mod::MayCast { from, cost, exile, additional, as_spell: None, .. }
+                        if crate::interp::zone_of(from) == zone && ctx.you == p =>
+                    {
+                        Some(CastMode {
+                            alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
+                            exile,
+                            coupled: true,
+                            face_down: false,
+                            down_as: crate::state::FaceDown::Plain,
+                            face: CastFace::Front,
+                            label: None,
+                            extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
+                            under: None,
+                            limit,
+                        })
+                    }
+                    Mod::MayCastNamed { from, cost, exile, label, additional, .. }
+                        if crate::interp::zone_of(from) == zone && ctx.you == p =>
+                    {
+                        // The name is the cost's, or, setting none, the permission's own (`cast_modes` then
+                        // keeps it beside whatever cost is chosen).
+                        let (label, under) = if cost.is_some() { (Some(label), None) } else { (None, Some(label)) };
+                        Some(CastMode {
+                            alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
+                            exile,
+                            coupled: true,
+                            face_down: false,
+                            down_as: crate::state::FaceDown::Plain,
+                            face: CastFace::Front,
+                            label,
+                            extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
+                            under,
+                            limit,
+                        })
+                    }
+                    Mod::MayPlay | Mod::MayPlayFree if ctx.you == p => Some(CastMode {
+                        alt: (m == Mod::MayPlayFree).then(Cost::default),
+                        exile: false,
+                        coupled: m == Mod::MayPlayFree,
                         face_down: false,
                         down_as: crate::state::FaceDown::Plain,
                         face: CastFace::Front,
                         label: None,
-                        extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
+                        extra: None,
                         under: None,
-                    })
+                        limit: Vec::new(),
+                    }),
+                    _ => None,
                 }
-                Mod::MayCastNamed { from, cost, exile, label, additional }
-                    if crate::interp::zone_of(from) == zone && ctx.you == p =>
-                {
-                    // The name is the cost's, or, setting none, the permission's own (`cast_modes` then
-                    // keeps it beside whatever cost is chosen).
-                    let (label, under) = if cost.is_some() { (Some(label), None) } else { (None, Some(label)) };
-                    Some(CastMode {
-                        alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
-                        exile,
-                        coupled: true,
-                        face_down: false,
-                        down_as: crate::state::FaceDown::Plain,
-                        face: CastFace::Front,
-                        label,
-                        extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
-                        under,
-                    })
-                }
-                Mod::MayPlay | Mod::MayPlayFree if ctx.you == p => Some(CastMode {
-                    alt: (m == Mod::MayPlayFree).then(Cost::default),
-                    exile: false,
-                    coupled: m == Mod::MayPlayFree,
-                    face_down: false,
-                    down_as: crate::state::FaceDown::Plain,
-                    face: CastFace::Front,
-                    label: None,
-                    extra: None,
-                    under: None,
-                }),
-                _ => None,
             })
             .collect()
     }
@@ -864,7 +1046,7 @@ impl Game {
         self.legal_mods_env(Subject::Object(o))
             .into_iter()
             .filter_map(|(m, ctx, env)| match m {
-                Mod::MayCast { from, cost: None, exile: false, additional, .. }
+                Mod::MayCast { from, cost: None, exile: false, additional, as_spell: None, .. }
                     if ctx.this == o && ctx.you == p && crate::interp::zone_of(from) == zone =>
                 {
                     Some(additional.map(|c| self.fix_cost(ctx, &env, c)))
@@ -877,17 +1059,25 @@ impl Game {
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(obj) = self.state.object(o) else { return Vec::new() };
         // (`it` in the cost: the card cast, "the blitz cost is equal to its mana cost", Henzie.)
-        let alts: Vec<(Cost, Option<alloc::string::String>)> = self
+        let alts: Vec<(Cost, Option<alloc::string::String>, Limits)> = self
             .legal_mods_env(Subject::Player(p))
             .into_iter()
-            .filter_map(|(m, ctx, env)| match m {
-                Mod::AltCost { spells, cost } if self.matches(ctx, &env, o, &spells) => {
-                    Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), None))
+            .filter_map(|(m, ctx, env)| {
+                let limit = match &m {
+                    Mod::AltCost { each_turn: true, .. } | Mod::AltCostNamed { each_turn: true, .. } => {
+                        vec![self.each_turn_limit(ctx.this, &m)?]
+                    }
+                    _ => Vec::new(),
+                };
+                match m {
+                    Mod::AltCost { spells, cost, .. } if self.matches(ctx, &env, o, &spells) => {
+                        Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), None, limit))
+                    }
+                    Mod::AltCostNamed { spells, cost, label, .. } if self.matches(ctx, &env, o, &spells) => {
+                        Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), Some(label), limit))
+                    }
+                    _ => None,
                 }
-                Mod::AltCostNamed { spells, cost, label } if self.matches(ctx, &env, o, &spells) => {
-                    Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), Some(label)))
-                }
-                _ => None,
             })
             .collect();
         // 702.37a, 702.37c: a card with morph may also be cast face down for {3}, from any zone
@@ -906,8 +1096,9 @@ impl Game {
                 label: None,
                 extra: None,
                 under: None,
+                limit: Vec::new(),
             })
-            .chain(alts.iter().map(move |(c, label)| CastMode {
+            .chain(alts.iter().map(move |(c, label, limit)| CastMode {
                 alt: Some(c.clone()),
                 exile,
                 coupled: false,
@@ -917,6 +1108,7 @@ impl Game {
                 label: label.clone(),
                 extra: None,
                 under: None,
+                limit: limit.clone(),
             }))
             .chain(morph.then(|| CastMode {
                 alt: Some(three.clone()),
@@ -928,6 +1120,7 @@ impl Game {
                 label: None,
                 extra: None,
                 under: None,
+                limit: Vec::new(),
             }))
         };
         // 716.3: an adventurer card may be cast as its Adventure, for the Adventure's mana cost.
@@ -941,6 +1134,7 @@ impl Game {
             label: None,
             extra: None,
             under: None,
+            limit: Vec::new(),
         });
         // 712.8b: a modal double-faced card may be cast as its back face (not a land: played).
         let back = self.db.back_of(obj.card).filter(|_| self.db.def(obj.card).modal).and_then(|b| {
@@ -955,6 +1149,7 @@ impl Game {
                 label: None,
                 extra: None,
                 under: None,
+                limit: Vec::new(),
             })
         });
         // 719.3, 702.160a: a prototype card may be cast prototyped, for the prototype's mana cost.
@@ -968,6 +1163,7 @@ impl Game {
             label: None,
             extra: None,
             under: None,
+            limit: Vec::new(),
         });
         // 702.103a: a bestow card may be cast bestowed, for its bestow cost (an alternative cost).
         let bestow = self.db.def(obj.card).bestow.as_ref().map(|(_, cost)| CastMode {
@@ -980,6 +1176,7 @@ impl Game {
             label: Some("bestow".into()),
             extra: None,
             under: None,
+            limit: Vec::new(),
         });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
@@ -993,13 +1190,23 @@ impl Game {
             // 601.3e: a permission to cast spells matching PRED from the top of the library is
             // judged by the face each way casts: Melek casts Treats to Share (an instant), not
             // Curious Pair (a creature). Both were offered or refused together; found by XMage.
-            for extra in self.top_permissions(p, o, CastFace::Front) {
-                out.extend(normal(false).map(|w| CastMode { extra: extra.clone(), ..w }));
+            // (Face down, as the face-down spell it would be: 702.37c.)
+            for (extra, limit) in self.top_permissions(p, o, CastFace::Front) {
+                out.extend(normal(false).filter(|w| !w.face_down).map(|w| {
+                    let limit = [w.limit.as_slice(), &limit].concat();
+                    CastMode { extra: extra.clone(), limit, ..w }
+                }));
+            }
+            for (extra, limit) in self.top_permissions_down(p, o) {
+                out.extend(normal(false).filter(|w| w.face_down).map(|w| {
+                    let limit = [w.limit.as_slice(), &limit].concat();
+                    CastMode { extra: extra.clone(), limit, ..w }
+                }));
             }
             // (702.103d: bestowed, judged by the characteristics it would have so.)
             for way in [&proto, &adventure, &bestow, &back].into_iter().flatten() {
                 let extras = self.top_permissions(p, o, way.face);
-                out.extend(extras.into_iter().map(|extra| CastMode { extra, ..way.clone() }));
+                out.extend(extras.into_iter().map(|(extra, limit)| CastMode { extra, limit, ..way.clone() }));
             }
         }
         // 903.8: a commander may be cast from the command zone by its owner.
@@ -1019,9 +1226,15 @@ impl Game {
             ctx.you == p
                 && match m {
                     Mod::MayPlay => true,
-                    Mod::MayCast { from, cost: None, exile: false, additional: None, .. } => {
-                        obj.zone == Zone::Exile && crate::interp::zone_of(*from) == Zone::Exile
-                    }
+                    Mod::MayCast {
+                        from,
+                        cost: None,
+                        exile: false,
+                        additional: None,
+                        each_turn: false,
+                        as_spell: None,
+                        ..
+                    } => obj.zone == Zone::Exile && crate::interp::zone_of(*from) == Zone::Exile,
                     _ => false,
                 }
         });
@@ -1034,9 +1247,16 @@ impl Game {
         // The same at a cost the permission sets, whichever face: not bestowed, whose cost is an
         // alternative cost of its own (118.9a).
         for (m, ctx, env) in mine {
+            let limit = match &m {
+                Mod::MayCast { each_turn: true, .. } => match self.each_turn_limit(ctx.this, &m) {
+                    Some(l) => vec![l],
+                    None => continue,
+                },
+                _ => Vec::new(),
+            };
             let (cost, extra) = match m {
                 Mod::MayPlayFree if ctx.you == p => (Cost::default(), None),
-                Mod::MayCast { from, cost: Some(c), exile: false, additional, .. }
+                Mod::MayCast { from, cost: Some(c), exile: false, additional, as_spell: None, .. }
                     if ctx.you == p && obj.zone == Zone::Exile && crate::interp::zone_of(from) == Zone::Exile =>
                 {
                     (self.fix_cost(ctx, &env, c), additional.map(|c| self.fix_cost(ctx, &env, c)))
@@ -1047,6 +1267,7 @@ impl Game {
                 alt: Some(cost.clone()),
                 coupled: true,
                 extra: extra.clone(),
+                limit: limit.clone(),
                 ..w.clone()
             }));
         }
@@ -1064,12 +1285,58 @@ impl Game {
                 None => {
                     // (A named permission from exile, or one with an additional cost, covers every face, as a
                     // plain one does above.)
-                    let any_face =
-                        obj.zone == Zone::Exile && !perm.exile && (perm.under.is_some() || perm.extra.is_some());
+                    // (A once-each-turn one too: it isn't among the plain ones above.)
+                    let any_face = obj.zone == Zone::Exile
+                        && !perm.exile
+                        && (perm.under.is_some() || perm.extra.is_some() || !perm.limit.is_empty());
                     let faces = [&adventure, &back, &proto, &bestow].into_iter().flatten().filter(|_| any_face);
                     let ways = normal(perm.exile).chain(faces.cloned());
-                    out.extend(ways.map(|w| CastMode { under: perm.under.clone(), extra: perm.extra.clone(), ..w }));
+                    out.extend(ways.map(|w| {
+                        let limit = [w.limit.as_slice(), &perm.limit].concat();
+                        CastMode { under: perm.under.clone(), extra: perm.extra.clone(), limit, ..w }
+                    }));
                 }
+            }
+        }
+        // 601.3e: "you may cast [PRED] spells from …": each way the card could be cast (a face, face down, an
+        // alternative cost), when the spell it would become matches: an Equipment back face, an Adventure, a face-down
+        // creature spell. A cost the permission sets replaces the mana cost, so not
+        // with another alternative cost (118.9a: face down, bestowed).
+        for (m, ctx, env) in self.legal_mods_env(Subject::Object(o)) {
+            let Mod::MayCast { from, cost, exile, additional, each_turn, as_spell: Some(pred), .. } = &m else {
+                continue;
+            };
+            if ctx.you != p || crate::interp::zone_of(*from) != obj.zone {
+                continue;
+            }
+            let limit = match each_turn {
+                true => match self.each_turn_limit(ctx.this, &m) {
+                    Some(l) => vec![l],
+                    None => continue,
+                },
+                false => Vec::new(),
+            };
+            let alt = cost.clone().map(|c| self.fix_cost(ctx, &env, c));
+            let extra = additional.clone().map(|c| self.fix_cost(ctx, &env, c));
+            let faces = [&adventure, &back, &proto, &bestow].into_iter().flatten().cloned();
+            for w in normal(*exile).chain(faces) {
+                let own_alt =
+                    w.face_down || w.face == CastFace::Bestow || (w.face == CastFace::Front && w.alt.is_some());
+                if (alt.is_some() && own_alt) || !self.way_is(p, o, &w, ctx, &env, pred) {
+                    continue;
+                }
+                let limit = [w.limit.as_slice(), &limit].concat();
+                out.push(match &alt {
+                    Some(a) => CastMode {
+                        alt: Some(a.clone()),
+                        coupled: true,
+                        exile: *exile,
+                        extra: extra.clone(),
+                        limit,
+                        ..w
+                    },
+                    None => CastMode { exile: *exile, extra: extra.clone(), limit, ..w },
+                });
             }
         }
         // 702.81a: "you may cast this card from your graveyard" (retrace): as any face it could be cast as, not
@@ -1123,7 +1390,18 @@ impl Game {
                 })
                 .collect();
         }
+        // 601.3: a once-each-turn permission isn't used up by a spell another permission allows the same way
+        // (the player may cast it under that one); of two limited ones, each stays a way of its own.
+        let free: Vec<CastMode> = out.iter().filter(|m| m.limit.is_empty()).cloned().collect();
+        out.retain(|m| m.limit.is_empty() || !free.contains(&CastMode { limit: Vec::new(), ..m.clone() }));
         out
+    }
+
+    /// 601.3: a once-each-turn permission or alternative cost of `source`, if still unused this turn: the
+    /// limit to record on the way it gives (the source and the rule's hash). None: used up.
+    pub(super) fn each_turn_limit(&self, source: ObjectId, rule: &Mod) -> Option<(ObjectId, u64)> {
+        let key = tcg_ir::stable::hash64(rule);
+        (!self.state.permission_used(source, key)).then_some((source, key))
     }
 
     /// The cast modes `p` can pay for (with the spell's additional cost).
@@ -1278,6 +1556,9 @@ impl Game {
                     cost.parts.extend(extra.parts.iter().cloned());
                 }
                 m.x = 0;
+                // (Delve, improvise and convoke are read from the spell it would be: "[PRED] spells you cast have
+                // convoke", 601.2f.)
+                self.casting_probe.set(Some(o));
                 // 702.66a: a spell with delve may exile graveyard cards for its generic mana.
                 if self.chars(o).is_some_and(|c| c.has("delve")) {
                     let gy = self.state.player(p).graveyard.iter().filter(|&&x| x != o).count() as u32;
@@ -1290,7 +1571,6 @@ impl Game {
                 // 106.6: a spending restriction ("only to cast your commander", "only to cast a
                 // creature spell") reads the card as the spell it would become (found with Jeweled
                 // Lotus: its mana couldn't pay for the commander it's for).
-                self.casting_probe.set(Some(o));
                 let ok = self.afford(p, ctx, &cost, None, true) != Afford::Unpayable;
                 self.casting_probe.set(None);
                 self.convoking.set(None);
@@ -1410,8 +1690,20 @@ impl Game {
                 _ => own += stack_change(a, &[]),
             }
         }
+        // 702.41a: and those "[PRED] spells you cast have [keyword]" gives it (affinity), with their arguments.
+        for (k, env, _) in self.spells_have_probed(card, p) {
+            own += self.db.keyword(&k).iter().map(|x| stack_change(x, &env)).sum::<i32>();
+        }
         m.generic = m.generic.saturating_add_signed(own);
         m
+    }
+
+    /// `spells_have` for `card` judged as the spell `p` would cast (its predicate may ask "a spell").
+    fn spells_have_probed(&self, card: ObjectId, p: PlayerId) -> Vec<(alloc::string::String, Vec<Value>, ObjectId)> {
+        let probing = self.casting_probe.replace(Some(card));
+        let out = self.spells_have(card, p);
+        self.casting_probe.set(probing);
+        out
     }
 
     /// 601.2b: a card's optional additional costs (`optional-cost` in its stack-zone statics,
@@ -1446,6 +1738,12 @@ impl Game {
                     }
                 }
                 _ => scan(a, &[]),
+            }
+        }
+        // And those "[PRED] spells you cast have [keyword]" gives it (replicate), with their arguments.
+        for (k, env, _) in self.spells_have_probed(card, p) {
+            for x in self.db.keyword(&k) {
+                scan(x, &env);
             }
         }
         out

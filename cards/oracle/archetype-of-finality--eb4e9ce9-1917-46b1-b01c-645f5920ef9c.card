@@ -1,0 +1,11 @@
+(card "Archetype of Finality"
+  (oracle-id "eb4e9ce9-1917-46b1-b01c-645f5920ef9c")
+  (cost {4}{B}{B})
+  (types enchantment creature)
+  (subtypes gorgon)
+  (pt 2 3)
+  ; Creatures you control have deathtouch.
+  (static
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword deathtouch))))
+  ; Creatures your opponents control lose deathtouch and can't have or gain deathtouch.
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (cant-have deathtouch))))

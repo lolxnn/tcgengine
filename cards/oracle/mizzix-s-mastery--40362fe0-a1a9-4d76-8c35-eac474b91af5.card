@@ -1,0 +1,20 @@
+(card "Mizzix's Mastery"
+  (oracle-id "40362fe0-a1a9-4d76-8c35-eac474b91af5")
+  (cost {3}{R})
+  (types sorcery)
+  ; Exile target card that's an instant or sorcery from your graveyard. For each card exiled this way, copy it, and you may cast the copy without paying its mana cost. Exile Mizzix's Mastery.
+  (spell
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (as e (exile t))
+    (for-each x e
+      (as k (copy-card x))
+      (may :by you (play-free k :as-spell any)))
+    (exile this))
+  ; Overload {5}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+  (keyword overload {5}{R}{R}{R})
+  (spell :via overload
+    (as e (exile (cards-in you graveyard (or instant sorcery))))
+    (as ks (for-each x e (as k (copy-card x)) (yield k)))
+    (choose o ks :by you :count (count ks) :in-order)
+    (for-each c o (may :by you (play-free c :as-spell any)))
+    (exile this)))

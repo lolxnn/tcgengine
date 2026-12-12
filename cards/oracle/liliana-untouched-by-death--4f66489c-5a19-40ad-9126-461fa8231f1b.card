@@ -19,4 +19,4 @@
   ; −3: You may cast Zombie spells from your graveyard this turn.
   (loyalty-ability -3
     (effect :end-of-turn
-      (affect (cards-in you graveyard (subtype zombie)) (may-cast :from graveyard)))))
+      (affect (cards-in you graveyard) (may-cast :from graveyard :as-spell (subtype zombie))))))

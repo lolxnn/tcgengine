@@ -1,0 +1,11 @@
+name: Renegade Bull
+oracle_id: 61747805-0c34-4beb-8cbf-97bac7a998d0
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Ox
+power/toughness: 0/5
+oracle_text:
+  Trample
+  Whenever you cast an instant or sorcery spell, this creature gets +X/+0 until end of turn, where X is that spell's mana value.
+  Whenever this creature attacks, exile up to one target instant or sorcery card from your graveyard and copy it. You may cast the copy without paying its mana cost.
+keywords: Trample

@@ -1,0 +1,10 @@
+name: Infinite Diversity
+oracle_id: c7d8ed66-d66e-42fd-9c3e-8c2d8194e009
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Don't consider Borg creatures at all when counting creature types for federation abilities, even if they have additional creature types. However, a Borg having another creature type doesn't mean that type can't be counted, as long as a non-Borg also has it. For example, if you control a Borg Noble and a Human Noble, the number of creature types among non-Borg creatures you control is two (Human and Noble).
+- 2026-10-07 (wotc): If the card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2026-10-07 (wotc): If you cast a spell "without paying its mana cost," you can't pay any alternative costs. You can, however, pay additional costs, such as kicker costs. If the spell has any mandatory additional costs, you must pay those.
+- 2026-10-07 (wotc): If you don't want to cast one or more of the copies, you can choose not to; the copies you don't cast cease to exist the next time state-based actions are performed.
+- 2026-10-07 (wotc): The value of X is calculated only once, as Infinite Diversity resolves.
+- 2026-10-07 (wotc): You cast the copies while Infinite Diversity is resolving and still on the stack. You can't wait to cast them later in the turn.

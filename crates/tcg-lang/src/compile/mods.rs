@@ -208,6 +208,41 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (add-colors COLOR…)
         //: Objects: they are these colors in addition to their other colors (105.3). Layer 5 (613.1e).
         "add-colors" => Mod::AddColors(colors(&l[1..])?),
+        //: (spells-have PRED (keyword NAME ARG…))
+        //: Players, in a static ability: "[PRED] spells you cast have [keyword]" (convoke, improvise, affinity,
+        //: replicate …). The spells they control on the stack matching PRED have the keyword (layer 6), and a card
+        //: is judged with it as the spell it would become before it is cast: whether it can be cast and paid for,
+        //: its total cost and its optional costs (601.2f, 702.51a). In ARG…, `it` is the spell ("the replicate
+        //: cost is equal to its mana cost": `(mana-cost-of it)`). Not in an effect: its spells would be fixed as
+        //: it begins (611.2c).
+        "spells-have" => {
+            let (p, a) = match l {
+                [_, p, a] => (p, a),
+                _ => return err(x, "(spells-have PRED (keyword NAME ARG…))"),
+            };
+            if cx.it != Some(Ty::Player) {
+                return err(x, "`spells-have` is a rule on players: (affect PLAYERS (spells-have PRED (keyword …)))");
+            }
+            let spells = pred(p, cx)?;
+            let k = list(a, "(keyword NAME ARG…)")?;
+            if a.head() != Some("keyword") {
+                return err(a, "(spells-have PRED (keyword NAME ARG…)): a keyword");
+            }
+            let name = atom(k.get(1).unwrap_or(a), "keyword")?;
+            if !cx.prelude.is_keyword(name) {
+                return err(a, format!("unknown keyword `{name}`"));
+            }
+            let want = cx.prelude.keyword_params(name);
+            if want.len() != k.len() - 2 {
+                return err(a, format!("keyword `{name}` takes {} argument(s)", want.len()));
+            }
+            // (`it`, in the arguments, is the spell.)
+            let saved = cx.it.replace(Ty::Object);
+            let args =
+                k[2..].iter().zip(want).map(|(e, t)| super::keyword_arg(e, t, cx)).collect::<Result<Vec<_>, _>>();
+            cx.it = saved;
+            Mod::SpellsHave(spells, Box::new(Ability::Keyword(name.to_string(), args?)))
+        }
         //: (add-ability (keyword NAME ARG…) | ABILITY)
         //: Objects: they gain the keyword with those arguments, or the ability written inline (activated,
         //: triggered, static…), which may use `granter` (this effect's source) and every name in scope. Layer 6
@@ -273,6 +308,18 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 return err(k, format!("(lose-ability KEYWORD): `{name}` is not a keyword"));
             }
             Mod::LoseAbility(name.into())
+        }
+        //: (cant-have KEYWORD)
+        //: Objects: they can't have that keyword ability (113.11): they lose every instance of it, and no effect or
+        //: keyword counter can add it, whatever its timestamp ("creatures your opponents control lose flying and
+        //: can't have or gain flying"). Layer 6 (613.1f).
+        "cant-have" => {
+            let [_, k] = l else { return err(x, "(cant-have KEYWORD)") };
+            let name = atom(k, "keyword")?;
+            if !cx.prelude.is_keyword(name) {
+                return err(k, format!("(cant-have KEYWORD): `{name}` is not a keyword"));
+            }
+            Mod::CantHave(name.into())
         }
         //: (lose-all-abilities)
         //: Objects: they lose all abilities they have so far in layer 6 (613.1f); one granted by a later effect
@@ -351,15 +398,21 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             [_, f] if f.atom() == Some(":free") => Mod::MayPlayFree,
             _ => return err(x, "(may-play [:free | :lands])"),
         },
-        //: (attack-tax PLAYER (cost …))
+        //: (attack-tax PLAYER (cost …) [:player-only])
         //: Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its
         //: controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement
-        //: forces paying it (508.1d).
+        //: forces paying it (508.1d). `:player-only`: attacking that player only, not their planeswalkers
+        //: ("creatures can't attack you unless …").
         "attack-tax" => {
-            let [_, p, c] = l else { return err(x, "(attack-tax PLAYER (cost …))") };
+            const USAGE: &str = "(attack-tax PLAYER (cost …) [:player-only])";
+            let (p, c, player_only) = match l {
+                [_, p, c] => (p, c, false),
+                [_, p, c, o] if o.atom() == Some(":player-only") => (p, c, true),
+                _ => return err(x, USAGE),
+            };
             let (player, t) = expr(p, cx)?;
             expect(p, t, &[Ty::Player], "a player")?;
-            Mod::AttackTax { player, cost: cost(c, cx)? }
+            Mod::AttackTax { player, cost: cost(c, cx)?, player_only }
         }
         //: (cant-have-counters [KIND])
         //: Objects or players: counters can't be put on them (122.1); with KIND, only counters of that kind.
@@ -702,19 +755,22 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
         //: and that top card is revealed to every player. Lands aren't played with it.
         "play-from-top" => Mod::PlayFromTop(pred_opt(l.get(1), cx)?),
-        //: (cast-from-top [PRED] [:additional (cost …)])
+        //: (cast-from-top [PRED] [:additional (cost …)] [:once-each-turn])
         //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
         //: which this doesn't reveal. `:additional`: by paying that cost as well ("by removing a counter from a
-        //: creature you control in addition to paying their other costs"; 118.8, 601.2f).
+        //: creature you control in addition to paying their other costs"; 118.8, 601.2f). `:once-each-turn`: one
+        //: spell each turn ("once each turn, you may cast …"; "once during each of your turns" adds the static's
+        //: `:if (your-turn)`): the spell cast with it uses it up until the next turn, for its source (601.3).
         "cast-from-top" => {
-            let (pos, named) = args(&l[1..], &[]);
+            let (pos, named) = args(&l[1..], &["once-each-turn"]);
             let additional = match named.get("additional").copied().flatten() {
                 Some(c) => Some(cost(c, cx)?),
                 None => None,
             };
-            Mod::CastFromTop(pred_opt(pos.first().copied(), cx)?, additional)
+            let each_turn = named.contains_key("once-each-turn");
+            Mod::CastFromTop(pred_opt(pos.first().copied(), cx)?, additional, each_turn)
         }
-        //: (may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once])
+        //: (may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED])
         //: Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile
         //: (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by
         //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
@@ -728,9 +784,20 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card")
         //: covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up
         //: only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3).
+        //: `:once-each-turn`: one spell each turn, for the permission's source ("once each turn, you may cast …";
+        //: "once during each of your turns" adds the static's `:if (your-turn)`, 601.3): used up by a spell cast
+        //: with it when no other permission would allow that spell. `:as-spell PRED`: "you may cast [PRED] spells from
+        //: …" (an Aura or Equipment spell, a creature spell): each way the card could be cast (a face, face down, an
+        //: alternative cost) is allowed when the spell it would become matches PRED (601.3e: the back face of a modal
+        //: double-faced card, an Adventure, a face-down creature spell); the set is then the cards it may cover,
+        //: `(cards-in you graveyard)`. Not with `:as`.
         "may-cast" => {
-            let (_, named) = args(&l[1..], &["exile", "once"]);
+            let (_, named) = args(&l[1..], &["exile", "once", "once-each-turn"]);
             let once = named.contains_key("once");
+            let each_turn = named.contains_key("once-each-turn");
+            if once && each_turn {
+                return err(x, ":once with :once-each-turn: write one");
+            }
             let label =
                 named.get("as").copied().flatten().map(|a| atom(a, "a cost name").map(str::to_string)).transpose()?;
             let from = zone(
@@ -749,10 +816,15 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 None => None,
             };
             let exile = named.contains_key("exile");
+            let as_spell = match named.get("as-spell").copied().flatten() {
+                Some(q) => Some(pred(q, cx)?),
+                None => None,
+            };
             match label {
                 Some(_) if once => return err(x, ":once with :as isn't supported"),
-                Some(label) => Mod::MayCastNamed { from, cost, exile, label, additional },
-                None => Mod::MayCast { from, cost, exile, once, additional },
+                Some(_) if as_spell.is_some() => return err(x, ":as-spell with :as isn't supported"),
+                Some(label) => Mod::MayCastNamed { from, cost, exile, label, additional, each_turn },
+                None => Mod::MayCast { from, cost, exile, once, additional, each_turn, as_spell },
             }
         }
         //: (optional-cost (cost …) :as NAME [:opponent] [:repeatable])
@@ -783,10 +855,12 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 repeatable,
             }
         }
-        //: (alternative-cost PRED (cost …) [:as NAME])
+        //: (alternative-cost PRED (cost …) [:as NAME] [:once-each-turn])
         //: Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9).
         //: `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the
         //: cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost".
+        //: `:once-each-turn`: for one spell each turn, for its source ("once each turn, you may pay {0} rather
+        //: than …"; 118.9, 601.3).
         "alternative-cost" => {
             let p = l
                 .get(1)
@@ -800,12 +874,20 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             cx.it = saved;
             let the_cost = the_cost?;
             // (alternative-cost PRED (cost …) :as NAME): a named alternative cost (118.9).
-            match (l.get(3).and_then(Sx::atom), l.get(4).and_then(Sx::atom)) {
-                (Some(":as"), Some(name)) => {
-                    Mod::AltCostNamed { spells: pred(p, cx)?, cost: the_cost, label: name.to_string() }
-                }
-                (None, _) => Mod::AltCost { spells: pred(p, cx)?, cost: the_cost },
-                _ => return err(x, "(alternative-cost PRED (cost …) [:as NAME])"),
+            let (rest, named) = args(&l[3..], &["once-each-turn"]);
+            if !rest.is_empty() {
+                return err(x, "(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn])");
+            }
+            let each_turn = named.contains_key("once-each-turn");
+            match named.get("as").copied().flatten() {
+                Some(name) => Mod::AltCostNamed {
+                    spells: pred(p, cx)?,
+                    cost: the_cost,
+                    label: atom(name, "a cost name")?.to_string(),
+                    each_turn,
+                },
+                None if named.contains_key("as") => return err(x, ":as NAME"),
+                None => Mod::AltCost { spells: pred(p, cx)?, cost: the_cost, each_turn },
             }
         }
         //: (min-blockers N)

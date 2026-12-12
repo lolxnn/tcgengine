@@ -1,0 +1,9 @@
+(card "Strionic Resonator"
+  (oracle-id "cf751552-156f-4f81-ac94-9814dce099f9")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words "when," "whenever," or "at.")
+  (activated (cost {2} (tap))
+    (target a (abilities triggered (controlled-by you)))
+    (as c (copy-spell a))
+    (choose-new-targets c)))

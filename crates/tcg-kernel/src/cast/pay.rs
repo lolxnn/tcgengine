@@ -13,13 +13,15 @@ impl Game {
             Frame::Pay(f) => Some(f.subject),
             _ => None,
         });
-        if let Some(Some(s)) = subject {
-            for u in &self.state.player(p).mana {
-                if let Some(r) = &u.only
-                    && self.restriction_met(r, s)
-                {
-                    n[u.color as usize] += 1;
-                }
+        for u in &self.state.player(p).mana {
+            let Some(r) = &u.only else { continue };
+            // (Mana that only carries a rider or a when-spent ability pays anything: 106.6.)
+            let met = match subject {
+                Some(Some(s)) => self.restriction_met(r, s),
+                _ => r.only == tcg_ir::Pred::Any,
+            };
+            if met {
+                n[u.color as usize] += 1;
             }
         }
         n
@@ -184,7 +186,7 @@ impl Game {
     }
 
     /// Whether the mana is paid: colored, generic and hybrid symbols.
-    pub(super) fn mana_paid(f: &PayFrame) -> bool {
+    pub(crate) fn mana_paid(f: &PayFrame) -> bool {
         f.colored == [0; 5]
             && f.colorless == 0
             && if f.hybrid.is_empty() { f.generic == 0 } else { flexible_fit(&f.spent, f.generic, &f.hybrid).1 }
@@ -237,12 +239,16 @@ impl Game {
                 }
             }
         }
-        if let Some(s) = f.subject {
-            for (i, u) in p.mana.iter().enumerate().take(249) {
-                let Some(r) = &u.only else { continue };
-                if unit_fits(u) && ok(u) && self.restriction_met(r, s) {
-                    out.push(6 + i as u8);
-                }
+        for (i, u) in p.mana.iter().enumerate().take(249) {
+            let Some(r) = &u.only else { continue };
+            // (Mana that only carries a rider or a when-spent ability pays anything: spent on what isn't a
+            // spell, a cost paid while an effect resolves, it does nothing more; 106.6.)
+            let met = match f.subject {
+                Some(s) => self.restriction_met(r, s),
+                None => r.only == tcg_ir::Pred::Any,
+            };
+            if unit_fits(u) && ok(u) && met {
+                out.push(6 + i as u8);
             }
         }
         out
@@ -641,6 +647,8 @@ impl Game {
                 let (c, event) = (mana[unit].color, Event::SpendMana { player, unit: unit as u32 });
                 let source = mana[unit].source.clone();
                 let rider = mana[unit].only.as_ref().and_then(|r| r.rider.clone().map(|x| (x, r.this, r.you)));
+                let when_spent =
+                    mana[unit].only.as_ref().and_then(|r| r.when_spent.clone().map(|x| (x, r.this, r.you)));
                 // Colored first, then a Phyrexian symbol of that color (only its color or life
                 // pays it, so this is never worse than paying generic), then generic.
                 let phyrexian = f.parts.iter().position(|(_, p)| match p {
@@ -696,6 +704,32 @@ impl Game {
                             follows: None,
                             id: None,
                             copied: None,
+                        });
+                    }
+                    // 603.7a: "when that mana is spent to cast [PRED] spell": its ability triggers, with the spell.
+                    if let Some(((w, env), this, you)) = when_spent
+                        && self.matches(Ctx { this, you, it: None }, &env, spell, &w.spells)
+                    {
+                        let mut env = env;
+                        env.resize(w.program.binds.len().max(env.len()), Value::None);
+                        env[w.spell.0 as usize] = Value::Object(spell);
+                        let card = self
+                            .state
+                            .object(this)
+                            .map(|o| o.card)
+                            .or_else(|| self.state.lki(this).map(|l| l.card))
+                            .unwrap_or(crate::db::CardId(0));
+                        events.push(Event::AbilityTriggered {
+                            created: 0,
+                            source: this,
+                            card,
+                            ability: u16::MAX,
+                            controller: you,
+                            env,
+                            program: Some(w.program.clone()),
+                            origin: None,
+                            instance: u32::MAX,
+                            among: Vec::new(),
                         });
                     }
                 }

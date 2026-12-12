@@ -1,0 +1,13 @@
+(card "Illusionist's Bracers"
+  (oracle-id "1d1d78af-7982-419d-b9be-2bf4c149d97d")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever an ability of equipped creature is activated, if it isn't a mana ability, copy that ability. You may choose new targets for the copy.
+  (triggered (activates a :source (_ (is (enchanted))))
+    (as c (copy-spell a))
+    (choose-new-targets c))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

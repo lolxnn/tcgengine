@@ -1,0 +1,8 @@
+name: Wondrous Crucible
+oracle_id: d0e80414-abde-4f5e-9539-3efc83aa507f
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If the copy has {X} in its mana cost, you must choose 0 as the value of X.
+- 2022-10-14 (wotc): If you cast a spell “without paying its mana cost,” you can’t pay any alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.
+- 2022-10-14 (wotc): If you don’t cast the copy (perhaps because there are no legal targets available or you don’t want to), the copy will cease to exist.
+- 2022-10-14 (wotc): The card remains exiled no matter what happens to the copy.

@@ -1,0 +1,10 @@
+(card "Windborn Muse"
+  (oracle-id "75e09ac6-d789-4c4d-9aca-845d68f3899f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.
+  (static (affect (permanents creature) (attack-tax you (cost {2}) :player-only))))

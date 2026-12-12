@@ -1,0 +1,15 @@
+(card "Danitha, New Benalia's Light"
+  (oracle-id "971b30a8-4ab4-4e96-9d50-597da4d52994")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Vigilance, trample, lifelink
+  (keyword vigilance)
+  (keyword trample)
+  (keyword lifelink)
+  ; Once during each of your turns, you may cast an Aura or Equipment spell from your graveyard.
+  (static :if (your-turn)
+    (affect (cards-in you graveyard)
+      (may-cast :from graveyard :once-each-turn :as-spell (or (subtype aura) (subtype equipment))))))

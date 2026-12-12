@@ -1,0 +1,22 @@
+(card "Blue Mage's Cane"
+  (oracle-id "6290233b-b015-4909-8aba-bf8d65cc37b5")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select
+  (keyword job-select)
+  ; Equipped creature gets +0/+2, is a Wizard in addition to its other types, and has "Whenever this creature attacks, exile up to one target instant or sorcery card from defending player's graveyard. If you do, copy it. You may cast the copy by paying {3} rather than paying its mana cost."
+  (static
+    (affect (enchanted)
+      (modify-pt 0 2)
+      (add-subtypes wizard)
+      (add-ability (triggered (attacks _ (is this))
+          (target t (cards-in (defending-player) graveyard (or instant sorcery)) :up-to 1)
+          (as e (exile t))
+          (for-each x e
+            (as k (copy-card x))
+            (may :by you (cast-paying k (cost {3}) :as-spell any)))))))
+  ; Spirit of the Whalaqee — Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

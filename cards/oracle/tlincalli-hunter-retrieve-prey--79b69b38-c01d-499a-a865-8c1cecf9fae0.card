@@ -1,0 +1,19 @@
+(card "Tlincalli Hunter"
+  (oracle-id "79b69b38-c01d-499a-a865-8c1cecf9fae0")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes scorpion scout)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; Once each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile.
+  (static (affect you (alternative-cost (and creature (in-zone exile)) (cost {0}) :once-each-turn)))
+  (adventure "Retrieve Prey"
+    (cost {1}{G})
+    (types sorcery)
+    (subtypes adventure)
+    ; Exile target creature card from your graveyard. Until the end of your next turn, you may cast that card. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (target t (cards-in you graveyard creature))
+      (as e (exile t))
+      (effect :until-end-of-your-next-turn (affect e (may-cast :from exile))))))

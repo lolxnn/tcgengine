@@ -1,0 +1,19 @@
+(card "Maralen, Fae Ascendant"
+  (oracle-id "114e1d2c-cefc-4e2a-922e-3b2ceed1871d")
+  (cost {2}{B}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf faerie noble)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever Maralen or another Elf or Faerie you control enters, exile the top two cards of target opponent's library.
+  (triggered (enters _ (or (is this) (and (or (subtype elf) (subtype faerie)) (controlled-by you))))
+    (target o (opponents))
+    (exile-linked (top-of-library o 2)))
+  ; Once each turn, you may cast a spell with mana value less than or equal to the number of Elves and Faeries you control from among cards exiled with Maralen this turn without paying its mana cost.
+  (static
+    (affect (objects exile (and (is (linked)) (arrived-this-turn)))
+      (may-cast :from exile :cost (cost {0}) :once-each-turn
+        :as-spell (mana-value <=
+          (count (permanents (and (or (subtype elf) (subtype faerie)) (controlled-by you)))))))))

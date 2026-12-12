@@ -1,0 +1,17 @@
+(card "Mystic Confluence"
+  (oracle-id "cd11c27b-9368-4622-bc5a-2e0b993cc42b")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Choose three. You may choose the same mode more than once.
+  ; • Counter target spell unless its controller pays {3}.
+  ; • Return target creature to its owner's hand.
+  ; • Draw a card.
+  (spell
+    (choose-one :count 3 :repeat
+      (mode
+        (target s (spells))
+        (unless-pays (controller-of s) (cost {3}) (counter s)))
+      (mode
+        (target t creature-permanent)
+        (move t :to hand))
+      (mode (draw you 1)))))

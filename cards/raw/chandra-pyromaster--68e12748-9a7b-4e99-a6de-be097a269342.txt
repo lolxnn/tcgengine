@@ -1,0 +1,10 @@
+name: Chandra, Pyromaster
+oracle_id: 68e12748-9a7b-4e99-a6de-be097a269342
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Planeswalker — Chandra
+loyalty: 4
+oracle_text:
+  +1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that planeswalker's controller controls. That creature can't block this turn.
+  0: Exile the top card of your library. You may play it this turn.
+  −7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs.

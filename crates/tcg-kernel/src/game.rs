@@ -110,6 +110,9 @@ pub struct Game {
     /// The way the probed card would be cast, when it changes its characteristics (719.3b: a
     /// prototype's mana cost, color, power and toughness), and who would cast (and control) it.
     pub(crate) probe_face: core::cell::Cell<Option<(crate::cast::CastFace, PlayerId)>>,
+    /// "[PRED] spells you cast have [keyword]" is being judged for the probed card: its predicate reads
+    /// the card without those keywords (`spells_have`). Not part of the state.
+    pub(crate) spells_have_guard: core::cell::Cell<bool>,
     /// The probed card would be cast face down, as this (708.4, 702.37c): judged as that face-down
     /// spell. Not part of the state.
     pub(crate) probe_down: core::cell::Cell<Option<crate::state::FaceDown>>,
@@ -237,6 +240,7 @@ impl Game {
             departed: core::cell::Cell::new(false),
             history_read: core::cell::Cell::new(false),
             probe_face: core::cell::Cell::new(None),
+            spells_have_guard: core::cell::Cell::new(false),
             probe_down: core::cell::Cell::new(None),
             optional_probe: RefCell::new(None),
             target_pricing: core::cell::Cell::new(None),
@@ -460,6 +464,15 @@ impl Game {
                 _ => None,
             })
             .collect()
+    }
+    /// Whether all the mana of the cost being paid is paid (601.2h), its hybrid symbols matched with
+    /// the mana spent on them (107.4e); its other parts may be left. (`paying` at zero doesn't say it:
+    /// `paying_hybrid` keeps listing the symbols the spent mana pays.)
+    pub fn paying_mana_paid(&self) -> bool {
+        self.frames.iter().rev().find_map(|f| match f {
+            Frame::Pay(f) => Some(Self::mana_paid(f)),
+            _ => None,
+        }) == Some(true)
     }
     /// 107.4e: the hybrid symbols of the cost being paid, as color masks (W U B R G from bit 0):
     /// `paying` counts them with the generic mana, but only mana of one of their colors pays them.

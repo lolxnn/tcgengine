@@ -1,0 +1,9 @@
+name: Wondrous Crucible
+oracle_id: d0e80414-abde-4f5e-9539-3efc83aa507f
+layout: normal
+mana_cost: {7}
+type_line: Artifact
+oracle_text:
+  Permanents you control have ward {2}.
+  At the beginning of your end step, mill two cards, then exile a nonland card at random from your graveyard. Copy it. You may cast the copy without paying its mana cost. (A copy of a permanent spell becomes a token.)
+keywords: Mill

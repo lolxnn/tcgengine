@@ -1,0 +1,15 @@
+(card "Party Thrasher"
+  (oracle-id "03cd7583-d054-4359-8c94-7776c54198ed")
+  (cost {1}{R})
+  (types creature)
+  (subtypes lizard wizard)
+  (pt 1 4)
+  ; Noncreature spells you cast from exile have convoke. (Each creature you tap while casting a noncreature spell from exile pays for {1} or one mana of that creature's color.)
+  (static (affect you (spells-have (and (not creature) (cast-from exile)) (keyword convoke))))
+  ; At the beginning of your first main phase, you may discard a card. If you do, exile the top two cards of your library, then choose one of them. You may play that card this turn.
+  (triggered (step-begins precombat-main :of you)
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid
+      (as e (exile (top-of-library you 2)))
+      (choose c e :by you)
+      (effect :end-of-turn (affect c (may-play))))))

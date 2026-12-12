@@ -1,0 +1,11 @@
+(card "Gilanra, Caller of Wirewood"
+  (oracle-id "4bda947d-493f-47a0-b0d2-516a6ef6b2c0")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 2)
+  ; {T}: Add {G}. When you spend this mana to cast a spell with mana value 6 or greater, draw a card.
+  (activated (cost (tap)) (add-mana you {G} :when-spent ((mana-value >= 6) (draw you 1))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

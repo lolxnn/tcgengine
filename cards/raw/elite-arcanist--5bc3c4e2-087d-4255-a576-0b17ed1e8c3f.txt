@@ -1,0 +1,9 @@
+name: Elite Arcanist
+oracle_id: 5bc3c4e2-087d-4255-a576-0b17ed1e8c3f
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, you may exile an instant card from your hand.
+  {X}, {T}: Copy the exiled card. You may cast the copy without paying its mana cost. X is the mana value of the exiled card.

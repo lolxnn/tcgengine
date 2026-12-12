@@ -1,0 +1,19 @@
+(card "Arvinox, the Mind Flail"
+  (oracle-id "9abecd23-a2d9-43c7-8d01-f8afdc53026e")
+  (cost {4}{B}{B}{B})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes horror)
+  (pt 9 9)
+  ; Arvinox isn't a creature unless you control three or more permanents you don't own.
+  (static :if (< (count (permanents (and (controlled-by you) (not (owned-by you))))) 3)
+    (affect this (set-types enchantment)))
+  ; At the beginning of your end step, exile the bottom card of each opponent's library face down. For as long as those cards remain exiled, you may look at them, you may cast permanent spells from among them, and you may spend mana as though it were mana of any color to cast those spells.
+  (triggered (step-begins end :of you)
+    (as e
+      (together
+        (for-each p (opponents) (move (bottom-of-library p 1) :to exile :face-down :cause exile))))
+    (look-at you e)
+    (effect :forever
+      (affect e (may-cast :from exile :as-spell (not (or instant sorcery)))
+        (spend-mana-as any-color)))))

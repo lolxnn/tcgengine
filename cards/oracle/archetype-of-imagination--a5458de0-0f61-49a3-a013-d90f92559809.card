@@ -1,0 +1,10 @@
+(card "Archetype of Imagination"
+  (oracle-id "a5458de0-0f61-49a3-a013-d90f92559809")
+  (cost {4}{U}{U})
+  (types enchantment creature)
+  (subtypes human wizard)
+  (pt 3 2)
+  ; Creatures you control have flying.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword flying))))
+  ; Creatures your opponents control lose flying and can't have or gain flying.
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (cant-have flying))))

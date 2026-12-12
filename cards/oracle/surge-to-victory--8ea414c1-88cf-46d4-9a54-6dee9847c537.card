@@ -1,0 +1,16 @@
+(card "Surge to Victory"
+  (oracle-id "8ea414c1-88cf-46d4-9a54-6dee9847c537")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; Exile target instant or sorcery card from your graveyard. Creatures you control get +X/+0 until end of turn, where X is that card's mana value. Whenever a creature you control deals combat damage to a player this turn, copy the exiled card. You may cast the copy without paying its mana cost.
+  (spell
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (as ex (exile t))
+    (for-each e ex
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you))) (modify-pt (mana-value e) 0)))
+      (delayed (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))
+          :combat)
+        :this-turn
+        (as k (copy-card e))
+        (may :by you (play-free k :as-spell any))))))

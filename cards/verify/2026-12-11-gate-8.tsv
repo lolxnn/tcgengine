@@ -1,0 +1,4 @@
+# gate rows: cards whose hash or gate result changed (tcg verify, cards/verify/README.md)
+# 2026-12-11 at c76bbadb+, kernel c76bbadb, lang 891413c14a41ca35
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+one-with-the-multiverse--06bb4272-25d1-46db-8585-15f919267e1e	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	c0f52b20213f4009	gate	pass	-	-	-	-	-

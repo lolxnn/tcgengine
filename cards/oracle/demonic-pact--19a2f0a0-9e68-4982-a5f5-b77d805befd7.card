@@ -1,0 +1,17 @@
+(card "Demonic Pact"
+  (oracle-id "19a2f0a0-9e68-4982-a5f5-b77d805befd7")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, choose one that hasn't been chosen —
+  ; • This enchantment deals 4 damage to any target and you gain 4 life.
+  ; • Target opponent discards two cards.
+  ; • Draw two cards.
+  ; • You lose the game.
+  (triggered (step-begins upkeep :of you)
+    (choose-one :unchosen (mode (target t any-target) (damage this 4 t) (gain-life you 4))
+      (mode
+        (target o (opponents))
+        (choose d (cards-in o hand) :by o :count 2 :hidden)
+        (discard d))
+      (mode (draw you 2))
+      (mode (lose-game you)))))

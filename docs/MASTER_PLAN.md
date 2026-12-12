@@ -104,7 +104,11 @@ rule is tripped, so conversion batches pause for the owner's call.** **Gap round
 (`docs/reports/2026-12-11-gap-round-8.md`, syntax approved by the owner): `:additional (cost …)` on `may-cast` and
 `cast-from-top`, jump-start, retrace in the prelude, `:each-object` on a damage source; 23 written, 4 blocked; 15
 committed cards corrected (one trigger per damage event, new lint `damage-per-event`); four engine fixes. **The top 5,000
-is 88.8% playable** (4,429 of 4,989). Next: the owner's approval of gap round 9's syntax |
+is 88.8% playable** (4,429 of 4,989). **Gap round 9 done 2026-12-11** (`docs/reports/2026-12-11-gap-round-9.md`,
+syntax approved by the owner, `:as-spell` too): copies of abilities, `spells-have`, once-each-turn permissions and
+alternative costs, modes not chosen (this turn), spree, `:repeat`, pawprints, `:when-spent` mana, `cant-have`,
+`attack-tax :player-only`, `one-of` additional costs, `copy-card` casts, `may-cast :as-spell`; 14 rows built. **The top
+5,000 is 89.8% playable** (4,479 of 4,989); cards playable 12,865. Next: the owner's call on the next gap round or batch |
 
 ## Starting a session on this plan
 

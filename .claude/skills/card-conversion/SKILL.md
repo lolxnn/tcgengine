@@ -754,6 +754,14 @@ tokens and often hundreds of commands per card).
      (`prose/coin-flip-heads-tails`).
    - A creature compared with itself, in a set or a target ("toughness greater than its power"): `it`, as in
      `(toughness > (power it))`; X in a cost's filter ("a card with mana value X") is `x`.
+   - "You may cast [kind] spells from your graveyard / from among them" judges the **spell** (601.3e: an Adventure,
+     an MDFC back face, a face-down spell): `(affect (cards-in you graveyard) (may-cast :from graveyard :as-spell
+     KIND))`, never the kind in the set's predicate (which judges the card). "Cast it / that card" stays a card set.
+   - "You may cast the copy" (Isochron-like, *paying* its costs) has no form: `cast-paying … (mana-cost-of k)` drops
+     alternative costs and X (`prose/cast-copy-paying-costs`). "Cast the copy without paying its mana cost" is
+     `(as k (copy-card c))` then `(play-free k :as-spell any)`.
+   - "Permanent spell" is `(not (or instant sorcery))` (110.4). "Copy target activated or triggered ability" targets
+     `(abilities …)` and uses `copy-spell`; "can't have or gain X" is `(cant-have X)` alone (113.11).
    - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and
      more than half of them were wrong.
 5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet

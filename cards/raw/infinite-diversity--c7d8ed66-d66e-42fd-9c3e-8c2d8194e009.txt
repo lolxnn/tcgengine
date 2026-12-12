@@ -1,0 +1,8 @@
+name: Infinite Diversity
+oracle_id: c7d8ed66-d66e-42fd-9c3e-8c2d8194e009
+layout: normal
+mana_cost: {7}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Federation — Exile target instant or sorcery card from your graveyard. Copy that card X times, where X is the number of creature types among non-Borg creatures you control. You may cast the copies without paying their mana costs. Exile Infinite Diversity.
+keywords: Federation

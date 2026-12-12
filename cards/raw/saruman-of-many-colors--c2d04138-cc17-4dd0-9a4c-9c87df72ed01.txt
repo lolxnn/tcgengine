@@ -1,0 +1,10 @@
+name: Saruman of Many Colors
+oracle_id: c2d04138-cc17-4dd0-9a4c-9c87df72ed01
+layout: normal
+mana_cost: {3}{W}{U}{B}
+type_line: Legendary Creature — Avatar Wizard
+power/toughness: 5/4
+oracle_text:
+  Ward—Discard an enchantment, instant, or sorcery card.
+  Whenever you cast your second spell each turn, each opponent mills two cards. When one or more cards are milled this way, exile target enchantment, instant, or sorcery card with equal or lesser mana value than that spell from an opponent's graveyard. Copy the exiled card. You may cast the copy without paying its mana cost.
+keywords: Ward, Mill

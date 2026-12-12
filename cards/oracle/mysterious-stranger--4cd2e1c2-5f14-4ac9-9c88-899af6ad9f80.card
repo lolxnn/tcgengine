@@ -1,0 +1,20 @@
+(card "Mysterious Stranger"
+  (oracle-id "4cd2e1c2-5f14-4ac9-9c88-899af6ad9f80")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, for each graveyard with an instant or sorcery card in it, exile target instant or sorcery card from that graveyard. If two or more cards are exiled this way, choose one of them at random and copy it. You may cast the copy without paying its mana cost.
+  (triggered (enters _ (is this))
+    (target ts (cards-in (players) graveyard (or instant sorcery))
+      :count (sum-over p (players)
+        (count (when (exists (cards-in p graveyard (or instant sorcery))) p)))
+      :one-each owner)
+    (as e (exile ts))
+    (if (>= (count e) 2)
+      (choose-random r e)
+      (for-each y r
+        (as k (copy-card y))
+        (may :by you (play-free k :as-spell any))))))

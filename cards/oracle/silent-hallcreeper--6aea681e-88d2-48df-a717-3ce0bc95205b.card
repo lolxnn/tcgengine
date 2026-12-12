@@ -1,0 +1,18 @@
+(card "Silent Hallcreeper"
+  (oracle-id "6aea681e-88d2-48df-a717-3ce0bc95205b")
+  (cost {1}{U})
+  (types enchantment creature)
+  (subtypes horror)
+  (pt 1 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; Whenever this creature deals combat damage to a player, choose one that hasn't been chosen —
+  ; • Put two +1/+1 counters on this creature.
+  ; • Draw a card.
+  ; • This creature becomes a copy of another target creature you control.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (choose-one :unchosen (mode (put-counters this +1/+1 2))
+      (mode (draw you 1))
+      (mode
+        (target t (permanents (and creature other (controlled-by you))))
+        (effect :forever (affect this (copy-of t)))))))

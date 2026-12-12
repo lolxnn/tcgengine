@@ -1,0 +1,13 @@
+(card "Flawless Forgery"
+  (oracle-id "0e3cb267-5704-4708-94c8-e2fbce4978af")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Casualty 3 (As you cast this spell, you may sacrifice a creature with power 3 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  (keyword casualty 3)
+  ; Exile target instant or sorcery card from an opponent's graveyard. Copy that card. You may cast the copy without paying its mana cost.
+  (spell
+    (target t (cards-in (opponents) graveyard (or instant sorcery)))
+    (as ex (exile t))
+    (for-each e ex
+      (as k (copy-card e))
+      (may :by you (play-free k :as-spell any)))))

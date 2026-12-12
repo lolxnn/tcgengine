@@ -80,6 +80,8 @@ impl State {
                 spent_from_perm: Vec::new(),
                 prepare_copies: Vec::new(),
                 memory: Vec::new(),
+                modes_chosen: Vec::new(),
+                permissions_used: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
                 step: None,
@@ -241,6 +243,21 @@ impl State {
         self.lki(id).map(|l| l.card)
     }
 
+    /// 700.2: the modes `source`'s ability `ability` chose (this turn only, with `this_turn`).
+    pub fn modes_chosen(&self, source: ObjectId, ability: u16, this_turn: bool) -> u32 {
+        let turn = self.core.turn_number;
+        self.core
+            .modes_chosen
+            .iter()
+            .filter(|(o, a, t, _)| *o == source && *a == ability && (!this_turn || *t == turn))
+            .fold(0, |m, x| m | x.3)
+    }
+
+    /// 601.3: whether `source`'s once-each-turn permission `rule` (its hash) was used this turn.
+    pub fn permission_used(&self, source: ObjectId, rule: u64) -> bool {
+        let turn = self.core.turn_number;
+        self.core.permissions_used.iter().any(|&(o, k, t)| o == source && k == rule && t == turn)
+    }
     pub fn memory(&self, id: ObjectId) -> Option<&Value> {
         self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
     }

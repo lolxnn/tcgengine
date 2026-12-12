@@ -1,0 +1,9 @@
+name: Mystic Confluence
+oracle_id: cd11c27b-9368-4622-bc5a-2e0b993cc42b
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If Mystic Confluence is copied, the effect that creates the copy will usually allow you to choose new targets, but you can't choose new modes.
+- 2021-03-19 (wotc): If the middle mode is chosen more than once, you choose the relative order to return the target creatures.
+- 2021-03-19 (wotc): If you choose the first and/or second modes but all of the targets become illegal before Mystic Confluence resolves, the spell won't resolve. If you also chose the last mode once or twice, you won't draw any cards. If at least one target is still legal, the spell will resolve but will have no effect on any illegal targets.
+- 2021-03-19 (wotc): No matter which combination of modes you choose, you always follow the instructions in the order they are written.
+- 2021-03-19 (wotc): No player can cast spells or activate abilities in between the modes of a resolving spell. Any abilities that trigger won't be put onto the stack until Mystic Confluence is done resolving.

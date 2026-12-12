@@ -1,0 +1,20 @@
+(card "Saruman of Many Colors"
+  (oracle-id "c2d04138-cc17-4dd0-9a4c-9c87df72ed01")
+  (cost {3}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar wizard)
+  (pt 5 4)
+  ; Ward—Discard an enchantment, instant, or sorcery card.
+  (keyword ward (cost (discard _ (cards-in you hand (or enchantment instant sorcery)))))
+  ; Whenever you cast your second spell each turn, each opponent mills two cards. When one or more cards are milled this way, exile target enchantment, instant, or sorcery card with equal or lesser mana value than that spell from an opponent's graveyard. Copy the exiled card. You may cast the copy without paying its mana cost.
+  (triggered (casts s any :by you) :nth 2
+    (let n (mana-value s))
+    (as m (together (for-each p (opponents) (mill p 2))))
+    (if (exists m)
+      (reflexive (target t
+          (cards-in (opponents) graveyard (and (or enchantment instant sorcery) (mana-value <= n))))
+        (as e (exile t))
+        (for-each x e
+          (as k (copy-card x))
+          (may :by you (play-free k :as-spell any)))))))

@@ -1399,6 +1399,10 @@
 ; effects that refer to boast abilities ("whenever you boast") can't find them.
 (defkeyword boast ())
 
+; 702.172a Spree: "Choose one or more modes. As an additional cost to cast this spell, pay the costs associated with
+; those modes." The keyword marks the card; the modes are written on it: (choose-one :spree (mode :cost (cost {1}) …) …).
+(defkeyword spree ())
+
 ; 702.153a Casualty N: "As an additional cost to cast this spell, you may sacrifice a creature with power N or
 ; greater," and "When you cast this spell, if a casualty cost was paid for it, copy it. If the spell has any
 ; targets, you may choose new targets for the copy." (702.153b, several instances paid separately, isn't modeled:

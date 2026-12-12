@@ -1,0 +1,12 @@
+(card "Djinn Illuminatus"
+  (oracle-id "d7dcf1be-2779-419d-8c90-03800f9e7ea2")
+  (cost {5}{U/R}{U/R})
+  (types creature)
+  (subtypes djinn)
+  (pt 3 5)
+  ; Flying
+  (keyword flying)
+  ; Each instant and sorcery spell you cast has replicate. The replicate cost is equal to its mana cost. (When you cast it, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (static
+    (affect you
+      (spells-have (or instant sorcery) (keyword replicate (cost (mana (mana-cost-of it))))))))

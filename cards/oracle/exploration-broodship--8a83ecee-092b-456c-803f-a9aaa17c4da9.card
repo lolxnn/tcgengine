@@ -1,0 +1,20 @@
+(card "Exploration Broodship"
+  (oracle-id "8a83ecee-092b-456c-803f-a9aaa17c4da9")
+  (cost {G})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)
+  (keyword station)
+  ; 3+ | You may play an additional land on each of your turns.
+  (static :if (>= (counters this charge) 3) (affect you (extra-land-drops 1)))
+  ; 8+ | Flying
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 4 4) (add-ability (keyword flying))))
+  ; Once during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in addition to paying its other costs.
+  ; (in the 8+ striation: 722.2)
+  (static :if (and (your-turn) (>= (counters this charge) 8))
+    (affect (cards-in you graveyard)
+      (may-cast :from graveyard
+        :additional (cost (sacrifice _ (permanents (and land (controlled-by you)))))
+        :once-each-turn
+        :as-spell (not (or instant sorcery))))))

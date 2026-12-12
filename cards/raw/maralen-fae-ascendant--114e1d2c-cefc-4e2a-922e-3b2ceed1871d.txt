@@ -1,0 +1,11 @@
+name: Maralen, Fae Ascendant
+oracle_id: 114e1d2c-cefc-4e2a-922e-3b2ceed1871d
+layout: normal
+mana_cost: {2}{B}{G}{U}
+type_line: Legendary Creature — Elf Faerie Noble
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Whenever Maralen or another Elf or Faerie you control enters, exile the top two cards of target opponent's library.
+  Once each turn, you may cast a spell with mana value less than or equal to the number of Elves and Faeries you control from among cards exiled with Maralen this turn without paying its mana cost.
+keywords: Flying

@@ -156,7 +156,13 @@ pub(crate) struct CastMode {
     /// 601.3: the name of the permission it is cast under, when that sets no cost ("you may cast this card
     /// from your graveyard. If you do, …"): `alt` and `label` may be another effect's alternative cost.
     pub under: Option<alloc::string::String>,
+    /// 601.3: the once-each-turn permissions and alternative costs this way uses ("once during each of your
+    /// turns, you may cast …"): each its source and the rule's hash, used up for the turn by the spell cast.
+    pub limit: Limits,
 }
+
+/// 601.3: once-each-turn limits, each its source and the rule's hash (`CastMode::limit`).
+pub type Limits = Vec<(ObjectId, u64)>;
 
 /// The face a card is cast as (716.3, 712.8b).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

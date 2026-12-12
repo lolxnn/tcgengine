@@ -171,7 +171,11 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
                 if header.additional_cost.is_some() {
                     return err(f, "a second `additional-cost`: write the costs as one (601.2f)");
                 }
-                let c = cost(l.get(1).unwrap_or(f), cx)?;
+                // 601.2b: "sacrifice a creature or discard a card", one of them.
+                cx.one_of = true;
+                let c = cost(l.get(1).unwrap_or(f), cx);
+                cx.one_of = false;
+                let c = c?;
                 // 107.5, 118.3: a spell's cost can't tap or remove counters from "this permanent": it is
                 // a spell, and the part would act on the spell.
                 if c.parts
@@ -199,6 +203,12 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         header.modes_count = cx.modes_count.take();
         header.modes_up_to = cx.modes_up_to.take();
         header.entwine = std::mem::take(&mut cx.entwine);
+        let more = std::mem::take(&mut cx.mode_more);
+        header.mode_of = more.mode_of;
+        header.pawprints = more.pawprints;
+        header.pawprint_total = more.pawprint_total;
+        header.mode_costs = more.mode_costs;
+        header.unchosen = more.unchosen;
     }
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
 }
@@ -343,18 +353,23 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
             }
             //: (one-of COST COST…)
             //: One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an
-            //: activated ability's cost.
+            //: activated ability's cost or a spell's additional cost ("As an additional cost to cast this spell,
+            //: sacrifice a creature or discard a card"), chosen as the spell is cast among those that can be paid.
             "one-of" => {
                 let mut costs = Vec::new();
                 for p in &pos {
                     let c = cost(p, cx)?;
-                    if binds_of(&c.parts).next().is_some() {
-                        return err(p, "a cost of one-of binds nothing yet");
+                    // `_` binds nothing anyone reads; a name would be unbound when another cost is paid.
+                    if binds_of(&c.parts).any(|b| cx.names.iter().any(|(_, n, _)| *n == b)) {
+                        return err(p, "a cost of one-of binds nothing yet: write `_` for its name");
                     }
                     costs.push(c);
                 }
                 if costs.len() < 2 || !cx.one_of {
-                    return err(part, "(one-of COST COST…), in an activated ability's cost");
+                    return err(
+                        part,
+                        "(one-of COST COST…), in an activated ability's cost or a spell's additional cost",
+                    );
                 }
                 c.parts.push(CostPart::OneOf(costs));
             }
@@ -812,7 +827,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind_name(name, Ty::Int, BindKind::Result, Blank::Refused)?;
             Stmt::ChooseValue { bind, domain, by, of }
         }
-        //: (choose-one [:one-or-more | :one-or-more-if COND | :up-to N | [:count N] [:entwine]] (mode (target …)… BODY…) …)
+        //: (choose-one [:one-or-more | :one-or-more-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)
         //: A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the
         //: stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d);
         //: `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as
@@ -821,6 +836,15 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`):
         //: one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)`
         //: reads. Chosen modes run in the order written (702.42b). It is the whole body.
+        //: `:repeat`, "you may choose the same mode more than once" (700.2d), with `:count`, `:up-to` or
+        //: `:pawprints`: a mode chosen twice runs twice in sequence, each time with its own targets. `:pawprints
+        //: N`, "choose up to N {P} worth of modes" (700.2i): each mode says its pawprints, `(mode :pawprints 2 …)`,
+        //: and the chosen ones total at most N (at least one mode). `:spree` (702.172a, with `(keyword spree)`):
+        //: one or more modes, each with its additional cost `(mode :cost (cost {2}) …)`, paid for each chosen
+        //: (700.2h); a mode's `:cost` is also allowed without it. `:unchosen`, "choose one that hasn't been
+        //: chosen": a mode this object's ability chose before can't be chosen again (a new object starts over,
+        //: 400.7; a mode chosen for an ability that was countered still counts); `:unchosen-this-turn`: chosen
+        //: this turn. With no mode left, a triggered ability is removed from the stack.
         "choose-one" => {
             // 700.2: modes are chosen as the spell or ability is put on the stack, so they're the
             // whole body's; a choice made on resolution is a `may` or an `if`, not modes.
@@ -830,71 +854,167 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                     "(choose-one …) must be the whole body: modes are chosen as it's put on the stack (700.2)",
                 );
             }
-            // `:one-or-more` (700.2d): any number of the modes, at least one; each chosen mode runs,
-            // in order.
-            // `:one-or-more-if COND`: one or more if COND holds as the modes are chosen, else one
-            // ("choose one; if you control a commander, you may choose both instead").
-            let cond_any = l.get(1).and_then(Sx::atom) == Some(":one-or-more-if");
-            // `:entwine` (702.42a): one mode, or all of them paying the spell's optional cost named
-            // `entwine` (the prelude's keyword); then each mode runs in the order written (702.42b).
-            let counted = l.get(1).and_then(Sx::atom) == Some(":count");
-            let entwine = l.get(1).and_then(Sx::atom) == Some(":entwine")
-                || counted && l.get(3).and_then(Sx::atom) == Some(":entwine");
+            const USAGE: &str = "(choose-one [:one-or-more | :one-or-more-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode …) …)";
+            let number = |i: usize, at_least: u8| -> Result<u8, Error> {
+                l.get(i)
+                    .and_then(Sx::atom)
+                    .and_then(|n| n.parse::<u8>().ok())
+                    .filter(|&n| n >= at_least)
+                    .ok_or_else(|| Error { message: format!("a number, at least {at_least}: {USAGE}"), span: x.span() })
+            };
+            let (mut one_or_more, mut entwine, mut spree, mut repeat) = (false, false, false, false);
+            let (mut cond_any, mut count, mut up_to, mut pawprints, mut unchosen) = (None, None, None, None, None);
+            let mut i = 1;
+            while let Some(a) = l.get(i).and_then(Sx::atom) {
+                match a {
+                    // 700.2d: any number of the modes, at least one; each chosen mode runs, in order.
+                    ":one-or-more" => one_or_more = true,
+                    // One or more if COND holds as the modes are chosen, else one ("choose one; if you
+                    // control a commander, you may choose both instead").
+                    ":one-or-more-if" => {
+                        let c = l.get(i + 1).ok_or_else(|| Error { message: USAGE.into(), span: x.span() })?;
+                        let (e, t) = expr(c, cx)?;
+                        expect(c, t, &[Ty::Bool], "a condition")?;
+                        cond_any = Some(e);
+                        i += 1;
+                    }
+                    // 700.2: "choose two": exactly N different modes.
+                    ":count" => {
+                        count = Some(number(i + 1, 2)?);
+                        i += 1;
+                    }
+                    // 700.2, 700.2b: "choose up to N": at most N modes.
+                    ":up-to" => {
+                        up_to = Some(number(i + 1, 1)?);
+                        i += 1;
+                    }
+                    ":pawprints" => {
+                        pawprints = Some(number(i + 1, 1)?);
+                        i += 1;
+                    }
+                    // 702.42a: one mode, or all of them paying the spell's optional cost named `entwine`
+                    // (the prelude's keyword); then each mode runs in the order written (702.42b).
+                    ":entwine" => entwine = true,
+                    ":spree" => spree = true,
+                    ":repeat" => repeat = true,
+                    ":unchosen" => unchosen = Some(false),
+                    ":unchosen-this-turn" => unchosen = Some(true),
+                    _ => return err(&l[i], format!("unknown option `{a}`: {USAGE}")),
+                }
+                i += 1;
+            }
+            let kinds = [one_or_more, cond_any.is_some(), count.is_some(), up_to.is_some(), pawprints.is_some(), spree];
+            if kinds.iter().filter(|k| **k).count() > 1 {
+                return err(
+                    x,
+                    format!("one of :one-or-more, :one-or-more-if, :count, :up-to, :pawprints, :spree: {USAGE}"),
+                );
+            }
+            if repeat && count.or(up_to).or(pawprints).is_none() {
+                return err(
+                    x,
+                    ":repeat needs :count, :up-to or :pawprints: how many times a mode may be chosen (700.2d)",
+                );
+            }
+            if unchosen.is_some() && (repeat || entwine) {
+                return err(x, ":unchosen with :repeat or :entwine");
+            }
             cx.entwine = entwine;
-            // 700.2: (choose-one :count N (mode …) …), "choose two": exactly N different modes.
-            let count = (l.get(1).and_then(Sx::atom) == Some(":count"))
-                .then(|| l.get(2).and_then(Sx::atom).and_then(|n| n.parse::<u8>().ok()))
-                .flatten();
-            if l.get(1).and_then(Sx::atom) == Some(":count") && count.is_none_or(|n| n < 2) {
-                return err(x, "(choose-one :count N …) with N at least 2");
-            }
             cx.modes_count = count;
-            // 700.2, 700.2b: (choose-one :up-to N (mode …) …), "choose up to N": at most N modes.
-            let up_to = (l.get(1).and_then(Sx::atom) == Some(":up-to"))
-                .then(|| l.get(2).and_then(Sx::atom).and_then(|n| n.parse::<u8>().ok()))
-                .flatten();
-            if l.get(1).and_then(Sx::atom) == Some(":up-to") && up_to.is_none_or(|n| n < 1) {
-                return err(x, "(choose-one :up-to N …) with N at least 1");
-            }
             cx.modes_up_to = up_to;
-            let any = cond_any
-                || entwine
-                || count.is_some()
-                || up_to.is_some()
-                || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
-            if cond_any {
-                let c = l.get(2).ok_or_else(|| Error {
-                    message: "(choose-one :one-or-more-if COND (mode …) …)".into(),
-                    span: x.span(),
-                })?;
-                let (e, t) = expr(c, cx)?;
-                expect(c, t, &[Ty::Bool], "a condition")?;
-                cx.modes_any_if = Some(e);
+            cx.modes_any_if = cond_any.clone();
+            let any = kinds.iter().any(|k| *k) || entwine;
+            let modes = &l[i..];
+            // Each mode's options and its number of copies (700.2d).
+            let mut opts: Vec<(Option<tcg_ir::Cost>, Option<u8>, usize)> = Vec::new();
+            for m in modes {
+                if m.head() != Some("mode") {
+                    return err(m, "(mode [:cost (cost …)] [:pawprints N] BODY…)");
+                }
+                let items = &list(m, "(mode BODY…)")?[1..];
+                let (mut cost_of, mut paws, mut k) = (None, None, 0);
+                while let Some(a) = items.get(k).and_then(Sx::atom) {
+                    let v = items
+                        .get(k + 1)
+                        .ok_or_else(|| Error { message: format!("{a} needs a value"), span: m.span() })?;
+                    match a {
+                        ":cost" => {
+                            let c = cost(v, cx)?;
+                            if binds_of(&c.parts).any(|b| cx.names.iter().any(|(_, n, _)| *n == b)) {
+                                return err(v, "a mode's cost binds nothing yet: write `_` for its name");
+                            }
+                            cost_of = Some(c);
+                        }
+                        ":pawprints" => {
+                            paws = Some(v.atom().and_then(|n| n.parse::<u8>().ok()).filter(|&n| n >= 1).ok_or_else(
+                                || Error { message: "(mode :pawprints N …), N at least 1".into(), span: v.span() },
+                            )?)
+                        }
+                        _ => {
+                            return err(
+                                m,
+                                format!("unknown mode option `{a}`: (mode [:cost (cost …)] [:pawprints N] BODY…)"),
+                            );
+                        }
+                    }
+                    k += 2;
+                }
+                if spree && cost_of.is_none() {
+                    return err(m, "a spree mode has a cost: (mode :cost (cost …) …) (702.172a)");
+                }
+                if pawprints.is_some() != paws.is_some() {
+                    return err(m, "(choose-one :pawprints N …) and (mode :pawprints N …) go together (700.2i)");
+                }
+                if paws.zip(pawprints).is_some_and(|(p, total)| p > total) {
+                    return err(m, "a mode with more pawprints than may be chosen");
+                }
+                opts.push((cost_of, paws, k));
             }
-            let modes = &l[if count.is_some() && entwine {
-                4
-            } else if cond_any || count.is_some() || up_to.is_some() {
-                3
-            } else if any {
-                2
-            } else {
-                1
-            }..];
-            if count.or(up_to).is_some_and(|c| u32::from(c) > modes.len() as u32) {
+            let copies: Vec<usize> = opts
+                .iter()
+                .map(|(_, paws, _)| match (repeat, pawprints, paws) {
+                    (false, ..) => 1,
+                    (true, Some(total), Some(p)) => usize::from(total / p),
+                    (true, ..) => usize::from(count.or(up_to).unwrap_or(1)),
+                })
+                .collect();
+            let total: usize = copies.iter().sum();
+            if any && total > 16 {
+                return err(x, "more than 16 ways to choose modes (each copy of a repeated mode counts)");
+            }
+            if count.or(up_to).is_some_and(|c| usize::from(c) > total) {
                 return err(x, "more modes to choose than there are");
             }
-            let n = modes.len() as u32;
+            let more = &mut cx.mode_more;
+            more.unchosen = unchosen;
+            more.pawprint_total = pawprints;
+            for (w, ((c, paws, _), n)) in opts.iter().zip(&copies).enumerate() {
+                for _ in 0..*n {
+                    if repeat {
+                        more.mode_of.push(w as u8 + 1);
+                    }
+                    if let Some(p) = paws {
+                        more.pawprints.push(*p);
+                    }
+                    more.mode_costs.push(c.clone());
+                }
+            }
+            if more.mode_costs.iter().all(Option::is_none) {
+                more.mode_costs.clear();
+            }
+            let n = total as u32;
             let bind = cx.bind("%mode", Ty::Int, BindKind::Result);
             cx.modes = Some((n, bind));
             cx.modes_any = any;
             if any {
                 // Bit i of the chosen set: (m / 2^i) − 2·(m / 2^(i+1)) = 1.
+                // 700.2d: each copy of a mode that may be chosen again is a mode of its own, with its own
+                // targets, run in sequence with the others of its run.
                 let mut out = Vec::new();
-                for (i, m) in modes.iter().enumerate() {
-                    if m.head() != Some("mode") {
-                        return err(m, "(mode BODY…)");
-                    }
-                    let items = &list(m, "(mode BODY…)")?[1..];
+                let copies_of =
+                    modes.iter().zip(&opts).zip(&copies).flat_map(|((m, o), n)| (0..*n).map(move |_| (m, o.2)));
+                for (i, (m, skip)) in copies_of.collect::<Vec<_>>().into_iter().enumerate() {
+                    let items = &list(m, "(mode BODY…)")?[1 + skip..];
                     let k = items.iter().take_while(|x| x.head() == Some("target")).count();
                     for t in &items[..k] {
                         let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
@@ -918,11 +1038,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             } else {
                 let mut otherwise: Vec<Stmt> = Vec::new();
                 for (i, m) in modes.iter().enumerate().rev() {
-                    if m.head() != Some("mode") {
-                        return err(m, "(mode BODY…)");
-                    }
                     // 700.2, 601.2c: targets at the start of a mode are that mode's.
-                    let items = &list(m, "(mode BODY…)")?[1..];
+                    let items = &list(m, "(mode BODY…)")?[1 + opts[i].2..];
                     let k = items.iter().take_while(|x| x.head() == Some("target")).count();
                     for t in &items[..k] {
                         let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
@@ -1204,6 +1321,15 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                     rule
                 })
                 .collect::<Result<Vec<_>, _>>()?;
+            // 611.2c: an effect's spells would be those on the stack as it begins: "spells you cast" is a static's.
+            if rules.iter().any(
+                |r| matches!(r, Rule::Affect { mods, .. } if mods.iter().any(|m| matches!(m, Mod::SpellsHave(..)))),
+            ) {
+                return err(
+                    x,
+                    "`spells-have` is for a static ability: an effect's spells would be fixed as it begins (611.2c)",
+                );
+            }
             // 615.8, 701.19a: only a replacement or prevention is used up as it applies.
             if matches!(duration, Duration::NextTime { .. }) && !rules.iter().all(|r| matches!(r, Rule::Replace { .. }))
             {

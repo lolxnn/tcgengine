@@ -1,0 +1,17 @@
+(card "We Ride at Dawn"
+  (oracle-id "5675ac63-b69b-41b9-a7ed-4085a4e431b2")
+  (cost {2}{W})
+  (types enchantment)
+  ; Legendary creature spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a legendary creature spell pays for {1} or one mana of that creature's color.)
+  (static (affect you (spells-have (and creature (supertype legendary)) (keyword convoke))))
+  ; Whenever your commander attacks, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."
+  (triggered (attacks _ (and commander (owned-by you)))
+    (create-tokens 1
+      (token "Mercenary"
+        (types creature)
+        (subtypes mercenary)
+        (colors red)
+        (pt 1 1)
+        (activated (cost (tap)) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (effect :end-of-turn (affect t (modify-pt 1 0))))))))

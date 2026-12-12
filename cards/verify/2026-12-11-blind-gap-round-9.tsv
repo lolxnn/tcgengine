@@ -1,0 +1,14 @@
+# blind rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-11 at c76bbadb+, kernel c76bbadb, lang 891413c14a41ca35
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+adric-mathematical-genius--af566158-23b2-4f91-8d59-a58342a9f576	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	655d28162dbd119d	blind	equal	-	-	gap-round-9	cards/census/round9/blind/adric-mathematical-genius--af566158-23b2-4f91-8d59-a58342a9f576.card	-
+charred-foyer-warped-space--9f50ec9f-78e6-403f-8f41-84d603fee0eb	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	5d59ae9cf094c378	blind	equal	-	-	gap-round-9	cards/census/round9/blind/charred-foyer-warped-space--9f50ec9f-78e6-403f-8f41-84d603fee0eb.card	-
+exploration-broodship--8a83ecee-092b-456c-803f-a9aaa17c4da9	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	ebb735c863ce2657	blind	equal	-	-	gap-round-9	cards/census/round9/blind/exploration-broodship--8a83ecee-092b-456c-803f-a9aaa17c4da9.card	-
+karador-ghost-chieftain--304c194f-fa0b-42e5-93ca-8c587181d33c	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	bc46f9c218ddb63f	blind	equal	-	-	gap-round-9	cards/census/round9/blind/karador-ghost-chieftain--304c194f-fa0b-42e5-93ca-8c587181d33c.card	-
+mizzix-s-mastery--40362fe0-a1a9-4d76-8c35-eac474b91af5	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	e203cb0c7fc3f8bb	blind	equal	-	-	gap-round-9	cards/census/round9/blind/mizzix-s-mastery--40362fe0-a1a9-4d76-8c35-eac474b91af5.card	-
+one-with-the-multiverse--06bb4272-25d1-46db-8585-15f919267e1e	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	c0f52b20213f4009	blind	equal	-	-	gap-round-9	cards/census/round9/blind/one-with-the-multiverse--06bb4272-25d1-46db-8585-15f919267e1e.card	-
+peter-parker-amazing-spider-man--f1b7488c-c675-42e9-818a-24a50347ec2c	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	4129b6cb3dbd253e	blind	equal	-	-	gap-round-9	cards/census/round9/blind/peter-parker-amazing-spider-man--f1b7488c-c675-42e9-818a-24a50347ec2c.card	-
+season-of-loss--31b5d0ad-3a4d-4f43-b0a9-c9f7a362680f	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	62d04e92897b1422	blind	equal	-	-	gap-round-9	cards/census/round9/blind/season-of-loss--31b5d0ad-3a4d-4f43-b0a9-c9f7a362680f.card	-
+spelltwine--307e68e0-5095-474c-af02-bfcb2e463763	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	5f6a870c3b2821ab	blind	differs	-	-	gap-round-9	cards/census/round9/blind/spelltwine--307e68e0-5095-474c-af02-bfcb2e463763.card	-
+the-vision--32aee76a-e738-4898-985a-801d1cce15ea	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	629fe5264d12d7fa	blind	equal	-	-	gap-round-9	cards/census/round9/blind/the-vision--32aee76a-e738-4898-985a-801d1cce15ea.card	-
+wyll-s-reversal--8d35cef8-a52d-45fb-8f5f-cccea26826d0	2026-12-11	c76bbadb+	c76bbadb	891413c14a41ca35	168177bfbaf4a3be	blind	differs	-	-	gap-round-9	cards/census/round9/blind/wyll-s-reversal--8d35cef8-a52d-45fb-8f5f-cccea26826d0.card	-

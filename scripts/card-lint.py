@@ -57,7 +57,8 @@ Exits 1 when there are findings.
                       sees it so. `move … :is (MOD…)`; only "becomes" and "gains" come after (gap round 6)
   enters-pt-copiable  "as … enters, it becomes an N/N …" written as plain modifications: an "as … enters" effect
                       that sets power and toughness is copiable (613.2a). `(copy-of it :except … )`
-  not-modes           `choose-one` on a card whose printed text has no bulleted list (700.2): "a flying, lifelink, or
+  not-modes           `choose-one` on a card whose printed text has no bulleted list (700.2; spree's "+" and pawprint
+                      modes count, 702.172b, 700.2i): "a flying, lifelink, or
                       +1/+1 counter" is chosen on resolution (608.2d), not as the ability is put on the stack.
                       `(choose-number k :by you :options ("a flying counter" …))` (gap round 7)
   cast-not-play       `(play-free X)` on a card whose text only says "cast": playing a card may be playing a
@@ -184,9 +185,12 @@ def findings(src):
             for top in parse(src) for x, _ in walk(top) for h in [head(x)]):
         yield 'first-time'
     # (The raw file is opened only for a card that uses modes and whose comments show no bullet.)
-    if '•' not in text and any(has(top, 'choose-one') for top in parse(src)):
+    # Spree's modes are marked "+" (702.172b), pawprint modes "{P} —" (700.2i).
+    def bulleted(t):
+        return '•' in t or re.search(r'^\s*(?:;\s*)?(?:\+ |(?:\{P\})+ —)', t, re.M)
+    if not bulleted(text) and any(has(top, 'choose-one') for top in parse(src)):
         raw = printed(src)
-        if raw and '•' not in raw:
+        if raw and not bulleted(raw):
             yield 'not-modes'
     # "this or another": as many such sentences as patterns with (is this), or patterns that restrict no type.
     both = re.findall(r'\bWhen(?:ever)? (?!you |enchanted |equipped )[^,.]*? or another [^,.]*', text)

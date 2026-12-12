@@ -18,11 +18,11 @@ workflow of converting a card, are in the card-conversion skill.
 | Cost parts | 16 | 0 |
 | Expressions | 91 | 0 |
 | Predicates | 75 | 0 |
-| Modifications: what an `affect` or an effect changes | 86 | 0 |
+| Modifications: what an `affect` or an effect changes | 88 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
 | Prelude verbs: statements defined in cards/prelude.card | 51 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 5 | 0 |
-| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 130 | 0 |
+| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 131 | 0 |
 
 ## Card fields
 
@@ -238,7 +238,7 @@ Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 
 
 `(affect SET MOD…)`
 
-Each modification applies to every object or player in SET, `it` naming the one affected: in a static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to spells on the stack is refused, and buyback, entwine, bargain, offspring, gift or foretell to anything (118.8). A layer modification on players, and a rule only about players on objects, are refused (613.1).
+Each modification applies to every object or player in SET, `it` naming the one affected: in a static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to spells on the stack is refused (`spells-have` says it), and buyback, entwine, bargain, offspring, gift or foretell to anything (118.8). A layer modification on players, and a rule only about players on objects, are refused (613.1).
 
 ### `as-enters`
 
@@ -354,9 +354,9 @@ The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a 
 
 ### `choose-one`
 
-`(choose-one [:one-or-more | :one-or-more-if COND | :up-to N | [:count N] [:entwine]] (mode (target …)… BODY…) …)`
+`(choose-one [:one-or-more | :one-or-more-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)`
 
-A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:up-to N`: "choose up to N" (N the number of modes: "choose any number"), at most N different modes; a triggered ability may choose none and is then removed from the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body.
+A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:up-to N`: "choose up to N" (N the number of modes: "choose any number"), at most N different modes; a triggered ability may choose none and is then removed from the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body. `:repeat`, "you may choose the same mode more than once" (700.2d), with `:count`, `:up-to` or `:pawprints`: a mode chosen twice runs twice in sequence, each time with its own targets. `:pawprints N`, "choose up to N {P} worth of modes" (700.2i): each mode says its pawprints, `(mode :pawprints 2 …)`, and the chosen ones total at most N (at least one mode). `:spree` (702.172a, with `(keyword spree)`): one or more modes, each with its additional cost `(mode :cost (cost {2}) …)`, paid for each chosen (700.2h); a mode's `:cost` is also allowed without it. `:unchosen`, "choose one that hasn't been chosen": a mode this object's ability chose before can't be chosen again (a new object starts over, 400.7; a mode chosen for an ability that was countered still counts); `:unchosen-this-turn`: chosen this turn. With no mode left, a triggered ability is removed from the stack.
 
 ### `choose-permanent-type`
 
@@ -460,9 +460,9 @@ One more counter of each kind each already has: what proliferate does to what wa
 
 ### `add-mana`
 
-`(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat])`
+`(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat] [:when-spent (PRED BODY…)])`
 
-Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4).
+Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4). `:when-spent (PRED BODY…)`: "when that mana is spent to cast a [PRED] spell, BODY": a triggered ability of the mana ability's source (603.7a), which triggers as that mana is spent on a spell matching PRED; in BODY, `it` is that spell and the program's other names keep their values. MANA is then one mana, without `:times`. Mana spent on an ability, or lost, triggers nothing (106.6).
 
 ### `additional-phases`
 
@@ -874,7 +874,7 @@ Mill N cards, a literal number (701.17a); payable only with N cards in the libra
 
 `(one-of COST COST…)`
 
-One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an activated ability's cost.
+One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an activated ability's cost or a spell's additional cost ("As an additional cost to cast this spell, sacrifice a creature or discard a card"), chosen as the spell is cast among those that can be paid.
 
 ### `pay-energy`
 
@@ -1994,9 +1994,9 @@ Objects: they are every creature type (205.3m), in addition to their other subty
 
 ### `alternative-cost`
 
-`(alternative-cost PRED (cost …) [:as NAME])`
+`(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn])`
 
-Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost".
+Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost". `:once-each-turn`: for one spell each turn, for its source ("once each turn, you may pay {0} rather than …"; 118.9, 601.3).
 
 ### `ascends`
 
@@ -2012,9 +2012,9 @@ Objects: when one of these attackers is blocked, its controller may have it assi
 
 ### `attack-tax`
 
-`(attack-tax PLAYER (cost …))`
+`(attack-tax PLAYER (cost …) [:player-only])`
 
-Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement forces paying it (508.1d).
+Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement forces paying it (508.1d). `:player-only`: attacking that player only, not their planeswalkers ("creatures can't attack you unless …").
 
 ### `attacks-despite-defender`
 
@@ -2094,6 +2094,12 @@ Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED 
 
 Players: they can't gain life (119.7).
 
+### `cant-have`
+
+`(cant-have KEYWORD)`
+
+Objects: they can't have that keyword ability (113.11): they lose every instance of it, and no effect or keyword counter can add it, whatever its timestamp ("creatures your opponents control lose flying and can't have or gain flying"). Layer 6 (613.1f).
+
 ### `cant-have-counters`
 
 `(cant-have-counters [KIND])`
@@ -2126,9 +2132,9 @@ Players: they can't search libraries (701.23); `(can-search)` leaves them out.
 
 ### `cast-from-top`
 
-`(cast-from-top [PRED] [:additional (cost …)])`
+`(cast-from-top [PRED] [:additional (cost …)] [:once-each-turn])`
 
-Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), which this doesn't reveal. `:additional`: by paying that cost as well ("by removing a counter from a creature you control in addition to paying their other costs"; 118.8, 601.2f).
+Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), which this doesn't reveal. `:additional`: by paying that cost as well ("by removing a counter from a creature you control in addition to paying their other costs"; 118.8, 601.2f). `:once-each-turn`: one spell each turn ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`): the spell cast with it uses it up until the next turn, for its source (601.3).
 
 ### `cda-pt`
 
@@ -2258,9 +2264,9 @@ Players: their maximum hand size is N, which they discard down to in their clean
 
 ### `may-cast`
 
-`(may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once])`
+`(may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED])`
 
-Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid. `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card") covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3).
+Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid. `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card") covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3). `:once-each-turn`: one spell each turn, for the permission's source ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`, 601.3): used up by a spell cast with it when no other permission would allow that spell. `:as-spell PRED`: "you may cast [PRED] spells from …" (an Aura or Equipment spell, a creature spell): each way the card could be cast (a face, face down, an alternative cost) is allowed when the spell it would become matches PRED (601.3e: the back face of a modal double-faced card, an Adventure, a face-down creature spell); the set is then the cards it may cover, `(cards-in you graveyard)`. Not with `:as`.
 
 ### `may-exert-as-attacks`
 
@@ -2417,6 +2423,12 @@ Objects: their card types become these, replacing the others; instant and sorcer
 `(skip-step untap|upkeep|draw)`
 
 Players: they skip that step of their turns (614.10): the turn goes on as though it didn't exist (500.11). "Skip your draw step" is a static of it on `you`; "skip your draw step this turn", an `(effect :end-of-turn …)`. Judged as the step would begin. "Your next untap step" isn't this.
+
+### `spells-have`
+
+`(spells-have PRED (keyword NAME ARG…))`
+
+Players, in a static ability: "[PRED] spells you cast have [keyword]" (convoke, improvise, affinity, replicate …). The spells they control on the stack matching PRED have the keyword (layer 6), and a card is judged with it as the spell it would become before it is cast: whether it can be cast and paid for, its total cost and its optional costs (601.2f, 702.51a). In ARG…, `it` is the spell ("the replicate cost is equal to its mana cost": `(mana-cost-of it)`). Not in an effect: its spells would be fixed as it begins (611.2c).
 
 ### `spend-mana-as`
 
@@ -3715,6 +3727,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword split-second)`
 
 702.61a: while this spell is on the stack, players can't cast other spells or activate abilities that aren't mana abilities.
+
+### `spree`
+
+`(keyword spree)`
+
+702.172a Spree: "Choose one or more modes. As an additional cost to cast this spell, pay the costs associated with those modes." The keyword marks the card; the modes are written on it: (choose-one :spree (mode :cost (cost {1}) …) …).
 
 ### `squad`
 

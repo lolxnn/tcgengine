@@ -1,0 +1,9 @@
+name: Capricious Hellraiser
+oracle_id: eb7b024c-da9b-4544-8648-0ac0395cf7fc
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If the spell you cast has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2023-02-04 (wotc): If you cast a spell "without paying its mana cost," you can't pay any alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.
+- 2023-02-04 (wotc): If you don't want to cast the copy, you can choose not to; the copy ceases to exist the next time state-based actions are checked.
+- 2023-02-04 (wotc): The three cards you exile are chosen at random from among all cards in your graveyard. If all three cards you exile this way are creature and/or land cards, you won't be able to choose one of them to copy and cast. Capricious, indeed.
+- 2023-02-04 (wotc): You cast the copy while the ability is resolving and still on the stack. You can't wait to cast it later in the turn.

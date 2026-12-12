@@ -1,0 +1,15 @@
+(card "Fiery Confluence"
+  (oracle-id "3c22e031-4804-4c31-bd3c-c3f29d456b34")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Choose three. You may choose the same mode more than once.
+  ; • Fiery Confluence deals 1 damage to each creature.
+  ; • Fiery Confluence deals 2 damage to each opponent.
+  ; • Destroy target artifact.
+  (spell
+    (choose-one :count 3 :repeat
+      (mode (together (for-each c (permanents creature) (damage this 1 c))))
+      (mode (together (for-each o (opponents) (damage this 2 o))))
+      (mode
+        (target t (permanents artifact))
+        (destroy t)))))

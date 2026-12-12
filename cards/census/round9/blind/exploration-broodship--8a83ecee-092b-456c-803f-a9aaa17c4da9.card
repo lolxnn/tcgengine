@@ -1,0 +1,19 @@
+(card "Exploration Broodship"
+  (oracle-id "8a83ecee-092b-456c-803f-a9aaa17c4da9")
+  (cost {G})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 3+ | You may play an additional land on each of your turns.
+  (static :if (>= (counters this charge) 3) (affect you (extra-land-drops 1)))
+  ; 8+ | Flying [4/4] (722.2b: an artifact creature with base power and toughness 4/4)
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature) (set-base-pt 4 4) (add-ability (keyword flying))))
+  ; (8+) Once during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in addition to paying its other costs.
+  (static :if (and (>= (counters this charge) 8) (your-turn))
+    (affect (cards-in you graveyard)
+      (may-cast :from graveyard
+        :additional (cost (sacrifice _ (permanents (and land (controlled-by you)))))
+        :once-each-turn
+        :as-spell (not (or instant sorcery))))))

@@ -440,6 +440,33 @@ fn entwined_spell(g: &Game) -> bool {
         .is_some_and(|d| d.abilities.iter().any(|a| matches!(a, tcg_ir::Ability::Spell(p) if p.header.entwine)))
 }
 
+/// 700.2d: the written mode of each copy of the spell being cast's modes, when a mode may be chosen more
+/// than once (`Header::mode_of`); empty otherwise.
+fn spell_mode_of(g: &Game) -> Vec<u8> {
+    let Some(tcg_kernel::DecisionContext::Cast { card, ability: None, .. }) = g.decision_context() else {
+        return Vec::new();
+    };
+    g.db()
+        .get(card)
+        .and_then(|d| {
+            d.abilities.iter().find_map(|a| match a {
+                tcg_ir::Ability::Spell(p) if !p.header.mode_of.is_empty() => Some(p.header.mode_of.clone()),
+                _ => None,
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// The scripted written modes ("mode=3" three times) as a set of copies: each the next copy of its mode.
+fn copies_mask(mode_of: &[u8], ns: &[u32]) -> Option<u32> {
+    let mut mask = 0u32;
+    for &n in ns {
+        let k = (0..mode_of.len()).find(|&k| u32::from(mode_of[k]) == n && mask >> k & 1 == 0)?;
+        mask |= 1 << k;
+    }
+    Some(mask)
+}
+
 fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &str) -> bool {
     let Some(d) = db.get(card) else { return false };
     let t = text.trim();
@@ -1877,7 +1904,8 @@ fn run_logged(
             DecisionKind::ChooseNumber { reason: Reason::Mode, max, .. } => {
                 // A bitmask of three or more modes goes up to 7, 15, …; no card offers seven modes
                 // to choose one of. (Of two modes, both readings of 1 and 2 are the same.)
-                let takes_mask = *max >= 7 && (*max + 1).is_power_of_two();
+                let mode_of = spell_mode_of(&g);
+                let takes_mask = *max >= 7 && (*max + 1).is_power_of_two() || !mode_of.is_empty();
                 let ns: Vec<u32> = choices[pl.0 as usize]
                     .iter()
                     .map_while(|c| match c {
@@ -1887,7 +1915,12 @@ fn run_logged(
                         _ => None,
                     })
                     .collect();
-                let mask: u32 = ns.iter().map(|n| 1u32 << (n - 1)).sum();
+                // 700.2d: a mode chosen again is its next copy.
+                let mask: u32 = if mode_of.is_empty() {
+                    ns.iter().map(|n| 1u32 << (n - 1)).sum()
+                } else {
+                    copies_mask(&mode_of, &ns).unwrap_or(0)
+                };
                 if (ns.len() > 1 || (takes_mask && !ns.is_empty())) && legal.contains(&Response::Number(mask)) {
                     for _ in 0..ns.len() {
                         choices[pl.0 as usize].pop_front();

@@ -1,0 +1,8 @@
+name: Maralen, Fae Ascendant
+oracle_id: 114e1d2c-cefc-4e2a-922e-3b2ceed1871d
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): If Maralen enters at the same time as one or more other Elves or Faeries you control, its first ability will trigger for each of those other Elves and Faeries as well as itself.
+- 2025-11-17 (wotc): If an exiled card has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2025-11-17 (wotc): If the spell you cast has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2025-11-17 (wotc): Since you are using an alternative cost to cast the spell, you can't pay any other alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.

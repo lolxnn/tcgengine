@@ -6,7 +6,7 @@ use super::*;
 impl Game {
     /// 700.2: "you may choose both instead" only if its condition holds as the modes are
     /// chosen; otherwise a single mode.
-    fn modes_single(&self, c: &CastFrame, h: &tcg_ir::Header) -> bool {
+    pub(crate) fn modes_single(&self, c: &CastFrame, h: &tcg_ir::Header) -> bool {
         h.modes_any_if.as_ref().is_some_and(|e| {
             let this = c.object.unwrap_or(c.from);
             !self.eval(Ctx { this, you: c.player, it: None }, &[], e).truthy()
@@ -208,6 +208,46 @@ impl Game {
                         );
                     }
                 }
+                // 601.2b: which of a spell's additional costs ("sacrifice a creature or discard a card"), among
+                // those that can be paid with its mana cost.
+                if c.ability.is_none()
+                    && c.trigger.is_none()
+                    && c.one_of.is_none()
+                    && let Some(object) = c.object
+                    && let Some(cost) = self
+                        .header(c.key)
+                        .and_then(|p| p.header.additional_cost.clone())
+                        .or_else(|| self.card_additional_cost(c.key.card))
+                    && let Some(at) = cost.parts.iter().position(|p| matches!(p, CostPart::OneOf(_)))
+                {
+                    let ctx = Ctx { this: object, you: c.player, it: None };
+                    let CostPart::OneOf(costs) = &cost.parts[at] else { unreachable!() };
+                    let mana = self.chars(object).and_then(|x| x.mana_cost).unwrap_or_default();
+                    let ways: Vec<u8> = super::mana::one_of_ways(&cost, at)
+                        .into_iter()
+                        .enumerate()
+                        .filter(|(_, w)| {
+                            let mut w = w.clone();
+                            let mut m = w.mana.unwrap_or_default();
+                            m.add(&mana);
+                            w.mana = Some(m);
+                            self.afford(c.player, ctx, &w, Some(object), true) != Afford::Unpayable
+                        })
+                        .map(|(k, _)| k as u8)
+                        .collect();
+                    c.one_of = Some(ways.first().copied().unwrap_or(0));
+                    if ways.len() > 1 {
+                        let max = ways.len() as u32 - 1;
+                        let costs = ways.iter().map(|&k| costs[usize::from(k)].clone()).collect();
+                        c.one_of_among = ways;
+                        let player = c.player;
+                        return Next::Ask(
+                            Frame::Cast(c),
+                            player,
+                            DecisionKind::ChooseNumber { reason: Reason::CostChoice { costs }, min: 0, max },
+                        );
+                    }
+                }
                 // 601.2b: each optional additional cost (buyback), announced with the way it's cast.
                 if c.ability.is_none() && c.trigger.is_none() {
                     let object = c.object.expect("on the stack");
@@ -285,6 +325,16 @@ impl Game {
                 {
                     c.key.ability = i;
                 }
+                // 601.3: a once-each-turn permission or alternative cost this way uses is used up for the turn
+                // (rolled back with the cast if it's abandoned).
+                if let Some(m) = c.mode.as_mut()
+                    && !m.limit.is_empty()
+                {
+                    let used = core::mem::take(&mut m.limit);
+                    let events =
+                        used.into_iter().map(|(source, rule)| Event::PermissionUsed { source, rule }).collect();
+                    return Next::Call(Frame::Cast(c), propose(Cause::Cast, events));
+                }
                 // 702.34a: the exile rider is recorded on the spell.
                 if c.mode.as_ref().is_some_and(|m| m.exile) {
                     let object = c.object.expect("on the stack");
@@ -324,6 +374,11 @@ impl Game {
                     };
                     // 700.2b: "choose up to N": a triggered ability may choose no mode.
                     let min = u32::from(!(h.modes_up_to.is_some() && c.trigger.is_some()));
+                    // 700.2: no mode left that hasn't been chosen: the triggered ability is removed from the
+                    // stack (Monument to Endurance's and Demonic Pact's rulings).
+                    if c.trigger.is_some() && self.mode_sets(&c, min, max).is_empty() {
+                        return self.abandon_cast();
+                    }
                     return Next::Ask(
                         Frame::Cast(c),
                         player,
@@ -633,6 +688,15 @@ impl Game {
                                 added.add(em);
                             }
                             cost.parts.extend(tcg_ir::unbound(&extra.parts));
+                        }
+                        // 700.2h, 702.172a: the costs of the modes chosen (spree).
+                        if let Some(p) = self.header(c.key) {
+                            for mc in self.chosen_mode_costs(object, &p.header) {
+                                if let Some(m) = &mc.mana {
+                                    added.add(m);
+                                }
+                                cost.parts.extend(tcg_ir::unbound(&mc.parts));
+                            }
                         }
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
@@ -1017,6 +1081,12 @@ impl Game {
                 if entwined {
                     events.push(Event::OptionalCost { object, label: "entwine".into() });
                 }
+                // 700.2: remembered for "choose one that hasn't been chosen" (it stays chosen if the ability is
+                // countered: Demonic Pact's ruling).
+                if h.unchosen.is_some() {
+                    let modes = if h.modes_any || h.entwine { n } else { 1u32 << (n.max(1) - 1) };
+                    events.push(Event::ModesChosen { source: c.from, ability: c.key.ability, modes });
+                }
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
             }
             Response::Number(x) => {
@@ -1180,20 +1250,31 @@ impl Game {
     /// used, leaving this one for later (Chainer, Nightmare Adept's ruling).
     fn once_permission(&self, p: PlayerId, card: ObjectId, mode: Option<&super::CastMode>) -> Option<u32> {
         let zone = self.state.object(card)?.zone;
-        let gives = |m: &tcg_ir::Mod| match m {
-            tcg_ir::Mod::MayCast { from, cost: None, exile, additional, .. } => {
+        // (601.3e: one for some kind of spells, judged as the spell this way makes the card.)
+        let gives = |m: &tcg_ir::Mod, ctx: crate::interp::Ctx, env: &[crate::Value]| match m {
+            tcg_ir::Mod::MayCast { from, cost: None, exile, additional, as_spell, .. } => {
                 crate::interp::zone_of(*from) == zone
-                    && mode.is_none_or(|w| w.exile == *exile && w.extra.is_some() == additional.is_some())
+                    && mode.is_none_or(|w| {
+                        w.exile == *exile
+                            && w.extra.is_some() == additional.is_some()
+                            && as_spell.as_ref().is_none_or(|q| self.way_is(p, card, w, ctx, env, q))
+                    })
             }
             _ => false,
         };
         let once = |m: &tcg_ir::Mod| matches!(m, tcg_ir::Mod::MayCast { once: true, .. });
+        // (A once-each-turn permission is limited too: neither leaves the other unused. A way that carries a
+        // once-each-turn limit is cast under that permission, not this one.)
+        let each_turn = |m: &tcg_ir::Mod| matches!(m, tcg_ir::Mod::MayCast { each_turn: true, .. });
+        if mode.is_some_and(|w| !w.limit.is_empty()) {
+            return None;
+        }
         let mut found = None;
         for e in self.state.effects().iter().filter(|e| e.ctx.you == p) {
             for r in &e.rules {
                 let tcg_ir::Rule::Affect { set, mods } = r else { continue };
                 if found.is_none()
-                    && mods.iter().any(|m| gives(m) && once(m))
+                    && mods.iter().any(|m| gives(m, e.ctx, &e.env) && once(m))
                     && self.eval(e.ctx, &e.env, set).objects().contains(&card)
                 {
                     found = Some(e.id);
@@ -1204,7 +1285,7 @@ impl Game {
         let unlimited = self
             .legal_mods_env(crate::chars::Subject::Object(card))
             .into_iter()
-            .any(|(m, ctx, _)| ctx.you == p && gives(&m) && !once(&m));
+            .any(|(m, ctx, env)| ctx.you == p && gives(&m, ctx, &env) && !once(&m) && !each_turn(&m));
         (!unlimited).then_some(found?)
     }
 }

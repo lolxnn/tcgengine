@@ -1,0 +1,11 @@
+(card "Arcane Bombardment"
+  (oracle-id "1e36a42f-58e2-49bc-8c14-7f75e1d8ef98")
+  (cost {4}{R}{R})
+  (types enchantment)
+  ; Whenever you cast your first instant or sorcery spell each turn, exile an instant or sorcery card at random from your graveyard. Then copy each card exiled with this enchantment. You may cast any number of the copies without paying their mana costs.
+  (triggered (casts _ (or instant sorcery) :by you) :nth 1
+    (choose-random c (cards-in you graveyard (or instant sorcery)))
+    (exile-linked c)
+    (as ks (for-each e (linked) (as k (copy-card e)) (yield k)))
+    (choose order ks :by you :count (count ks) :in-order)
+    (for-each k order (may :by you (play-free k :as-spell any)))))

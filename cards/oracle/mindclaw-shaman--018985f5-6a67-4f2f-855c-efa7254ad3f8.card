@@ -1,0 +1,12 @@
+(card "Mindclaw Shaman"
+  (oracle-id "018985f5-6a67-4f2f-855c-efa7254ad3f8")
+  (cost {4}{R})
+  (types creature)
+  (subtypes lizard shaman)
+  (pt 2 2)
+  ; When this creature enters, target opponent reveals their hand. You may cast an instant or sorcery spell from among those cards without paying its mana cost.
+  (triggered (enters _ (is this))
+    (target o (opponents))
+    (reveal (cards-in o hand))
+    (choose c (cards-in o hand (as-spell (or instant sorcery))) :by you :up-to 1)
+    (for-each x c (may :by you (play-free x :as-spell (or instant sorcery))))))

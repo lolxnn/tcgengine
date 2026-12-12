@@ -727,7 +727,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (untap OBJECTS)
         //: Untap them (701.26b).
         "untap" => Verb::Untap(objs(0, cx)?),
-        //: (add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat])
+        //: (add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat] [:when-spent (PRED BODY…)])
         //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
         //: mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one
         //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or
@@ -738,6 +738,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching
         //: PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`:
         //: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4).
+        //: `:when-spent (PRED BODY…)`: "when that mana is spent to cast a [PRED] spell, BODY": a triggered ability
+        //: of the mana ability's source (603.7a), which triggers as that mana is spent on a spell matching PRED; in
+        //: BODY, `it` is that spell and the program's other names keep their values. MANA is then one mana, without
+        //: `:times`. Mana spent on an ability, or lost, triggers nothing (106.6).
         "add-mana" => {
             let who = typed(0, &[Ty::Player], cx)?;
             let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
@@ -865,7 +869,38 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     _ => return err(q, "end-of-turn or end-of-combat"),
                 }),
             };
-            Verb::AddMana { who, mana, times, only, rider, until }
+            // :when-spent (PRED BODY…): a triggered ability that triggers as this mana is spent on a spell
+            // matching PRED, `it` that spell (603.7a).
+            let when_spent = match named.get("when-spent").copied().flatten() {
+                Some(q) => {
+                    let ql = list(q, ":when-spent (PRED BODY…)")?;
+                    let [p, body @ ..] = ql else { return err(q, ":when-spent (PRED BODY…)") };
+                    if body.is_empty() {
+                        return err(q, ":when-spent (PRED BODY…): what the triggered ability does");
+                    }
+                    // (One mana: "that mana" spent on two spells, or twice on one, would trigger per unit.)
+                    let one = match &mana {
+                        ManaSpec::Exactly(c) => c.generic + c.colored.iter().sum::<u32>() == 1,
+                        _ => true,
+                    };
+                    if !one || times.is_some() {
+                        return err(q, ":when-spent is for one mana: its ability triggers for each unit spent");
+                    }
+                    let spells = pred(p, cx)?;
+                    let saved = cx.it.take();
+                    let r = cx.scoped(|cx| {
+                        let spell = cx.bind("it", Ty::Object, BindKind::Result);
+                        let body = super::programs::block(body, cx)?;
+                        let header = tcg_ir::Header::default();
+                        Ok((spell, std::sync::Arc::new(tcg_ir::Program { header, body, binds: cx.kinds.clone() })))
+                    });
+                    cx.it = saved;
+                    let (spell, program) = r?;
+                    Some(Box::new(tcg_ir::WhenSpent { spells, spell, program }))
+                }
+                None => None,
+            };
+            Verb::AddMana { who, mana, times, only, rider, until, when_spent }
         }
         other => return err(x, format!("unknown statement `{other}`")),
     })

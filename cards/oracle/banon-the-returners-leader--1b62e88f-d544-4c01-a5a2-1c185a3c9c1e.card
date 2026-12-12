@@ -1,0 +1,16 @@
+(card "Banon, the Returners' Leader"
+  (oracle-id "1b62e88f-d544-4c01-a5a2-1c185a3c9c1e")
+  (cost {R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric rebel)
+  (pt 1 3)
+  ; Pray — Once during each of your turns, you may cast a creature spell from among cards in your graveyard that were put there from anywhere other than the battlefield this turn.
+  (static :if (your-turn)
+    (affect (cards-in you graveyard
+        (and (arrived-this-turn) (not (arrived-this-turn :from battlefield))))
+      (may-cast :from graveyard :once-each-turn :as-spell creature)))
+  ; Whenever you attack, you may pay {1} and discard a card. If you do, draw a card.
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (as paid (pay (cost {1} (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

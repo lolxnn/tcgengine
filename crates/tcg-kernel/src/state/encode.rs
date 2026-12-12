@@ -384,6 +384,27 @@ impl State {
             o.canon(s);
             v.canon(s);
         }
+        // 700.2: written only once a mode was remembered (earlier encodings unchanged).
+        if !c.modes_chosen.is_empty() {
+            s.u8(0x6d);
+            s.len(c.modes_chosen.len());
+            for (o, a, t, m) in &c.modes_chosen {
+                o.canon(s);
+                s.u32(u32::from(*a));
+                s.u32(*t);
+                s.u32(*m);
+            }
+        }
+        // 601.3: likewise once a once-each-turn permission was used.
+        if !c.permissions_used.is_empty() {
+            s.u8(0x70);
+            s.len(c.permissions_used.len());
+            for (o, k, t) in &c.permissions_used {
+                o.canon(s);
+                s.u64(*k);
+                s.u32(*t);
+            }
+        }
         c.damaged_players.canon(s);
         s.len(c.damage_history.len());
         for (a, b) in &c.damage_history {

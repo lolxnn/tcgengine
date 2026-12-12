@@ -1,0 +1,16 @@
+(card "Charred Foyer // Warped Space"
+  (oracle-id "9f50ec9f-78e6-403f-8f41-84d603fee0eb")
+  (half "Charred Foyer"
+    (cost {3}{R})
+    (types enchantment)
+    (subtypes room)
+    ; At the beginning of your upkeep, exile the top card of your library. You may play it this turn.
+    (triggered (step-begins upkeep :of you)
+      (as e (exile (top-of-library you 1)))
+      (effect :end-of-turn (affect e (may-play)))))
+  (half "Warped Space"
+    (cost {4}{R}{R})
+    (types enchantment)
+    (subtypes room)
+    ; Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast from exile.
+    (static (affect you (alternative-cost (in-zone exile) (cost {0}) :once-each-turn)))))

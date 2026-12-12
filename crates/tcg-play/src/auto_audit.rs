@@ -228,6 +228,55 @@ fn a_phyrexian_symbol_taps_only_what_pays() {
     assert!(!castable(&d, "Test Phy"), "not auto-castable: the life is the player's choice");
 }
 
+/// 107.4e: a hybrid symbol stays listed once mana is spent on it (the kernel matches the symbols with
+/// the mana), so a plan whose mana was all paid, the cost's discard left to the player, never counted
+/// as paid: the planner tried every order of tapping and gave up (a retraced {3}{R/W}{R/W} sorcery,
+/// 4,085 answers of the engine in a session). It pays the mana and leaves the discard.
+/// CR: 107.4e, 601.2h
+#[test]
+fn a_hybrid_cost_with_a_choice_left_is_paid() {
+    let src = r#"(card "Test RW Discard" (cost {1}{R/W}) (types artifact)
+  (additional-cost (cost (discard _ (cards-in you hand) :count 1))))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let d = scenario_with(
+        cards,
+        Spec {
+            battlefield: vec!["Mountain", "Plains", "Swamp", "Island"],
+            hand: vec!["Test RW Discard", "Forest", "Forest"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let (tapped, paid) = auto_paid(&d, "Test RW Discard");
+    assert_eq!(tapped.len(), 2, "the mana is paid: {tapped:?}");
+    assert!(tapped.iter().any(|n| n == "Mountain" || n == "Plains"), "{{R/W}} paid with red or white: {tapped:?}");
+    assert!(!paid, "the discard is the player's");
+}
+
+/// A filter's probe counted the mana of the land tapped for its own {1} as the filter's: one filter
+/// read as two {G}, {G}{G} with no other green source passed every bound, and the plan searched every
+/// order of tapping the other lands ({5}{G}{G}: 4,229 answers of the engine in a session).
+/// The probe now reads the filter's {G} as one mana.
+/// CR: 605.3a, 601.2g
+#[test]
+fn a_filter_makes_its_own_mana_only() {
+    let d = review_scenario(vec!["Test Filter", "Island", "Swamp"], vec!["Test GG1"]);
+    let filter = d.find(tcg_harness::P0, "Test Filter", true);
+    let mut h = d.game.clone();
+    let id = h.pending().unwrap().id;
+    h.respond(id, Response::Cast(d.find(tcg_harness::P0, "Test GG1", false))).unwrap();
+    let mut legal = Vec::new();
+    h.legal(&mut legal);
+    let r = legal
+        .into_iter()
+        .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == filter))
+        .expect("the filter is offered");
+    let (made, amount, _) = auto::probe(&h, &r);
+    assert_eq!((made, amount), (vec![4], Some(1)), "one {{G}}");
+}
+
 /// A mana ability whose own cost asks for mana skipped the price check: auto-pay sacrificed Chromatic
 /// Star ({1}, {T}, Sacrifice) and tapped Viridian Acolyte, a creature ({1}, {T}). Both are the
 /// player's to use.

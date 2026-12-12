@@ -1,0 +1,8 @@
+(card "Darksteel Monolith"
+  (oracle-id "fdd3482d-7bce-411b-80c4-956a12fc143d")
+  (cost {8})
+  (types artifact)
+  ; Indestructible
+  (keyword indestructible)
+  ; Once each turn, you may pay {0} rather than pay the mana cost for a colorless spell you cast from your hand.
+  (static (affect you (alternative-cost (and colorless (in-zone hand)) (cost {0}) :once-each-turn))))

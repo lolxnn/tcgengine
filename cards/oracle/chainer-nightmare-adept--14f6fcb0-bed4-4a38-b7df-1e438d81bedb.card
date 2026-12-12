@@ -8,7 +8,8 @@
   ; Discard a card: You may cast a creature spell from your graveyard this turn. Activate only once each turn.
   ; (One spell, at its usual timing; any creature card there then, rulings.)
   (activated (cost (discard _ (cards-in you hand any))) :once-each-turn
-    (effect :end-of-turn (affect (cards-in you graveyard creature) (may-cast :from graveyard :once))))
+    (effect :end-of-turn
+      (affect (cards-in you graveyard) (may-cast :from graveyard :once :as-spell creature))))
   ; Whenever a nontoken creature you control enters, if you didn't cast it from your hand, it gains haste until your next turn.
   ; (Judged as it enters: cast from elsewhere, or not cast at all, ruling.)
   (triggered (enters x (and creature (not token) (controlled-by you) (not (cast-from hand))))

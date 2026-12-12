@@ -226,6 +226,8 @@ struct Cx<'p> {
     modes_up_to: Option<u8>,
     /// `(choose-one :entwine …)` (702.42a).
     entwine: bool,
+    /// The header's `mode_of`, `pawprints`, `pawprint_total`, `mode_costs` and `unchosen` (700.2d, 700.2h-i).
+    mode_more: tcg_ir::Header,
     /// 700.2, 601.2c: target slots of particular modes, added to the header.
     mode_targets: Vec<Target>,
     /// Whether each binding (by `Bind`) has been read by name.
@@ -337,6 +339,7 @@ impl<'p> Cx<'p> {
             modes_count: None,
             modes_up_to: None,
             entwine: false,
+            mode_more: tcg_ir::Header::default(),
             it: None,
             affected: None,
             yields: false,
@@ -1091,7 +1094,9 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             "flashback" | "additional-cost" => {
                 let mut cx = Cx::new(prelude, HashMap::new());
                 let c = rest.first().ok_or_else(|| Error { message: "(… (cost …))".into(), span: f.span() })?;
+                cx.one_of = f.head() == Some("additional-cost");
                 let c = cost(c, &mut cx)?;
+                cx.one_of = false;
                 cx.unread()?;
                 card.abilities.push(if f.head() == Some("flashback") {
                     // (flashback (cost M)) is the prelude keyword with its mana cost (702.34a).

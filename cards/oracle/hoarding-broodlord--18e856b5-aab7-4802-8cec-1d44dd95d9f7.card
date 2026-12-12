@@ -1,0 +1,18 @@
+(card "Hoarding Broodlord"
+  (oracle-id "18e856b5-aab7-4802-8cec-1d44dd95d9f7")
+  (cost {5}{B}{B}{B})
+  (types creature)
+  (subtypes dragon)
+  (pt 7 6)
+  ; Convoke
+  (keyword convoke)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, search your library for a card, exile it face down, then shuffle. For as long as that card remains exiled, you may play it.
+  (triggered (enters _ (is this))
+    (search-any c you 1)
+    (exile-linked c :face-down)
+    (shuffle you)
+    (effect :forever (affect (linked) (may-play))))
+  ; Spells you cast from exile have convoke.
+  (static (affect you (spells-have (cast-from exile) (keyword convoke)))))

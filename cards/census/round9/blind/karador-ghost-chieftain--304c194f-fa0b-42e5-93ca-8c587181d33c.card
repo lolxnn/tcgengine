@@ -1,0 +1,12 @@
+(card "Karador, Ghost Chieftain"
+  (oracle-id "304c194f-fa0b-42e5-93ca-8c587181d33c")
+  (cost {5}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes centaur spirit)
+  (pt 3 4)
+  ; This spell costs {1} less to cast for each creature card in your graveyard.
+  (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard creature))))
+  ; Once during each of your turns, you may cast a creature spell from your graveyard.
+  (static :if (your-turn)
+    (affect (cards-in you graveyard) (may-cast :from graveyard :once-each-turn :as-spell creature))))

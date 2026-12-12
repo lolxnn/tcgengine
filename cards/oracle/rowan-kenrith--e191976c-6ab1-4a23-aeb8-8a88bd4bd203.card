@@ -1,0 +1,28 @@
+(card "Rowan Kenrith"
+  (oracle-id "e191976c-6ab1-4a23-aeb8-8a88bd4bd203")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes rowan)
+  (loyalty 4)
+  ; +2: During target player's next turn, each creature that player controls attacks if able.
+  (loyalty-ability +2
+    (target p (players))
+    (effect (:during-next-turn-of p)
+      (affect (permanents (and creature (controlled-by p))) (must-attack))))
+  ; −2: Rowan Kenrith deals 3 damage to each tapped creature target player controls.
+  (loyalty-ability -2
+    (target p (players))
+    (together (for-each c (permanents (and creature tapped (controlled-by p))) (damage this 3 c))))
+  ; −8: Target player gets an emblem with "Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy."
+  (loyalty-ability -8
+    (target p (players))
+    (create-emblem (emblem "Rowan Kenrith Emblem"
+        (triggered (activates a :by you)
+          (as c (copy-spell a))
+          (choose-new-targets c)))
+      :under p))
+  ; Partner with Will Kenrith
+  (keyword partner-with (name "Will Kenrith"))
+  ; Rowan Kenrith can be your commander.
+  (keyword can-be-your-commander))

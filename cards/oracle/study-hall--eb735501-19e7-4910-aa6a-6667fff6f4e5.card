@@ -1,0 +1,9 @@
+(card "Study Hall"
+  (oracle-id "eb735501-19e7-4910-aa6a-6667fff6f4e5")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color. When you spend this mana to cast your commander, scry X, where X is the number of times it's been cast from the command zone this game.
+  (activated (cost {1} (tap))
+    (add-mana you (one-of W U B R G)
+      :when-spent ((is (commanders-of you)) (scry you (commander-casts it))))))

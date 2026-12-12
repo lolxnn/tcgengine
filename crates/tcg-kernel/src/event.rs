@@ -430,6 +430,19 @@ pub enum Event {
     Flashback {
         object: ObjectId,
     },
+    /// 700.2: modes chosen for `source`'s ability `ability`, remembered for "choose one that hasn't been
+    /// chosen [this turn]" (bit i: mode i + 1).
+    ModesChosen {
+        source: ObjectId,
+        ability: u16,
+        modes: u32,
+    },
+    /// 601.3: a once-each-turn permission or alternative cost of `source` (`rule` its hash) was used this
+    /// turn.
+    PermissionUsed {
+        source: ObjectId,
+        rule: u64,
+    },
     /// 601.2h: one mana of this color (W U B R G C = 0..5) was spent to cast this spell.
     ManaSpentOn {
         object: ObjectId,

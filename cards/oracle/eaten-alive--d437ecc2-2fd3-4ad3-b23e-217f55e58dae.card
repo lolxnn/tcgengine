@@ -1,0 +1,12 @@
+(card "Eaten Alive"
+  (oracle-id "d437ecc2-2fd3-4ad3-b23e-217f55e58dae")
+  (cost {B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature or pay {3}{B}.
+  ; Exile target creature or planeswalker.
+  (spell
+    (additional-cost (cost (one-of (cost (sacrifice _
+              (permanents (and creature (controlled-by you)))))
+          (cost {3}{B}))))
+    (target t (permanents (or creature planeswalker)))
+    (exile t)))

@@ -1,0 +1,26 @@
+(card "Chandra, Dressed to Kill"
+  (oracle-id "4686f776-2055-470c-bd99-7c4bb32902c0")
+  (cost {1}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes chandra)
+  (loyalty 3)
+  ; +1: Add {R}. Chandra deals 1 damage to up to one target player or planeswalker.
+  (loyalty-ability +1
+    (target t (players-or (permanents planeswalker)) :up-to 1)
+    (add-mana you {R})
+    (for-each x t (damage this 1 x)))
+  ; +1: Exile the top card of your library. If it's red, you may cast it this turn.
+  ; (The card is judged, in exile: either face of it may be cast, ruling.)
+  (loyalty-ability +1
+    (as e (exile (top-of-library you 1)))
+    (if (exists (objects exile (and (is e) (color red))))
+      (effect :end-of-turn (affect e (may-cast :from exile)))))
+  ; −7: Exile the top five cards of your library. You may cast red spells from among them this turn. You get an emblem with "Whenever you cast a red spell, this emblem deals X damage to any target, where X is the amount of mana spent to cast that spell."
+  (loyalty-ability -7
+    (as e (exile (top-of-library you 5)))
+    (effect :end-of-turn (affect e (may-cast :from exile :as-spell (color red))))
+    (create-emblem (emblem "Chandra, Dressed to Kill Emblem"
+        (triggered (casts s (color red) :by you)
+          (target t any-target)
+          (damage this (mana-spent s) t))))))

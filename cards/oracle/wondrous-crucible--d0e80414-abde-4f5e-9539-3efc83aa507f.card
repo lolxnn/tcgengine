@@ -1,0 +1,14 @@
+(card "Wondrous Crucible"
+  (oracle-id "d0e80414-abde-4f5e-9539-3efc83aa507f")
+  (cost {7})
+  (types artifact)
+  ; Permanents you control have ward {2}.
+  (static (affect (permanents (controlled-by you)) (add-ability (keyword ward {2}))))
+  ; At the beginning of your end step, mill two cards, then exile a nonland card at random from your graveyard. Copy it. You may cast the copy without paying its mana cost. (A copy of a permanent spell becomes a token.)
+  (triggered (step-begins end :of you)
+    (mill you 2)
+    (choose-random c (cards-in you graveyard (not land)))
+    (as e (exile c))
+    (for-each x e
+      (as k (copy-card x))
+      (may :by you (play-free k :as-spell any)))))

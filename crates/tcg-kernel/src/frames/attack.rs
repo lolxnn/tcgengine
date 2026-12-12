@@ -50,14 +50,22 @@ impl Game {
 
     /// 508.1h: the total cost to attack: each attacker's taxes for the player it attacks, each
     /// locked in as read by its own effect (`it` the attacker: "{X}, where X is the number of
-    /// counters on that creature"), since the payment is made in none of their contexts.
-    pub(crate) fn attack_cost(&self, declared: &[(ObjectId, PlayerId)]) -> Option<tcg_ir::Cost> {
+    /// counters on that creature"), since the payment is made in none of their contexts. `at`: the attackers
+    /// that attack a planeswalker or battle (`declared` has its controller or protector).
+    pub(crate) fn attack_cost(
+        &self,
+        declared: &[(ObjectId, PlayerId)],
+        at: &[(ObjectId, ObjectId)],
+    ) -> Option<tcg_ir::Cost> {
         let mut total = tcg_ir::Cost::default();
         let mut any = false;
         for &(attacker, defender) in declared {
+            let at_permanent = at.iter().any(|a| a.0 == attacker);
             for (m, ctx, env) in self.legal_mods_env(Subject::Object(attacker)) {
-                let Mod::AttackTax { player, cost } = m else { continue };
-                if self.eval(ctx, &env, &player) != crate::value::Value::Player(defender) {
+                let Mod::AttackTax { player, cost, player_only } = m else { continue };
+                if self.eval(ctx, &env, &player) != crate::value::Value::Player(defender)
+                    || (player_only && at_permanent)
+                {
                     continue;
                 }
                 any = true;
@@ -99,7 +107,7 @@ impl Game {
         at: Vec<(ObjectId, ObjectId)>,
         exert: Vec<ObjectId>,
     ) -> Next {
-        let Some(cost) = self.attack_cost(&declared) else { return self.finish_attackers(declared, at, exert) };
+        let Some(cost) = self.attack_cost(&declared, &at) else { return self.finish_attackers(declared, at, exert) };
         let active = self.state.active();
         self.state.open_scope();
         let ctx = crate::interp::Ctx { this: declared[0].0, you: active, it: None };

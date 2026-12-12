@@ -1,0 +1,26 @@
+(card "Chandra, Pyromaster"
+  (oracle-id "68e12748-9a7b-4e99-a6de-be097a269342")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes chandra)
+  (loyalty 4)
+  ; +1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that planeswalker's controller controls. That creature can't block this turn.
+  (loyalty-ability +1
+    (target t (players-or (permanents planeswalker)))
+    (target c (permanents (and creature (controlled-by (controller-of t)))) :up-to 1)
+    (together
+      (damage this 1 t)
+      (for-each x c (damage this 1 x)))
+    (effect :end-of-turn (affect c (cant-block))))
+  ; 0: Exile the top card of your library. You may play it this turn.
+  (loyalty-ability 0
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play))))
+  ; −7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs.
+  (loyalty-ability -7
+    (as ex (exile (top-of-library you 10)))
+    (choose c (objects exile (and (is ex) (or instant sorcery))) :by you)
+    (if (exists c)
+      (as ks (for-each _ 3 (as k (copy-card c)) (yield k)))
+      (for-each k ks (may :by you (play-free k :as-spell any))))))

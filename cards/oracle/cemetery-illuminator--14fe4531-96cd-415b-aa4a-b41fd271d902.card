@@ -1,0 +1,19 @@
+(card "Cemetery Illuminator"
+  (oracle-id "14fe4531-96cd-415b-aa4a-b41fd271d902")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature enters or attacks, exile a card from a graveyard.
+  (triggered (enters _ (is this))
+    (choose c (cards-in (players) graveyard) :by you)
+    (exile-linked c))
+  (triggered (attacks _ (is this))
+    (choose c (cards-in (players) graveyard) :by you)
+    (exile-linked c))
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; Once each turn, you may cast a spell from the top of your library if it shares a card type with a card exiled with this creature.
+  (static (affect you (cast-from-top (shares-type-with (linked)) :once-each-turn))))

@@ -332,6 +332,9 @@ pub struct Restriction {
     /// 106.6: what a spell matching it that this mana is spent on gets ("that spell can't be
     /// countered").
     pub rider: Option<(tcg_ir::Pred, Vec<tcg_ir::Mod>)>,
+    /// 603.7a: the ability that triggers as this mana is spent on a spell matching it ("when that mana is
+    /// spent to cast …"), with the bindings of the program that added it.
+    pub when_spent: Option<(alloc::boxed::Box<tcg_ir::WhenSpent>, Vec<Value>)>,
 }
 
 /// 106.3: what produced a unit of mana (a spell, or an ability's source), as it was then: what
@@ -573,6 +576,10 @@ pub(crate) struct Core {
     successors: Vec<(ObjectId, ObjectId)>,
     /// 614.12a: what objects remember (as-enters choices).
     memory: Vec<(ObjectId, Value)>,
+    /// 700.2: (source, ability, turn, modes) chosen for "choose one that hasn't been chosen".
+    modes_chosen: Vec<(ObjectId, u16, u32, u32)>,
+    /// 601.3: (source, rule hash, turn) of the once-each-turn permissions used (this turn's only).
+    permissions_used: Vec<(ObjectId, u64, u32)>,
     turn_number: u32,
     active: PlayerId,
     step: Option<Step>,

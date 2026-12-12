@@ -1,0 +1,11 @@
+(card "Johann, Apprentice Sorcerer"
+  (oracle-id "8068f80f-88ee-4c0b-a0fb-3a6337f83f22")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard sorcerer)
+  (pt 2 5)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; Once each turn, you may cast an instant or sorcery spell from the top of your library. (You still pay its costs. Timing rules still apply.)
+  (static (affect you (cast-from-top (or instant sorcery) :once-each-turn))))

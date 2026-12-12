@@ -1,0 +1,9 @@
+name: Johann, Apprentice Sorcerer
+oracle_id: 8068f80f-88ee-4c0b-a0fb-3a6337f83f22
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Creature — Human Wizard Sorcerer
+power/toughness: 2/5
+oracle_text:
+  You may look at the top card of your library any time.
+  Once each turn, you may cast an instant or sorcery spell from the top of your library. (You still pay its costs. Timing rules still apply.)

@@ -1,0 +1,15 @@
+(card "Elite Arcanist"
+  (oracle-id "5bc3c4e2-087d-4255-a576-0b17ed1e8c3f")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; When this creature enters, you may exile an instant card from your hand.
+  (triggered (enters _ (is this))
+    (choose c (cards-in you hand instant) :by you :up-to 1)
+    (exile-linked c))
+  ; {X}, {T}: Copy the exiled card. You may cast the copy without paying its mana cost. X is the mana value of the exiled card.
+  (activated (cost (mana-x (sum-over e (linked) (mana-value e))) (tap))
+    (for-each e (linked)
+      (as k (copy-card e))
+      (may :by you (play-free k :as-spell any)))))

@@ -1,0 +1,8 @@
+name: Assemble the Players
+oracle_id: 180ba940-2b11-4953-b7ce-74847e1aebfd
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  You may look at the top card of your library any time.
+  Once each turn, you may cast a creature spell with power 2 or less from the top of your library.

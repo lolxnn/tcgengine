@@ -1,0 +1,11 @@
+name: Three Steps Ahead
+oracle_id: 282dfeaa-6243-4f92-838a-5cb54fa85184
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Spree (Choose one or more additional costs.)
+  + {1}{U} — Counter target spell.
+  + {3} — Create a token that's a copy of target artifact or creature you control.
+  + {2} — Draw two cards, then discard a card.
+keywords: Spree

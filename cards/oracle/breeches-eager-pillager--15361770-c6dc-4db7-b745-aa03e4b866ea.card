@@ -1,0 +1,21 @@
+(card "Breeches, Eager Pillager"
+  (oracle-id "15361770-c6dc-4db7-b745-aa03e4b866ea")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin pirate)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn —
+  ; • Create a Treasure token.
+  ; • Target creature can't block this turn.
+  ; • Exile the top card of your library. You may play it this turn.
+  (triggered (attacks _ (and (subtype pirate) (controlled-by you)))
+    (choose-one :unchosen-this-turn (mode (create-treasures 1))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (cant-block))))
+      (mode
+        (as e (exile (top-of-library you 1)))
+        (effect :end-of-turn (affect e (may-play)))))))

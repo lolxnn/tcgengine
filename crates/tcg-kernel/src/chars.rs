@@ -639,14 +639,48 @@ impl Game {
             CastFace::Back => self.db.back_of(o.card),
             CastFace::Half(h) => self.db.halves_of(o.card).map(|(l, r)| if h == 0 { l } else { r }),
         };
-        match other {
+        let mut c = match other {
             Some(card) if c.card != card || o.face_down => {
                 let mut k = self.card_chars(card, c.controller, true);
                 k.lent_mana = c.lent_mana;
-                Some(k)
+                k
             }
-            _ => Some(c),
+            _ => c,
+        };
+        // 601.2f, 702.51a: "[PRED] spells you cast have [keyword]", for the spell it would be.
+        for (k, args, source) in self.spells_have(id, you) {
+            c.abilities.push(AbilityInst {
+                def: AbilityRef::Keyword(k),
+                args,
+                provenance: Provenance::Granted { source, key: (3, 0, 0, 0) },
+            });
         }
+        Some(c)
+    }
+
+    /// 601.2f, 702.51a: the keywords "[PRED] spells you cast have [keyword]" gives `card` as a spell `you` would
+    /// cast, each with its arguments (`it` the card) and the rule's source. (Its predicate reads the card without
+    /// them: judging it again inside is answered with none.)
+    pub(crate) fn spells_have(
+        &self,
+        card: ObjectId,
+        you: PlayerId,
+    ) -> Vec<(alloc::string::String, Vec<crate::value::Value>, ObjectId)> {
+        if self.spells_have_guard.replace(true) {
+            return Vec::new();
+        }
+        let mut out = Vec::new();
+        for (m, ctx, env) in self.legal_mods_env(Subject::Player(you)) {
+            if let Mod::SpellsHave(pred, a) = m
+                && let Ability::Keyword(k, es) = *a
+                && self.matches(ctx, &env, card, &pred)
+            {
+                let at = Ctx { it: Some(card), ..ctx };
+                out.push((k, es.iter().map(|e| self.eval(at, &env, e)).collect(), ctx.this));
+            }
+        }
+        self.spells_have_guard.set(false);
+        out
     }
 
     /// Creatures on the battlefield, in battlefield order.
@@ -1037,6 +1071,22 @@ impl Game {
                     *l = inst;
                 } else {
                     latched.push(inst);
+                }
+            }
+            // 113.11: what an object can't have goes once every layer-6 effect has applied, a later one that
+            // adds it included.
+            if layer == Layer::Ability {
+                for l in latched.iter().filter(|l| applied.contains(&l.key)) {
+                    for m in &l.mods {
+                        let Mod::CantHave(k) = m else { continue };
+                        for s in &l.set {
+                            if let Subject::Object(id) = s
+                                && let Some(c) = partial.get_mut(id)
+                            {
+                                c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(x) if is_keyword(x, k)));
+                            }
+                        }
+                    }
                 }
             }
             // 205.3d: once the types are settled (an effect adding a subtype waits for one giving
@@ -1646,7 +1696,7 @@ impl Game {
                             });
                         }
                     }
-                    Mod::LoseAbility(k) => {
+                    Mod::LoseAbility(k) | Mod::CantHave(k) => {
                         c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(x) if is_keyword(x, k)))
                     }
                     Mod::LoseAllAbilities => {

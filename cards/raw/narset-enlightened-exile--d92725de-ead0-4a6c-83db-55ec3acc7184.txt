@@ -1,0 +1,9 @@
+name: Narset, Enlightened Exile
+oracle_id: d92725de-ead0-4a6c-83db-55ec3acc7184
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Legendary Creature — Human Monk
+power/toughness: 3/4
+oracle_text:
+  Creatures you control have prowess.
+  Whenever Narset attacks, exile target noncreature, nonland card with mana value less than Narset's power from a graveyard and copy it. You may cast the copy without paying its mana cost.

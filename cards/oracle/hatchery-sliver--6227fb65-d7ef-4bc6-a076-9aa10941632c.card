@@ -1,0 +1,11 @@
+(card "Hatchery Sliver"
+  (oracle-id "6227fb65-d7ef-4bc6-a076-9aa10941632c")
+  (cost {1}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Replicate {1}{G} (When you cast this spell, copy it for each time you paid its replicate cost.)
+  (keyword replicate (cost {1}{G}))
+  ; Each Sliver spell you cast has replicate. The replicate cost is equal to its mana cost. (A copy of a permanent spell becomes a token.)
+  (static
+    (affect you (spells-have (subtype sliver) (keyword replicate (cost (mana (mana-cost-of it))))))))

@@ -1,0 +1,9 @@
+name: Roving Actuator
+oracle_id: 78ac1e6c-2704-4844-9e87-642324c23997
+layout: normal
+mana_cost: {3}{R}
+type_line: Artifact Creature — Robot
+power/toughness: 3/4
+oracle_text:
+  Void — When this creature enters, if a nonland permanent left the battlefield this turn or a spell was warped this turn, exile up to one target instant or sorcery card with mana value 2 or less from your graveyard. Copy it. You may cast the copy without paying its mana cost.
+keywords: Void

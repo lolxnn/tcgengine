@@ -568,35 +568,14 @@ impl Game {
                     self.legal_pay(f, out);
                 }
             }
-            // 700.2: "choose two": only sets of exactly that many modes; 702.42a, with entwine, as many
-            // as the spell says (one, or N), or all of them.
-            DecisionKind::ChooseNumber { reason: Reason::Mode, min, max }
-                if let Frame::Cast(c) = frame
-                    && let Some(h) = self.frame_header(c)
-                    && (h.modes_count.is_some() || h.entwine) =>
-            {
-                let n = u32::from(h.modes_count.unwrap_or(1));
-                let all = (1u32 << h.modes) - 1;
-                let sets: Vec<u32> = (*min..=*max).filter(|&m| m.count_ones() == n || h.entwine && m == all).collect();
-                let ok: Vec<u32> = sets.iter().copied().filter(|&m| self.mode_targets_possible(c, m)).collect();
-                out.extend(if ok.is_empty() { sets } else { ok }.into_iter().map(Response::Number));
-            }
-            // 700.2: "choose up to N": sets of at most N modes (none only for a triggered ability,
-            // 700.2b, which the question's minimum says); a mode whose targets can't be chosen
-            // only when no set's can (601.2c).
-            DecisionKind::ChooseNumber { reason: Reason::Mode, min, max }
-                if let Frame::Cast(c) = frame
-                    && let Some(h) = self.frame_header(c)
-                    && let Some(n) = h.modes_up_to =>
-            {
-                let sets: Vec<u32> = (*min..=*max).filter(|&m| m.count_ones() <= u32::from(n)).collect();
-                let ok: Vec<u32> = sets.iter().copied().filter(|&m| self.mode_targets_possible(c, m)).collect();
-                out.extend(if ok.is_empty() { sets } else { ok }.into_iter().map(Response::Number));
-            }
-            // 601.2c: a mode whose targets can't be chosen only when no mode's can.
+            // 700.2: the sets of modes the rules allow ("choose two", "up to N", entwine, repeated modes,
+            // pawprints, modes not chosen before, their costs: `mode_set_legal`; none only for a triggered
+            // ability, 700.2b, which the question's minimum says); 601.2c: a mode whose targets can't be chosen
+            // only when no set's can.
             DecisionKind::ChooseNumber { reason: Reason::Mode, min, max } if let Frame::Cast(c) = frame => {
-                let ok: Vec<u32> = (*min..=*max).filter(|&m| self.mode_targets_possible(c, m)).collect();
-                out.extend(if ok.is_empty() { (*min..=*max).collect() } else { ok }.into_iter().map(Response::Number));
+                let sets = self.mode_sets(c, *min, *max);
+                let ok: Vec<u32> = sets.iter().copied().filter(|&m| self.mode_targets_possible(c, m)).collect();
+                out.extend(if ok.is_empty() { sets } else { ok }.into_iter().map(Response::Number));
             }
             DecisionKind::ChooseNumber { reason: Reason::ChooseX, min, max } if let Frame::Cast(c) = frame => {
                 let ok: Vec<u32> = (*min..=*max).filter(|&x| self.x_targets_possible(c, x)).collect();
@@ -706,7 +685,13 @@ impl Game {
                         } else {
                             options
                                 .iter()
-                                .filter(|(_, d)| self.attack_cost(&[(a, *d)]).is_none())
+                                .filter(|(r, d)| {
+                                    let at = match r {
+                                        Response::AttackPlaneswalker { planeswalker, .. } => vec![(a, *planeswalker)],
+                                        _ => Vec::new(),
+                                    };
+                                    self.attack_cost(&[(a, *d)], &at).is_none()
+                                })
                                 .map(|(r, _)| obeyed(r))
                                 .max()
                                 .unwrap_or(0)

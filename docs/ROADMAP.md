@@ -164,6 +164,12 @@ events are batches of their own; an as-enters `choose` offers the entering objec
 - From gap round 8's review (2026-12-11): a cast is offered whose discard costs can't all be paid together (each
   `Discard` part is judged alone: a granted jump-start on Thrill of Possibility with one card in hand), then undone
   (734); `:additional` costs that read X, and `this` inside `:additional` (the permission's source), are not handled.
+- From gap round 9 (2026-12-11): alternative costs from effects (One with the Multiverse, Warped Space's {0}, "rather than
+  pay") are offered for a card's front face only, never as its Adventure, back face or prototype, and are judged on the
+  card, not the spell (118.9, 716.3, 601.3e); `:as-spell` judges faces, `alternative-cost` doesn't yet. Triggers that
+  don't look back (603.10) are judged with an Equipment still attached to a creature sacrificed as a cost, before 704.5n
+  unattaches it (Illusionist's Bracers copies that ability; XMage known); `(enchanted)` keeps the stale attachment for
+  the look-back dies triggers.
 - Squad's offered maximum (`times_payable`) doesn't subtract the spell's own cost: a number too high is undone
   (734). The X offered for "spend only black mana on X" counts all mana, the same way.
 - `amass` names its token "Army" whatever the subtype (111.4: "Orc Army Token").

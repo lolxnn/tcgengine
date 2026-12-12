@@ -1,0 +1,19 @@
+(card "Renegade Bull"
+  (oracle-id "61747805-0c34-4beb-8cbf-97bac7a998d0")
+  (cost {4}{R})
+  (types creature)
+  (subtypes ox)
+  (pt 0 5)
+  ; Trample
+  (keyword trample)
+  ; Whenever you cast an instant or sorcery spell, this creature gets +X/+0 until end of turn, where X is that spell's mana value.
+  (triggered (casts s (or instant sorcery) :by you)
+    (let n (mana-value s))
+    (effect :end-of-turn (affect this (modify-pt n 0))))
+  ; Whenever this creature attacks, exile up to one target instant or sorcery card from your graveyard and copy it. You may cast the copy without paying its mana cost.
+  (triggered (attacks _ (is this))
+    (target t (cards-in you graveyard (or instant sorcery)) :up-to 1)
+    (as e (exile t))
+    (for-each x e
+      (as k (copy-card x))
+      (may :by you (play-free k :as-spell any)))))

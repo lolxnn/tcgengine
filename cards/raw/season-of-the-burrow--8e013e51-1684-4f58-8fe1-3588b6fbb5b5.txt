@@ -1,0 +1,10 @@
+name: Season of the Burrow
+oracle_id: 8e013e51-1684-4f58-8fe1-3588b6fbb5b5
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose up to five {P} worth of modes. You may choose the same mode more than once.
+  {P} — Create a 1/1 white Rabbit creature token.
+  {P}{P} — Exile target nonland permanent. Its controller draws a card.
+  {P}{P}{P} — Return target permanent card with mana value 3 or less from your graveyard to the battlefield with an indestructible counter on it.

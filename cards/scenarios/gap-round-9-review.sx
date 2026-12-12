@@ -1,0 +1,285 @@
+; Gap round 9 (2026-12-11): the review's games: engine bugs found (once-each-turn and :once permissions together, face-down casts from the top, mana with a when-spent ability paying during resolution) and the cards it fixed.
+
+; Gilanra's mana (a when-spent ability, no spending restriction: 106.6) pays Mana Leak's tax.
+(test "Gilanra: its mana pays a payment during resolution"
+  (player A (hand "Grizzly Bears")
+    (battlefield "Gilanra, Caller of Wirewood" "Forest" "Forest" "Island" "Island"))
+  (player B (hand "Mana Leak") (battlefield "Island" "Island"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main B cast "Mana Leak" ("Grizzly Bears"))
+  (choice A yes)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+
+; Karador: once during each of your turns; a second creature spell from the graveyard the same turn can't be cast.
+(test "Karador: only one creature spell from the graveyard each turn"
+  (player A (graveyard "Grizzly Bears" "Runeclaw Bear")
+    (battlefield "Karador, Ghost Chieftain" "Forest" "Forest" "Forest" "Forest")
+    (library "Forest" "Forest"))
+  (player B (library "Island" "Island"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A check "Cast Runeclaw Bear" no)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+
+; Karador: used again on the next of your turns.
+(test "Karador: again on your next turn"
+  (player A (graveyard "Grizzly Bears" "Runeclaw Bear")
+    (battlefield "Karador, Ghost Chieftain" "Forest" "Forest" "Forest" "Forest")
+    (library "Forest" "Forest"))
+  (player B (library "Island" "Island"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 3 precombat-main A cast "Runeclaw Bear" ())
+  (assert permanents A "Runeclaw Bear" 1)
+  (stop 3 postcombat-main))
+
+; Karador: a noncreature card isn't covered.
+(test "Karador: not a sorcery"
+  (player A (graveyard "Divination")
+    (battlefield "Karador, Ghost Chieftain" "Island" "Island" "Island")
+    (library "Forest" "Forest"))
+  (player B (library "Island" "Island"))
+  (action 1 precombat-main A check "Cast Divination" no)
+  (stop 1 postcombat-main))
+
+; Karador: not during an opponent's turn.
+(test "Karador: not on an opponent's turn"
+  (player A (graveyard "Ambush Viper")
+    (battlefield "Karador, Ghost Chieftain" "Forest" "Forest")
+    (library "Forest" "Forest"))
+  (player B (library "Island" "Island"))
+  (action 2 precombat-main A check "Cast Ambush Viper" no)
+  (stop 2 postcombat-main))
+
+; Karador (once each of your turns) and Chainer (one spell this turn): two creature spells from the graveyard, not three.
+(test "Karador and Chainer: two creature spells from the graveyard, not three"
+  (player A (hand "Island")
+    (graveyard "Grizzly Bears" "Runeclaw Bear" "Ambush Viper")
+    (battlefield "Karador, Ghost Chieftain" "Chainer, Nightmare Adept" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest")
+    (library "Forest" "Forest"))
+  (player B (library "Island" "Island"))
+  (action 1 precombat-main A activate "Discard a card" ())
+  (action 1 precombat-main A wait-one)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait-one)
+  (action 1 precombat-main A wait-one)
+  (action 1 precombat-main A cast "Runeclaw Bear" ())
+  (action 1 precombat-main A wait-one)
+  (action 1 precombat-main A wait-one)
+  (action 1 precombat-main A check "Cast Ambush Viper" no)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert permanents A "Runeclaw Bear" 1)
+  (stop 1 postcombat-main))
+
+; Chief Engineer: an artifact spell has convoke: Bottle Gnomes {3} paid with an Island and two creatures tapped.
+(test "Chief Engineer: convoke on an artifact spell"
+  (player A (hand "Bottle Gnomes")
+    (battlefield "Chief Engineer" "Grizzly Bears" "Island")
+    (library "Forest" "Forest"))
+  (player B (library "Island" "Island"))
+  (action 1 precombat-main A cast "Bottle Gnomes" ())
+  (assert permanents A "Bottle Gnomes" 1)
+  (stop 1 postcombat-main))
+
+; Darksteel Monolith: once each turn, {0} for a colorless spell from hand: the second costs its mana cost.
+(test "Darksteel Monolith: the second colorless spell isn't free"
+  (player A (hand "Bottle Gnomes" "Phyrexian Walker" "Su-Chi")
+    (battlefield "Darksteel Monolith")
+    (library "Forest" "Forest"))
+  (player B (library "Island" "Island"))
+  (action 1 precombat-main A cast "Su-Chi" ())
+  (action 1 precombat-main A wait-one)
+  (action 1 precombat-main A check "Cast Bottle Gnomes" no)
+  (assert permanents A "Su-Chi" 1)
+  (stop 1 postcombat-main))
+
+(test "Assemble: morph creature face down from the top"
+  (player A (library "Island" "Sagu Mauler")
+    (battlefield "Assemble the Players" "Forest" "Forest" "Forest" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A check "Cast Sagu Mauler" no)
+  (action 1 precombat-main A cast "Sagu Mauler using Morph" ())
+  (action 1 precombat-main A wait)
+  (assert library A "Sagu Mauler" 0)
+  (stop 1 end))
+
+(test "Johann: Adventure from the top"
+  (player A (library "Island" "Bonecrusher Giant")
+    (battlefield "Johann, Apprentice Sorcerer" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Stomp" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 18)
+  (assert exile A "Bonecrusher Giant" 1)
+  (stop 1 end))
+
+(test "Johann: once each turn"
+  (player A (library "Island" "Lightning Bolt" "Shock")
+    (battlefield "Johann, Apprentice Sorcerer" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Lightning Bolt" no)
+  (check 2 upkeep B (assert life B 18))
+  (stop 2 upkeep))
+
+(test "Experimental Frenzy: morph face down from the top"
+  (player A (library "Island" "Sagu Mauler")
+    (battlefield "Experimental Frenzy" "Forest" "Forest" "Forest" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Sagu Mauler using Morph" ())
+  (action 1 precombat-main A wait)
+  (assert library A "Sagu Mauler" 0)
+  (stop 1 end))
+
+(test "Garruk's Horde: morph face down from the top"
+  (player A (library "Island" "Sagu Mauler")
+    (battlefield "Garruk's Horde" "Forest" "Forest" "Forest" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Sagu Mauler using Morph" ())
+  (action 1 precombat-main A wait)
+  (assert library A "Sagu Mauler" 0)
+  (stop 1 end))
+
+(test "Arvinox: a face-down exiled instant can't be cast"
+  (player A (battlefield "Arvinox, the Mind Flail" "Mountain" "Mountain"))
+  (player B (no-library) (library "Lightning Bolt" "Island" "Island" "Island" "Island"))
+  (action 3 precombat-main A check "Cast Lightning Bolt" no)
+  (check 3 precombat-main A (assert exile B "Lightning Bolt" 1))
+  (stop 3 end))
+
+(test "Arvinox: a face-down exiled creature can be cast with any mana"
+  (player A (battlefield "Arvinox, the Mind Flail" "Swamp" "Swamp"))
+  (player B (no-library) (library "Grizzly Bears" "Island" "Island" "Island" "Island"))
+  (action 3 precombat-main A cast "Grizzly Bears" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 3 end))
+
+(test "Maralen: the Adventure (mana value 2) but not the giant (3) with two elves"
+  (player A (hand "Maralen, Fae Ascendant")
+    (battlefield "Llanowar Elves" "Swamp" "Forest" "Island" "Swamp" "Forest"))
+  (player B (library "Island" "Island" "Bonecrusher Giant"))
+  (target A (player B))
+  (action 1 precombat-main A cast "Maralen, Fae Ascendant" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A check "Cast Bonecrusher Giant" no)
+  (action 1 postcombat-main A cast "Stomp" ((player B)))
+  (action 1 postcombat-main A wait)
+  (assert life B 18)
+  (stop 1 end))
+
+(test "Spellweaver Helix: a card cast copies the other; the cast copy doesn't trigger again"
+  (player A (hand "Spellweaver Helix" "Volcanic Hammer")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (graveyard "Lava Axe" "Volcanic Hammer"))
+  (target A "Lava Axe" "Volcanic Hammer")
+  (choice A yes yes yes)
+  (target A (player B))
+  (action 1 precombat-main A cast "Spellweaver Helix" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A cast "Volcanic Hammer" ((player B)))
+  (action 1 postcombat-main A wait)
+  (assert life B 12)
+  (stop 1 end))
+
+(test "Psionic Ritual: copy cast and Ritual exiled"
+  (player A (hand "Psionic Ritual")
+    (graveyard "Lightning Bolt")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B)
+  (choice A yes)
+  (target A (player B))
+  (action 1 precombat-main A cast "Psionic Ritual" ("Lightning Bolt"))
+  (action 1 precombat-main A wait)
+  (assert life B 17)
+  (assert exile A "Psionic Ritual" 1)
+  (assert graveyard A "Psionic Ritual" 0)
+  (stop 1 end))
+
+(test "Rivaz: dragon cast from graveyard is exiled when it dies"
+  (player A (graveyard "Furnace Whelp")
+    (battlefield "Rivaz of the Claw" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Furnace Whelp" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main B cast "Lightning Bolt" ("Furnace Whelp"))
+  (action 1 postcombat-main A wait)
+  (assert exile A "Furnace Whelp" 1)
+  (assert graveyard A "Furnace Whelp" 0)
+  (stop 1 end))
+
+(test "Rivaz: only once each turn"
+  (player A (graveyard "Furnace Whelp" "Firespitter Whelp")
+    (battlefield "Rivaz of the Claw" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Furnace Whelp" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Firespitter Whelp" no)
+  (stop 1 end))
+
+(test "Saruman: mills, then exiles and casts a copy"
+  (player A (hand "Memnite" "Grizzly Bears")
+    (battlefield "Saruman of Many Colors" "Forest" "Forest"))
+  (player B (library "Lightning Bolt" "Lightning Bolt"))
+  (target A "Lightning Bolt")
+  (choice A yes)
+  (target A (player B))
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert life B 17)
+  (assert exile B "Lightning Bolt" 1)
+  (assert graveyard B "Lightning Bolt" 1)
+  (stop 1 end))
+
+(test "Saruman: nothing milled, no reflexive trigger"
+  (player A (hand "Memnite" "Grizzly Bears")
+    (battlefield "Saruman of Many Colors" "Forest" "Forest"))
+  (player B (no-library) (graveyard "Lightning Bolt"))
+  (target A "Lightning Bolt")
+  (choice A yes)
+  (target A (player B))
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert life B 20)
+  (assert exile B "Lightning Bolt" 0)
+  (stop 1 end))
+
+(test "Mindclaw Shaman: casts the opponent's instant free"
+  (player A (hand "Mindclaw Shaman")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Lightning Bolt" "Grizzly Bears"))
+  (target A (player B))
+  (choice A "Lightning Bolt" yes)
+  (target A (player B))
+  (action 1 precombat-main A cast "Mindclaw Shaman" ())
+  (action 1 precombat-main A wait)
+  (assert life B 17)
+  (assert graveyard B "Lightning Bolt" 1)
+  (stop 1 end))
+
+(test "Festival of Embers: instant from graveyard for 1 life, then exiled"
+  (player A (graveyard "Lightning Bolt") (battlefield "Festival of Embers" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 17)
+  (assert life A 19)
+  (assert exile A "Lightning Bolt" 1)
+  (stop 1 end))
+
+(test "Festival of Embers: not on the opponent's turn"
+  (player A (graveyard "Lightning Bolt") (battlefield "Festival of Embers" "Mountain"))
+  (player B)
+  (action 2 precombat-main A check "Cast Lightning Bolt" no)
+  (stop 2 end))

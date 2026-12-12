@@ -1,0 +1,22 @@
+(card "Summon: Yojimbo"
+  (oracle-id "ff70d743-280e-476f-a3b8-92026419419d")
+  (cost {3}{W})
+  (types enchantment creature)
+  (subtypes saga samurai)
+  (pt 5 5)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  ; I — Exile target artifact, enchantment, or tapped creature an opponent controls.
+  (chapter 1
+    (target t
+      (permanents (and (or artifact enchantment (and creature tapped)) (controlled-by (opponents)))))
+    (exile t))
+  ; II, III — Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.
+  (chapter 2 3
+    (effect :until-your-next-turn
+      (affect (permanents creature) (attack-tax you (cost {2}) :player-only))))
+  ; IV — Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater.
+  (chapter 4
+    (create-treasures (sum-over p (opponents)
+        (count (when (exists (permanents (and creature (controlled-by p) (power >= 4)))) p)))))
+  ; Vigilance
+  (keyword vigilance))

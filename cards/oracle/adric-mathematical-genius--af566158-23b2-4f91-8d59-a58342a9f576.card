@@ -1,0 +1,18 @@
+(card "Adric, Mathematical Genius"
+  (oracle-id "af566158-23b2-4f91-8d59-a58342a9f576")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 1)
+  ; {2}{U}, {T}: Copy target activated or triggered ability you control. You may choose new targets for the copy.
+  (activated (cost {2}{U} (tap))
+    (target a (abilities (controlled-by you)))
+    (as c (copy-spell a))
+    (choose-new-targets c))
+  ; Ultimate Sacrifice — {1}{U}, Sacrifice Adric: Counter target activated or triggered ability.
+  (activated (cost {1}{U} (sacrifice _ (permanents (is this))))
+    (target a (abilities))
+    (counter a))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

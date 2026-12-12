@@ -1,0 +1,10 @@
+(card "Archetype of Endurance"
+  (oracle-id "79254223-3fa6-4b7c-8163-1e48bf5cb708")
+  (cost {6}{G}{G})
+  (types enchantment creature)
+  (subtypes boar)
+  (pt 6 5)
+  ; Creatures you control have hexproof.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword hexproof))))
+  ; Creatures your opponents control lose hexproof and can't have or gain hexproof.
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (cant-have hexproof))))

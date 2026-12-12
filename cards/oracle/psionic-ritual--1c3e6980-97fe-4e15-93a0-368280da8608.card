@@ -1,0 +1,15 @@
+(card "Psionic Ritual"
+  (oracle-id "1c3e6980-97fe-4e15-93a0-368280da8608")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Replicate—Tap an untapped Horror you control. (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost (tap-untapped _ (permanents (and (subtype horror) (controlled-by you))))))
+  ; Exile target instant or sorcery card from a graveyard and copy it. You may cast the copy without paying its mana cost.
+  ; Exile Psionic Ritual.
+  (spell
+    (target t (cards-in (players) graveyard (or instant sorcery)))
+    (as ex (exile t))
+    (for-each e ex
+      (as k (copy-card e))
+      (may :by you (play-free k :as-spell any)))
+    (exile this)))

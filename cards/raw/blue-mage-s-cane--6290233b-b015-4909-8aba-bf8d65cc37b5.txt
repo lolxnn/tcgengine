@@ -1,0 +1,10 @@
+name: Blue Mage's Cane
+oracle_id: 6290233b-b015-4909-8aba-bf8d65cc37b5
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select
+  Equipped creature gets +0/+2, is a Wizard in addition to its other types, and has "Whenever this creature attacks, exile up to one target instant or sorcery card from defending player's graveyard. If you do, copy it. You may cast the copy by paying {3} rather than paying its mana cost."
+  Spirit of the Whalaqee — Equip {2}
+keywords: Job select, Spirit of the Whalaqee, Equip

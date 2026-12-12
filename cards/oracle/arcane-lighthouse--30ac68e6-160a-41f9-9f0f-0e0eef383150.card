@@ -1,0 +1,11 @@
+(card "Arcane Lighthouse"
+  (oracle-id "30ac68e6-160a-41f9-9f0f-0e0eef383150")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Until end of turn, creatures your opponents control lose hexproof and shroud and can't have hexproof or shroud.
+  (activated (cost {1} (tap))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by (opponents))))
+        (cant-have hexproof)
+        (cant-have shroud)))))

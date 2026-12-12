@@ -1,0 +1,20 @@
+(card "Obscura Confluence"
+  (oracle-id "1f2fb1dd-82e4-45fa-b2a9-7df7b8a4d533")
+  (cost {1}{W}{U}{B})
+  (types instant)
+  ; Choose three. You may choose the same mode more than once.
+  ; • Until end of turn, target creature loses all abilities and has base power and toughness 1/1.
+  ; • Target creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+  ; • Target player returns a creature card from their graveyard to their hand.
+  (spell
+    (choose-one :count 3 :repeat
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (lose-all-abilities) (set-base-pt 1 1))))
+      (mode
+        (target t creature-permanent)
+        (connive t 1))
+      (mode
+        (target p (players))
+        (choose c (cards-in p graveyard creature) :by p)
+        (move c :to hand)))))

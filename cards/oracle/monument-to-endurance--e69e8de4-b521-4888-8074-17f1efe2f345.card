@@ -1,0 +1,12 @@
+(card "Monument to Endurance"
+  (oracle-id "e69e8de4-b521-4888-8074-17f1efe2f345")
+  (cost {3})
+  (types artifact)
+  ; Whenever you discard a card, choose one that hasn't been chosen this turn —
+  ; • Draw a card.
+  ; • Create a Treasure token.
+  ; • Each opponent loses 3 life.
+  (triggered (discarded _ (owned-by you))
+    (choose-one :unchosen-this-turn (mode (draw you 1))
+      (mode (create-treasures 1))
+      (mode (together (for-each o (opponents) (lose-life o 3)))))))

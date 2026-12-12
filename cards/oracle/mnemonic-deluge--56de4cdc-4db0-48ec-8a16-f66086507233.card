@@ -1,0 +1,12 @@
+(card "Mnemonic Deluge"
+  (oracle-id "56de4cdc-4db0-48ec-8a16-f66086507233")
+  (cost {6}{U}{U}{U})
+  (types sorcery)
+  ; Exile target instant or sorcery card from a graveyard. Copy that card three times. You may cast the copies without paying their mana costs. Exile Mnemonic Deluge.
+  (spell
+    (target t (cards-in (players) graveyard (or instant sorcery)))
+    (as ex (exile t))
+    (for-each e ex
+      (as ks (for-each _ 3 (as k (copy-card e)) (yield k)))
+      (for-each k ks (may :by you (play-free k :as-spell any))))
+    (exile this)))

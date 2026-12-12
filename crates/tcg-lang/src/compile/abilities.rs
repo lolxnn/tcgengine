@@ -141,6 +141,7 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                     rule
                 })
                 .collect::<Result<Vec<_>, _>>()?;
+            let rules = spells_have_rules(rules);
             // 116.2d: a player pays to ignore the effect on them: only rules that affect players are
             // offered.
             if opts.ignore.is_some() && !on_players {
@@ -483,6 +484,31 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
     }))
 }
 
+/// "[PRED] spells you cast have [keyword]": with each `affect` on players holding a `spells-have`, a rule giving
+/// the keyword to the spells those players control on the stack that match (layer 6, 613.1f); the player's own
+/// modification judges a card before it is cast (`Mod::SpellsHave`).
+fn spells_have_rules(rules: Vec<Rule>) -> Vec<Rule> {
+    let mut out = Vec::with_capacity(rules.len());
+    for r in rules {
+        let mut more = Vec::new();
+        if let Rule::Affect { set, mods } = &r {
+            for m in mods {
+                if let Mod::SpellsHave(pred, a) = m {
+                    let spells =
+                        tcg_ir::Pred::And(vec![pred.clone(), tcg_ir::Pred::ControlledBy(Box::new(set.clone()))]);
+                    more.push(Rule::Affect {
+                        set: Expr::Objects { zones: vec![ZoneName::Stack], owner: None, pred: spells },
+                        mods: vec![Mod::AddAbility(a.clone())],
+                    });
+                }
+            }
+        }
+        out.push(r);
+        out.extend(more);
+    }
+    out
+}
+
 /// A rule template (ir-v2 §8). An `affect` records what it affects in `cx.affected`.
 pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
     let l = list(x, "a rule")?;
@@ -492,7 +518,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         //: Each modification applies to every object or player in SET, `it` naming the one affected: in a
         //: static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification
         //: (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to
-        //: spells on the stack is refused, and buyback, entwine, bargain, offspring, gift or foretell to
+        //: spells on the stack is refused (`spells-have` says it), and buyback, entwine, bargain, offspring, gift or foretell to
         //: anything (118.8). A layer modification on players, and a rule only about players on objects, are
         //: refused (613.1).
         "affect" => {
@@ -530,6 +556,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                             | Mod::AddColors(_)
                             | Mod::AddAbility(_)
                             | Mod::LoseAbility(_)
+                            | Mod::CantHave(_)
                             | Mod::LoseAllAbilities
                             | Mod::GrantOwn(_)
                             | Mod::Grant { .. }
@@ -622,7 +649,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 return err(
                     x,
                     format!(
-                        "granting {k} to spells doesn't work yet: the casting rules read it from the card before it's cast"
+                        "granting {k} to spells on the stack is too late: the casting rules read it from the card before it's cast; \"[PRED] spells you cast have {k}\" is (affect you (spells-have PRED (keyword {k} …)))"
                     ),
                 );
             }

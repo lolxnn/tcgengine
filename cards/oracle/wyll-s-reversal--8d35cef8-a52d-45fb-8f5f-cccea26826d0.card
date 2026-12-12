@@ -1,0 +1,18 @@
+(card "Wyll's Reversal"
+  (oracle-id "8d35cef8-a52d-45fb-8f5f-cccea26826d0")
+  (cost {2}{R})
+  (types instant)
+  ; Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.
+  ; 1—14 | You may choose new targets for that spell or ability.
+  ; 15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.
+  (spell
+    (target t
+      (union (spells (or (targets any) (targets-player (players))))
+        (abilities (or (targets any) (targets-player (players))))))
+    (as r (roll-die you 20))
+    (let total (+ r (max-over c (permanents (and creature (controlled-by you))) (power c))))
+    (if (<= total 14) (choose-new-targets t))
+    (if (>= total 15)
+      (choose-new-targets t)
+      (as d (copy-spell t))
+      (choose-new-targets d))))

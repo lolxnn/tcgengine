@@ -765,6 +765,11 @@ pub enum Verb {
         /// 106.4, 500.5).
         #[canon(added)]
         until: Option<ManaLasts>,
+        /// 106.6, 603.7a: "When that mana is spent to cast [PRED] spell, …": a triggered ability created with
+        /// the mana, which triggers as it is spent on a spell matching the predicate; the program's bindings
+        /// are this one's, with the spell in the bind.
+        #[canon(added)]
+        when_spent: Option<alloc::boxed::Box<WhenSpent>>,
     },
     Tap(Expr),
     Untap(Expr),
@@ -1184,6 +1189,16 @@ pub const PERMANENT_TYPES: [CardType; 6] = [
     CardType::Planeswalker,
 ];
 
+/// 106.6, 603.7a: the triggered ability `add-mana … :when-spent` creates with its mana: it triggers as that mana
+/// is spent to cast a spell matching `spells`, with that spell in `spell` (a binding of `program`, whose
+/// other bindings are the creating program's).
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
+pub struct WhenSpent {
+    pub spells: Pred,
+    pub spell: Bind,
+    pub program: alloc::sync::Arc<Program>,
+}
+
 /// What is chosen as the ability is put on the stack (ir-v2 §5.1).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Canon)]
 pub struct Header {
@@ -1217,6 +1232,23 @@ pub struct Header {
     /// `modes_any`, at most N modes; a triggered ability may choose none, and is then removed
     /// from the stack (700.2b).
     pub modes_up_to: Option<u8>,
+    /// 700.2d: "you may choose the same mode more than once": each written mode is a run of copies, as many
+    /// as it can be chosen, each with its own targets; this is the written mode (1-based) of each copy, and
+    /// a copy is chosen only with the one before it. Empty when no mode repeats.
+    #[canon(added)]
+    pub mode_of: Vec<u8>,
+    /// 700.2i: the pawprints of each mode (each copy), and the most the chosen ones may total.
+    #[canon(added)]
+    pub pawprints: Vec<u8>,
+    #[canon(added)]
+    pub pawprint_total: Option<u8>,
+    /// 700.2h, 702.172a: the additional cost of each mode (each copy), paid for those chosen (spree).
+    #[canon(added)]
+    pub mode_costs: Vec<Option<Cost>>,
+    /// 700.2: "choose one that hasn't been chosen [this turn]": a mode this object's ability chose before
+    /// (`Some(true)`: this turn) can't be chosen; with none left, the ability is removed from the stack.
+    #[canon(added)]
+    pub unchosen: Option<bool>,
 }
 
 // The derived text without `modes_any_if` when it is unset, so `tcg ir` prints other cards as before
@@ -1248,6 +1280,18 @@ impl core::fmt::Debug for Header {
         }
         if let Some(n) = &self.modes_up_to {
             d.field("modes_up_to", n);
+        }
+        if !self.mode_of.is_empty() {
+            d.field("mode_of", &self.mode_of);
+        }
+        if !self.pawprints.is_empty() {
+            d.field("pawprints", &self.pawprints).field("pawprint_total", &self.pawprint_total);
+        }
+        if !self.mode_costs.is_empty() {
+            d.field("mode_costs", &self.mode_costs);
+        }
+        if let Some(u) = &self.unchosen {
+            d.field("unchosen", u);
         }
         d.finish()
     }
@@ -1415,6 +1459,13 @@ pub enum Mod {
     /// Layer 6
     AddAbility(Box<Ability>),
     LoseAbility(alloc::string::String),
+    /// 113.11: "can't have" that keyword: lost, and no effect or keyword counter can add it, whatever its
+    /// timestamp (applied once layer 6 is done).
+    CantHave(alloc::string::String),
+    /// Players: "[PRED] spells you cast have [keyword]" (601.2f, 702.51a): a card they would cast as a spell
+    /// matching PRED is judged with it before it is cast (castability, its total cost, its optional costs).
+    /// On the stack, the compiler adds an `AddAbility` to the spells themselves (a rule of its own).
+    SpellsHave(Pred, Box<Ability>),
     LoseAllAbilities,
     /// Layer 7a (604.3): a characteristic-defining ability setting power and toughness.
     CdaPt(Expr, Expr),
@@ -1448,10 +1499,13 @@ pub enum Mod {
     /// chosen as it is declared an attacker.
     MayExertAsAttacks,
     /// 508.1h: attacking `player` (or a planeswalker they control) costs `cost` for this creature
-    /// ("creatures can't attack you unless their controller pays … for each").
+    /// ("creatures can't attack you unless their controller pays … for each"). `player_only`: attacking that
+    /// player, not a planeswalker they control ("creatures can't attack you unless …").
     AttackTax {
         player: Expr,
         cost: Cost,
+        #[canon(added)]
+        player_only: bool,
     },
     /// 502.3: "untap … during each other player's untap step": it untaps in other players' untap
     /// steps too, with their permanents.
@@ -1540,6 +1594,14 @@ pub enum Mod {
         /// 118.8, 601.2f: what casting it this way costs in addition (retrace, jump-start).
         #[canon(added)]
         additional: Option<Cost>,
+        /// 601.3: "once each turn" (or "once during each of your turns", with the static's condition): used
+        /// by one spell each turn, for its source.
+        #[canon(added)]
+        each_turn: bool,
+        /// 601.3e: "you may cast [PRED] spells from …": each way of casting a card of the set (a face, face
+        /// down) is allowed when the spell it would become matches (`it` the card judged so).
+        #[canon(added)]
+        as_spell: Option<Pred>,
     },
     /// `MayCast` with a name for its cost (`:as escape`), recorded like a named alternative cost
     /// (118.9: "if it escaped").
@@ -1551,6 +1613,8 @@ pub enum Mod {
         /// As `MayCast`'s.
         #[canon(added)]
         additional: Option<Cost>,
+        #[canon(added)]
+        each_turn: bool,
     },
     /// 601.2b, 601.2f: an optional additional cost of this spell (buyback, 702.27a), asked as
     /// it is cast; paid, its name is recorded on the spell (`(cast-via NAME)`).
@@ -1567,6 +1631,9 @@ pub enum Mod {
     AltCost {
         spells: Pred,
         cost: Cost,
+        /// 601.3, 118.9: "once each turn, you may pay … rather than …": for one spell each turn, for its source.
+        #[canon(added)]
+        each_turn: bool,
     },
     /// 118.9 with a name (`:as evoke`): which alternative cost was paid is recorded on the spell
     /// and on the permanent it becomes ("if its evoke cost was paid", 702.74a).
@@ -1574,6 +1641,8 @@ pub enum Mod {
         spells: Pred,
         cost: Cost,
         label: alloc::string::String,
+        #[canon(added)]
+        each_turn: bool,
     },
     /// Players: they don't lose unspent mana (of this color) as steps and phases end (an exception to
     /// 106.4, 500.5).
@@ -1592,8 +1661,8 @@ pub enum Mod {
     /// 305.1, 401.5: players: they may play lands from the top of their library.
     LandsFromTop,
     /// 601.3: players: they may cast spells matching from the top of their library (which isn't revealed),
-    /// at this additional cost, if any (118.8).
-    CastFromTop(Pred, #[canon(added)] Option<Cost>),
+    /// at this additional cost, if any (118.8); once each turn, with the bool (601.3).
+    CastFromTop(Pred, #[canon(added)] Option<Cost>, #[canon(added)] bool),
     /// Players: can't search libraries (701.23; Leonin Arbiter).
     CantSearch,
     /// 702.11: hexproof: can't be the target of spells or abilities opponents control.

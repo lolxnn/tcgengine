@@ -1,0 +1,10 @@
+name: Mystic Confluence
+oracle_id: cd11c27b-9368-4622-bc5a-2e0b993cc42b
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose three. You may choose the same mode more than once.
+  • Counter target spell unless its controller pays {3}.
+  • Return target creature to its owner's hand.
+  • Draw a card.

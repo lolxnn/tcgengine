@@ -1,0 +1,21 @@
+(card "Gala Greeters"
+  (oracle-id "cce081eb-8820-415a-a7b2-3c5b9d4a2601")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; Alliance — Whenever another creature you control enters, choose one that hasn't been chosen this turn —
+  ; • Put a +1/+1 counter on this creature.
+  ; • Create a tapped Treasure token.
+  ; • You gain 2 life.
+  (triggered (enters _ (and creature other (controlled-by you)))
+    (choose-one :unchosen-this-turn (mode (put-counters this +1/+1 1))
+      (mode
+        (create-tokens 1
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
+            (activated (cost (tap) (sacrifice _ (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
+          :tapped))
+      (mode (gain-life you 2)))))

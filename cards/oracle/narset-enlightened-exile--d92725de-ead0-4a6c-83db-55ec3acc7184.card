@@ -1,0 +1,16 @@
+(card "Narset, Enlightened Exile"
+  (oracle-id "d92725de-ead0-4a6c-83db-55ec3acc7184")
+  (cost {1}{U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human monk)
+  (pt 3 4)
+  ; Creatures you control have prowess.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword prowess))))
+  ; Whenever Narset attacks, exile target noncreature, nonland card with mana value less than Narset's power from a graveyard and copy it. You may cast the copy without paying its mana cost.
+  (triggered (attacks _ (is this))
+    (target t (objects graveyard (and (not creature) (not land) (mana-value < (power this)))))
+    (as ex (exile t))
+    (for-each e ex
+      (as k (copy-card e))
+      (may :by you (play-free k :as-spell any)))))

@@ -1,0 +1,7 @@
+name: Reenact the Crime
+oracle_id: ebb88893-427f-496c-82a8-94d2bafb5e4c
+layout: normal
+mana_cost: {1}{U}{U}{U}
+type_line: Instant
+oracle_text:
+  Exile target nonland card in a graveyard that was put there from anywhere this turn. Copy it. You may cast the copy without paying its mana cost.

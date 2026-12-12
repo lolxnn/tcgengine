@@ -1,0 +1,14 @@
+(card "Spelltwine"
+  (oracle-id "307e68e0-5095-474c-af02-bfcb2e463763")
+  (cost {5}{U})
+  (types sorcery)
+  ; Exile target instant or sorcery card from your graveyard and target instant or sorcery card from an opponent's graveyard. Copy those cards. Cast the copies if able without paying their mana costs. Exile Spelltwine.
+  ; (The copies are cast in either order: rulings.)
+  (spell
+    (target a (cards-in you graveyard (or instant sorcery)))
+    (target b (cards-in (opponents) graveyard (or instant sorcery)))
+    (as ex (exile (objects graveyard (or (is a) (is b)))))
+    (as ks (for-each e ex (as k (copy-card e)) (yield k)))
+    (choose order ks :by you :count (count ks) :in-order)
+    (for-each k order (play-free k :as-spell any))
+    (exile this)))
