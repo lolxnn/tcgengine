@@ -49,13 +49,41 @@ FAMILIES = [
     ('abilities', 'Abilities', 'abilities.rs', 'ability_body', (8,), True),
     ('rules', 'Rules of a static ability or an effect', 'rules.rs', 'rule', (8, 16), True),
     ('statements', 'Statements: targets, choices, control flow', 'statements.rs', 'stmt', (8, 16), True),
-    ('verbs', 'Verbs: statements that change the game', 'verbs.rs', 'verb', (8,), True),
+    ('verbs', 'Verbs: statements that change the game', 'verbs/', 'verb', (8,), True),
     ('costs', 'Cost parts', 'costs.rs', 'cost', (12, 20), True),
     ('expressions', 'Expressions', 'expressions.rs', 'expr', (8, 12, 20), True),
     ('predicates', 'Predicates', 'predicates.rs', 'pred', (8, 12, 16), True),
     ('modifications', 'Modifications: what an `affect` or an effect changes', 'modifications.rs', 'modification', (8,), True),
     ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), True),
 ]
+# A family whose file is a directory (`verbs/`) is split by subfamily: one file each, its forms in the
+# function `FN_SUBFAMILY`, in the order of the dispatcher's `SUBFAMILIES` in its `mod.rs`, under the title
+# of the file's `//!` line (after its colon). The reference groups the family's forms under those titles.
+
+
+def family_files(fname):
+    """The files of a family, relative to the compiler's directory (a directory: its subfamilies, in order)."""
+    if not fname.endswith('/'):
+        return [fname]
+    src = open(os.path.join(COMPILE, fname, 'mod.rs'), encoding='utf-8').read()
+    m = re.search(r'const SUBFAMILIES[^=]*= \[(.*?)\];', src, re.S)
+    if not m:
+        sys.exit(f'{fname}mod.rs: no `const SUBFAMILIES` (the subfamilies, in order)')
+    order = re.findall(r'(\w+)::\w+,', m.group(1))
+    return [fname + s + '.rs' for s in order]
+
+
+def family_fn(fname, fn, afn):
+    """Whether function `afn` holds the family's forms: `fn` itself, or for a directory `fn_SUBFAMILY`."""
+    return afn == fn or (fname.endswith('/') and afn.startswith(fn + '_'))
+
+
+def subfamily_title(rel):
+    """A subfamily file's title: its `//!` line after the colon, without the final period."""
+    first = open(os.path.join(COMPILE, rel), encoding='utf-8').readline()
+    return first.split(': ', 1)[1].strip().rstrip('.')
+
+
 # Prelude definitions (cards/prelude.card), documented by the comment block of their group (the
 # definitions with no blank line between them) and shaped by their parameters: (family, title, kind).
 PRELUDE = os.path.join(ROOT, 'cards/prelude.card')
@@ -153,7 +181,7 @@ def family_docs():
     """family -> (shape, text, options) for the families whose function documents common options."""
     out = {}
     for fam, _, fname, fn, _, _ in FAMILIES:
-        d = family_doc(os.path.join(COMPILE, fname), fn)
+        d = family_doc(os.path.join(COMPILE, fname + ('mod.rs' if fname.endswith('/') else '')), fn)
         if d:
             out[fam] = d
     return out
@@ -165,28 +193,32 @@ def inventory():
     parsed = {}
     common = family_docs()
     for fam, _, fname, fn, depths, _ in FAMILIES:
-        if fname not in parsed:
-            parsed[fname] = parse(os.path.join(COMPILE, fname))
         forms[fam], missing[fam] = [], []
         seen = set()
-        for afn, depth, heads, blocks, line in parsed[fname]:
-            if afn != fn or depth not in depths:
-                continue
-            for h in heads:
-                if h in blocks and h not in seen:
-                    seen.add(h)
-                    shape, text = shape_and_text(blocks[h])
-                    shape = shape or f'({h} …)'
-                    # The family's common options close every shape of it (checked like its own).
-                    if fam in common and shape.endswith(')') and not shape.endswith('…)'):
-                        shape = shape[:-1] + ' ' + common[fam][2] + ')'
-                    forms[fam].append((h, shape, text, fname, line))
-        # A form matched by several arms of the family needs one doc block.
-        for afn, depth, heads, blocks, line in parsed[fname]:
-            if afn == fn and depth in depths:
+        files = family_files(fname)
+        for rel in files:
+            if rel not in parsed:
+                parsed[rel] = parse(os.path.join(COMPILE, rel))
+        for rel in files:
+            for afn, depth, heads, blocks, line in parsed[rel]:
+                if not family_fn(fname, fn, afn) or depth not in depths:
+                    continue
                 for h in heads:
-                    if h not in seen and h not in missing[fam]:
-                        missing[fam].append(h)
+                    if h in blocks and h not in seen:
+                        seen.add(h)
+                        shape, text = shape_and_text(blocks[h])
+                        shape = shape or f'({h} …)'
+                        # The family's common options close every shape of it (checked like its own).
+                        if fam in common and shape.endswith(')') and not shape.endswith('…)'):
+                            shape = shape[:-1] + ' ' + common[fam][2] + ')'
+                        forms[fam].append((h, shape, text, rel, line))
+        # A form matched by several arms of the family needs one doc block.
+        for rel in files:
+            for afn, depth, heads, blocks, line in parsed[rel]:
+                if family_fn(fname, fn, afn) and depth in depths:
+                    for h in heads:
+                        if h not in seen and h not in missing[fam]:
+                            missing[fam].append(h)
     pf, pm = prelude_forms()
     forms.update(pf)
     missing.update(pm)
@@ -195,7 +227,12 @@ def inventory():
 
 def all_families():
     """(family, title, where) for the compiler's families, then the prelude's."""
-    return ([(f, t, f'Compiled in `crates/tcg-lang/src/compile/{fname}` (`fn {fn}`).') for f, t, fname, fn, _, _ in FAMILIES]
+    def where(fname, fn):
+        if fname.endswith('/'):
+            return (f'Compiled in `crates/tcg-lang/src/compile/{fname}`: one file per subfamily below (`fn {fn}_…`), '
+                    f'dispatched by `fn {fn}`.')
+        return f'Compiled in `crates/tcg-lang/src/compile/{fname}` (`fn {fn}`).'
+    return ([(f, t, where(fname, fn)) for f, t, fname, fn, _, _ in FAMILIES]
             + [(f, t, 'Defined in `cards/prelude.card`: the shape is the definition\'s parameters, the text the comment '
                       'block above its group.') for f, t, _ in PRELUDE_FAMILIES])
 
@@ -277,6 +314,14 @@ def render(forms, missing):
         out += [f'## {title}', '', where, '']
         if fam in common:
             out += [f'`{common[fam][0]}`', '', common[fam][1], '']
+        fname = next((x[2] for x in FAMILIES if x[0] == fam), '')
+        if fname.endswith('/'):
+            # By subfamily: a heading per file, its forms one level down.
+            for rel in family_files(fname):
+                out += [f'### {subfamily_title(rel)}', '']
+                for h, shape, text, _, _ in sorted(e for e in forms[fam] if e[3] == rel):
+                    out += [f'#### `{h}`', '', f'`{shape}`', '', text, '']
+            continue
         for h, shape, text, _, _ in sorted(forms[fam]):
             out += [f'### `{h}`', '', f'`{shape}`', '', text, '']
     out += ['## Names', '']

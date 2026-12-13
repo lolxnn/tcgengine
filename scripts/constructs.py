@@ -8,7 +8,7 @@
 
 What the language offers, read from its sources:
   - compiler forms: every string arm of the compiler's `match` blocks, by form family (the file:
-    verbs.rs verb, expressions.rs and predicates.rs expression, modifications.rs modifier, patterns.rs
+    verbs/ verb, expressions.rs and predicates.rs expression, modifications.rs modifier, patterns.rs
     event pattern, statements.rs and costs.rs statement, abilities.rs and rules.rs ability, mod.rs card
     field);
   - options: every `:name` the compiler reads (`named.get("…")`, `named.contains_key("…")`);
@@ -30,7 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMPILE = os.path.join(ROOT, 'crates/tcg-lang/src/compile')
 OUT = os.path.join(ROOT, 'target/corpus')
 # By file; the labels are this inventory's own (unchanged when the compiler's files were split by family, 2026-12-13).
-FAMILIES = {'verbs.rs': 'verb', 'expressions.rs': 'expression', 'predicates.rs': 'expression',
+FAMILIES = {'verbs/': 'verb', 'expressions.rs': 'expression', 'predicates.rs': 'expression',
             'modifications.rs': 'modifier', 'patterns.rs': 'event pattern', 'statements.rs': 'statement',
             'costs.rs': 'statement', 'abilities.rs': 'ability', 'rules.rs': 'ability', 'mod.rs': 'card field'}
 ARM = re.compile(r'^\s*((?:"[^"\s]+"\s*\|\s*)*"[^"\s]+")\s*(?:if\b[^=]*)?=>', re.M)
@@ -44,15 +44,17 @@ OPTION = re.compile(r'named\.(?:get|contains_key|remove)\("([a-z][a-z0-9-]*)"\)'
 def inventory():
     """construct name -> {'family': set, 'where': set}."""
     inv = collections.defaultdict(lambda: {'family': set(), 'where': set()})
-    for f in sorted(glob.glob(os.path.join(COMPILE, '*.rs'))):
-        base = os.path.basename(f)
+    for f in sorted(glob.glob(os.path.join(COMPILE, '**', '*.rs'), recursive=True)):
+        # By path: a family split by subfamily (`verbs/`) is one family, whatever the file.
+        base = os.path.relpath(f, COMPILE)
+        family = FAMILIES.get(base) or next((v for k, v in FAMILIES.items() if k.endswith('/') and base.startswith(k)), None)
         src = open(f, encoding='utf-8').read()
-        if base in FAMILIES:
+        if family:
             for arm in ARM.findall(src) + [a for rx in OTHER for a in rx.findall(src)]:
                 for name in re.findall(r'"([^"]+)"', arm) if '"' in arm else [arm]:
                     if not re.match(r'^[a-z+*/<>=-][a-z0-9?<>=-]*$', name):
                         continue  # a message or placeholder, not a form
-                    inv[name]['family'].add(FAMILIES[base])
+                    inv[name]['family'].add(family)
                     inv[name]['where'].add(f'compile/{base}')
         for name in OPTION.findall(src):
             inv[':' + name]['family'].add('option')

@@ -123,7 +123,7 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
   with its rule quoted in a comment.
 - **The compiler** (`crates/tcg-lang/src/compile/`) is the authoritative list of forms, one file
   per family, named as in the language reference: `mod.rs` (card fields), `abilities.rs`, `rules.rs`,
-  `statements.rs`, `verbs.rs`, `costs.rs`, `expressions.rs`, `predicates.rs`, `modifications.rs`,
+  `statements.rs`, `verbs/` (one file per subfamily: zones, mana, counters, …), `costs.rs`, `expressions.rs`, `predicates.rs`, `modifications.rs`,
   `patterns.rs` (event patterns). Search
   with `rg -n '"form-name"' crates/tcg-lang/src/compile/` (not every form is a `=>` arm).
 - `docs/architectures/ir-v2.md` describes the design of the language and its semantics;

@@ -326,8 +326,29 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/signatures.rs`** (678 lines)
 - **`src/compile/statements.rs`** (1436 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `program`, `target_form`, `program_in`, `block`, `nested`, `expect`, `pays`, `stmt`, `each_may`, `vote`, `named_expr`, `zone`, `total_option`, `among_options`
-- **`src/compile/verbs.rs`** (938 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs/control.rs`** (31 lines): Verbs (ir-v2 §6.3): Control and attachment (701.3, 702.95, 724).
+  - fns: `verb_control`
+- **`src/compile/verbs/counters.rs`** (89 lines): Verbs (ir-v2 §6.3): Counters (122).
+  - fns: `verb_counters`
+- **`src/compile/verbs/damage.rs`** (38 lines): Verbs (ir-v2 §6.3): Damage and life (120, 119, 104).
+  - fns: `verb_damage`
+- **`src/compile/verbs/designations.rs`** (75 lines): Verbs (ir-v2 §6.3): Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
+  - fns: `verb_designations`
+- **`src/compile/verbs/faces.rs`** (48 lines): Verbs (ir-v2 §6.3): Faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
+  - fns: `verb_faces`
+- **`src/compile/verbs/mana.rs`** (201 lines): Verbs (ir-v2 §6.3): Mana (106).
+  - fns: `verb_mana`
+- **`src/compile/verbs/mod.rs`** (139 lines): The verbs (ir-v2 §6): each verb form and its options, one file per subfamily (the headings of the language reference); here the dispatcher and what the subfamilies share.
+  - types: `Subfamily`
   - fns: `attacks_opt`, `as_spell_opt`, `entering_as`, `listed`, `verb`
+- **`src/compile/verbs/stack.rs`** (45 lines): Verbs (ir-v2 §6.3): The stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
+  - fns: `verb_stack`
+- **`src/compile/verbs/tokens.rs`** (161 lines): Verbs (ir-v2 §6.3): Tokens and copies (111, 707).
+  - fns: `verb_tokens`
+- **`src/compile/verbs/turn.rs`** (55 lines): Verbs (ir-v2 §6.3): Turns, phases and combat (500, 506).
+  - fns: `verb_turn`
+- **`src/compile/verbs/zones.rs`** (237 lines): Verbs (ir-v2 §6.3): Zones: moving objects, and what an entering permanent is given (400, 614.1c).
+  - fns: `verb_zones`
 - **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
   - types: `Printer`
   - fns: `key`, `is_option`, `has_value`, `text`, `blank`, `led`, `start`, `flat`, `comments`, `lead`, `form`, `format`

@@ -199,7 +199,7 @@
       "reasoning": "Predicates colorless (no color), monocolored, multicolored (Pred::ColorCount); (colors-among OBJS) counts the different colors among objects; (add-mana P (one-of-colors OBJS)) adds one mana of a color among those objects' colors, chosen by the player (ManaSpec::ColorsOf; read as they last existed if gone; colorless objects give none).",
       "code": [
         "crates/tcg-kernel/src/interp",
-        "crates/tcg-lang/src/compile/verbs.rs"
+        "crates/tcg-lang/src/compile/verbs"
       ],
       "text_hash": "f232a52ba94c5b0d"
     },
@@ -243,7 +243,7 @@
         "crates/tcg-kernel/src/interp/exec.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
-        "crates/tcg-lang/src/compile/verbs.rs"
+        "crates/tcg-lang/src/compile/verbs/mana.rs"
       ],
       "tags": [
         "k7"

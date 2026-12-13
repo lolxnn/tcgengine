@@ -462,403 +462,423 @@ In a `for-each` bound by `as`: add these objects to the set that `as` binds. Any
 
 ## Verbs: statements that change the game
 
-Compiled in `crates/tcg-lang/src/compile/verbs.rs` (`fn verb`).
+Compiled in `crates/tcg-lang/src/compile/verbs/`: one file per subfamily below (`fn verb_…`), dispatched by `fn verb`.
 
-### `add-counter-of-each-kind`
+### Zones: moving objects, and what an entering permanent is given (400, 614.1c)
 
-`(add-counter-of-each-kind OBJECTS-OR-PLAYERS [:by P])`
-
-One more counter of each kind each already has: what proliferate does to what was chosen (701.34a).
-
-### `add-mana`
-
-`(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat] [:when-spent (PRED BODY…)])`
-
-Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(one-of-colors OBJECTS)`: of a color one of those objects has ("any color among legendary creatures you control", "any of the exiled card's colors"; none if they're colorless, read as they last existed if gone), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4). `:when-spent (PRED BODY…)`: "when that mana is spent to cast a [PRED] spell, BODY": a triggered ability of the mana ability's source (603.7a), which triggers as that mana is spent on a spell matching PRED; in BODY, `it` is that spell and the program's other names keep their values. MANA is then one mana, without `:times`. Mana spent on an ability, or lost, triggers nothing (106.6).
-
-### `additional-phases`
-
-`(additional-phases combat|main…)`
-
-After this phase, there are these additional phases, in this order ("an additional combat phase followed by an additional main phase", 500.8); the most recently added come first. `as` binds the first combat phase among them, for `(step-begins STEP :in PHASE)`.
-
-### `attach`
-
-`(attach WHAT OBJECT-OR-PLAYER)`
-
-Attach an Aura, Equipment or Fortification to it (701.3a); nothing happens if it can't be attached to it, already is, or is something else (701.3b).
-
-### `become-day`
-
-`(become-day)`
-
-It becomes day (732.1): from night, "night becomes day" (732.1a); from neither, the first designation. Nothing happens if it is day already. As it becomes day, each nightbound permanent back face up transforms (702.145e).
-
-### `become-monarch`
-
-`(become-monarch P)`
-
-The player becomes the monarch (726.1).
-
-### `become-night`
-
-`(become-night)`
-
-It becomes night (732.1), as `become-day`; as it does, each daybound permanent front face up transforms (702.145b).
-
-### `become-saddled`
-
-`(become-saddled OBJECTS [:by CREATURES])`
-
-They become saddled until end of turn (702.171a); `:by` records the creatures that saddled them.
-
-### `cast-paying`
-
-`(cast-paying CARD (cost …) [:as-spell PRED])`
-
-Cast it now, paying that cost rather than its mana cost (608.2g; madness), as any face it could be cast as. `:as-spell` as for `play-free`. `as` binds the spell.
-
-### `cloak`
-
-`(cloak CARDS)`
-
-As manifest, with ward {2} (701.58a).
-
-### `control-next-turn`
-
-`(control-next-turn P)`
-
-You control that player during their next turn (724.1).
-
-### `copy-card`
-
-`(copy-card CARD)`
-
-Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this object in exile. You may cast the copy", with `play-free`): of the card the object is, or became, or last was, so also once it has left. Uncast, the copy ceases to exist (704.5e). `as` binds the copy. CARD is one object.
-
-### `copy-spell`
-
-`(copy-spell SPELL [:by P])`
-
-Put a copy of the spell on the stack, controlled by P (default: you); it isn't cast (707.10). `as` binds the copy.
-
-### `counter`
-
-`(counter SPELL [:to ZONE])`
-
-Counter the spell or ability (701.6a); `:to exile` puts it there instead of the graveyard.
-
-### `create-emblem`
-
-`(create-emblem (emblem "Name" ABILITY…) [:under P])`
-
-The player gets an emblem with those abilities (114.1).
-
-### `create-token-copy`
-
-`(create-token-copy OBJECT [:count N] [:under P] [:except (MOD…)] [:tapped] [:attacking] [:attacks TARGET])`
-
-Create tokens that are copies of the object (707.2: as modified by copy effects and being face down; of the face that is up, 707.8a; as it last existed if it left), with the exceptions given, which are part of the tokens' copiable values too (707.9b): types, colors, abilities, base power and toughness, `no-mana-cost` (others are refused at load). `as` binds them.
-
-### `create-tokens`
-
-`(create-tokens N (token "Name" FIELD…) [:under P] [:tapped] [:attacking] [:attacks TARGET] [:pt (POWER TOUGHNESS)] [:with-counters KIND AMOUNT])`
-
-Create N tokens of that definition (111.1), under P's control (default: you). `:pt` gives a power and toughness computed by the effect (111.3). `:with-counters`: each enters with AMOUNT counters of KIND, fixed as it's created (122.6: "a token with N +1/+1 counters on it"; replacement effects on counters apply). The token may have a `(back-face …)`: a double-faced token, which transforms (701.27a, 111.10i). `as` binds the tokens.
-
-### `damage`
-
-`(damage SOURCE N TARGET [:unpreventable])`
-
-The source deals N damage to the object, player or target (120.1), not to a permanent that isn't a creature, planeswalker or battle (120.1a); `:unpreventable` is "can't be prevented" (615.12).
-
-### `designate`
-
-`(designate OBJECTS NAME [VALUE])`
-
-They get the designation NAME, a marker that lasts until they leave the battlefield and isn't copiable (701.37b, 701.54b), with a number read by `designation-value` (1 if omitted).
-
-### `destroy`
+#### `destroy`
 
 `(destroy OBJECTS [:no-regenerate])`
 
 Destroy them (701.8a); `:no-regenerate` is "can't be regenerated" (701.19c).
 
-### `discard`
+#### `discard`
 
 `(discard CARDS)`
 
 Their owner discards them (701.9a).
 
-### `double-counters`
-
-`(double-counters OBJECTS KIND)`
-
-Double the number of counters of that kind on each (701.10e); KIND `any`: of each kind.
-
-### `draw`
+#### `draw`
 
 `(draw P N)`
 
 The player draws N cards (121.1).
 
-### `encode`
-
-`(encode CARD CREATURE)`
-
-Exile the card encoded on the creature (702.99a-b), which `(encoded-on CARD)` then reads. Nothing happens if the card is a spell not represented by a card (a copy, 702.99a) or the creature isn't a creature on the battlefield; a card already in exile is encoded where it is.
-
-### `end-turn`
-
-`(end-turn)`
-
-End the turn (725.1).
-
-### `enter-tapped`
+#### `enter-tapped`
 
 `(enter-tapped)`
 
 Inside `as-enters`: the permanent enters tapped ("As this land enters, you may pay 2 life. If you don't, it enters tapped", 614.1c, 614.12a).
 
-### `enter-with-counters`
+#### `enter-with-counters`
 
 `(enter-with-counters KIND N)`
 
 Inside `as-enters`: the permanent enters with N counters of that kind (614.1c, 122.6), N computed from what the statements before it did: "this permanent enters with a +1/+1 counter on it for each creature sacrificed this way" (702.82a). A number that needs no choice as it enters is `(modify (with-counters KIND N))`. `(as r (enter-with-counters …))` binds whether the counters will be put: false on a permanent that can't have them (122.1; riot: "if you don't, it gains haste" then gives haste, its rulings).
 
-### `exile-linked`
+#### `exile-linked`
 
 `(exile-linked OBJECTS [:face-down])`
 
 Exile them, linked to this object's other abilities, which read them with `(linked)` (607.1); `:face-down` exiles them face down (406.3).
 
-### `exile-until`
+#### `exile-until`
 
 `(exile-until OBJECTS)`
 
 Exile them until this object leaves the battlefield; they return then, each to the zone it was exiled from (610.3). Not in a spell, which is never on the battlefield (refused at load).
 
-### `extra-turn`
-
-`(extra-turn P)`
-
-The player takes an extra turn after this one (500.7).
-
-### `flip-coin`
-
-`(flip-coin P)`
-
-The player flips a coin (705.1); `as` binds whether they won the flip.
-
-### `foretell`
+#### `foretell`
 
 `(foretell CARDS)`
 
 The exiled cards become foretold (702.143a, 702.143d): from a later turn, their owner may cast each for its printed foretell cost, as an alternative cost (601.2b, 601.2f-h), at its normal timing.
 
-### `gain-life`
-
-`(gain-life P N)`
-
-The player gains N life (119.3).
-
-### `get-city-blessing`
-
-`(get-city-blessing P)`
-
-The player gets the city's blessing for the rest of the game (702.131a).
-
-### `keyword-action`
-
-`(keyword-action P NAME [OBJECT] [:with OTHER])`
-
-Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d); with OBJECT, that the object performed it ("whenever a creature you control connives", 701.50f); `:with`, the other object the action involved (the creature an exploit sacrificed, 702.110b), read by the `:with` of `performs` and `acts`.
-
-### `look-at`
+#### `look-at`
 
 `(look-at P OBJECTS)`
 
 The player looks at them (701.20e).
 
-### `lose-game`
-
-`(lose-game P)`
-
-The player loses the game (104.3e) and leaves it (104.5, 800.4a); one who can't lose doesn't (101.2). Several at once ("each opponent loses the game"): `(together (for-each p PLAYERS (lose-game p)))`, one batch, so they lose together and, if no one is left, the game is a draw (104.4a).
-
-### `lose-life`
-
-`(lose-life P N)`
-
-The player loses N life (119.3).
-
-### `manifest`
-
-`(manifest CARDS)`
-
-Put each onto the battlefield face down as a 2/2 creature (701.40a).
-
-### `move`
+#### `move`
 
 `(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:is (MOD…)] [:face-down] [:cause exile])`
 
 Every zone change (400.7). Onto the battlefield: under the control of `:under P`, by default you, the player the effect instructs to put it there (110.2a, 608.2c); `:under owner`: each object under its own owner's control ("under its owner's control", "under their owners' control", also "each player puts their own cards"), one object or a set, all at once; tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). With `:position top|bottom`, two or more cards going to one library are arranged by its owner (401.4), unless OBJECTS is the name of an ordered choice (`choose … :in-order`, `choose-random`), whose order they keep; without `:position` (the cards of a library about to be shuffled, or of an ordered choice) nobody is asked. `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became. `:is (MOD…)`, onto the battlefield: what the text says the permanent "is" or "has" ("It's a black Zombie in addition to its other colors and types", "It has flying"), true as it enters, so what looks at it entering sees it (611.2e), and for as long as it stays. What it "becomes" or "gains" comes after it has entered: an `(effect …)` on what `as` binds. Only modifications of characteristics (613.1) are allowed. `:face-down` onto the battlefield: turned face down before it enters (708.3), a 2/2 creature (708.2a), or with `:is`, exactly what the effect lists, its copiable values (708.2): `set-types` (required), `set-subtypes`, `set-colors` and `set-base-pt` with numbers, nothing else. It isn't manifested: only a morph or disguise cost turns it face up (708.7).
 
-### `pair`
-
-`(pair A B)`
-
-Pair two creatures (soulbond, 702.95a): A and B are one object each.
-
-### `phase-out`
-
-`(phase-out OBJECTS)`
-
-They phase out (702.26a).
-
-### `play-free`
-
-`(play-free CARD [:as-spell PRED])`
-
-Play it now without paying its mana cost: as a land (305.1; on your turn with a land play left, 305.2), or cast (601.2b); of a card with several faces, you choose which, a land face too (701.18b, 712.9). Where the text says "cast", write `:as-spell any`: never as a land. `:as-spell`: only as a spell that matches the predicate (601.3e): each face it could be cast as is judged as the spell it would become ("a spell with mana value 3 or less", "if the resulting spell's mana value is less"); choose the card with the predicate `as-spell`. `as` binds the spell.
-
-### `plot`
+#### `plot`
 
 `(plot CARDS)`
 
 The exiled cards become plotted (702.170a).
 
-### `prepare`
-
-`(prepare OBJECTS)`
-
-They become prepared (723.3a).
-
-### `put-counters`
-
-`(put-counters OBJECTS-OR-PLAYERS KIND N [:by P])`
-
-Put N counters of that kind on each (122.1; players: poison, 122.1f). `:by`: the player who puts them ("each player puts …", 122.6); you, left out.
-
-### `put-counters-of`
-
-`(put-counters-of X Y)`
-
-Put onto Y as many counters of each kind as X had, X read as it last was if it left ("put its counters on …", 122.8); nothing is removed from X.
-
-### `remove-counters`
-
-`(remove-counters OBJECTS-OR-PLAYERS KIND N)`
-
-Remove N counters of that kind from each, or as many as it has (122.1).
-
-### `remove-damage`
-
-`(remove-damage OBJECTS)`
-
-Remove all damage marked on them (a part of regeneration, 701.19a).
-
-### `remove-from-combat`
-
-`(remove-from-combat OBJECTS)`
-
-Remove them from combat (506.4).
-
-### `retarget`
-
-`(retarget SPELL OBJECT [:all])`
-
-Change a target of the spell or ability to that object, if it's another legal target; you choose which one, if several can be changed (115.7a-b). `:all`: every target that can be ("the copy targets that creature").
-
-### `reveal`
+#### `reveal`
 
 `(reveal OBJECTS)`
 
 Reveal them to every player (701.20a).
 
-### `roll-die`
-
-`(roll-die P N)`
-
-The player rolls an N-sided die (706.2); `as` binds the number rolled.
-
-### `sacrifice`
+#### `sacrifice`
 
 `(sacrifice OBJECTS)`
 
 Their controller sacrifices them (701.21a).
 
-### `shuffle`
+#### `shuffle`
 
 `(shuffle P)`
 
 The player shuffles their library (701.24a).
 
-### `skip-next-combat`
-
-`(skip-next-combat P)`
-
-The player skips their next combat phase (500.11).
-
-### `tap`
-
-`(tap OBJECTS)`
-
-Tap them (701.26a).
-
-### `transform`
-
-`(transform OBJECTS)`
-
-Turn each double-faced permanent's other face up (701.27a); a daybound or nightbound one transforms only as it becomes night or day, never by this (702.145b, 702.145e).
-
-### `turn-face-down`
-
-`(turn-face-down OBJECTS)`
-
-Turn them face down (708.2), not double-faced ones (712.13); those who knew the cards still do.
-
-### `turn-face-up`
-
-`(turn-face-up OBJECTS)`
-
-Turn them face up (708.8); an instant or sorcery card is revealed and stays face down (701.40g).
-
-### `unattach`
-
-`(unattach OBJECTS)`
-
-They become unattached and stay on the battlefield (701.3d).
-
-### `undesignate`
-
-`(undesignate OBJECTS NAME)`
-
-They lose the designation NAME.
-
-### `unprepare`
-
-`(unprepare OBJECTS)`
-
-They become unprepared (723.3b).
-
-### `untap`
-
-`(untap OBJECTS)`
-
-Untap them (701.26b).
-
-### `warp`
+#### `warp`
 
 `(warp CARDS)`
 
 The exiled cards become warped (702.185a-b): from a later turn, their owner may cast each for as long as it remains exiled, at its normal timing and cost.
 
-### `win-game`
+### Mana (106)
+
+#### `add-mana`
+
+`(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat] [:when-spent (PRED BODY…)])`
+
+Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(one-of-colors OBJECTS)`: of a color one of those objects has ("any color among legendary creatures you control", "any of the exiled card's colors"; none if they're colorless, read as they last existed if gone), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4). `:when-spent (PRED BODY…)`: "when that mana is spent to cast a [PRED] spell, BODY": a triggered ability of the mana ability's source (603.7a), which triggers as that mana is spent on a spell matching PRED; in BODY, `it` is that spell and the program's other names keep their values. MANA is then one mana, without `:times`. Mana spent on an ability, or lost, triggers nothing (106.6).
+
+### Faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors
+
+#### `cloak`
+
+`(cloak CARDS)`
+
+As manifest, with ward {2} (701.58a).
+
+#### `encode`
+
+`(encode CARD CREATURE)`
+
+Exile the card encoded on the creature (702.99a-b), which `(encoded-on CARD)` then reads. Nothing happens if the card is a spell not represented by a card (a copy, 702.99a) or the creature isn't a creature on the battlefield; a card already in exile is encoded where it is.
+
+#### `manifest`
+
+`(manifest CARDS)`
+
+Put each onto the battlefield face down as a 2/2 creature (701.40a).
+
+#### `phase-out`
+
+`(phase-out OBJECTS)`
+
+They phase out (702.26a).
+
+#### `prepare`
+
+`(prepare OBJECTS)`
+
+They become prepared (723.3a).
+
+#### `tap`
+
+`(tap OBJECTS)`
+
+Tap them (701.26a).
+
+#### `transform`
+
+`(transform OBJECTS)`
+
+Turn each double-faced permanent's other face up (701.27a); a daybound or nightbound one transforms only as it becomes night or day, never by this (702.145b, 702.145e).
+
+#### `turn-face-down`
+
+`(turn-face-down OBJECTS)`
+
+Turn them face down (708.2), not double-faced ones (712.13); those who knew the cards still do.
+
+#### `turn-face-up`
+
+`(turn-face-up OBJECTS)`
+
+Turn them face up (708.8); an instant or sorcery card is revealed and stays face down (701.40g).
+
+#### `unprepare`
+
+`(unprepare OBJECTS)`
+
+They become unprepared (723.3b).
+
+#### `untap`
+
+`(untap OBJECTS)`
+
+Untap them (701.26b).
+
+### Counters (122)
+
+#### `add-counter-of-each-kind`
+
+`(add-counter-of-each-kind OBJECTS-OR-PLAYERS [:by P])`
+
+One more counter of each kind each already has: what proliferate does to what was chosen (701.34a).
+
+#### `double-counters`
+
+`(double-counters OBJECTS KIND)`
+
+Double the number of counters of that kind on each (701.10e); KIND `any`: of each kind.
+
+#### `put-counters`
+
+`(put-counters OBJECTS-OR-PLAYERS KIND N [:by P])`
+
+Put N counters of that kind on each (122.1; players: poison, 122.1f). `:by`: the player who puts them ("each player puts …", 122.6); you, left out.
+
+#### `put-counters-of`
+
+`(put-counters-of X Y)`
+
+Put onto Y as many counters of each kind as X had, X read as it last was if it left ("put its counters on …", 122.8); nothing is removed from X.
+
+#### `remove-counters`
+
+`(remove-counters OBJECTS-OR-PLAYERS KIND N)`
+
+Remove N counters of that kind from each, or as many as it has (122.1).
+
+### The stack: countering, retargeting, casting and playing (601, 701.6, 115.7)
+
+#### `cast-paying`
+
+`(cast-paying CARD (cost …) [:as-spell PRED])`
+
+Cast it now, paying that cost rather than its mana cost (608.2g; madness), as any face it could be cast as. `:as-spell` as for `play-free`. `as` binds the spell.
+
+#### `counter`
+
+`(counter SPELL [:to ZONE])`
+
+Counter the spell or ability (701.6a); `:to exile` puts it there instead of the graveyard.
+
+#### `play-free`
+
+`(play-free CARD [:as-spell PRED])`
+
+Play it now without paying its mana cost: as a land (305.1; on your turn with a land play left, 305.2), or cast (601.2b); of a card with several faces, you choose which, a land face too (701.18b, 712.9). Where the text says "cast", write `:as-spell any`: never as a land. `:as-spell`: only as a spell that matches the predicate (601.3e): each face it could be cast as is judged as the spell it would become ("a spell with mana value 3 or less", "if the resulting spell's mana value is less"); choose the card with the predicate `as-spell`. `as` binds the spell.
+
+#### `retarget`
+
+`(retarget SPELL OBJECT [:all])`
+
+Change a target of the spell or ability to that object, if it's another legal target; you choose which one, if several can be changed (115.7a-b). `:all`: every target that can be ("the copy targets that creature").
+
+### Tokens and copies (111, 707)
+
+#### `copy-card`
+
+`(copy-card CARD)`
+
+Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this object in exile. You may cast the copy", with `play-free`): of the card the object is, or became, or last was, so also once it has left. Uncast, the copy ceases to exist (704.5e). `as` binds the copy. CARD is one object.
+
+#### `copy-spell`
+
+`(copy-spell SPELL [:by P])`
+
+Put a copy of the spell on the stack, controlled by P (default: you); it isn't cast (707.10). `as` binds the copy.
+
+#### `create-emblem`
+
+`(create-emblem (emblem "Name" ABILITY…) [:under P])`
+
+The player gets an emblem with those abilities (114.1).
+
+#### `create-token-copy`
+
+`(create-token-copy OBJECT [:count N] [:under P] [:except (MOD…)] [:tapped] [:attacking] [:attacks TARGET])`
+
+Create tokens that are copies of the object (707.2: as modified by copy effects and being face down; of the face that is up, 707.8a; as it last existed if it left), with the exceptions given, which are part of the tokens' copiable values too (707.9b): types, colors, abilities, base power and toughness, `no-mana-cost` (others are refused at load). `as` binds them.
+
+#### `create-tokens`
+
+`(create-tokens N (token "Name" FIELD…) [:under P] [:tapped] [:attacking] [:attacks TARGET] [:pt (POWER TOUGHNESS)] [:with-counters KIND AMOUNT])`
+
+Create N tokens of that definition (111.1), under P's control (default: you). `:pt` gives a power and toughness computed by the effect (111.3). `:with-counters`: each enters with AMOUNT counters of KIND, fixed as it's created (122.6: "a token with N +1/+1 counters on it"; replacement effects on counters apply). The token may have a `(back-face …)`: a double-faced token, which transforms (701.27a, 111.10i). `as` binds the tokens.
+
+### Damage and life (120, 119, 104)
+
+#### `damage`
+
+`(damage SOURCE N TARGET [:unpreventable])`
+
+The source deals N damage to the object, player or target (120.1), not to a permanent that isn't a creature, planeswalker or battle (120.1a); `:unpreventable` is "can't be prevented" (615.12).
+
+#### `gain-life`
+
+`(gain-life P N)`
+
+The player gains N life (119.3).
+
+#### `lose-game`
+
+`(lose-game P)`
+
+The player loses the game (104.3e) and leaves it (104.5, 800.4a); one who can't lose doesn't (101.2). Several at once ("each opponent loses the game"): `(together (for-each p PLAYERS (lose-game p)))`, one batch, so they lose together and, if no one is left, the game is a draw (104.4a).
+
+#### `lose-life`
+
+`(lose-life P N)`
+
+The player loses N life (119.3).
+
+#### `remove-damage`
+
+`(remove-damage OBJECTS)`
+
+Remove all damage marked on them (a part of regeneration, 701.19a).
+
+#### `win-game`
 
 `(win-game P)`
 
 The player wins the game (104.2b), also if an opponent can't lose.
+
+### Control and attachment (701.3, 702.95, 724)
+
+#### `attach`
+
+`(attach WHAT OBJECT-OR-PLAYER)`
+
+Attach an Aura, Equipment or Fortification to it (701.3a); nothing happens if it can't be attached to it, already is, or is something else (701.3b).
+
+#### `control-next-turn`
+
+`(control-next-turn P)`
+
+You control that player during their next turn (724.1).
+
+#### `pair`
+
+`(pair A B)`
+
+Pair two creatures (soulbond, 702.95a): A and B are one object each.
+
+#### `unattach`
+
+`(unattach OBJECTS)`
+
+They become unattached and stay on the battlefield (701.3d).
+
+### Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice
+
+#### `become-day`
+
+`(become-day)`
+
+It becomes day (732.1): from night, "night becomes day" (732.1a); from neither, the first designation. Nothing happens if it is day already. As it becomes day, each nightbound permanent back face up transforms (702.145e).
+
+#### `become-monarch`
+
+`(become-monarch P)`
+
+The player becomes the monarch (726.1).
+
+#### `become-night`
+
+`(become-night)`
+
+It becomes night (732.1), as `become-day`; as it does, each daybound permanent front face up transforms (702.145b).
+
+#### `designate`
+
+`(designate OBJECTS NAME [VALUE])`
+
+They get the designation NAME, a marker that lasts until they leave the battlefield and isn't copiable (701.37b, 701.54b), with a number read by `designation-value` (1 if omitted).
+
+#### `flip-coin`
+
+`(flip-coin P)`
+
+The player flips a coin (705.1); `as` binds whether they won the flip.
+
+#### `get-city-blessing`
+
+`(get-city-blessing P)`
+
+The player gets the city's blessing for the rest of the game (702.131a).
+
+#### `keyword-action`
+
+`(keyword-action P NAME [OBJECT] [:with OTHER])`
+
+Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d); with OBJECT, that the object performed it ("whenever a creature you control connives", 701.50f); `:with`, the other object the action involved (the creature an exploit sacrificed, 702.110b), read by the `:with` of `performs` and `acts`.
+
+#### `roll-die`
+
+`(roll-die P N)`
+
+The player rolls an N-sided die (706.2); `as` binds the number rolled.
+
+#### `undesignate`
+
+`(undesignate OBJECTS NAME)`
+
+They lose the designation NAME.
+
+### Turns, phases and combat (500, 506)
+
+#### `additional-phases`
+
+`(additional-phases combat|main…)`
+
+After this phase, there are these additional phases, in this order ("an additional combat phase followed by an additional main phase", 500.8); the most recently added come first. `as` binds the first combat phase among them, for `(step-begins STEP :in PHASE)`.
+
+#### `become-saddled`
+
+`(become-saddled OBJECTS [:by CREATURES])`
+
+They become saddled until end of turn (702.171a); `:by` records the creatures that saddled them.
+
+#### `end-turn`
+
+`(end-turn)`
+
+End the turn (725.1).
+
+#### `extra-turn`
+
+`(extra-turn P)`
+
+The player takes an extra turn after this one (500.7).
+
+#### `remove-from-combat`
+
+`(remove-from-combat OBJECTS)`
+
+Remove them from combat (506.4).
+
+#### `skip-next-combat`
+
+`(skip-next-combat P)`
+
+The player skips their next combat phase (500.11).
 
 ## Cost parts
 
