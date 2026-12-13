@@ -274,8 +274,35 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `default`, `deck`, `canon`
 - **`src/state/access.rs`** (864 lines): Reading the state: zones, objects, players, the stack, last known information (608.2h), and scopes (a batch's changes, committed or rolled back as one).
   - fns: `new`, `all_objects`, `object`, `players`, `player`, `battlefield`, `exile`, `command`, `stack`, `controlled_by`, `delayed`, `take_combat_skip`, `sba_checked`, `take_added_phases`, `added_phase`, `set_added_phase`, `ending_turn`, `phased`, `phased_out`, `phased_with`, `links`, `encoded_on`, `stack_data`, `effects`, `triggers`, `hop`, `successor`, `card_of`, `modes_chosen`, `permission_used`, `memory`, `pairs`, `mana_spent`, `mana_spent_from`, `paid_optional`, `times_paid`, `paid_with`, `used_to_craft`, `cast_via`, `cast_under`, `saddled`, `designation`, `designations_of`, `foretold`, `warped`, `plotted`, `summoning_sick`, `came_under_control_since_last_upkeep`, `enters_transformed`, `saddlers`, `unlocked`, `prepared`, `prepare_copy_of`, `loyalty_used`, `activated_this_turn`, `damaged_object_this_turn`, `dealt_damage`, `damaged_this_turn`, `drawn_this_turn`, `triggered_this_turn`, `remember_lki`, `remember_entered`, `witness`, `witnesses`, `witnessed`, `entered_as`, `lki`, `ignores`, `turn_number`, `commander_of`, `commanders_of`, `commander_casts_by`, `commander_casts`, `commander_cards`, `commander_casts_of`, `commander_damage`, `commander_returns`, `setup_commander`, `setup_life`, `on_adventure`, `take_extra_turn`, `regular_turn`, `set_regular_turn`, `blessed`, `cost_opponent`, `monarch`, `day_night`, `active`, `step`, `starting_player`, `chooser`, `combat`, `in_combat_phase`, `outcome`, `log`, `limits`, `object_count`, `card_count`, `turn_order_from`, `new_batch`, `new_lineage`, `envelope`, `setup_counters`, `setup_card`, `timestamp`, `in_scope`, `open_scope`, `commit_scope`, `rollback_scope`
-- **`src/state/apply.rs`** (1519 lines): Applying one event to the state (v0.5 §5.3.4: every write is an event): every event kind's effect on objects, zones, players and the stack, within the limits (a limit reached …
+- **`src/state/apply/combat.rs`** (61 lines): Applying events: Combat: attackers, blockers, the combat damage step.
+  - fns: `apply_combat`
+- **`src/state/apply/control.rs`** (72 lines): Applying events: Control and attachment, pairing.
+  - fns: `apply_control`
+- **`src/state/apply/counters.rs`** (72 lines): Applying events: Counters on objects and players.
+  - fns: `apply_counters`
+- **`src/state/apply/damage.rs`** (73 lines): Applying events: Damage and life.
+  - fns: `apply_damage`
+- **`src/state/apply/designations.rs`** (89 lines): Applying events: Designations and records: plotted, foretold, encoded, linked, remembered, the monarch.
+  - fns: `apply_designations`
+- **`src/state/apply/effects.rs`** (133 lines): Applying events: Effects and triggers: continuous effects, shields, triggered and delayed abilities.
+  - fns: `apply_effects`
+- **`src/state/apply/faces.rs`** (145 lines): Applying events: Status and faces: tapped and untapped, face down and up, transforming, prepared, Rooms, Adventures, bestow, prototype.
+  - fns: `apply_faces`
+- **`src/state/apply/game.rs`** (47 lines): Applying events: The game: its start and end, random results, records with no state.
+  - fns: `apply_game`
+- **`src/state/apply/mana.rs`** (44 lines): Applying events: Mana: adding, spending, emptying pools.
+  - fns: `apply_mana`
+- **`src/state/apply/mod.rs`** (398 lines): Applying one event to the state (v0.5 §5.3.4: every write is an event): every event kind's effect on objects, zones, players and the stack, within the limits (a limit reached …
+  - types: `Applied`
   - fns: `without_card`, `count_batch`, `remove_from_combat`, `apply`, `end_on_limit`, `object_mut`, `stack_data_mut`, `relocate`
+- **`src/state/apply/stack.rs`** (179 lines): Applying events: The stack: abilities and spells, targets, choices made while casting.
+  - fns: `apply_stack`
+- **`src/state/apply/tokens.rs`** (188 lines): Applying events: Tokens, emblems and copies of cards.
+  - fns: `apply_tokens`
+- **`src/state/apply/turn.rs`** (89 lines): Applying events: Turns, phases and steps.
+  - fns: `apply_turn`
+- **`src/state/apply/zones.rs`** (280 lines): Applying events: Zones: moves, draws, shuffles, phasing, leaving the game.
+  - fns: `apply_zones`
 - **`src/state/check.rs`** (412 lines): The runtime invariants that read the state's own fields (step 6; `crate::invariants`): zones and cards (invariant 1), player references (3), follows (4), and checked mode's …
   - types: `Checks`, `SbaPass`
   - fns: `seal_setup`, `set_checked`, `checked`, `found`, `take_found`, `take_capture_flags`, `new_turn_seen`, `sba_pass`, `sba_reset`, `tokens_elsewhere`, `follow`, `batch_of`, `move_batch`, `follow_hop`, `verify_entering`, `note_capture`, `verify_follow`, `check_zones`, `check_player_refs`
@@ -330,9 +357,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `expr`, `selector_call`, `vote_named`, `step_named`
 - **`src/compile/expressions/objects.rs`** (228 lines): Expressions (ir-v2 §7): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
   - fns: `expr_objects`
-- **`src/compile/expressions/players.rs`** (135 lines): Expressions (ir-v2 §7): Players: who, their life, whose turn it is.
+- **`src/compile/expressions/players.rs`** (152 lines): Expressions (ir-v2 §7): Players: who, their life, whose turn it is.
   - fns: `expr_players`
-- **`src/compile/expressions/values.rs`** (118 lines): Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+- **`src/compile/expressions/values.rs`** (110 lines): Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
   - fns: `expr_values`
 - **`src/compile/expressions/votes.rs`** (86 lines): Expressions (ir-v2 §7): Votes and designations: votes, the monarch, the city's blessing, day and night.
   - fns: `expr_votes`

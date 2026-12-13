@@ -1092,12 +1092,6 @@ Whether at least one condition is true. Yields yes/no.
 
 The part of a divided amount announced for the target T, one of the divided target slot TARGETS (601.2d). Yields a number.
 
-#### `some-player`
-
-`(some-player NAME PLAYERS COND)`
-
-Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of the set who has left the game counts when COND reads turn history ("if an opponent lost life this turn", 800.4i), never for what they are now.
-
 #### `sum-over`
 
 `(sum-over NAME SET EXPR)`
@@ -1213,6 +1207,12 @@ Every player still in the game, in turn order starting with P ("starting with yo
 `(players-or OBJECTS [PLAYERS])`
 
 A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4; "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets. Only a `target` slot's set: anywhere else its players would be dropped, and it is refused.
+
+#### `some-player`
+
+`(some-player NAME PLAYERS COND)`
+
+Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of the set who has left the game counts when COND reads turn history ("if an opponent lost life this turn", 800.4i), never for what they are now.
 
 #### `starting-life`
 

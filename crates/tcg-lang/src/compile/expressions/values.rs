@@ -18,21 +18,17 @@ pub(super) fn expr_values(head: &str, x: &Sx, l: &[Sx], cx: &mut Cx) -> Result<O
             expect(s, st, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], "objects or players")?;
             (Expr::When(b(ce), b(se)), st)
         }
-        //: (some-player NAME PLAYERS COND)
-        //: Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of
-        //: the set who has left the game counts when COND reads turn history ("if an opponent lost life this
-        //: turn", 800.4i), never for what they are now.
         //: (max-over NAME SET EXPR)
         //: The greatest value of EXPR over a set of players or objects, each bound to NAME in turn; 0 for an
         //: empty set. Yields a number.
         //: (sum-over NAME SET EXPR)
         //: The sum of EXPR over a set of players or objects, each bound to NAME in turn. Yields a number.
-        "some-player" | "max-over" | "sum-over" => {
+        "max-over" | "sum-over" => {
             let [_, n, set, body] = l else { return err(x, format!("({head} NAME SET EXPR)")) };
             let (over, t) = expr(set, cx)?;
-            let elem = match (head, t) {
-                (_, Ty::Players) => Ty::Player,
-                ("max-over" | "sum-over", Ty::Objects) => Ty::Object,
+            let elem = match t {
+                Ty::Players => Ty::Player,
+                Ty::Objects => Ty::Object,
                 _ => return err(set, "players (or objects for max-over / sum-over)"),
             };
             let kind = if elem == Ty::Object { BindKind::Live } else { BindKind::Result };
@@ -40,10 +36,6 @@ pub(super) fn expr_values(head: &str, x: &Sx, l: &[Sx], cx: &mut Cx) -> Result<O
                 let bind = cx.bind_name(n, elem, kind, Blank::Allowed)?;
                 let (e, t) = expr(body, cx)?;
                 match head {
-                    "some-player" => {
-                        expect(body, t, &[Ty::Bool], "a condition")?;
-                        Ok((Expr::SomePlayer { bind, over: b(over), cond: b(e) }, Ty::Bool))
-                    }
                     "max-over" => {
                         expect(body, t, &[Ty::Int], "a number")?;
                         Ok((Expr::MaxOver { bind, over: b(over), value: b(e) }, Ty::Int))

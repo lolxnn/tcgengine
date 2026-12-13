@@ -6,6 +6,23 @@ use super::*;
 pub(super) fn expr_players(head: &str, x: &Sx, l: &[Sx], cx: &mut Cx) -> Result<Option<(Expr, Ty)>, Error> {
     expr_kit!(head, x, l => one, b);
     Ok(Some(match head {
+        //: (some-player NAME PLAYERS COND)
+        //: Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of
+        //: the set who has left the game counts when COND reads turn history ("if an opponent lost life this
+        //: turn", 800.4i), never for what they are now.
+        "some-player" => {
+            let [_, n, set, body] = l else { return err(x, "(some-player NAME PLAYERS COND)") };
+            let (over, t) = expr(set, cx)?;
+            if t != Ty::Players {
+                return err(set, "players");
+            }
+            cx.scoped(|cx| {
+                let bind = cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Allowed)?;
+                let (e, t) = expr(body, cx)?;
+                expect(body, t, &[Ty::Bool], "a condition")?;
+                Ok((Expr::SomePlayer { bind, over: b(over), cond: b(e) }, Ty::Bool))
+            })?
+        }
         //: (players)
         //: Every player still in the game, in turn order from the active player (101.4). Yields players.
         "players" => (Expr::Players, Ty::Players),

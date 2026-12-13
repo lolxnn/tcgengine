@@ -233,6 +233,13 @@ Each step is one commit, and the gate runs after each:
    `each-may`), choices, control flow (`may`, `if`, `for-each`, `together`, `pay`, `cascade-actions`), effects and
    later abilities (`effect`, `delayed`, `reflexive`); anything else is a verb. `(as NAME (vote …))` writes several
    statements, so it is an `if` before the dispatch, as `move-counters` already was. 670 forms, inventory identical.
+   *`State::apply` and `some-player` done 2026-12-13 (decisions 8 and 10):* `state/apply/` with thirteen
+   subfamilies, the verbs' ten (zones, mana, faces with tapped/untapped, counters, stack, tokens, damage, control,
+   designations, turn) and combat, effects and triggers, the game. Each `apply_SUB` keeps its own `visibility` and
+   `hidden_move` (the arms that set them are unchanged) and returns them, or `None` where an arm left no log entry
+   (`return Ok(())` became `return Ok(None)`); `apply` dispatches and keeps the log tail. The bench, A/B of six pairs
+   on non-incremental builds: before 11,347–11,464, after 11,300–11,422 and one outlier at 10,412 (medians 11,372
+   and 11,362: noise). `some-player` has its own arm under players in the compiler.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
    *Done 2026-12-13:* `scripts/file-sizes.py`, a step of `check.sh commit` that never fails; the exceptions in
    `scripts/file-sizes-exceptions.tsv` (path, tab, reason), empty for now: the owner gives the reasons. It warns
@@ -268,3 +275,12 @@ From the second questionnaire (2026-12-13, on the listing):
    only writer), by the same subfamilies.
 7. **Kernel first:** step 4 comes right after the listing, so the projection work can start sooner; the IR and
    compiler moves follow.
+
+From the third questionnaire (2026-12-13, after step 7):
+
+8. **`State::apply`:** split like the verbs (plus combat, effects and triggers, the game's start and end), the
+   shared locals in one small struct; committed only if an A/B bench shows no loss.
+9. **The files the size warning lists:** split candidates, each split when next touched, by the same principle; no
+   exceptions for now.
+10. **`some-player`:** its own arm under players in the compiler, as in the kernel.
+11. **After the refactor:** the dependency-tracked projection, with a design drafted for the owner first.

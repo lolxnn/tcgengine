@@ -474,7 +474,7 @@
       "rule": "113.7a",
       "reasoning": "A mana ability whose cost sacrifices its source (Treasure) still resolves (cast/abilities.rs no longer requires the source). Test audit_paths::mana_spent_from_a_treasure.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/stack.rs",
         "crates/tcg-kernel/src/cast/abilities.rs"
       ],
       "text_hash": "5f5ecac0f2145da6"
@@ -510,7 +510,7 @@
       "reasoning": "The command zone holds emblems: (create-emblem (emblem NAME ABILITIES)), a card definition like a token's; its abilities function in the command zone (114.4: statics in the projection, triggers as listeners).",
       "code": [
         "crates/tcg-kernel/src/state/access.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/tokens.rs",
         "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/chars",
         "crates/tcg-kernel/src/triggers"
@@ -1015,7 +1015,7 @@
       "code": [
         "crates/tcg-kernel/src/events/damage.rs",
         "crates/tcg-kernel/src/events/mod.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/damage.rs"
       ],
       "tags": [
         "k7"
@@ -1027,7 +1027,7 @@
       "status": "implemented",
       "reasoning": "Damage to a creature is marked.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/damage.rs"
       ],
       "tags": [
         "k1"
@@ -1094,7 +1094,7 @@
       "status": "partial",
       "reasoning": "Counters by kind on objects; PutCounters events (replaceable). Removal and other kinds when cards need them.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/counters.rs",
         "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
@@ -1479,7 +1479,7 @@
       "reasoning": "A modal double-faced card with a land back face: Response::PlayLandBack, turned back face up as it is played, before its move is proposed (614.12 sees the back face). Gap round 2 R4: a land play (the Move with Cause::PlayLand) and a cast (Event::Cast) are matched as KeywordAction play (glossary 'Play'), :from the zone it came from: (performs _ land :action play :by you). Scenario gap2-r4-actions (Horn of Greed, Burgeoning, The Endstone). Gap round 7: 'can't play lands [matching]' (Mod::CantPlayLands, land_forbidden), judged on the face played, for every way to play one, an effect's play-free included.",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply",
         "crates/tcg-kernel/src/triggers/matching.rs",
         "crates/tcg-kernel/src/patterns.rs"
       ],
@@ -1573,7 +1573,8 @@
       "status": "implemented",
       "reasoning": "Pred::ArrivedThisTurn, (arrived-this-turn [:from ZONE] [:discarded]): the object's move into its zone is in this turn's log (from that zone; with the discard cause).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/mod.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
@@ -1585,7 +1586,7 @@
       "rule": "400.7a",
       "reasoning": "When a spell moves from the stack to the battlefield, effects whose rules all change characteristics or control (Affect rules) remap their sets to the new permanent (relocate). Test k8_doubts::an_effect_on_a_permanent_spell_follows_it_onto_the_battlefield (Lifelace); the test once asserted the opposite.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs"
       ],
       "text_hash": "ce28832309a1346d"
     },
@@ -1661,7 +1662,9 @@
       "status": "implemented",
       "reasoning": "Objects have a face_down status; face-down cards have no characteristics (406.3a), are known only to those who knew them, and are hidden in views despite exile being public. (exile-linked X :face-down), turn-face-down / turn-face-up verbs.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/faces.rs",
+        "crates/tcg-kernel/src/state/apply/mod.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/chars"
       ],
@@ -1711,7 +1714,7 @@
       "reasoning": "(additional-phases …): Event::AddPhases records the phases; step_turn inserts them at the next phase boundary, the most recent group first; added main phases are postcombat (505.1a). Not after a named later phase (World at War).",
       "code": [
         "crates/tcg-kernel/src/frames/turn.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/turn.rs"
       ],
       "text_hash": "1c5fa8da70ecb5b9"
     },
@@ -1825,7 +1828,9 @@
       "status": "implemented",
       "reasoning": "Phasing out and a change of control (remove_from_combat in apply.rs); after each batch, an attacker or blocker that isn't a creature or an attacked planeswalker that isn't one (after_batch).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/control.rs",
+        "crates/tcg-kernel/src/state/apply/mod.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/frames/events.rs"
       ],
       "text_hash": "0e0b70e3459bc10d"
@@ -1952,7 +1957,7 @@
         "crates/tcg-kernel/src/interp/verbs/zones.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
         "crates/tcg-kernel/src/frames/attack.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/combat.rs",
         "crates/tcg-kernel/src/events/mod.rs",
         "crates/tcg-kernel/src/events/modify.rs",
         "crates/tcg-kernel/src/events/propose.rs"
@@ -2842,7 +2847,7 @@
       "reasoning": "Every card a cost part exiles (exile-from, collect-evidence, behold :exile, materials, delve) is linked (Event::Link, auto false) to the object the cost was paid for (the spell, or an ability's source) after the payment step (PayFrame.linking); a spell's links pass to the permanent it becomes (apply.rs re-keys links on the move). (linked) reads them. Broader than 607.2q (any exile cost, 607.2a); no committed card read (linked) and had an exile cost when this was built.",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "costs"
@@ -3207,7 +3212,7 @@
       "status": "implemented",
       "reasoning": "Event::TurnFace sets a new timestamp on a permanent that turns.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/faces.rs"
       ],
       "text_hash": "477778a1cbd008da"
     },
@@ -3371,7 +3376,7 @@
         "crates/tcg-kernel/src/events/mod.rs",
         "crates/tcg-kernel/src/events/modify.rs",
         "crates/tcg-kernel/src/events/propose.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
@@ -3387,7 +3392,7 @@
       "code": [
         "crates/tcg-kernel/src/events/modify.rs",
         "crates/tcg-kernel/src/events/propose.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "events"
@@ -3537,7 +3542,7 @@
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/frames/mod.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply",
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/resolve.rs",
@@ -3699,7 +3704,7 @@
       "status": "implemented",
       "reasoning": "Event::Attach to another host sets a new timestamp.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/control.rs"
       ],
       "text_hash": "353496ae37d99129"
     },
@@ -4045,7 +4050,7 @@
       "reasoning": "Verb::Transform: an ability of the permanent transforms it only if transformed_at < since. since = the stack object's timestamp + 1 for an ability (reflexive triggers included), and for a delayed trigger its creation, DelayedTrigger::created (the next timestamp then, none taken), carried by AbilityTriggered, PendingTrigger, AbilityOnStack and StackData (encoded only when set). Before 2026-12-01 delayed and reflexive triggers were exempt: Aang, at the Crossroads flipped back when two creatures left in one turn (its ruling). Test k9_pieces_2::a_delayed_trigger_transforms_once.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs/faces.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "lifetimes"
@@ -4071,7 +4076,7 @@
       "reasoning": "Prelude verb monstrosity; designations are named markers with a value (Event::Designate), dropped as the object leaves; becomes monstrous is (performs x PRED :action monstrosity).",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "text_hash": "1aef094ad45496ce"
     },
@@ -4258,7 +4263,7 @@
       "reasoning": "Prelude verb the-ring-tempts-you: the emblem The Ring (Expr::Emblems) holds the number of temptations as its 'tempted' designation value; Ring-bearer is a designation, dropped on ControlChanged (apply.rs). Triggers: acts/performs :action the-ring-tempts.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "text_hash": "509714a34f74b9fe"
     },
@@ -4752,7 +4757,8 @@
       "status": "partial",
       "reasoning": "Fixed 2026-11-23: last known information is recorded as a permanent phases out, and chars() reads a phased-out permanent as it last existed (608.2h): a phased-out source keeps the power and infect its Equipment gave it.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/turn.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
@@ -5361,7 +5367,7 @@
       "status": "implemented",
       "reasoning": "Encoded is a relation of its own (Core::encoded, Event::Encode), not the link table: a creature's own (linked) never returns a cipher card. Read by (encoded-on CARD).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/designations.rs",
         "crates/tcg-kernel/src/state/access.rs"
       ],
       "tags": [
@@ -5374,7 +5380,7 @@
       "status": "implemented",
       "reasoning": "The pair ends as either object leaves its zone (Event::Move, LeftGame); control changes and type changes don't touch it. encoded_on also checks card in exile and creature on the battlefield. Scenarios: Unsummon/Murder (card stays exiled, encodes nothing), Act of Treason three players (new controller controls the trigger and casts the copy).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/zones.rs"
       ],
       "tags": [
         "zones"
@@ -5517,7 +5523,7 @@
       "status": "implemented",
       "reasoning": "Tax and commander damage are kept per commander.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "commander"
@@ -5670,7 +5676,7 @@
       "status": "implemented",
       "reasoning": "relocate keeps transformed from the stack to the battlefield for any DFC cast back face up (712.10), not only modal ones.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs"
       ],
       "tags": [
         "layouts"
@@ -5910,7 +5916,7 @@
       "status": "implemented",
       "reasoning": "CraftReturn marks the card (Event::WillBeCrafted, core.crafting) with the materials in exile; as it enters the battlefield (apply.rs Move) they are recorded in core.crafted_with for the new object. (used-to-craft X) reads them while still in exile (a token used is gone, 111.7).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/state/access.rs",
         "crates/tcg-kernel/src/interp/expressions/objects.rs"
       ],
@@ -5985,7 +5991,7 @@
       "reasoning": "The saddle keyword's cost binding is passed to (become-saddled this :by c); core.saddlers records (mount, creature) until the turn ends; (saddlers X) reads them. Test audit_paths::saddle.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "text_hash": "86523d3d1d9da3af"
     },
@@ -6076,7 +6082,7 @@
       "code": [
         "cards/prelude.card",
         "crates/tcg-kernel/src/events",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "costs"
@@ -6408,7 +6414,8 @@
       "status": "implemented",
       "reasoning": "(create-token-copy X :except (MOD …)): the exceptions become a permanent effect on the tokens recorded as they're created (enters triggers see them); applied in their layers, so a copy of such a token copies the card (a recorded bound).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs",
+        "crates/tcg-kernel/src/state/apply/tokens.rs"
       ],
       "tags": [
         "k9"
@@ -6454,7 +6461,7 @@
       "status": "implemented",
       "reasoning": "A copy of a spell copies its casting decisions, kicked included: kicked() follows a copy to its original. Test audit_paths::copy_of_a_kicked_spell_is_kicked. Gap round 9: copy-spell on an activated or triggered ability on the stack makes an ability, not a spell: the copy keeps the original's NO_INSTANCE (apply.rs CopySpell), so Pred::Spell and 'copy a spell' triggers don't see it (XMage TargetActivatedOrTriggeredAbilityTest.test_CopyAbilityNotSpell_LithoformEngine).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/stack.rs",
         "crates/tcg-kernel/src/interp",
         "crates/tcg-kernel/src/events/mod.rs"
       ],
@@ -6492,7 +6499,7 @@
       "rule": "707.10g",
       "reasoning": "A spell copy keeps the original's transformed flag (a modal DFC cast back face up): the copy is created back face up. Before, it was always front face up.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/stack.rs"
       ],
       "text_hash": "dd72dd919c12deb6"
     },
@@ -6501,7 +6508,7 @@
       "status": "implemented",
       "reasoning": "(copy-card X): Event::CopyCard makes a token-like copy of X's card (the card it is, became or last was: State::card_of) in exile under you; cast it with play-free; uncast it ceases to exist (704.5e via the token rule). Test census_c1::paradigm.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/tokens.rs",
         "crates/tcg-kernel/src/interp/verbs/tokens.rs"
       ],
       "text_hash": "80e28b4e705ab1cb"
@@ -6538,7 +6545,7 @@
       "status": "implemented",
       "reasoning": "TurnFace down on a face-down permanent leaves what lists its characteristics unchanged.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/faces.rs"
       ],
       "tags": [
         "face-down"
@@ -6550,7 +6557,7 @@
       "status": "implemented",
       "reasoning": "A card turned face down to be cast stays face down from hand to stack to battlefield (relocate: not from exile, 406.3 is another status).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs"
       ],
       "tags": [
         "face-down"
@@ -6562,7 +6569,7 @@
       "status": "partial",
       "reasoning": "known_to is the caster; its move's log entry is private to the owner, the others see it without the card; the view shows its face-down characteristics and counters to all, the card only to who knows it. Recorded bound: known_to doesn't follow a change of control.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/view.rs"
       ],
       "tags": [
@@ -6575,7 +6582,7 @@
       "status": "implemented",
       "reasoning": "(turned-face-up x PRED): the TurnFace event with down = false (EventKind::TurnedFaceUp); enters abilities don't trigger.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/faces.rs",
         "crates/tcg-kernel/src/triggers"
       ],
       "tags": [
@@ -6588,7 +6595,7 @@
       "status": "implemented",
       "reasoning": "Leaving the stack or battlefield for another zone, the new object is face up and the move is public.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs"
       ],
       "tags": [
         "face-down"
@@ -6702,7 +6709,7 @@
       "reasoning": "(layout modal-dfc) marks CardDef.modal; its (back-face …) is cast or played instead of the front (back face up: transformed, kept onto the stack and battlefield by relocate).",
       "code": [
         "crates/tcg-lang/src/compile/mod.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs"
       ],
       "tags": [
         "layouts"
@@ -6776,7 +6783,7 @@
       "status": "implemented",
       "reasoning": "relocate: a back-face-up spell enters back face up (modal or transformed nonmodal).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs"
       ],
       "tags": [
         "layouts"
@@ -6788,7 +6795,7 @@
       "status": "implemented",
       "reasoning": "relocate: front face up anywhere but onto the stack or battlefield from a back-face cast or play.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "layouts"
@@ -6953,7 +6960,7 @@
       "reasoning": "Event::Adventure sets StackData.adventure; face_card gives the Adventure's definition on the stack (characteristics and spell).",
       "code": [
         "crates/tcg-kernel/src/chars/base.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "layouts"
@@ -6966,7 +6973,7 @@
       "reasoning": "Resolving, it moves to exile instead of the graveyard; the move records (card, controller) in Core.adventures; cast_modes offers the normal ways from exile only, castable lists it.",
       "code": [
         "crates/tcg-kernel/src/cast/resolve.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/cast/ways.rs"
       ],
       "tags": [
@@ -6999,7 +7006,7 @@
       "rule": "719.3c",
       "reasoning": "A spell copy keeps the original's prototyped flag (CopySpell), so it has the prototype characteristics. Test audit_paths::copy_of_a_prototyped_spell_is_prototyped.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/stack.rs"
       ],
       "text_hash": "c3e02c84676699eb"
     },
@@ -7015,7 +7022,7 @@
       "rule": "719.4",
       "reasoning": "The prototyped flag is kept only on moves to the stack or battlefield (relocate); anywhere else the card has its normal characteristics. Test audit_paths::prototype_cards.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply/mod.rs"
       ],
       "text_hash": "da578eb09e260420"
     },
@@ -7121,7 +7128,7 @@
       "status": "implemented",
       "reasoning": "Core.monarch: Option<PlayerId>; Event::BecameMonarch replaces it; (become-monarch P), (is-monarch P).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply"
       ],
       "tags": [
         "designations"
@@ -7162,7 +7169,7 @@
       "reasoning": "The game-wide designation is State::day_night (None, Day or Night), set only by Event::DayNight; it is in the state encoding and the views (JSON key daynight). Cards read it with (is-day)/(is-night) and set it with (become-day)/(become-night).",
       "code": [
         "crates/tcg-kernel/src/daynight.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply",
         "crates/tcg-play/src/view.rs"
       ],
       "tags": [
@@ -7291,7 +7298,7 @@
       "reasoning": "leave_game: PlayerLeft, then LeftGame for every object they own (all zones, phased-out included) and for spell copies and abilities they control on the stack; effects giving them control end (the projection ignores Mod::Control to a player who left); then what they still control is exiled. LeftGame: out of the game with no successor (400.11), counted for card conservation; leaves-the-battlefield triggers see it (603.6c). Priority passes on (the priority frame skips them). Recorded bound: that exile is applied as a procedure, not proposed to replacement effects.",
       "code": [
         "crates/tcg-kernel/src/frames/leave.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/chars/layers.rs",
         "crates/tcg-kernel/src/game.rs"
       ],
@@ -7690,7 +7697,7 @@
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/zones.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
@@ -7728,7 +7735,7 @@
       "status": "implemented",
       "reasoning": "Combat damage by a commander to a player is accumulated per (physical card, player) in apply; the state-based action loses the game at CommanderOptions.commander_damage (21).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/apply/damage.rs",
         "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
