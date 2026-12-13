@@ -83,7 +83,21 @@ gate's 150 random games run over the whole current pool, and the scenarios and X
 correctness, not speed. A slowdown only newer cards cause would not be seen. For this design the two pools agree
 (85.0% and 85.2% unchanged), but the turn-history case shows they don't always.
 
-## Questions for the owner
+## The owner's decisions (2026-12-13: "go with your picks")
+
+1. **Footprint reuse**, as proposed; the cheaper recompute may follow.
+2. **The checked-mode comparison is on in the gate** (random games, scenarios, XMage); moved to `check.sh deep` if
+   it costs too much once the reuse has proved itself.
+3. **Coarse categories to start**, refined where the measurement shows reuse lost. Coarse here still separates what
+   the projection always reads from what most events write, or nothing would be reused (every projection reads the
+   objects in zones; a tap would then invalidate it): zones and cards (what `base_chars` reads: objects in zones,
+   faces, counters, control, attachments, phasing), permanent status (tapped, damage marked, combat roles, targets),
+   players (life, player counters, designations), mana pools, the turn (turn, phase, step, active player), effects
+   (effects, delayed triggers, paid-to-ignore), history (the log: every event writes it), and everything else.
+4. **A second bench on the whole current pool**, beside the frozen one: the gate enforces the frozen bench as now
+   and reports the current-pool one, for information at first.
+
+## Questions for the owner (answered above)
 
 1. **The approach:** reuse by footprint as above; or first the cheaper recompute (memoizing the definitions, a
    smaller and safer gain); or per-object recomputation (larger, much harder to get right)?
