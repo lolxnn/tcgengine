@@ -44,7 +44,7 @@ pub fn ability(a: &Ability) -> Ability {
 }
 
 fn norm_card(c: &mut CardDef) {
-    // 105.1: a color indicator is a set (a bitmask, `chars.rs`).
+    // 105.1: a color indicator is a set (a bitmask, `tcg-kernel/src/chars/`).
     c.colors.sort();
     for face in [&mut c.back, &mut c.adventure, &mut c.prototype, &mut c.prepare].into_iter().flatten() {
         norm_card(face);

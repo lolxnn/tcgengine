@@ -10,12 +10,12 @@ use tcg_ir::{Ability, Cmp, Count, Expr, ManaSpec, MoveCause, Place, Pred, Progra
 
 use crate::chars::Chars;
 use crate::db::CardId;
-use crate::event::{Cause, DamageTarget, Event, Position};
+use crate::events::{Cause, DamageTarget, Event, Position};
+use crate::events::{Inherit, ProposeFrame};
 use crate::frames::{Frame, Next};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::protocol::{DecisionKind, Reason, Response};
-use crate::replace::{Inherit, ProposeFrame};
 use crate::state::{NO_INSTANCE, Zone};
 use crate::value::Value;
 
@@ -319,7 +319,7 @@ impl ProgFrame {
     }
 
     /// 614.6: the replaced move this program runs instead of.
-    pub fn replaced(&self) -> Option<crate::replace::Replaced> {
+    pub fn replaced(&self) -> Option<crate::events::Replaced> {
         self.inherit.as_ref().and_then(|i| i.moved)
     }
 

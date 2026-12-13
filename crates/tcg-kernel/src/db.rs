@@ -762,7 +762,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
                     {
                         return Err("granting abilities other than keywords (K4)".into());
                     }
-                    // 707.9b: only the exceptions the projection applies (chars.rs, CopyOf).
+                    // 707.9b: only the exceptions the projection applies (chars/copy.rs, CopyOf).
                     if let Mod::CopyOf(_, except) = m
                         && except.iter().any(|x| {
                             !matches!(

@@ -13,6 +13,13 @@ use crate::protocol::{Outcome, TargetChoice};
 use crate::state::{Step, Zone};
 use crate::value::Value;
 
+mod damage;
+mod modify;
+mod propose;
+mod replace;
+
+pub(crate) use propose::*;
+
 /// Where a moved object goes within its new zone.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Position {

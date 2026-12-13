@@ -21,7 +21,7 @@ use tcg_ir::{Ability, EventKind, EventPattern, PatCause, Rule, StepName, Trigger
 
 use crate::chars::Chars;
 use crate::db::CardId;
-use crate::event::{Cause, DamageTarget, Event};
+use crate::events::{Cause, DamageTarget, Event};
 use crate::frames::{Frame, Next};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
@@ -668,7 +668,7 @@ impl Game {
         let db = self.db.clone();
         let mut out: Vec<Event> = Vec::new();
         let mut batch_done: Vec<(Listener, Option<Value>)> = Vec::new();
-        let mut damage_done: Vec<(Listener, crate::event::DamageTarget)> = Vec::new();
+        let mut damage_done: Vec<(Listener, crate::events::DamageTarget)> = Vec::new();
         // The delayed abilities that trigger once, and their places in `out`.
         let mut ended: Vec<(u32, core::ops::Range<usize>)> = Vec::new();
         let once: Vec<(ObjectId, u32)> = Vec::new();
@@ -1012,7 +1012,7 @@ impl Game {
                     }
                     // "Whenever a creature deals combat damage to the monarch, its controller
                     // becomes the monarch."
-                    Event::Damage { source, to: crate::event::DamageTarget::Player(p), combat: true, .. }
+                    Event::Damage { source, to: crate::events::DamageTarget::Player(p), combat: true, .. }
                         if *p == m
                             && self
                                 .chars(*source)
@@ -1703,7 +1703,7 @@ impl Game {
                 if p.object.is_none() =>
             {
                 set(env, p.player, Value::Player(*controller));
-                set(env, p.amount, Value::Int(i64::from(crate::event::token_count(*count, plus))));
+                set(env, p.amount, Value::Int(i64::from(crate::events::token_count(*count, plus))));
                 // `:of`: the tokens of the event, by their definitions (any of its kinds).
                 p.object_pred.as_ref().is_none_or(|q| {
                     (*count > 0 && self.token_def_matches(ctx, env, *card, *controller, copy.as_deref(), q))
@@ -1837,7 +1837,7 @@ impl Game {
     }
 
     fn drop_trigger(&self, index: u32) -> Frame {
-        crate::replace::propose(Cause::Procedure, alloc::vec![Event::TriggerStacked { index }])
+        crate::events::propose(Cause::Procedure, alloc::vec![Event::TriggerStacked { index }])
     }
 }
 
@@ -1911,7 +1911,7 @@ fn event_amount(e: &Event) -> i64 {
         | Event::LifeGain { amount, .. }
         | Event::LifeLoss { amount, .. }
         | Event::AddMana { amount, .. } => i64::from(*amount),
-        Event::CreateTokens { count, plus, .. } => i64::from(crate::event::token_count(*count, plus)),
+        Event::CreateTokens { count, plus, .. } => i64::from(crate::events::token_count(*count, plus)),
         _ => 1,
     }
 }
@@ -1919,8 +1919,8 @@ fn event_amount(e: &Event) -> i64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::event::Position;
-    use crate::event::{DamageTarget, LossReason};
+    use crate::events::Position;
+    use crate::events::{DamageTarget, LossReason};
     use crate::protocol::TargetChoice;
     use crate::state::{Step, Zone};
     use alloc::sync::Arc;

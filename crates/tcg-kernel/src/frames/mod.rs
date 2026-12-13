@@ -12,12 +12,12 @@ use tcg_ir::CardType;
 
 use crate::cast::{CastFrame, PayFrame};
 use crate::chars::Subject;
-use crate::event::{Cause, DamageTarget, Event, LossReason, Position};
+use crate::events::{Cause, DamageTarget, Event, LossReason, Position};
+use crate::events::{ProposeFrame, propose};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::interp::ProgFrame;
 use crate::protocol::{DecisionKind, DeclareKind, ManaAbility, Outcome, Reason, Response};
-use crate::replace::{ProposeFrame, propose};
 use crate::state::{Step, Zone};
 use tcg_ir::Mod;
 

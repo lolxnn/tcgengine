@@ -11,7 +11,7 @@ use core::cell::RefCell;
 
 use crate::chars::Projection;
 use crate::db::CardDb;
-use crate::event::{Cause, Event, LogEntry, LossReason, visible_to};
+use crate::events::{Cause, Event, LogEntry, LossReason, visible_to};
 use crate::frames::{Frame, Next};
 use crate::ids::{DecisionId, ObjectId, PlayerId, PlayerSet};
 use crate::protocol::{Audience, Outcome, Pending, Response, RulesError};
@@ -399,7 +399,7 @@ impl Game {
                 *sba = true;
             }
             if !follow.is_empty() {
-                self.frames.push(crate::replace::propose(Cause::Procedure, follow));
+                self.frames.push(crate::events::propose(Cause::Procedure, follow));
             }
             self.run();
         }

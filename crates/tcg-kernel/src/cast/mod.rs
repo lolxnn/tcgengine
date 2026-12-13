@@ -9,13 +9,13 @@ use tcg_ir::{Ability, CardType, Cost, CostPart, ManaCost, ManaSpec, Mod, Program
 
 use crate::chars::Subject;
 
-use crate::event::{Cause, Event, Position};
+use crate::events::propose;
+use crate::events::{Cause, Event, Position};
 use crate::frames::{Frame, Next};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::interp::{Ctx, ProgFrame, ProgKey, program_of, target_candidates};
 use crate::protocol::{DecisionKind, ManaAbility, Reason, Response, TargetChoice};
-use crate::replace::propose;
 use crate::state::Zone;
 use crate::value::Value;
 

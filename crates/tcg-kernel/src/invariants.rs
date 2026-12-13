@@ -30,7 +30,7 @@ use core::fmt;
 
 use tcg_ir::CardType;
 
-use crate::event::Event;
+use crate::events::Event;
 use crate::frames::Frame;
 use crate::game::Game;
 use crate::ids::{BatchId, ObjectId, PlayerId};
@@ -152,7 +152,7 @@ impl Game {
     /// 2b, 704.3: one pass of the state-based-action check that found these events. In checked
     /// mode: a pass that finds them again although the last one performed nothing (nothing was
     /// logged since) would repeat forever; so would a check that never reaches a fixed point.
-    pub(crate) fn sba_pass(&self, events: &[(crate::event::Cause, Event)]) {
+    pub(crate) fn sba_pass(&self, events: &[(crate::events::Cause, Event)]) {
         if !self.state.checked() {
             return;
         }

@@ -523,7 +523,7 @@ impl Game {
                 let n = t.and_then(|t| {
                     self.state.log()[from..].iter().rev().filter(|e| !e.undone).find_map(|e| match e.env.event {
                         Event::ExcessDamage { object, amount } if object == t => Some(amount),
-                        Event::Damage { to: crate::event::DamageTarget::Object(o), .. } if o == t => Some(0),
+                        Event::Damage { to: crate::events::DamageTarget::Object(o), .. } if o == t => Some(0),
                         _ => None,
                     })
                 });
@@ -682,10 +682,10 @@ impl Game {
                 let amount = d.unsigned_abs().min(u64::from(u32::MAX)) as u32;
                 let e = match d.cmp(&0) {
                     core::cmp::Ordering::Equal => return true,
-                    core::cmp::Ordering::Greater => crate::event::Event::LifeGain { player: p, amount },
-                    core::cmp::Ordering::Less => crate::event::Event::LifeLoss { player: p, amount },
+                    core::cmp::Ordering::Greater => crate::events::Event::LifeGain { player: p, amount },
+                    core::cmp::Ordering::Less => crate::events::Event::LifeLoss { player: p, amount },
                 };
-                !self.forbidden(&e, crate::event::Cause::Effect)
+                !self.forbidden(&e, crate::events::Cause::Effect)
             })),
             // The library's first element is its bottom.
             Expr::BottomOfLibrary(p, n) => {
@@ -969,7 +969,9 @@ impl Game {
     /// 107.3m: the X chosen for the spell that became this permanent, if it was one.
     pub(crate) fn cast_x(&self, permanent: ObjectId) -> Option<u32> {
         let spell = self.state.log().iter().rev().find_map(|e| match e.env.event {
-            crate::event::Event::Move { object, new: Some(n), from: Zone::Stack, .. } if n == permanent => Some(object),
+            crate::events::Event::Move { object, new: Some(n), from: Zone::Stack, .. } if n == permanent => {
+                Some(object)
+            }
             _ => None,
         })?;
         self.state.stack_data(spell).map(|d| d.x).or_else(|| self.state.lki(spell)?.spell.as_ref().map(|s| s.1.x))
@@ -1540,7 +1542,7 @@ impl Game {
                 // found by XMage's Hercules test (":nth 1" didn't count the first damage).
                 if let Event::Damage { source, to, .. } = &e.env.event {
                     let mut ids = alloc::vec![*source];
-                    if let crate::event::DamageTarget::Object(o) = to {
+                    if let crate::events::DamageTarget::Object(o) = to {
                         ids.push(*o);
                     }
                     for id in ids {

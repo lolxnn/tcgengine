@@ -12,7 +12,7 @@ use alloc::vec::Vec;
 use tcg_base::{Arena, Canon, Pcg64, Sink};
 
 use crate::db::{CardDb, CardId};
-use crate::event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
+use crate::events::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
 use crate::ids::{BatchId, EventId, ObjectId, PlayerId, PlayerSet};
 use crate::interp::Ctx;
 use crate::protocol::{Outcome, TargetChoice};
@@ -327,7 +327,7 @@ pub(crate) struct CopySource {
     pub card: CardId,
     pub transformed: bool,
     pub pt: Option<(i32, i32)>,
-    pub except: Vec<crate::event::CopyExcept>,
+    pub except: Vec<crate::events::CopyExcept>,
     pub values: Option<alloc::boxed::Box<crate::chars::Chars>>,
 }
 

@@ -2,7 +2,7 @@
 
 use alloc::vec::Vec;
 
-use crate::event::Event;
+use crate::events::Event;
 use crate::game::Game;
 use crate::ids::ObjectId;
 use crate::state::{DayNight, Zone};

@@ -555,7 +555,7 @@ impl Game {
                         card: None,
                         from: Zone::Library,
                         to: Zone::Battlefield,
-                        position: crate::event::Position::Top,
+                        position: crate::events::Position::Top,
                         tapped: false,
                         controller: Some(ctx.you),
                         new: None,
@@ -977,7 +977,7 @@ impl Game {
                             excepts.push((mods, ctx.this, ctx.you, env.to_vec(), card));
                         }
                         let copy = (s.transformed || s.values.is_some() || !excepts.is_empty()).then(|| {
-                            alloc::boxed::Box::new(crate::event::CopyOrigin {
+                            alloc::boxed::Box::new(crate::events::CopyOrigin {
                                 transformed: s.transformed,
                                 values: s.values,
                                 except: excepts,

@@ -195,7 +195,7 @@ impl Game {
         env: &[crate::value::Value],
         card: CardId,
         controller: PlayerId,
-        copy: Option<&crate::event::CopyOrigin>,
+        copy: Option<&crate::events::CopyOrigin>,
         q: &tcg_ir::Pred,
     ) -> bool {
         const TOKEN: ObjectId = ObjectId(tcg_base::Id { slot: u32::MAX - 1, generation: u32::MAX });
