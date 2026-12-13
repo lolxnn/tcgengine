@@ -7,18 +7,26 @@ use tcg_ir::*;
 
 use crate::reader::{Span, Sx};
 
+// One file per family of the card language (the families of `docs/language-reference.md`; card fields
+// are compiled here).
 mod abilities;
-mod exprs;
-mod mods;
+mod costs;
+mod expressions;
+mod modifications;
 mod patterns;
+mod predicates;
 mod prelude;
-mod programs;
+mod rules;
 mod signature;
 #[rustfmt::skip]
 mod signatures;
+mod statements;
 mod verbs;
 
-use {abilities::*, exprs::*, mods::*, patterns::*, prelude::*, programs::*, verbs::*};
+use {
+    abilities::*, costs::*, expressions::*, modifications::*, patterns::*, predicates::*, prelude::*, rules::*,
+    statements::*, verbs::*,
+};
 
 /// For a form with a body of statements, rules or abilities (its shape has `HEADER…`, `STMT…`, `BODY…`,
 /// `THEN…`, `RULE…` or `ABILITY…`; a prelude `defverb` or `defkeyword`), how many positional arguments come before the
@@ -765,7 +773,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     // color: colorless instead of its mana cost's colors, other effects applying on top.
     // Recorded bound: an effect granting devoid later doesn't recolor the object.
     if card.colors.is_empty() && card.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "devoid")) {
-        card.colors = vec![mods::COLORLESS];
+        card.colors = vec![modifications::COLORLESS];
     }
     x_is_set(&card, form)?;
     Ok(card)
@@ -1182,7 +1190,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     // 702.103b: bestowed, it is an Aura enchantment with enchant creature (last, so the other
     // abilities keep their places) and no creature.
     if let Some(c) = bestow {
-        let cost = programs::constant_cost(c, prelude)?;
+        let cost = costs::constant_cost(c, prelude)?;
         let mut aura = card.clone();
         aura.types.retain(|t| *t != CardType::Creature);
         aura.subtypes.retain(|s| !tcg_ir::CREATURE_TYPES.contains(&s.as_str()));

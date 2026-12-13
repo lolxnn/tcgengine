@@ -47,13 +47,13 @@ CARDS = os.path.join(ROOT, 'cards/oracle')
 FAMILIES = [
     ('card', 'Card fields', 'mod.rs', 'compile_card_inner', (12,), True),
     ('abilities', 'Abilities', 'abilities.rs', 'ability_body', (8,), True),
-    ('rules', 'Rules of a static ability or an effect', 'abilities.rs', 'rule', (8, 16), True),
-    ('statements', 'Statements: targets, choices, control flow', 'programs.rs', 'stmt', (8, 16), True),
+    ('rules', 'Rules of a static ability or an effect', 'rules.rs', 'rule', (8, 16), True),
+    ('statements', 'Statements: targets, choices, control flow', 'statements.rs', 'stmt', (8, 16), True),
     ('verbs', 'Verbs: statements that change the game', 'verbs.rs', 'verb', (8,), True),
-    ('costs', 'Cost parts', 'programs.rs', 'cost', (12, 20), True),
-    ('expressions', 'Expressions', 'exprs.rs', 'expr', (8, 12, 20), True),
-    ('predicates', 'Predicates', 'exprs.rs', 'pred', (8, 12, 16), True),
-    ('modifications', 'Modifications: what an `affect` or an effect changes', 'mods.rs', 'modification', (8,), True),
+    ('costs', 'Cost parts', 'costs.rs', 'cost', (12, 20), True),
+    ('expressions', 'Expressions', 'expressions.rs', 'expr', (8, 12, 20), True),
+    ('predicates', 'Predicates', 'predicates.rs', 'pred', (8, 12, 16), True),
+    ('modifications', 'Modifications: what an `affect` or an effect changes', 'modifications.rs', 'modification', (8,), True),
     ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), True),
 ]
 # Prelude definitions (cards/prelude.card), documented by the comment block of their group (the
@@ -66,9 +66,9 @@ PRELUDE_FAMILIES = [
 ]
 # Value lists: names an option or an argument takes, listed in the reference without doc lines.
 VALUES = [
-    ('Zone names', 'programs.rs', 'zone'),
-    ('Step names', 'exprs.rs', 'step_named'),
-    ('Color names', 'mods.rs', 'colors'),
+    ('Zone names', 'statements.rs', 'zone'),
+    ('Step names', 'expressions.rs', 'step_named'),
+    ('Color names', 'modifications.rs', 'colors'),
     ('Counter kinds with rules of their own', 'mod.rs', 'counter_kind_supported'),
 ]
 FN = re.compile(r'^\s*(?:pub(?:\([a-z]+\))? )?fn ([a-z_0-9]+)')

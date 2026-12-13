@@ -8,8 +8,9 @@
 
 What the language offers, read from its sources:
   - compiler forms: every string arm of the compiler's `match` blocks, by form family (the file:
-    verbs.rs verb, exprs.rs expression, mods.rs modifier, patterns.rs event pattern, programs.rs
-    statement, abilities.rs ability, mod.rs card field);
+    verbs.rs verb, expressions.rs and predicates.rs expression, modifications.rs modifier, patterns.rs
+    event pattern, statements.rs and costs.rs statement, abilities.rs and rules.rs ability, mod.rs card
+    field);
   - options: every `:name` the compiler reads (`named.get("…")`, `named.contains_key("…")`);
   - prelude definitions: `defverb`, `defselector`, `defkeyword` in cards/prelude.card;
   - intrinsic keywords (crates/tcg-lang/src/compile/mod.rs, read by kernel procedures).
@@ -28,8 +29,10 @@ import collections, glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMPILE = os.path.join(ROOT, 'crates/tcg-lang/src/compile')
 OUT = os.path.join(ROOT, 'target/corpus')
-FAMILIES = {'verbs.rs': 'verb', 'exprs.rs': 'expression', 'mods.rs': 'modifier', 'patterns.rs': 'event pattern',
-            'programs.rs': 'statement', 'abilities.rs': 'ability', 'mod.rs': 'card field'}
+# By file; the labels are this inventory's own (unchanged when the compiler's files were split by family, 2026-12-13).
+FAMILIES = {'verbs.rs': 'verb', 'expressions.rs': 'expression', 'predicates.rs': 'expression',
+            'modifications.rs': 'modifier', 'patterns.rs': 'event pattern', 'statements.rs': 'statement',
+            'costs.rs': 'statement', 'abilities.rs': 'ability', 'rules.rs': 'ability', 'mod.rs': 'card field'}
 ARM = re.compile(r'^\s*((?:"[^"\s]+"\s*\|\s*)*"[^"\s]+")\s*(?:if\b[^=]*)?=>', re.M)
 # Other ways the compiler recognizes a form: `Some("x") =>`, `(_, Some("x")) =>`, `head() == Some("x")`,
 # `k @ ("a" | "b") =>`.

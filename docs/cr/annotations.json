@@ -29,7 +29,8 @@
       "reasoning": "together: decisions in APNAP order, events in one batch. 'Each opponent may …' is (each-may p PLAYERS BODY…): PLAYERS ordered from the active player, each chooses in turn (seeing the earlier choices, 101.4b), then those who chose act in one batch; (as ys …) binds the players who chose (Tempting offer's 'for each opponent who does', Braids's 'each opponent who doesn't' as (except (opponents) ys)). Composed in the compiler (a together over a for-each whose may yields the player).",
       "code": [
         "crates/tcg-kernel/src/interp",
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/expressions.rs",
+        "crates/tcg-lang/src/compile/statements.rs"
       ],
       "tags": [
         "k2"
@@ -488,7 +489,7 @@
       "reasoning": "(cant-have KEYWORD) on objects (Mod::CantHave): the keyword is removed at apply time and again after every layer-6 effect, whatever its timestamp, so a later grant doesn't give it back (Archetypes, Arcane Lighthouse). Test: cards/scenarios/engine-gap-round-9.sx 'can't have' games; lose-ability is the timestamped form.",
       "code": [
         "crates/tcg-kernel/src/chars/project.rs",
-        "crates/tcg-lang/src/compile/mods.rs"
+        "crates/tcg-lang/src/compile/modifications.rs"
       ],
       "tags": [
         "layers"
@@ -2219,7 +2220,9 @@
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
-        "crates/tcg-lang/src/compile/programs.rs",
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-lang/src/compile/rules.rs",
+        "crates/tcg-lang/src/compile/statements.rs",
         "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "tags": [
@@ -2678,7 +2681,7 @@
       "reasoning": "(reflexive (target …)… BODY…), a statement written inside the (if …) that tests the action ('when you do'): executing it proposes AbilityTriggered with its own program and the resolving program's bindings; it goes on the stack the next time a player would receive priority, targets chosen then (603.7 rules). Recorded bound: 'when you do' over a cost paid several times (603.12a) is the card's choice of where to put it.",
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs",
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/statements.rs"
       ],
       "tags": [
         "triggers"
@@ -3522,7 +3525,8 @@
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/frames/mod.rs",
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-lang/src/compile/statements.rs"
       ],
       "text_hash": "eb93d66451fa9ab7"
     },
@@ -3532,7 +3536,7 @@
       "reasoning": "(choose-one :one-or-more …): the mode binding is a bitmask (1..2^n−1); each chosen mode runs in order; a mode's targets apply when its bit is set (cast::mode_applies). Gap round 9: :count N :repeat / :up-to N :repeat compile each mode N times as copies (Header.mode_of), copy k only with copy k−1 (mode_set_legal), each copy with its own targets (Mystic Confluence).",
       "code": [
         "crates/tcg-lang/src/compile/mod.rs",
-        "crates/tcg-lang/src/compile/programs.rs",
+        "crates/tcg-lang/src/compile/statements.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
@@ -3544,7 +3548,8 @@
       "reasoning": "Spree: (choose-one :spree (mode :cost (cost …) …) …) with (keyword spree): each mode's additional cost (Header.mode_costs) is added to the total cost of the chosen modes (chosen_mode_costs, frame_cost_parts); castability needs some mode's cost payable with the mana cost (Three Steps Ahead).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-lang/src/compile/statements.rs"
       ],
       "tags": [
         "modes"
@@ -3556,7 +3561,7 @@
       "status": "implemented",
       "reasoning": "Pawprints: (choose-one :pawprints N :repeat (mode :pawprints P …) …): copies of each mode up to N/P; a chosen set's pawprint total is at most N (Header.pawprints, pawprint_total; mode_set_legal). Season of the Burrow.",
       "code": [
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/statements.rs"
       ],
       "tags": [
         "modes"
@@ -3668,7 +3673,7 @@
       "reasoning": "Cost part (behold PRED [:exile]): one object from the union of the payer's hand cards and permanents matching PRED; a hand card is revealed to all players (Event::Reveal); :exile exiles it, linked to the object paid for (607.2q).",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/costs.rs"
       ],
       "tags": [
         "costs"
@@ -4027,7 +4032,7 @@
       "status": "implemented",
       "reasoning": "(as v (vote :from P (:options (WORD…) | :for SET) [:secret])) compiles to statements that exist: each player of (players-from P), in turn, chooses (choose-number among the words, choose/choose-player among SET) once per vote; Stmt::RecordVote adds (voter, choice) to the Value::Votes bound at v and proposes Event::Voted, so later voters know it (rulings 2024-09-20: votes in turn order, each known); a :secret vote asks from the active player and reveals all votes together (Stmt::RevealVotes) once all have voted. Read by (votes v [CHOICE] [:by P]) and (most-voted v) (ties included). Bound: 'whenever players finish voting' isn't a pattern yet; a set depending on the voter ('another player') isn't sayable.",
       "code": [
-        "crates/tcg-lang/src/compile/programs.rs",
+        "crates/tcg-lang/src/compile/statements.rs",
         "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "tags": [
@@ -4040,7 +4045,7 @@
       "status": "implemented",
       "reasoning": "The choices: words connected to effects (:options), objects or players (:for SET, read with the vote's controller as you).",
       "code": [
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile"
       ],
       "tags": [
         "choices"
@@ -4052,7 +4057,8 @@
       "status": "implemented",
       "reasoning": "(extra-vote N [:optional]) on players (Mod::ExtraVote); Expr::VotesCast counts them: the voter casts 1 + N votes in a row when their turn to vote comes, then each optional one under a may ('you may vote an additional time').",
       "code": [
-        "crates/tcg-lang/src/compile/mods.rs"
+        "crates/tcg-lang/src/compile/modifications.rs",
+        "crates/tcg-lang/src/compile/statements.rs"
       ],
       "tags": [
         "choices"
@@ -4235,7 +4241,7 @@
       "reasoning": "Cost part (collect-evidence N): the payer chooses cards from their graveyard one by one (PayFrame gather/finish_gather) until their total mana value is N or more, then may stop; they are exiled as the cost (Cause::Cost). Usable as an additional, optional (cast-via collect-evidence), ward or resolution cost ((pay … :optional)).",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/costs.rs"
       ],
       "tags": [
         "costs"
@@ -5996,7 +6002,8 @@
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
-        "crates/tcg-lang/src/compile/mods.rs"
+        "crates/tcg-lang/src/compile/costs.rs",
+        "crates/tcg-lang/src/compile/modifications.rs"
       ],
       "tags": [
         "costs"
@@ -7499,7 +7506,7 @@
       "reasoning": "Pred::Commander, (commander) in the language: an object whose physical card is a commander, in any zone.",
       "code": [
         "crates/tcg-kernel/src/interp",
-        "crates/tcg-lang/src/compile/exprs.rs"
+        "crates/tcg-lang/src/compile"
       ],
       "tags": [
         "commander"

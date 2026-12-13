@@ -226,7 +226,7 @@ A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matc
 
 ## Rules of a static ability or an effect
 
-Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn rule`).
+Compiled in `crates/tcg-lang/src/compile/rules.rs` (`fn rule`).
 
 ### `ability-cost-reduction`
 
@@ -302,7 +302,7 @@ Changes how events matching PATTERN (`any`: whatever the event) make abilities t
 
 ## Statements: targets, choices, control flow
 
-Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn stmt`).
+Compiled in `crates/tcg-lang/src/compile/statements.rs` (`fn stmt`).
 
 ### `as`
 
@@ -862,7 +862,7 @@ The player wins the game (104.2b), also if an opponent can't lose.
 
 ## Cost parts
 
-Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn cost`).
+Compiled in `crates/tcg-lang/src/compile/costs.rs` (`fn cost`).
 
 ### `behold`
 
@@ -986,7 +986,7 @@ Tap N untapped permanents (default 1) the payer chooses from SET. It isn't {T}: 
 
 ## Expressions
 
-Compiled in `crates/tcg-lang/src/compile/exprs.rs` (`fn expr`).
+Compiled in `crates/tcg-lang/src/compile/expressions.rs` (`fn expr`).
 
 ### `abilities`
 
@@ -1578,7 +1578,7 @@ Whether you are the active player, "during your turn" (102.1). Yields yes/no.
 
 ## Predicates
 
-Compiled in `crates/tcg-lang/src/compile/exprs.rs` (`fn pred`).
+Compiled in `crates/tcg-lang/src/compile/predicates.rs` (`fn pred`).
 
 ### `and`
 
@@ -2032,7 +2032,7 @@ Atom: an object with {X} in its mana cost (107.3, 202.1); a spell's X chosen as 
 
 ## Modifications: what an `affect` or an effect changes
 
-Compiled in `crates/tcg-lang/src/compile/mods.rs` (`fn modification`).
+Compiled in `crates/tcg-lang/src/compile/modifications.rs` (`fn modification`).
 
 ### `abilities-of`
 

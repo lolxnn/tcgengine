@@ -122,8 +122,9 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
 - **The prelude** (`cards/prelude.card`) holds the definitions (selectors, verbs, keywords), each
   with its rule quoted in a comment.
 - **The compiler** (`crates/tcg-lang/src/compile/`) is the authoritative list of forms, one file
-  per family: `mod.rs` (card fields), `abilities.rs`, `programs.rs` (statements), `verbs.rs`,
-  `exprs.rs` (expressions and predicates), `mods.rs`, `patterns.rs` (event patterns). Search
+  per family, named as in the language reference: `mod.rs` (card fields), `abilities.rs`, `rules.rs`,
+  `statements.rs`, `verbs.rs`, `costs.rs`, `expressions.rs`, `predicates.rs`, `modifications.rs`,
+  `patterns.rs` (event patterns). Search
   with `rg -n '"form-name"' crates/tcg-lang/src/compile/` (not every form is a `=>` arm).
 - `docs/architectures/ir-v2.md` describes the design of the language and its semantics;
   `docs/code-map.md` says where everything else is (the kernel procedure behind a verb,

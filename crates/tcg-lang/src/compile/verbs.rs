@@ -22,7 +22,7 @@ fn as_spell_opt(named: &Named, cx: &mut Cx) -> Result<Option<Pred>, Error> {
 /// `:is (MOD…)` (611.2e): the rule the entering permanent has from the moment it enters.
 fn entering_as(mods: &[Sx], cx: &mut Cx) -> Result<tcg_ir::Rule, Error> {
     let saved = cx.it.replace(Ty::Object);
-    let compiled = mods.iter().map(|m| super::mods::modification(m, cx)).collect::<Result<Vec<_>, _>>();
+    let compiled = mods.iter().map(|m| super::modifications::modification(m, cx)).collect::<Result<Vec<_>, _>>();
     cx.it = saved;
     let compiled = compiled?;
     for (m, sx) in compiled.iter().zip(mods) {
@@ -295,7 +295,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: as. `:as-spell` as for `play-free`. `as` binds the spell.
         "cast-paying" => {
             let c = pos.get(1).ok_or_else(|| Error { message: "(cast-paying X (cost …))".into(), span: x.span() })?;
-            Verb::CastPaying(typed(0, &[Ty::Object], cx)?, super::programs::cost(c, cx)?, as_spell_opt(named, cx)?)
+            Verb::CastPaying(typed(0, &[Ty::Object], cx)?, super::costs::cost(c, cx)?, as_spell_opt(named, cx)?)
         }
         //: (copy-card CARD)
         //: Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this
@@ -453,7 +453,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             let except = match named.get("except").copied().flatten() {
                 Some(m) => list(m, "(MOD …)")?
                     .iter()
-                    .map(|x| super::mods::modification(x, cx))
+                    .map(|x| super::modifications::modification(x, cx))
                     .collect::<Result<Vec<_>, _>>()?,
                 None => Vec::new(),
             };
@@ -884,7 +884,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                         .ok_or_else(|| Error { message: ":rider (PRED MOD…)".into(), span: q.span() })?;
                     let p = pred(p, cx)?;
                     let saved = cx.it.replace(Ty::Object);
-                    let mods = ms.iter().map(|m| super::mods::modification(m, cx)).collect::<Result<Vec<_>, _>>();
+                    let mods =
+                        ms.iter().map(|m| super::modifications::modification(m, cx)).collect::<Result<Vec<_>, _>>();
                     cx.it = saved;
                     Some((p, mods?))
                 }
@@ -919,7 +920,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     let saved = cx.it.take();
                     let r = cx.scoped(|cx| {
                         let spell = cx.bind("it", Ty::Object, BindKind::Result);
-                        let body = super::programs::block(body, cx)?;
+                        let body = super::statements::block(body, cx)?;
                         let header = tcg_ir::Header::default();
                         Ok((spell, std::sync::Arc::new(tcg_ir::Program { header, body, binds: cx.kinds.clone() })))
                     });

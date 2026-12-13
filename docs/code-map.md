@@ -277,27 +277,33 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (1272 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (688 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - types: `PatternUse`
-  - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `craft`, `spells_have_rules`, `rule`, `cause_checked`, `is_this`, `pattern_used`
-- **`src/compile/exprs.rs`** (1285 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
-  - fns: `zoned`, `has_pred`, `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `vote_named`, `step_named`, `source_pred`, `ok`
-- **`src/compile/mod.rs`** (1212 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+  - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `craft`, `is_this`, `pattern_used`
+- **`src/compile/costs.rs`** (312 lines): Cost parts (118, ir-v2 §7): `(cost …)` and its parts, mana costs.
+  - fns: `mana`, `constant_cost`, `cost`
+- **`src/compile/expressions.rs`** (856 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
+  - fns: `expr`, `selector_call`, `vote_named`, `step_named`
+- **`src/compile/mod.rs`** (1220 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
-- **`src/compile/mods.rs`** (981 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/modifications.rs`** (981 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (831 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
+- **`src/compile/predicates.rs`** (428 lines): Predicates (ir-v2 §8): conditions on objects and players.
+  - fns: `zoned`, `has_pred`, `cmp`, `pred_opt`, `pred`, `source_pred`, `ok`
 - **`src/compile/prelude.rs`** (324 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `version`, `is_keyword`, `keyword_params`, `keyword_cost_activated_only`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (1746 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
-  - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `each_may`, `vote`, `named_expr`, `zone`, `total_option`, `among_options`
+- **`src/compile/rules.rs`** (587 lines): Rules of a static ability or an effect (ir-v2 §10): `affect`, `replace`, `prevent`, cost changes and the rest.
+  - fns: `spells_have_rules`, `rule`, `cause_checked`
 - **`src/compile/signature.rs`** (478 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `canon`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
 - **`src/compile/signatures.rs`** (678 lines)
-- **`src/compile/verbs.rs`** (937 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/statements.rs`** (1436 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+  - fns: `program`, `target_form`, `program_in`, `block`, `nested`, `expect`, `pays`, `stmt`, `each_may`, `vote`, `named_expr`, `zone`, `total_option`, `among_options`
+- **`src/compile/verbs.rs`** (938 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `entering_as`, `listed`, `verb`
 - **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
   - types: `Printer`

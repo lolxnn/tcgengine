@@ -425,7 +425,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: them. In a card's own static ability, not an effect.
         "spend-only-from" => {
             let p = l.get(1).ok_or_else(|| Error { message: "(spend-only-from PRED)".into(), span: x.span() })?;
-            Mod::SpendOnlyFrom(super::exprs::source_pred(p, pred(p, cx)?)?)
+            Mod::SpendOnlyFrom(super::predicates::source_pred(p, pred(p, cx)?)?)
         }
         //: (spend-mana-as any-color|any-type [PRED])
         //: Players: they may spend mana as though it were mana of any color (of any type: {C} too) to pay
@@ -521,7 +521,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: `(effect :end-of-turn …)`. Judged as the step would begin. "Your next untap step" isn't this.
         "skip-step" => {
             let [_, s] = l else { return err(x, "(skip-step untap|upkeep|draw)") };
-            match super::exprs::step_named(s)? {
+            match super::expressions::step_named(s)? {
                 n @ (StepName::Untap | StepName::Upkeep | StepName::Draw) => Mod::SkipStep(n),
                 _ => return err(s, "only untap, upkeep or draw can be skipped with `skip-step`"),
             }
@@ -910,7 +910,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             }
             let each_turn = named.contains_key("once-each-turn");
             let during = match named.get("during") {
-                Some(Some(st)) => Some(super::exprs::step_named(st)?),
+                Some(Some(st)) => Some(super::expressions::step_named(st)?),
                 Some(None) => return err(x, ":during STEP"),
                 None => None,
             };
