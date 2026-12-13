@@ -214,11 +214,25 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/eval.rs`** (1098 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
+- **`src/interp/exec.rs`** (1293 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
+  - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `choosable`, `among_ok`, `among_alone`, `name_or_last`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `effect_event`, `grant_args_now`
+- **`src/interp/expressions/casting.rs`** (51 lines): Expressions (ir-v2 §8): Casting and payment: the mana spent, the costs paid, kicker.
+  - fns: `eval_casting`
+- **`src/interp/expressions/characteristics.rs`** (169 lines): Expressions (ir-v2 §8): Characteristics and counters: power, mana value, colors, types, names, devotion.
+  - fns: `eval_characteristics`
+- **`src/interp/expressions/history.rs`** (160 lines): Expressions (ir-v2 §8): History: what happened this turn and this game.
+  - fns: `eval_history`
+- **`src/interp/expressions/mod.rs`** (338 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - types: `Departed`
   - fns: `vote_matches`, `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `dealt_this_way_from`, `times_resolved_this_turn`, `stack_data_or_lki`, `power_or_lki`, `controller_or_lki`, `with_departed`, `players_now`, `drop`, `names_of`
-- **`src/interp/exec.rs`** (1291 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
-  - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `choosable`, `among_ok`, `among_alone`, `name_or_last`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `effect_event`, `grant_args_now`
+- **`src/interp/expressions/objects.rs`** (261 lines): Expressions (ir-v2 §8): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
+  - fns: `eval_objects`
+- **`src/interp/expressions/players.rs`** (131 lines): Expressions (ir-v2 §8): Players: who, their life, whose turn it is.
+  - fns: `eval_players`
+- **`src/interp/expressions/values.rs`** (165 lines): Expressions (ir-v2 §8): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+  - fns: `eval_values`
+- **`src/interp/expressions/votes.rs`** (77 lines): Expressions (ir-v2 §8): Votes and designations: votes, the monarch, the city's blessing, day and night.
+  - fns: `eval_votes`
 - **`src/interp/mod.rs`** (528 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `gathered`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`

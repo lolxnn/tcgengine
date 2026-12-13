@@ -900,7 +900,9 @@ impl Game {
             }
             // 201.2b: "different names": no name in common (201.2a).
             tcg_ir::Among::DifferentNames => match (self.name_or_last(a), self.name_or_last(b)) {
-                (Some(x), Some(y)) => !super::eval::names_of(&x).any(|n| super::eval::names_of(&y).any(|m| m == n)),
+                (Some(x), Some(y)) => {
+                    !super::expressions::names_of(&x).any(|n| super::expressions::names_of(&y).any(|m| m == n))
+                }
                 _ => true,
             },
         })
@@ -909,7 +911,7 @@ impl Game {
     /// 201.2b: among objects "with different names", each has at least one name.
     pub(crate) fn among_alone(&self, among: &[tcg_ir::Among], o: ObjectId) -> bool {
         !among.contains(&tcg_ir::Among::DifferentNames)
-            || self.name_or_last(o).is_some_and(|n| super::eval::names_of(&n).next().is_some())
+            || self.name_or_last(o).is_some_and(|n| super::expressions::names_of(&n).next().is_some())
     }
 
     /// An object's name, or its last known one (608.2h).

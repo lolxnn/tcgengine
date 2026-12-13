@@ -12,7 +12,8 @@
         "crates/tcg-kernel/src/interp/verbs/damage.rs",
         "crates/tcg-kernel/src/interp/verbs/stack.rs",
         "crates/tcg-kernel/src/cast/announce.rs",
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2"
@@ -67,7 +68,8 @@
       "status": "implemented",
       "reasoning": "Starting life 20, or the Commander variant's starting_life (103.4c); (starting-life P) reads the same setup option, no stored state.",
       "code": [
-        "crates/tcg-kernel/src/state/access.rs"
+        "crates/tcg-kernel/src/state/access.rs",
+        "crates/tcg-kernel/src/interp/expressions/players.rs"
       ],
       "tags": [
         "k1"
@@ -324,7 +326,10 @@
       "rule": "107.3m",
       "status": "implemented",
       "reasoning": "An enters-the-battlefield triggered ability of a permanent that was a spell reads that spell's X (Game::cast_x, from its stack data or last known information); replacement effects (enters with X counters) read it while the spell becomes the permanent. Fixed 2026-11-23 with Kicker {X} (Verdeloth).",
-      "code": [],
+      "code": [
+        "crates/tcg-kernel/src/interp/expressions/mod.rs",
+        "crates/tcg-kernel/src/interp/expressions/values.rs"
+      ],
       "text_hash": "fb621a7fe888bfe7"
     },
     {
@@ -666,7 +671,8 @@
       "status": "implemented",
       "reasoning": "Instants any time with priority; other spells main phase, own turn, empty stack.",
       "code": [
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k2"
@@ -1359,7 +1365,8 @@
       "status": "implemented",
       "reasoning": "A kernel rule, not a card form (gap round 2, R3): way_check refuses a legendary instant or sorcery, judged as the spell it would become (601.3e), unless its caster controls a legendary creature or planeswalker (controls_legendary_hero); play-free's faces too (legendary_spell_blocked). Scenario gap2-r3-forms (Urza's Ruinous Blast).",
       "code": [
-        "crates/tcg-kernel/src/cast/announce.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k3"
@@ -1381,7 +1388,9 @@
     {
       "rule": "301.5c",
       "reasoning": "attachment_legal refuses an Equipment that is a creature unless it has reconfigure; the SBA unattaches by the same test. Scenario: Bonesplitter under March of the Machines can't equip.",
-      "code": [],
+      "code": [
+        "crates/tcg-kernel/src/interp/expressions/mod.rs"
+      ],
       "text_hash": "b3f3e7c0f3c03bd2"
     },
     {
@@ -1422,7 +1431,8 @@
       "status": "implemented",
       "reasoning": "An Aura spell targets what its enchant ability allows (a synthesized target slot). Castability checks the same slot (aura_targets): an Aura with nothing it could enchant isn't offered.",
       "code": [
-        "crates/tcg-kernel/src/cast/announce.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k4"
@@ -1540,7 +1550,8 @@
       "status": "implemented",
       "reasoning": "Sorcery timing.",
       "code": [
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k2"
@@ -1580,7 +1591,9 @@
       "rule": "400.7e",
       "status": "implemented",
       "reasoning": "new-object finds a successor only in a public zone.",
-      "code": [],
+      "code": [
+        "crates/tcg-kernel/src/interp/expressions/objects.rs"
+      ],
       "text_hash": "c79847a88e8faf7d"
     },
     {
@@ -1779,7 +1792,8 @@
       "status": "implemented",
       "reasoning": "(defending-player): the player an attacking this attacks (or was attacking, 802.2a), else the defending player when there is only one (two players, attack left/right). defending_players() gives the players the active player may attack.",
       "code": [
-        "crates/tcg-kernel/src/frames/attack.rs"
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/interp/expressions/players.rs"
       ],
       "tags": [
         "multiplayer"
@@ -2207,7 +2221,8 @@
         "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/mana/afford.rs",
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k4",
@@ -2227,7 +2242,8 @@
         "crates/tcg-lang/src/compile/mod.rs",
         "crates/tcg-lang/src/compile/rules.rs",
         "crates/tcg-lang/src/compile/statements.rs",
-        "crates/tcg-kernel/src/cast/resolve.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k2",
@@ -2326,7 +2342,8 @@
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k7"
@@ -2341,7 +2358,8 @@
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
-        "crates/tcg-kernel/src/cast/casting.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "text_hash": "d21bf988a3447866"
     },
@@ -2381,7 +2399,8 @@
         "crates/tcg-kernel/src/cast/activate.rs",
         "crates/tcg-kernel/src/interp",
         "crates/tcg-kernel/src/chars/abilities.rs",
-        "crates/tcg-kernel/src/chars/mod.rs"
+        "crates/tcg-kernel/src/chars/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k7"
@@ -2393,7 +2412,9 @@
       "status": "partial",
       "reasoning": "cant-activate :non-mana on objects in any zone (Pithing Needle, split second).",
       "code": [
-        "crates/tcg-kernel/src/cast/activate.rs"
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs"
       ],
       "tags": [
         "k4"
@@ -2663,7 +2684,8 @@
       "reasoning": "Pre-batch listeners; PLAYERS and OPPONENTS still count a player who lost and hasn't left yet (losers_are_players). A concession too.",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/patterns.rs"
+        "crates/tcg-kernel/src/patterns.rs",
+        "crates/tcg-kernel/src/interp/expressions/mod.rs"
       ],
       "text_hash": "49d640574f9aaa75"
     },
@@ -2859,7 +2881,11 @@
         "crates/tcg-kernel/src/chars/copy.rs",
         "crates/tcg-kernel/src/chars/layers.rs",
         "crates/tcg-kernel/src/chars/mod.rs",
-        "crates/tcg-kernel/src/frames/events.rs"
+        "crates/tcg-kernel/src/frames/events.rs",
+        "crates/tcg-kernel/src/interp/expressions/characteristics.rs",
+        "crates/tcg-kernel/src/interp/expressions/mod.rs",
+        "crates/tcg-kernel/src/interp/expressions/objects.rs",
+        "crates/tcg-kernel/src/interp/expressions/players.rs"
       ],
       "tags": [
         "history"
@@ -2870,7 +2896,8 @@
       "rule": "608.2i",
       "reasoning": "(this-turn PATTERN :total EXPR): Expr::ThisTurnTotal sums EXPR over the matching events, objects read as their witnesses (Call Forth the Tempest; a spell's X as cast, 202.3e). Test audit_paths::total_mana_value_of_spells_cast_this_turn.",
       "code": [
-        "crates/tcg-kernel/src/interp/predicates.rs"
+        "crates/tcg-kernel/src/interp/predicates.rs",
+        "crates/tcg-kernel/src/interp/expressions/history.rs"
       ],
       "text_hash": "9adc68ca0dfd42c8"
     },
@@ -3025,7 +3052,8 @@
       "status": "implemented",
       "reasoning": "Recorded effects keep the program's bindings and the value of X when they began (RecordedEffect.x); X evaluated for an effect whose spell has left the stack reads it (Untamed Might).",
       "code": [
-        "crates/tcg-kernel/src/state/mod.rs"
+        "crates/tcg-kernel/src/state/mod.rs",
+        "crates/tcg-kernel/src/interp/expressions/values.rs"
       ],
       "tags": [
         "k3",
@@ -3509,7 +3537,8 @@
         "crates/tcg-kernel/src/state/apply.rs",
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
-        "crates/tcg-kernel/src/cast/resolve.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "text_hash": "fb8376749e11f16c"
     },
@@ -3519,7 +3548,8 @@
       "reasoning": "Castability (cast/check.rs some_mode_possible): a modal spell is offered only if as many of its modes as it must choose have every target slot possible. Found 2026-11-23 by a tcg-play session that cycled casting Ghoulcaller's Chant into an empty graveyard (each mode undone, 734).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-lang/src/compile"
+        "crates/tcg-lang/src/compile",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k6",
@@ -3547,7 +3577,8 @@
         "crates/tcg-lang/src/compile/mod.rs",
         "crates/tcg-lang/src/compile/statements.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "text_hash": "eeefc9fa4f65990c"
     },
@@ -3558,7 +3589,8 @@
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-lang/src/compile/mod.rs",
-        "crates/tcg-lang/src/compile/statements.rs"
+        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "modes"
@@ -3570,7 +3602,8 @@
       "status": "implemented",
       "reasoning": "Pawprints: (choose-one :pawprints N :repeat (mode :pawprints P …) …): copies of each mode up to N/P; a chosen set's pawprint total is at most N (Header.pawprints, pawprint_total; mode_set_legal). Season of the Burrow.",
       "code": [
-        "crates/tcg-lang/src/compile/statements.rs"
+        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "modes"
@@ -3593,7 +3626,9 @@
     {
       "rule": "700.5",
       "reasoning": "Expr::Devotion: colored, Phyrexian and {2/C} symbols of the colors, hybrid once, among mana costs of the player's permanents read through the layer pass (700.5a). Test: census_c1::devotion.",
-      "code": [],
+      "code": [
+        "crates/tcg-kernel/src/interp/expressions/characteristics.rs"
+      ],
       "text_hash": "f57f782d39587e29"
     },
     {
@@ -3648,7 +3683,8 @@
       "status": "implemented",
       "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen. Attaching to the same host, or something that can't be attached, does nothing.",
       "code": [
-        "crates/tcg-kernel/src/interp/verbs/control.rs"
+        "crates/tcg-kernel/src/interp/verbs/control.rs",
+        "crates/tcg-kernel/src/interp/expressions/mod.rs"
       ],
       "tags": [
         "k7"
@@ -4067,7 +4103,8 @@
       "reasoning": "(extra-vote N [:optional]) on players (Mod::ExtraVote); Expr::VotesCast counts them: the voter casts 1 + N votes in a row when their turn to vote comes, then each optional one under a may ('you may vote an additional time').",
       "code": [
         "crates/tcg-lang/src/compile/modifications.rs",
-        "crates/tcg-lang/src/compile/statements.rs"
+        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-kernel/src/interp/expressions/votes.rs"
       ],
       "tags": [
         "choices"
@@ -4487,7 +4524,9 @@
       "rule": "702.8a",
       "status": "implemented",
       "reasoning": "Flash is an intrinsic keyword read by the casting timing check.",
-      "code": [],
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
       "tags": [
         "k7"
       ],
@@ -5100,7 +5139,8 @@
       "reasoning": "Prelude keyword (suspend N (cost ...)): a special action from hand gated by :castable (begin_check: timing and can't-cast rules, not targets or costs), exile with N time counters, an upkeep trigger in exile, and (counters-removed x (is this) :kind time :last) casting it free; a creature gains haste for :until-control-lost (its set follows the spell, 400.7a). Tests: k9_pieces::suspend*.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/activate.rs"
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k9"
@@ -5217,7 +5257,7 @@
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs",
         "cards/prelude.card",
-        "crates/tcg-lang/src/compile/abilities.rs"
+        "crates/tcg-lang/src/compile/rules.rs"
       ],
       "text_hash": "04161b82561463fb"
     },
@@ -5522,7 +5562,8 @@
         "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/announce.rs",
-        "crates/tcg-kernel/src/cast/casting.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "layouts",
@@ -5865,7 +5906,8 @@
       "reasoning": "CraftReturn marks the card (Event::WillBeCrafted, core.crafting) with the materials in exile; as it enters the battlefield (apply.rs Move) they are recorded in core.crafted_with for the new object. (used-to-craft X) reads them while still in exile (a token used is gone, 111.7).",
       "code": [
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/state/access.rs"
+        "crates/tcg-kernel/src/state/access.rs",
+        "crates/tcg-kernel/src/interp/expressions/objects.rs"
       ],
       "tags": [
         "costs"
@@ -6014,7 +6056,8 @@
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-lang/src/compile/costs.rs",
-        "crates/tcg-lang/src/compile/modifications.rs"
+        "crates/tcg-lang/src/compile/modifications.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "costs"
@@ -6604,7 +6647,9 @@
       "status": "partial",
       "reasoning": "Names are compared per name (names_of splits 'A // B'): same-name-as, a named card, (name X) and names-among see a split card's or a fully unlocked Room's two names (201.2a). Still partial: choosing a card name picks a whole card, not one of a split card's names. Test audit_paths::rooms (names-among).",
       "code": [
-        "crates/tcg-kernel/src/interp/predicates.rs"
+        "crates/tcg-kernel/src/interp/predicates.rs",
+        "crates/tcg-kernel/src/interp/expressions/characteristics.rs",
+        "crates/tcg-kernel/src/interp/expressions/mod.rs"
       ],
       "tags": [
         "layouts"
@@ -6703,7 +6748,9 @@
       "rule": "712.8c",
       "status": "implemented",
       "reasoning": "way_check judges the face cast (timing, targets, payment).",
-      "code": [],
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
       "tags": [
         "layouts"
       ],
@@ -6887,7 +6934,8 @@
       "status": "partial",
       "reasoning": "way_check judges timing, targets and payment by the Adventure's characteristics. Recorded bound: 'can't cast' rules and cost changes still see the card's normal characteristics.",
       "code": [
-        "crates/tcg-kernel/src/cast/announce.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "layouts"
@@ -7335,7 +7383,11 @@
       "rule": "800.4i",
       "status": "partial",
       "reasoning": "A player who left keeps their player record (life, counters) as last known information, and the log keeps what they did. While turn history is read (this-turn, last-turn, life-lost-this-turn, dealt-damage-this-turn), players and opponents include those who left (with_departed). some-player, sum-over and max-over range over them too, a term counting for one who left only if it read turn history (Bloodchief Ascension; Theater of Horrors' ruling 2019-01-25; cards/scenarios/departed-players.sx). Not yet: the 'last turn' limit.",
-      "code": [],
+      "code": [
+        "crates/tcg-kernel/src/interp/expressions/mod.rs",
+        "crates/tcg-kernel/src/interp/expressions/players.rs",
+        "crates/tcg-kernel/src/interp/expressions/values.rs"
+      ],
       "tags": [
         "multiplayer"
       ],
@@ -7396,7 +7448,8 @@
       "status": "implemented",
       "reasoning": "defender_of(): the player each creature attacks, or was attacking before it was removed from combat (Combat::removed); landwalk, blocks and damage are judged per attacker. (defending-player) is the one its attacking this attacks, else the only defending player; a card with several defending players and no attacking creature to fix one composes the controller's choice: (choose-player p (defending-players)) (every converted card uses it from an attacking creature).",
       "code": [
-        "crates/tcg-kernel/src/frames/attack.rs"
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/interp/expressions/players.rs"
       ],
       "tags": [
         "multiplayer"
@@ -7632,7 +7685,8 @@
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "commander"

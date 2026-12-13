@@ -1,7 +1,7 @@
 //! Predicates (ir-v2 §8): whether an object or player matches a `Pred`, now or through a given view
 //! of characteristics; and turn-history patterns counted against the log (`this-turn`, 608.2i).
 
-use super::eval::names_of;
+use super::expressions::names_of;
 use super::*;
 use crate::invariants::Why;
 

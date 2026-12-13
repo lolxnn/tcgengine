@@ -215,6 +215,11 @@ Each step is one commit, and the gate runs after each:
    `Result<Option<Verb>, Error>` and `verb` tries them in turn, so a form's name is written once (its arm). The
    language reference groups the verbs under the subfamilies' titles (decision 5); `lang-ref.py` reads a family
    given as a directory, `signatures.rs` is unchanged and the construct inventory identical.
+   *Kernel expressions done 2026-12-13:* `interp/eval.rs` becomes `interp/expressions/` with seven subfamilies (owner's
+   choice): values, players, objects, characteristics, history, casting, votes. The bench, A/B: 11,537–11,578 before,
+   11,503–11,607 after. Found on the way: `scripts/repoint-cr-notes.py` dropped the split file itself from a note
+   when that file stayed (steps 4d and 4e lost 47 links to `cast/check.rs` and `interp/eval.rs`; `cargo cr check`
+   doesn't read code paths). Fixed, and the links restored from the notes as they were before step 4d.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
 
 When: on master, with no builders or batches in flight (every move conflicts with work on other branches). The bench
