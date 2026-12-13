@@ -220,6 +220,10 @@ Each step is one commit, and the gate runs after each:
    11,503–11,607 after. Found on the way: `scripts/repoint-cr-notes.py` dropped the split file itself from a note
    when that file stayed (steps 4d and 4e lost 47 links to `cast/check.rs` and `interp/eval.rs`; `cargo cr check`
    doesn't read code paths). Fixed, and the links restored from the notes as they were before step 4d.
+   *Compiler expressions done 2026-12-13:* `compile/expressions/` with the same seven files; `mod.rs` keeps the atoms
+   (`this`, `x`, `you`…, "Atoms" in the reference), bindings, selectors and the dispatcher. One arm names three forms
+   (`some-player`, `max-over`, `sum-over`), so `some-player` is under values here and `SomePlayer` under players in the
+   kernel. 670 forms, `signatures.rs` unchanged, the construct inventory identical.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
 
 When: on master, with no builders or batches in flight (every move conflicts with work on other branches). The bench

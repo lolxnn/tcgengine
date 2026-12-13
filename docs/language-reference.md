@@ -1006,595 +1006,611 @@ Tap N untapped permanents (default 1) the payer chooses from SET. It isn't {T}: 
 
 ## Expressions
 
-Compiled in `crates/tcg-lang/src/compile/expressions.rs` (`fn expr`).
+Compiled in `crates/tcg-lang/src/compile/expressions/`: one file per subfamily below (`fn expr_…`), dispatched by `fn expr`.
 
-### `abilities`
+### Atoms
 
-`(abilities [activated|triggered] [PRED])`
-
-The activated and triggered abilities on the stack (113.1c), or those of one kind, that match the predicate, topmost first. An ability's controller is the player who put it on the stack (113.8): "target activated or triggered ability you don't control" is `(abilities (not (controlled-by you)))`. "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
-
-### `action-times`
-
-`(action-times PLAYER ACTION)`
-
-How many times the player takes the keyword action they would take once: 1, changed by `(repeat-action ACTION N)` (614.1a). Yields a number.
-
-### `active-player`
-
-`(active-player)`
-
-The player whose turn it is (102.1). Yields a player.
-
-### `and`
-
-`(and COND…)`
-
-Whether every condition is true. Yields yes/no.
-
-### `attack-target`
-
-`(attack-target ATTACKER)`
-
-What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b); of a set, what its first attacking creature attacks. Yields a player or an object.
-
-### `attacked-this-combat`
-
-`(attacked-this-combat PLAYER)`
-
-The players PLAYER attacked with a creature this combat (508.1b, 702.121a); attacking a planeswalker or battle isn't attacking a player. Yields players.
-
-### `bottom-of-library`
-
-`(bottom-of-library PLAYER N)`
-
-The bottom N cards of the player's library, bottom first; fewer if it has fewer. Yields objects.
-
-### `can-search`
-
-`(can-search PLAYERS)`
-
-The players among them who can search libraries (701.23a): those no "can't search" rule applies to. Yields players.
-
-### `card-types-among`
-
-`(card-types-among OBJECTS)`
-
-The number of different card types among the objects (205.2a). Yields a number.
-
-### `cards-in`
-
-`(cards-in PLAYERS ZONE [PRED])`
-
-The cards those players own in the zone that match the predicate: a hand, library (top first) or graveyard is its owner's (400.1). Yields objects.
-
-### `cast-before`
-
-`(cast-before SPELL)`
-
-The number of other spells cast before the spell this turn, by any player: the storm count (702.40a). Yields a number.
-
-### `chosen`
-
-`(chosen)`
-
-The value this object remembers from a choice made as it entered (614.12a): a color, a creature type, a card name. Yields a number that `color-is`, `subtype-value`, `named` and the like read.
-
-### `colors-among`
-
-`(colors-among OBJECTS)`
-
-The number of different colors among the objects (105.1). Yields a number.
-
-### `colors-spent`
-
-`(colors-spent OBJECT)`
-
-The number of colors of mana spent to cast the spell, or the spell the permanent was (105.1, 400.7d): converge and sunburst (702.44a). Yields a number.
-
-### `commander-casts`
-
-`(commander-casts PLAYERS-OR-OBJECTS)`
-
-How many times those players have cast their commanders from the command zone this game (903.8), or, given commanders, how many times those have been cast from it (702.124d). Yields a number.
-
-### `commanders-of`
-
-`(commanders-of PLAYERS)`
-
-Those players' commanders, in whatever zone they are (903.3e). Yields objects.
-
-### `controller-of`
-
-`(controller-of OBJECT)`
-
-The controller of the object (110.2), as it last existed if it has left (608.2h); given a target that is a player, that player. Yields a player.
-
-### `cost-opponent`
-
-`(cost-opponent OBJECT NAME)`
-
-The opponent chosen as the optional cost NAME (`:opponent`) was paid for the spell, or the permanent it became (702.174a); no player if it wasn't. Yields a player.
-
-### `count`
-
-`(count SET)`
-
-The number of objects, players or targets in the set; a single player or object is a set of one (`(count (when COND q))`: 1 if COND holds for q, else 0). Yields a number.
-
-### `counter-kinds`
-
-`(counter-kinds OBJECT)`
-
-The number of kinds of counters on the object (122.1). Yields a number.
-
-### `counters`
-
-`(counters OBJECT-OR-PLAYER KIND)`
-
-The number of counters of that kind on the object or the player (122.1), on an object that has left as it last existed (608.2h); the kind `any` counts every kind. Yields a number.
-
-### `counters-of-kind`
-
-`(counters-of-kind OBJECT I)`
-
-How many counters there are of the object's kind of counters number I, from 0 (122.1): `(for-each i (counter-kinds X) …)` goes through them; an object that has left, as it last existed (608.2h). Yields a number.
-
-### `dealt-damage-this-turn`
-
-`(dealt-damage-this-turn PLAYERS)`
-
-Whether any of those players was dealt damage this turn (bloodthirst, 702.54a). Yields yes/no.
-
-### `defending-player`
-
-`(defending-player [ATTACKER])`
-
-The player the attacker (default: this creature) attacks or was attacking, or who controls the planeswalker it attacks (506.2, 802.2a). Without an attacker and with this not attacking: the only defending player, none if there are several; in a spell, which never attacks, it is refused at load. Yields a player.
-
-### `defending-players`
-
-`(defending-players)`
-
-Every defending player of this combat, in turn order: one with two players (506.2), each opponent the active player may attack otherwise (802.2). Yields players.
-
-### `designation-value`
-
-`(designation-value OBJECT NAME)`
-
-The value the object's designation of that name was given with (701.37c: the X of "monstrosity X"); 0 if it doesn't have the designation. Yields a number.
-
-### `devotion`
-
-`(devotion PLAYERS COLOR [COLOR])`
-
-The player's devotion to the color, or to the two colors: the mana symbols of those colors among the mana costs of permanents they control (700.5). Yields a number.
-
-### `during`
-
-`(during STEP)`
-
-Whether the current step or main phase is the named one (500.1). Yields yes/no.
-
-### `emblems`
-
-`(emblems PLAYERS "Name")`
-
-The players' emblems with that name, in the command zone (114.1). Yields objects.
-
-### `enchanted`
-
-`(enchanted)`
-
-The object this Aura or Equipment is attached to: "enchanted creature", "equipped creature" (303.4m, 301.5a); none if it is unattached. Yields an object.
-
-### `enchanted-player`
-
-`(enchanted-player)`
-
-The player this Aura is attached to (303.4b); none if there is none. Yields a player.
-
-### `encoded-on`
-
-`(encoded-on CARD)`
-
-The creature the card is encoded on by `encode` (702.99b): none once the card has left exile or the creature the battlefield, and the same creature after it changes controller or stops being a creature (702.99c). Yields objects.
-
-### `except`
-
-`(except PLAYERS PLAYERS)`
-
-The first players without the second, "each other opponent". Yields players.
-
-### `excess-damage`
-
-`(excess-damage OBJECT)`
-
-The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10): 0 when the most recent damage dealt to it had none. Yields a number.
-
-### `exists`
-
-`(exists X)`
-
-Whether a set of objects, players or targets is nonempty, or a single player or object is there (a target that is still legal, say). Yields yes/no.
-
-### `false`
+#### `false`
 
 `(false)`
 
 Atom: no. Yields yes/no.
 
-### `has-city-blessing`
-
-`(has-city-blessing PLAYER)`
-
-Whether the player has the city's blessing (702.131c). Yields yes/no.
-
-### `holds`
-
-`(holds OBJECT PRED)`
-
-Whether the object still exists as that object (400.7) and matches the predicate now. Yields yes/no.
-
-### `is-day`
-
-`(is-day)`
-
-Whether it is day (732.1): false while it is neither day nor night, as the game starts. "If it's neither day nor night" is `(not (or (is-day) (is-night)))`. Yields yes/no.
-
-### `is-monarch`
-
-`(is-monarch PLAYER)`
-
-Whether the player is the monarch (726.1). Yields yes/no.
-
-### `is-night`
-
-`(is-night)`
-
-Whether it is night (732.1); false while it is neither. Yields yes/no.
-
-### `it`
+#### `it`
 
 `(it)`
 
 Atom: inside the modifications of an `affect`, the object being affected, one at a time. Yields an object. In an `affect` on players it is refused: nothing sets it to the player (611.3a). Elsewhere, inside the number of a `power`, `toughness` or `mana-value` comparison: the object being checked.
 
-### `kicked`
-
-`(kicked)`
-
-Whether this spell was kicked, or this permanent was a kicked spell (702.33d). Yields yes/no.
-
-### `last-turn`
-
-`(last-turn PATTERN)`
-
-The number of the previous turn's events matching the event pattern; the names it binds are local to it. Yields a number. On the first turn there is no previous turn: a comparison with it is false.
-
-### `library-until`
-
-`(library-until PLAYER PRED | :total-mana-value N)`
-
-The cards of the player's library from the top down to and including the first one matching the predicate, all of them if none does: "reveal cards until …". Yields objects. `:total-mana-value N`: instead down to the card that brings their total mana value to N or greater ("exile cards until you exile cards with total mana value 4 or greater"), all of them if it never does.
-
-### `life`
-
-`(life PLAYER)`
-
-The player's life total. Yields a number.
-
-### `life-can-become`
-
-`(life-can-become PLAYER N)`
-
-Whether the player's life total can become N: equal to it now, or the life it takes to get there can be gained (no "can't gain life", 119.7) or lost (no "can't lose life", 119.8), and their life total can change. An exchange of life totals needs it for both players (701.12a, 701.12c, 701.12g). Yields yes/no.
-
-### `life-can-change`
-
-`(life-can-change PLAYER)`
-
-Whether the player's life total can change: no "life total can't change" rule applies to them. An exchange involving a life total needs it (119.7, 119.8, 701.12a). Yields yes/no.
-
-### `life-gained-this-turn`
-
-`(life-gained-this-turn PLAYERS)`
-
-The total life those players gained this turn (119.3). Yields a number.
-
-### `life-lost-this-turn`
-
-`(life-lost-this-turn PLAYERS)`
-
-The total life those players lost this turn (119.3), damage dealt to them included (120.3a). Yields a number.
-
-### `linked`
-
-`(linked)`
-
-The objects this object exiled with its linked ability, "the exiled cards" (607.2a). Yields objects.
-
-### `mana-cost-of`
-
-`(mana-cost-of OBJECT)`
-
-The object's mana cost (202.1); no value if it has none. Yields a mana cost.
-
-### `mana-potential`
-
-`(mana-potential PLAYER)`
-
-An upper bound on the mana the player could have now: their mana pool (106.4) plus one activation of each mana ability they can activate. The maximum of a "you may pay {X}" choice. Yields a number.
-
-### `mana-spent`
-
-`(mana-spent OBJECT [COLOR|colorless] [:from PRED])`
-
-The amount of mana spent to cast the spell, or the spell the permanent was (601.2h, 400.7d): all of it, or only mana of that color. `:from` counts only mana whose source matched PRED when it was produced (106.3: "mana from a Treasure"). Yields a number.
-
-### `mana-times`
-
-`(mana-times COST N)`
-
-The mana cost N times over, as one cost: "[cost] for each age counter" (702.24a). Yields a mana cost.
-
-### `mana-value`
-
-`(mana-value OBJECT)`
-
-The object's mana value (202.3), as it last existed if it has left (608.2h). Yields a number.
-
-### `max-over`
-
-`(max-over NAME SET EXPR)`
-
-The greatest value of EXPR over a set of players or objects, each bound to NAME in turn; 0 for an empty set. Yields a number.
-
-### `most-voted`
-
-`(most-voted VOTE)`
-
-The objects or players with the most votes, or tied for the most, in a vote for objects or players (701.38): "each permanent with the most votes or tied for most votes". Yields objects or players.
-
-### `names-among`
-
-`(names-among OBJECTS)`
-
-The number of different names among the objects, "differently named" (201.2b); an object without a name adds none. Yields a number.
-
-### `new-object`
-
-`(new-object OBJECT)`
-
-The new object the object became by its last zone change (400.7), in a public zone (400.7e, 400.7j); none if it has not moved, or into a hidden zone. Yields an object.
-
-### `not`
-
-`(not COND)`
-
-Whether the condition is false. Yields yes/no.
-
-### `objects`
-
-`(objects ZONE|any [PRED])`
-
-The objects in the zone, every player's, that match the predicate; `any` is the battlefield, stack, hand, graveyard, exile and library together (a rule that applies in every zone). Yields objects.
-
-### `opponents`
-
-`(opponents [PLAYER])`
-
-The opponents of the player (default: you): every other player in the game (102.2). Yields players.
-
-### `or`
-
-`(or COND…)`
-
-Whether at least one condition is true. Yields yes/no.
-
-### `owner-of`
-
-`(owner-of OBJECT)`
-
-The owner of the object (108.3), as it last existed if it has left (608.2h). Yields a player.
-
-### `paid-with`
-
-`(paid-with SPELL)`
-
-The objects the alternative cost the spell was cast with was paid with (the creature returned, the cards exiled), as they were then (118.9, 601.2h); on the permanent the spell became too. None if it wasn't cast with one. `(attack-target (paid-with this))` is what the returned creature attacked. Yields objects.
-
-### `paired-with`
-
-`(paired-with OBJECT)`
-
-The creature the object is paired with by soulbond, none if it is unpaired (702.95b). Yields objects.
-
-### `party-size`
-
-`(party-size PLAYERS)`
-
-The number of creatures in the player's party: up to one each of Cleric, Rogue, Warrior and Wizard (700.8), counted to get the highest result (700.8b); several players are summed. Yields a number.
-
-### `permanents`
-
-`(permanents [PRED])`
-
-The permanents (110.1) matching the predicate (default: all). Yields objects.
-
-### `players`
-
-`(players)`
-
-Every player still in the game, in turn order from the active player (101.4). Yields players.
-
-### `players-from`
-
-`(players-from P)`
-
-Every player still in the game, in turn order starting with P ("starting with you, each player …", 101.4). Yields players.
-
-### `players-or`
-
-`(players-or OBJECTS [PLAYERS])`
-
-A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4; "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets. Only a `target` slot's set: anywhere else its players would be dropped, and it is refused.
-
-### `power`
-
-`(power OBJECT)`
-
-The object's power (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a number.
-
-### `remembered-objects`
-
-`(remembered-objects OBJECT)`
-
-The objects that object remembers (`(remember OBJECTS)` in its `as-enters`, 607.2), each as it last existed: `(was x PRED)` reads one. None if it remembers none. What a permanent devoured is `(devoured this)`. Yields objects.
-
-### `saddlers`
-
-`(saddlers OBJECT)`
-
-The creatures that saddled the object this turn (702.171c). Yields objects.
-
-### `share`
-
-`(share TARGETS T)`
-
-The part of a divided amount announced for the target T, one of the divided target slot TARGETS (601.2d). Yields a number.
-
-### `some-player`
-
-`(some-player NAME PLAYERS COND)`
-
-Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of the set who has left the game counts when COND reads turn history ("if an opponent lost life this turn", 800.4i), never for what they are now.
-
-### `spells`
-
-`(spells [PRED])`
-
-The spells on the stack (112.1) matching the predicate, topmost first; abilities on the stack are `(abilities)`. Yields objects.
-
-### `starting-life`
-
-`(starting-life PLAYER)`
-
-The player's starting life total (103.4): 20, or the variant's (40 in Commander, 103.4c). Yields a number.
-
-### `sum-over`
-
-`(sum-over NAME SET EXPR)`
-
-The sum of EXPR over a set of players or objects, each bound to NAME in turn. Yields a number.
-
-### `this`
+#### `this`
 
 `(this)`
 
 Atom: the object the ability is on: this card, spell or permanent. Yields an object.
 
-### `this-game`
-
-`(this-game PATTERN)`
-
-The number of this game's events matching the event pattern, from its first turn ("you've cast another spell named … this game"); the names it binds are local to it. Yields a number.
-
-### `this-turn`
-
-`(this-turn PATTERN [:total EXPR])`
-
-The number of this turn's events matching the event pattern, written as a trigger's is ("creatures that died this turn"); the names it binds are local to it. Yields a number. `:total EXPR`: instead, the sum of EXPR over those events, with the pattern's names bound to each event's objects as the event found them (608.2i): "the total mana value of other spells you've cast this turn" is `(this-turn (casts s (not (is this)) :by you) :total (mana-value s))`, a spell's {X} counted as chosen (202.3e).
-
-### `times-kicked`
-
-`(times-kicked)`
-
-How many times this spell, or the spell this permanent was, was kicked (702.33c, 702.33d). Yields a number.
-
-### `times-paid`
-
-`(times-paid OBJECT NAME)`
-
-How many times the optional cost NAME (`:repeatable`) was paid for the spell, or the spell the permanent was (702.157a); 0 if it wasn't. Yields a number.
-
-### `times-resolved-this-turn`
-
-`(times-resolved-this-turn)`
-
-In a resolving ability: how many times this ability of this object has resolved this turn, this resolution included (608.2): "if this is the second time this ability has resolved this turn" is `(= (times-resolved-this-turn) 2)`. An ability that didn't resolve (countered, its targets illegal, 608.2b; its intervening "if" false, 603.4) isn't counted, and the object a permanent becomes after a zone change counts from none (400.7). Yields a number.
-
-### `top-of-library`
-
-`(top-of-library PLAYER N)`
-
-The top N cards of the player's library, top first; fewer if it has fewer. Yields objects.
-
-### `toughness`
-
-`(toughness OBJECT)`
-
-The object's toughness (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a number.
-
-### `true`
+#### `true`
 
 `(true)`
 
 Atom: yes. Yields yes/no.
 
-### `union`
-
-`(union OBJECTS…)`
-
-The objects of every set, in the order given, each once (an object in several sets is in it once). Yields objects.
-
-### `unlocked-doors`
-
-`(unlocked-doors OBJECTS)`
-
-The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a number.
-
-### `used-to-craft`
-
-`(used-to-craft PERMANENT)`
-
-"The exiled cards used to craft it" (702.167c): the cards in exile that were exiled to pay the cost of the craft ability that put the permanent onto the battlefield (`(keyword craft …)`), the same objects while they stay in exile; an exiled token, gone from exile (111.7), is none of them. None for a permanent that wasn't crafted, or once it leaves the battlefield (400.7). Yields objects.
-
-### `votes`
-
-`(votes VOTE [CHOICE] [:by P])`
-
-The number of votes of the vote bound by `(as v (vote …))` (701.38): for CHOICE (one of its options in words, or an object or player it was for), cast by P; with neither, all of them. "If grace gets more votes" is `(> (votes v grace) (votes v condemnation))`; "for each money vote, … the voter" is `(for-each p (players) (for-each _ (votes v money :by p) …))`. Yields a number.
-
-### `was`
-
-`(was OBJECT PRED)`
-
-Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h): "if the sacrificed creature was legendary". An `in-zone` inside is refused (an object that left is in no zone): use `holds`. Yields yes/no.
-
-### `when`
-
-`(when COND SET)`
-
-SET (objects or players) if COND holds, else nothing: a set that exists only under a condition ("search target opponent's library", only if you can search: 701.23a). Yields SET's kind.
-
-### `x`
+#### `x`
 
 `(x)`
 
 Atom: the value of X announced for this spell or ability, or for the spell this permanent was (107.3); a binding named `x` in scope shadows it. Yields a number.
 
-### `you`
+#### `you`
 
 `(you)`
 
 Atom: the ability's controller (109.5). Yields a player.
 
-### `your-turn`
+### Values and arithmetic: literals, bindings, numbers, comparisons, connectives
+
+#### `and`
+
+`(and COND…)`
+
+Whether every condition is true. Yields yes/no.
+
+#### `mana-times`
+
+`(mana-times COST N)`
+
+The mana cost N times over, as one cost: "[cost] for each age counter" (702.24a). Yields a mana cost.
+
+#### `max-over`
+
+`(max-over NAME SET EXPR)`
+
+The greatest value of EXPR over a set of players or objects, each bound to NAME in turn; 0 for an empty set. Yields a number.
+
+#### `not`
+
+`(not COND)`
+
+Whether the condition is false. Yields yes/no.
+
+#### `or`
+
+`(or COND…)`
+
+Whether at least one condition is true. Yields yes/no.
+
+#### `share`
+
+`(share TARGETS T)`
+
+The part of a divided amount announced for the target T, one of the divided target slot TARGETS (601.2d). Yields a number.
+
+#### `some-player`
+
+`(some-player NAME PLAYERS COND)`
+
+Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of the set who has left the game counts when COND reads turn history ("if an opponent lost life this turn", 800.4i), never for what they are now.
+
+#### `sum-over`
+
+`(sum-over NAME SET EXPR)`
+
+The sum of EXPR over a set of players or objects, each bound to NAME in turn. Yields a number.
+
+#### `when`
+
+`(when COND SET)`
+
+SET (objects or players) if COND holds, else nothing: a set that exists only under a condition ("search target opponent's library", only if you can search: 701.23a). Yields SET's kind.
+
+### Players: who, their life, whose turn it is
+
+#### `active-player`
+
+`(active-player)`
+
+The player whose turn it is (102.1). Yields a player.
+
+#### `commanders-of`
+
+`(commanders-of PLAYERS)`
+
+Those players' commanders, in whatever zone they are (903.3e). Yields objects.
+
+#### `controller-of`
+
+`(controller-of OBJECT)`
+
+The controller of the object (110.2), as it last existed if it has left (608.2h); given a target that is a player, that player. Yields a player.
+
+#### `cost-opponent`
+
+`(cost-opponent OBJECT NAME)`
+
+The opponent chosen as the optional cost NAME (`:opponent`) was paid for the spell, or the permanent it became (702.174a); no player if it wasn't. Yields a player.
+
+#### `defending-player`
+
+`(defending-player [ATTACKER])`
+
+The player the attacker (default: this creature) attacks or was attacking, or who controls the planeswalker it attacks (506.2, 802.2a). Without an attacker and with this not attacking: the only defending player, none if there are several; in a spell, which never attacks, it is refused at load. Yields a player.
+
+#### `defending-players`
+
+`(defending-players)`
+
+Every defending player of this combat, in turn order: one with two players (506.2), each opponent the active player may attack otherwise (802.2). Yields players.
+
+#### `during`
+
+`(during STEP)`
+
+Whether the current step or main phase is the named one (500.1). Yields yes/no.
+
+#### `enchanted-player`
+
+`(enchanted-player)`
+
+The player this Aura is attached to (303.4b); none if there is none. Yields a player.
+
+#### `except`
+
+`(except PLAYERS PLAYERS)`
+
+The first players without the second, "each other opponent". Yields players.
+
+#### `life`
+
+`(life PLAYER)`
+
+The player's life total. Yields a number.
+
+#### `life-can-become`
+
+`(life-can-become PLAYER N)`
+
+Whether the player's life total can become N: equal to it now, or the life it takes to get there can be gained (no "can't gain life", 119.7) or lost (no "can't lose life", 119.8), and their life total can change. An exchange of life totals needs it for both players (701.12a, 701.12c, 701.12g). Yields yes/no.
+
+#### `life-can-change`
+
+`(life-can-change PLAYER)`
+
+Whether the player's life total can change: no "life total can't change" rule applies to them. An exchange involving a life total needs it (119.7, 119.8, 701.12a). Yields yes/no.
+
+#### `opponents`
+
+`(opponents [PLAYER])`
+
+The opponents of the player (default: you): every other player in the game (102.2). Yields players.
+
+#### `owner-of`
+
+`(owner-of OBJECT)`
+
+The owner of the object (108.3), as it last existed if it has left (608.2h). Yields a player.
+
+#### `players`
+
+`(players)`
+
+Every player still in the game, in turn order from the active player (101.4). Yields players.
+
+#### `players-from`
+
+`(players-from P)`
+
+Every player still in the game, in turn order starting with P ("starting with you, each player …", 101.4). Yields players.
+
+#### `players-or`
+
+`(players-or OBJECTS [PLAYERS])`
+
+A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4; "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets. Only a `target` slot's set: anywhere else its players would be dropped, and it is refused.
+
+#### `starting-life`
+
+`(starting-life PLAYER)`
+
+The player's starting life total (103.4): 20, or the variant's (40 in Commander, 103.4c). Yields a number.
+
+#### `your-turn`
 
 `(your-turn)`
 
 Whether you are the active player, "during your turn" (102.1). Yields yes/no.
+
+### Objects and sets: which objects, whether they exist, how they were, what they are linked to
+
+#### `abilities`
+
+`(abilities [activated|triggered] [PRED])`
+
+The activated and triggered abilities on the stack (113.1c), or those of one kind, that match the predicate, topmost first. An ability's controller is the player who put it on the stack (113.8): "target activated or triggered ability you don't control" is `(abilities (not (controlled-by you)))`. "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
+
+#### `attack-target`
+
+`(attack-target ATTACKER)`
+
+What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b); of a set, what its first attacking creature attacks. Yields a player or an object.
+
+#### `bottom-of-library`
+
+`(bottom-of-library PLAYER N)`
+
+The bottom N cards of the player's library, bottom first; fewer if it has fewer. Yields objects.
+
+#### `can-search`
+
+`(can-search PLAYERS)`
+
+The players among them who can search libraries (701.23a): those no "can't search" rule applies to. Yields players.
+
+#### `cards-in`
+
+`(cards-in PLAYERS ZONE [PRED])`
+
+The cards those players own in the zone that match the predicate: a hand, library (top first) or graveyard is its owner's (400.1). Yields objects.
+
+#### `chosen`
+
+`(chosen)`
+
+The value this object remembers from a choice made as it entered (614.12a): a color, a creature type, a card name. Yields a number that `color-is`, `subtype-value`, `named` and the like read.
+
+#### `count`
+
+`(count SET)`
+
+The number of objects, players or targets in the set; a single player or object is a set of one (`(count (when COND q))`: 1 if COND holds for q, else 0). Yields a number.
+
+#### `emblems`
+
+`(emblems PLAYERS "Name")`
+
+The players' emblems with that name, in the command zone (114.1). Yields objects.
+
+#### `enchanted`
+
+`(enchanted)`
+
+The object this Aura or Equipment is attached to: "enchanted creature", "equipped creature" (303.4m, 301.5a); none if it is unattached. Yields an object.
+
+#### `encoded-on`
+
+`(encoded-on CARD)`
+
+The creature the card is encoded on by `encode` (702.99b): none once the card has left exile or the creature the battlefield, and the same creature after it changes controller or stops being a creature (702.99c). Yields objects.
+
+#### `exists`
+
+`(exists X)`
+
+Whether a set of objects, players or targets is nonempty, or a single player or object is there (a target that is still legal, say). Yields yes/no.
+
+#### `holds`
+
+`(holds OBJECT PRED)`
+
+Whether the object still exists as that object (400.7) and matches the predicate now. Yields yes/no.
+
+#### `library-until`
+
+`(library-until PLAYER PRED | :total-mana-value N)`
+
+The cards of the player's library from the top down to and including the first one matching the predicate, all of them if none does: "reveal cards until …". Yields objects. `:total-mana-value N`: instead down to the card that brings their total mana value to N or greater ("exile cards until you exile cards with total mana value 4 or greater"), all of them if it never does.
+
+#### `linked`
+
+`(linked)`
+
+The objects this object exiled with its linked ability, "the exiled cards" (607.2a). Yields objects.
+
+#### `new-object`
+
+`(new-object OBJECT)`
+
+The new object the object became by its last zone change (400.7), in a public zone (400.7e, 400.7j); none if it has not moved, or into a hidden zone. Yields an object.
+
+#### `objects`
+
+`(objects ZONE|any [PRED])`
+
+The objects in the zone, every player's, that match the predicate; `any` is the battlefield, stack, hand, graveyard, exile and library together (a rule that applies in every zone). Yields objects.
+
+#### `paired-with`
+
+`(paired-with OBJECT)`
+
+The creature the object is paired with by soulbond, none if it is unpaired (702.95b). Yields objects.
+
+#### `permanents`
+
+`(permanents [PRED])`
+
+The permanents (110.1) matching the predicate (default: all). Yields objects.
+
+#### `remembered-objects`
+
+`(remembered-objects OBJECT)`
+
+The objects that object remembers (`(remember OBJECTS)` in its `as-enters`, 607.2), each as it last existed: `(was x PRED)` reads one. None if it remembers none. What a permanent devoured is `(devoured this)`. Yields objects.
+
+#### `saddlers`
+
+`(saddlers OBJECT)`
+
+The creatures that saddled the object this turn (702.171c). Yields objects.
+
+#### `spells`
+
+`(spells [PRED])`
+
+The spells on the stack (112.1) matching the predicate, topmost first; abilities on the stack are `(abilities)`. Yields objects.
+
+#### `top-of-library`
+
+`(top-of-library PLAYER N)`
+
+The top N cards of the player's library, top first; fewer if it has fewer. Yields objects.
+
+#### `union`
+
+`(union OBJECTS…)`
+
+The objects of every set, in the order given, each once (an object in several sets is in it once). Yields objects.
+
+#### `used-to-craft`
+
+`(used-to-craft PERMANENT)`
+
+"The exiled cards used to craft it" (702.167c): the cards in exile that were exiled to pay the cost of the craft ability that put the permanent onto the battlefield (`(keyword craft …)`), the same objects while they stay in exile; an exiled token, gone from exile (111.7), is none of them. None for a permanent that wasn't crafted, or once it leaves the battlefield (400.7). Yields objects.
+
+#### `was`
+
+`(was OBJECT PRED)`
+
+Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h): "if the sacrificed creature was legendary". An `in-zone` inside is refused (an object that left is in no zone): use `holds`. Yields yes/no.
+
+### Characteristics and counters: power, mana value, colors, types, names, devotion
+
+#### `card-types-among`
+
+`(card-types-among OBJECTS)`
+
+The number of different card types among the objects (205.2a). Yields a number.
+
+#### `colors-among`
+
+`(colors-among OBJECTS)`
+
+The number of different colors among the objects (105.1). Yields a number.
+
+#### `counter-kinds`
+
+`(counter-kinds OBJECT)`
+
+The number of kinds of counters on the object (122.1). Yields a number.
+
+#### `counters`
+
+`(counters OBJECT-OR-PLAYER KIND)`
+
+The number of counters of that kind on the object or the player (122.1), on an object that has left as it last existed (608.2h); the kind `any` counts every kind. Yields a number.
+
+#### `counters-of-kind`
+
+`(counters-of-kind OBJECT I)`
+
+How many counters there are of the object's kind of counters number I, from 0 (122.1): `(for-each i (counter-kinds X) …)` goes through them; an object that has left, as it last existed (608.2h). Yields a number.
+
+#### `devotion`
+
+`(devotion PLAYERS COLOR [COLOR])`
+
+The player's devotion to the color, or to the two colors: the mana symbols of those colors among the mana costs of permanents they control (700.5). Yields a number.
+
+#### `mana-cost-of`
+
+`(mana-cost-of OBJECT)`
+
+The object's mana cost (202.1); no value if it has none. Yields a mana cost.
+
+#### `mana-value`
+
+`(mana-value OBJECT)`
+
+The object's mana value (202.3), as it last existed if it has left (608.2h). Yields a number.
+
+#### `names-among`
+
+`(names-among OBJECTS)`
+
+The number of different names among the objects, "differently named" (201.2b); an object without a name adds none. Yields a number.
+
+#### `party-size`
+
+`(party-size PLAYERS)`
+
+The number of creatures in the player's party: up to one each of Cleric, Rogue, Warrior and Wizard (700.8), counted to get the highest result (700.8b); several players are summed. Yields a number.
+
+#### `power`
+
+`(power OBJECT)`
+
+The object's power (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a number.
+
+#### `toughness`
+
+`(toughness OBJECT)`
+
+The object's toughness (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a number.
+
+#### `unlocked-doors`
+
+`(unlocked-doors OBJECTS)`
+
+The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a number.
+
+### History: what happened this turn and this game
+
+#### `action-times`
+
+`(action-times PLAYER ACTION)`
+
+How many times the player takes the keyword action they would take once: 1, changed by `(repeat-action ACTION N)` (614.1a). Yields a number.
+
+#### `attacked-this-combat`
+
+`(attacked-this-combat PLAYER)`
+
+The players PLAYER attacked with a creature this combat (508.1b, 702.121a); attacking a planeswalker or battle isn't attacking a player. Yields players.
+
+#### `cast-before`
+
+`(cast-before SPELL)`
+
+The number of other spells cast before the spell this turn, by any player: the storm count (702.40a). Yields a number.
+
+#### `commander-casts`
+
+`(commander-casts PLAYERS-OR-OBJECTS)`
+
+How many times those players have cast their commanders from the command zone this game (903.8), or, given commanders, how many times those have been cast from it (702.124d). Yields a number.
+
+#### `dealt-damage-this-turn`
+
+`(dealt-damage-this-turn PLAYERS)`
+
+Whether any of those players was dealt damage this turn (bloodthirst, 702.54a). Yields yes/no.
+
+#### `excess-damage`
+
+`(excess-damage OBJECT)`
+
+The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10): 0 when the most recent damage dealt to it had none. Yields a number.
+
+#### `last-turn`
+
+`(last-turn PATTERN)`
+
+The number of the previous turn's events matching the event pattern; the names it binds are local to it. Yields a number. On the first turn there is no previous turn: a comparison with it is false.
+
+#### `life-gained-this-turn`
+
+`(life-gained-this-turn PLAYERS)`
+
+The total life those players gained this turn (119.3). Yields a number.
+
+#### `life-lost-this-turn`
+
+`(life-lost-this-turn PLAYERS)`
+
+The total life those players lost this turn (119.3), damage dealt to them included (120.3a). Yields a number.
+
+#### `this-game`
+
+`(this-game PATTERN)`
+
+The number of this game's events matching the event pattern, from its first turn ("you've cast another spell named … this game"); the names it binds are local to it. Yields a number.
+
+#### `this-turn`
+
+`(this-turn PATTERN [:total EXPR])`
+
+The number of this turn's events matching the event pattern, written as a trigger's is ("creatures that died this turn"); the names it binds are local to it. Yields a number. `:total EXPR`: instead, the sum of EXPR over those events, with the pattern's names bound to each event's objects as the event found them (608.2i): "the total mana value of other spells you've cast this turn" is `(this-turn (casts s (not (is this)) :by you) :total (mana-value s))`, a spell's {X} counted as chosen (202.3e).
+
+#### `times-resolved-this-turn`
+
+`(times-resolved-this-turn)`
+
+In a resolving ability: how many times this ability of this object has resolved this turn, this resolution included (608.2): "if this is the second time this ability has resolved this turn" is `(= (times-resolved-this-turn) 2)`. An ability that didn't resolve (countered, its targets illegal, 608.2b; its intervening "if" false, 603.4) isn't counted, and the object a permanent becomes after a zone change counts from none (400.7). Yields a number.
+
+### Casting and payment: the mana spent, the costs paid, kicker
+
+#### `colors-spent`
+
+`(colors-spent OBJECT)`
+
+The number of colors of mana spent to cast the spell, or the spell the permanent was (105.1, 400.7d): converge and sunburst (702.44a). Yields a number.
+
+#### `kicked`
+
+`(kicked)`
+
+Whether this spell was kicked, or this permanent was a kicked spell (702.33d). Yields yes/no.
+
+#### `mana-potential`
+
+`(mana-potential PLAYER)`
+
+An upper bound on the mana the player could have now: their mana pool (106.4) plus one activation of each mana ability they can activate. The maximum of a "you may pay {X}" choice. Yields a number.
+
+#### `mana-spent`
+
+`(mana-spent OBJECT [COLOR|colorless] [:from PRED])`
+
+The amount of mana spent to cast the spell, or the spell the permanent was (601.2h, 400.7d): all of it, or only mana of that color. `:from` counts only mana whose source matched PRED when it was produced (106.3: "mana from a Treasure"). Yields a number.
+
+#### `paid-with`
+
+`(paid-with SPELL)`
+
+The objects the alternative cost the spell was cast with was paid with (the creature returned, the cards exiled), as they were then (118.9, 601.2h); on the permanent the spell became too. None if it wasn't cast with one. `(attack-target (paid-with this))` is what the returned creature attacked. Yields objects.
+
+#### `times-kicked`
+
+`(times-kicked)`
+
+How many times this spell, or the spell this permanent was, was kicked (702.33c, 702.33d). Yields a number.
+
+#### `times-paid`
+
+`(times-paid OBJECT NAME)`
+
+How many times the optional cost NAME (`:repeatable`) was paid for the spell, or the spell the permanent was (702.157a); 0 if it wasn't. Yields a number.
+
+### Votes and designations: votes, the monarch, the city's blessing, day and night
+
+#### `designation-value`
+
+`(designation-value OBJECT NAME)`
+
+The value the object's designation of that name was given with (701.37c: the X of "monstrosity X"); 0 if it doesn't have the designation. Yields a number.
+
+#### `has-city-blessing`
+
+`(has-city-blessing PLAYER)`
+
+Whether the player has the city's blessing (702.131c). Yields yes/no.
+
+#### `is-day`
+
+`(is-day)`
+
+Whether it is day (732.1): false while it is neither day nor night, as the game starts. "If it's neither day nor night" is `(not (or (is-day) (is-night)))`. Yields yes/no.
+
+#### `is-monarch`
+
+`(is-monarch PLAYER)`
+
+Whether the player is the monarch (726.1). Yields yes/no.
+
+#### `is-night`
+
+`(is-night)`
+
+Whether it is night (732.1); false while it is neither. Yields yes/no.
+
+#### `most-voted`
+
+`(most-voted VOTE)`
+
+The objects or players with the most votes, or tied for the most, in a vote for objects or players (701.38): "each permanent with the most votes or tied for most votes". Yields objects or players.
+
+#### `votes`
+
+`(votes VOTE [CHOICE] [:by P])`
+
+The number of votes of the vote bound by `(as v (vote …))` (701.38): for CHOICE (one of its options in words, or an object or player it was for), cast by P; with neither, all of them. "If grace gets more votes" is `(> (votes v grace) (votes v condemnation))`; "for each money vote, … the voter" is `(for-each p (players) (for-each _ (votes v money :by p) …))`. Yields a number.
 
 ## Predicates
 

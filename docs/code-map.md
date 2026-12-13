@@ -319,8 +319,23 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `craft`, `is_this`, `pattern_used`
 - **`src/compile/costs.rs`** (312 lines): Cost parts (118, ir-v2 §7): `(cost …)` and its parts, mana costs.
   - fns: `mana`, `constant_cost`, `cost`
-- **`src/compile/expressions.rs`** (856 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
+- **`src/compile/expressions/casting.rs`** (72 lines): Expressions (ir-v2 §8): Casting and payment: the mana spent, the costs paid, kicker.
+  - fns: `expr_casting`
+- **`src/compile/expressions/characteristics.rs`** (82 lines): Expressions (ir-v2 §8): Characteristics and counters: power, mana value, colors, types, names, devotion.
+  - fns: `expr_characteristics`
+- **`src/compile/expressions/history.rs`** (106 lines): Expressions (ir-v2 §8): History: what happened this turn and this game.
+  - fns: `expr_history`
+- **`src/compile/expressions/mod.rs`** (152 lines): Expressions (ir-v2 §8): Atoms.
+  - types: `Subfamily`
   - fns: `expr`, `selector_call`, `vote_named`, `step_named`
+- **`src/compile/expressions/objects.rs`** (228 lines): Expressions (ir-v2 §8): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
+  - fns: `expr_objects`
+- **`src/compile/expressions/players.rs`** (135 lines): Expressions (ir-v2 §8): Players: who, their life, whose turn it is.
+  - fns: `expr_players`
+- **`src/compile/expressions/values.rs`** (118 lines): Expressions (ir-v2 §8): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+  - fns: `expr_values`
+- **`src/compile/expressions/votes.rs`** (86 lines): Expressions (ir-v2 §8): Votes and designations: votes, the monarch, the city's blessing, day and night.
+  - fns: `expr_votes`
 - **`src/compile/mod.rs`** (1220 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`

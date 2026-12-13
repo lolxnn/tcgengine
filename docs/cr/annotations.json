@@ -31,7 +31,7 @@
       "reasoning": "together: decisions in APNAP order, events in one batch. 'Each opponent may …' is (each-may p PLAYERS BODY…): PLAYERS ordered from the active player, each chooses in turn (seeing the earlier choices, 101.4b), then those who chose act in one batch; (as ys …) binds the players who chose (Tempting offer's 'for each opponent who does', Braids's 'each opponent who doesn't' as (except (opponents) ys)). Composed in the compiler (a together over a for-each whose may yields the player).",
       "code": [
         "crates/tcg-kernel/src/interp",
-        "crates/tcg-lang/src/compile/expressions.rs",
+        "crates/tcg-lang/src/compile/expressions/players.rs",
         "crates/tcg-lang/src/compile/statements.rs"
       ],
       "tags": [

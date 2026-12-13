@@ -51,7 +51,7 @@ FAMILIES = [
     ('statements', 'Statements: targets, choices, control flow', 'statements.rs', 'stmt', (8, 16), True),
     ('verbs', 'Verbs: statements that change the game', 'verbs/', 'verb', (8,), True),
     ('costs', 'Cost parts', 'costs.rs', 'cost', (12, 20), True),
-    ('expressions', 'Expressions', 'expressions.rs', 'expr', (8, 12, 20), True),
+    ('expressions', 'Expressions', 'expressions/', 'expr', (8, 12, 20), True),
     ('predicates', 'Predicates', 'predicates.rs', 'pred', (8, 12, 16), True),
     ('modifications', 'Modifications: what an `affect` or an effect changes', 'modifications.rs', 'modification', (8,), True),
     ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), True),
@@ -70,7 +70,8 @@ def family_files(fname):
     if not m:
         sys.exit(f'{fname}mod.rs: no `const SUBFAMILIES` (the subfamilies, in order)')
     order = re.findall(r'(\w+)::\w+,', m.group(1))
-    return [fname + s + '.rs' for s in order]
+    # mod.rs first: forms matched by the dispatcher itself (the expressions' atoms), under its own title.
+    return [fname + 'mod.rs'] + [fname + s + '.rs' for s in order]
 
 
 def family_fn(fname, fn, afn):
@@ -95,7 +96,7 @@ PRELUDE_FAMILIES = [
 # Value lists: names an option or an argument takes, listed in the reference without doc lines.
 VALUES = [
     ('Zone names', 'statements.rs', 'zone'),
-    ('Step names', 'expressions.rs', 'step_named'),
+    ('Step names', 'expressions/mod.rs', 'step_named'),
     ('Color names', 'modifications.rs', 'colors'),
     ('Counter kinds with rules of their own', 'mod.rs', 'counter_kind_supported'),
 ]
@@ -318,8 +319,10 @@ def render(forms, missing):
         if fname.endswith('/'):
             # By subfamily: a heading per file, its forms one level down.
             for rel in family_files(fname):
-                out += [f'### {subfamily_title(rel)}', '']
-                for h, shape, text, _, _ in sorted(e for e in forms[fam] if e[3] == rel):
+                group = sorted(e for e in forms[fam] if e[3] == rel)
+                if group:
+                    out += [f'### {subfamily_title(rel)}', '']
+                for h, shape, text, _, _ in group:
                     out += [f'#### `{h}`', '', f'`{shape}`', '', text, '']
             continue
         for h, shape, text, _, _ in sorted(forms[fam]):
