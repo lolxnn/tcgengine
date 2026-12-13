@@ -14,6 +14,7 @@
 //!   and an ability with no legal target is removed (603.3d).
 
 use alloc::collections::BTreeMap;
+use alloc::sync::Arc;
 use alloc::vec::Vec;
 
 use tcg_ir::{Ability, EventKind, EventPattern, PatCause, Rule, StepName, TriggerAction, TriggerOpts};
@@ -241,11 +242,11 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
 #[derive(Clone, Copy)]
 pub(crate) enum Seen<'a> {
     /// The characteristics as they were before the batch, for a pattern that looks back (603.10).
-    Back(&'a BTreeMap<ObjectId, Chars>),
+    Back(&'a BTreeMap<ObjectId, Arc<Chars>>),
     /// Those before the batch, for objects that are gone after it.
-    Live(&'a BTreeMap<ObjectId, Chars>),
+    Live(&'a BTreeMap<ObjectId, Arc<Chars>>),
     /// Turn history: the event's objects as they were then (608.2i).
-    History(&'a BTreeMap<ObjectId, Chars>),
+    History(&'a BTreeMap<ObjectId, Arc<Chars>>),
 }
 
 impl Before {
@@ -333,7 +334,11 @@ impl Game {
     /// `paired_with` reading characteristics through `cv` (while they're being computed, the
     /// projection's view: found by XMage's SoulbondKeywordTest, a stolen creature's pair read
     /// its owner as controller and never applied).
-    pub(crate) fn paired_with_by(&self, o: ObjectId, cv: &dyn Fn(ObjectId) -> Option<Chars>) -> Option<ObjectId> {
+    pub(crate) fn paired_with_by(
+        &self,
+        o: ObjectId,
+        cv: &dyn Fn(ObjectId) -> Option<alloc::sync::Arc<Chars>>,
+    ) -> Option<ObjectId> {
         let (a, b, p) = *self.state.pairs().iter().find(|(a, b, _)| *a == o || *b == o)?;
         let ok = |x: ObjectId| {
             self.state.object(x).is_some_and(|y| y.zone == Zone::Battlefield)
@@ -1188,7 +1193,7 @@ impl Game {
         &self,
         e: &'a Event,
         cause: Cause,
-        last: &dyn Fn(ObjectId) -> Option<Chars>,
+        last: &dyn Fn(ObjectId) -> Option<alloc::sync::Arc<Chars>>,
     ) -> Option<ActionEvent<'a>> {
         let controller = |o: ObjectId| last(o).map(|c| c.controller);
         let owner = |o: ObjectId| self.state.object(o).map(|x| x.owner).or_else(|| self.state.lki(o).map(|l| l.owner));

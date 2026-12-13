@@ -21,7 +21,13 @@ impl Game {
 
     /// Evaluate against a characteristics view: the projection, or inside the layer loop the
     /// partial projection (v0.5 §5.4.4).
-    pub(crate) fn eval_in(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
+    pub(crate) fn eval_in(
+        &self,
+        cv: &dyn Fn(ObjectId) -> Option<alloc::sync::Arc<Chars>>,
+        ctx: Ctx,
+        env: &[Value],
+        e: &Expr,
+    ) -> Value {
         let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
         match e {
             Expr::Int(n) => Value::Int(*n),
@@ -1032,11 +1038,15 @@ impl Game {
         })
     }
 
-    pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> i32 {
+    pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<alloc::sync::Arc<Chars>>, id: ObjectId) -> i32 {
         cv(id).and_then(|c| c.power).or_else(|| self.state.lki(id).and_then(|l| l.power)).unwrap_or(0)
     }
 
-    pub(super) fn controller_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> PlayerId {
+    pub(super) fn controller_or_lki(
+        &self,
+        cv: &dyn Fn(ObjectId) -> Option<alloc::sync::Arc<Chars>>,
+        id: ObjectId,
+    ) -> PlayerId {
         match cv(id) {
             Some(c) => c.controller,
             None => self.state.lki(id).map_or(self.state.active(), |l| l.controller),
@@ -1049,7 +1059,7 @@ impl Game {
 
     pub(crate) fn matches_in(
         &self,
-        cv: &dyn Fn(ObjectId) -> Option<Chars>,
+        cv: &dyn Fn(ObjectId) -> Option<alloc::sync::Arc<Chars>>,
         ctx: Ctx,
         env: &[Value],
         id: ObjectId,
@@ -1426,7 +1436,7 @@ impl Game {
         env: &[Value],
         start: usize,
         end: usize,
-    ) -> Vec<(Vec<Value>, alloc::collections::BTreeMap<ObjectId, crate::chars::Chars>)> {
+    ) -> Vec<(Vec<Value>, crate::chars::CharsMap)> {
         let full = self.state.log();
         let log = &full[..end];
         // An object that has since changed zones is read as the card it became (a stand-in
@@ -1442,7 +1452,7 @@ impl Game {
                     // Printed characteristics, never the projection: turn history is read
                     // while the projection is computed (a static's condition, Foggy Swamp
                     // Hunters); re-entering it would recurse forever.
-                    return self.base_chars(o);
+                    return self.base_chars(o).map(alloc::sync::Arc::new);
                 }
                 o = full.iter().find_map(|e| match e.env.event {
                     Event::Move { object, new: Some(n), .. } if object == o => Some(n),

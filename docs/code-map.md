@@ -127,8 +127,8 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `paying_pool`, `restriction_met`, `paying_colorless`, `fix_computed_mana`, `lock_cost`, `finish_pay`, `bind_paid`, `convokable`, `delvable`, `flexible_takes`, `generic_only_fits`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `gather`, `finish_gather`, `remove_among`, `counter_kinds_on`, `remove_for_cost`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (373 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`, `resolved`, `inherited_grants`
-- **`src/chars.rs`** (2334 lines): Characteristics and the projection (P5; v0.5 §5.4).
-  - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `AbilityCostRule`, `Activation`, `RuleKey`, `EventRule`, `Pass`, `Inst`, `Find`, `Partial`, `Hyp`
+- **`src/chars.rs`** (2351 lines): Characteristics and the projection (P5; v0.5 §5.4).
+  - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `AbilityCostRule`, `Activation`, `RuleKey`, `EventRule`, `Pass`, `Inst`, `Find`, `Partial`, `CharsMap`, `Hyp`
   - fns: `printed`, `ident`, `is_keyword`, `is`, `intrinsic_mana`, `has`, `effect`, `layer_of`, `copiable_exception`, `colors_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `face_card`, `copied_card`, `face_of`, `room_chars`, `face_down_chars`, `base_chars`, `token_def_matches`, `card_chars`, `mana_source`, `chars`, `chars_as_cast`, `spells_have`, `creatures`, `with_projection`, `projection_now`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `project_now`, `counter_rules`, `depends`, `pt_reader`, `pt_amounts`, `counters_give_statics`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `top_and_ascend`, `lands_from_top`, `legal_mods_env`, `cost_change`, `cost_additions`, `cost_change_of`, `cost_delta`, `ability_cost`, `power_up_cost`, `powered_up`, `exhausted`, `ability_cost_change`, `event_rules`, `cant_lose`, `chars_or_lki`, `unbestowed`, `recorded_copy`, `apply_exceptions`, `copy_effects`, `last_copy_effect`, `copiable_values`, `copy_source`, `source_chars`, `cant_win`, `grant_values`, `half_cost`, `instance_cost`, `ability_instances`, `card_abilities`, `pt_counter`, `power_up_name`, `exhaust_name`, `zones_in`
 - **`src/combat.rs`** (252 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
@@ -162,7 +162,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/eval.rs`** (1597 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
+- **`src/interp/eval.rs`** (1607 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - types: `Departed`
   - fns: `vote_matches`, `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `dealt_this_way_from`, `times_resolved_this_turn`, `stack_data_or_lki`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `turn_matches`, `with_departed`, `players_now`, `drop`, `names_of`
 - **`src/interp/exec.rs`** (1291 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
@@ -202,7 +202,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/subtypes.rs`** (222 lines): Subtype sets (205.3), generated from `docs/cr/cr.txt` (CR effective Nov 6, 2026) by the list in each rule; `subtype_sets_match_the_cr` (tcg-harness) checks them against the CR.
   - types: `SubtypeSet`
   - fns: `normalized`, `correlated`, `set_of`
-- **`src/triggers.rs`** (2107 lines): Triggered abilities (v0.5 §5.6; 603).
+- **`src/triggers.rs`** (2112 lines): Triggered abilities (v0.5 §5.6; 603).
   - types: `ActionEvent`, `Listener`, `Before`, `Seen`
   - fns: `zone_in_set`, `did_once`, `looks_back`, `from_anywhere`, `looked_back_at`, `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `triggerable`, `seen`, `history_kind`, `history_objects`, `irradiated`, `paired_with`, `paired_with_by`, `first_in_draw_step`, `cast_zone`, `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`, `before_batch`, `before_control_change`, `remember_history`, `match_triggers`, `trigger_times`, `put_by`, `chapter_crossed`, `chapters`, `once_ok`, `did_once_this_turn`, `action_event`, `trigger_matches`, `event_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`, `nth_of_turn`, `event_amount`, `every_triggerable_kind_can_match`
 - **`src/value.rs`** (174 lines): Runtime values of program bindings (ir-v2 §6.2).

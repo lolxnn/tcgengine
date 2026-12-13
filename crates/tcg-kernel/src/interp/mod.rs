@@ -449,7 +449,7 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
         let cv = |o: ObjectId| {
             let mut c = if gone { g.chars_or_lki(o) } else { g.chars(o) }?;
             if o == ctx.this {
-                c.controller = ctx.you;
+                alloc::sync::Arc::make_mut(&mut c).controller = ctx.you;
             }
             Some(c)
         };

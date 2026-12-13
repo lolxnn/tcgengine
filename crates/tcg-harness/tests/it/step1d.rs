@@ -548,7 +548,7 @@ fn transformed_reads_a_departed_permanent() {
     let act = legal.into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == moon)).unwrap();
     d.answer(act);
     d.pass_until(|g| g.stack_len() == 0);
-    assert_eq!(d.game.chars(moon).map(|c| c.name), Some("Test Night".to_string()), "transformed");
+    assert_eq!(d.game.chars(moon).map(|c| c.name.clone()), Some("Test Night".to_string()), "transformed");
     d.cast(P0, "Test Offering", &[], vec![Response::Object(moon)]);
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(d.game.life(P0), 23, "it was transformed as it last existed");

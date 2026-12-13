@@ -236,7 +236,7 @@ fn add_supertypes_legendary() {
     }
     assert_eq!((controlled(&d, P0, "Test Twin").len(), controlled(&d, P1, "Test Twin").len()), (1, 1));
     let o = named(&d, "Test Twin").unwrap();
-    let s = d.game.chars(o).unwrap().supertypes;
+    let s = d.game.chars(o).unwrap().supertypes.clone();
     assert!(s.contains(&tcg_ir::Supertype::Snow) && s.contains(&tcg_ir::Supertype::Legendary), "{s:?}");
 }
 
@@ -260,10 +260,10 @@ fn add_subtype_value_chosen() {
     let l = legal(&d);
     d.answer(l[7].clone());
     d.pass_until(at_priority);
-    let mine = d.game.chars(d.find(P0, "Test Bear", true)).unwrap().subtypes;
+    let mine = d.game.chars(d.find(P0, "Test Bear", true)).unwrap().subtypes.clone();
     assert_eq!(mine.len(), 2, "{mine:?}");
     let chosen = mine.iter().find(|s| *s != "bear").unwrap().clone();
-    let theirs = d.game.chars(d.find(P1, "Test Bear", true)).unwrap().subtypes;
+    let theirs = d.game.chars(d.find(P1, "Test Bear", true)).unwrap().subtypes.clone();
     assert_eq!(theirs, vec!["bear".to_string()]);
     cast(&mut d, P0, "Test Maker", &[]);
     let t = named(&d, "Test Tok").unwrap();
@@ -1812,7 +1812,7 @@ fn creature_types_all_set_none() {
   (spell (target t (permanents creature)) (effect :forever (affect t (no-creature-types)))))"#;
     let mut d = game(src, vec![side(&["Test Golem"], &["Test All", "Test Frog", "Test None"]), Spec::default()]);
     let g = named(&d, "Test Golem").unwrap();
-    let subs = |d: &Driver| d.game.chars(g).unwrap().subtypes;
+    let subs = |d: &Driver| d.game.chars(g).unwrap().subtypes.clone();
     cast(&mut d, P0, "Test All", &[obj(g)]);
     assert!(subs(&d).len() > 200 && subs(&d).contains(&"equipment".to_string()));
     cast(&mut d, P0, "Test Frog", &[obj(g)]);

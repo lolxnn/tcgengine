@@ -2682,7 +2682,8 @@ fn enters_transformed() {
     );
     d.cast(P0, "Raise Turned", &[], vec![]);
     settle_all(&mut d);
-    let names: Vec<String> = d.game.battlefield().iter().filter_map(|&o| d.game.chars(o).map(|c| c.name)).collect();
+    let names: Vec<String> =
+        d.game.battlefield().iter().filter_map(|&o| d.game.chars(o).map(|c| c.name.clone())).collect();
     assert!(names.contains(&"Back Side".to_string()), "{names:?}");
     assert!(!names.contains(&"One Faced".to_string()), "712.11a: not double-faced, it stays: {names:?}");
     let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();

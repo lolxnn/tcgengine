@@ -387,7 +387,7 @@ pub(crate) struct Lki {
     /// 608.2h: its characteristics as it last existed, for turn history ("a creature died this
     /// turn" counts a token that has since ceased to exist; "you controlled" reads its controller
     /// then, not its owner).
-    pub chars: crate::chars::Chars,
+    pub chars: alloc::sync::Arc<crate::chars::Chars>,
     /// 608.2h: its counters as it last existed ("draw a card for each +1/+1 counter on it";
     /// census c3: Toothy, Slurrk, Nikara).
     pub counters: Vec<(alloc::string::String, u32)>,
@@ -508,7 +508,7 @@ pub(crate) struct Core {
     /// 608.2h, turn history: each permanent that entered this turn, as it was once that event's
     /// batch was applied ("two nonland permanents entered this turn" judges them as they
     /// entered: a creature Ashaya made a land is a land). Kept for the current turn.
-    entered_as: Vec<(ObjectId, crate::chars::Chars)>,
+    entered_as: Vec<(ObjectId, alloc::sync::Arc<crate::chars::Chars>)>,
     /// 608.2i: the objects of this turn's and the last turn's events as they were then, by event;
     /// only of the kinds a card in the game looks back at (`CardDb::looks_back`).
     history: Vec<(u64, Vec<Witness>)>,
@@ -619,7 +619,7 @@ pub(crate) struct Core {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct Witness {
     pub id: ObjectId,
-    pub chars: crate::chars::Chars,
+    pub chars: alloc::sync::Arc<crate::chars::Chars>,
     pub owner: PlayerId,
     pub token: bool,
 }

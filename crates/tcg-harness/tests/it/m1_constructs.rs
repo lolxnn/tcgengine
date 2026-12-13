@@ -313,7 +313,7 @@ fn reflexive_trigger_after_dying() {
     );
     let sb = d.find(P0, "Sandbender Scavengers", true);
     let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();
-    let name = |d: &Driver, o: ObjectId| d.game.chars(o).unwrap().name;
+    let name = |d: &Driver, o: ObjectId| d.game.chars(o).unwrap().name.clone();
     let elves = gy.iter().find(|o| name(&d, o.id) == "Llanowar Elves").unwrap().id;
     let bear = gy.iter().find(|o| name(&d, o.id) == "Runeclaw Bear").unwrap().id;
     d.cast(P0, "Shock", &[TargetChoice::Object(sb)], vec![]);
@@ -1379,7 +1379,7 @@ fn adventure() {
 /// CR: 712.3, 712.8b, 712.8c, 712.11, 305.1
 #[test]
 fn modal_double_faced() {
-    let name = |d: &Driver, o| d.game.chars(o).unwrap().name;
+    let name = |d: &Driver, o| d.game.chars(o).unwrap().name.clone();
     // Akoum Warrior // Akoum Teeth: only the back face is a land.
     let mut d = scenario(Spec { hand: vec!["Akoum Warrior"], ..Spec::default() }, Spec::default());
     let card = d.find(P0, "Akoum Warrior", false);

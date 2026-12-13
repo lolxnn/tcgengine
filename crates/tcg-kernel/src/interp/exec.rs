@@ -914,7 +914,7 @@ impl Game {
 
     /// An object's name, or its last known one (608.2h).
     fn name_or_last(&self, o: ObjectId) -> Option<alloc::string::String> {
-        self.chars(o).map(|c| c.name).or_else(|| self.state.lki(o).map(|l| l.chars.name.clone()))
+        self.chars(o).map(|c| c.name.clone()).or_else(|| self.state.lki(o).map(|l| l.chars.name.clone()))
     }
 
     /// What an object adds to a total of chosen objects: its mana value or its power (107.1b: a

@@ -30,7 +30,7 @@ impl Session {
 
     pub(super) fn obj_name(&self, g: &Game, o: &ObjectView) -> Option<String> {
         let card = o.card?;
-        let base = g.chars(o.id).map_or_else(|| self.pool.db.get(card).expect("card").name.clone(), |c| c.name);
+        let base = g.chars(o.id).map_or_else(|| self.pool.db.get(card).expect("card").name.clone(), |c| c.name.clone());
         Some(if o.ability { format!("{base} (ability)") } else { base })
     }
 
@@ -40,7 +40,7 @@ impl Session {
         self.names
             .get(&id)
             .cloned()
-            .or_else(|| g.chars(id).map(|c| c.name))
+            .or_else(|| g.chars(id).map(|c| c.name.clone()))
             .unwrap_or_else(|| format!("object {}", oid(id)))
     }
 

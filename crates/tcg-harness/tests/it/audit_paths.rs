@@ -508,7 +508,8 @@ fn copy_keeps_its_values() {
     settle(&mut d);
     d.cast(P0, "Flip All", &[], vec![]);
     settle(&mut d);
-    let names: Vec<String> = d.game.battlefield().iter().filter_map(|&o| d.game.chars(o).map(|c| c.name)).collect();
+    let names: Vec<String> =
+        d.game.battlefield().iter().filter_map(|&o| d.game.chars(o).map(|c| c.name.clone())).collect();
     assert!(names.contains(&"Other Face".to_string()), "the original transformed: {names:?}");
     assert!(names.contains(&"Two Face".to_string()), "the copy didn't follow: {names:?}");
 }

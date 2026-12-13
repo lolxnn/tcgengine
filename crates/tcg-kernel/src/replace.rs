@@ -1428,7 +1428,7 @@ impl Game {
         pend: &Pend,
         cause: Cause,
         rules: Vec<EventRule>,
-        hyp: Option<&alloc::collections::BTreeMap<ObjectId, crate::chars::Chars>>,
+        hyp: Option<&alloc::collections::BTreeMap<ObjectId, alloc::sync::Arc<crate::chars::Chars>>>,
     ) -> Vec<(EventRule, Vec<Value>)> {
         let mut out = Vec::new();
         for r in rules {
@@ -1469,7 +1469,7 @@ impl Game {
         r: &EventRule,
         e: &Event,
         cause: Cause,
-        hyp: Option<&alloc::collections::BTreeMap<ObjectId, crate::chars::Chars>>,
+        hyp: Option<&alloc::collections::BTreeMap<ObjectId, alloc::sync::Arc<crate::chars::Chars>>>,
     ) -> Option<Vec<Value>> {
         let size = match &r.rule {
             Rule::Replace { binds, .. } => *binds as usize,

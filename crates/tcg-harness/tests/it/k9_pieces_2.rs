@@ -65,7 +65,11 @@ fn a_delayed_trigger_transforms_once() {
     d.pass_until(|g| {
         g.turn_number() >= 2 && g.stack_len() == 0 && g.step().is_some_and(|s| !matches!(s, Step::Untap | Step::Upkeep))
     });
-    assert_eq!(d.game.chars(aang).map(|c| c.name), Some("Aang, Destined Savior".to_string()), "transformed once");
+    assert_eq!(
+        d.game.chars(aang).map(|c| c.name.clone()),
+        Some("Aang, Destined Savior".to_string()),
+        "transformed once"
+    );
 }
 
 // ---- `modified` looking back (step 1d) -----------------------------------------------------------

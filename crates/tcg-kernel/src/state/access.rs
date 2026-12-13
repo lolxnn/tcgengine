@@ -502,7 +502,7 @@ impl State {
     }
 
     /// 608.2h: a permanent that entered this turn, as it was when it entered.
-    pub fn remember_entered(&mut self, id: ObjectId, c: crate::chars::Chars) {
+    pub fn remember_entered(&mut self, id: ObjectId, c: alloc::sync::Arc<crate::chars::Chars>) {
         self.core.entered_as.push((id, c));
     }
 
@@ -520,7 +520,7 @@ impl State {
         self.core.history.iter().rev().find_map(|(_, w)| w.iter().find(|w| w.id == id))
     }
 
-    pub fn entered_as(&self, id: ObjectId) -> Option<&crate::chars::Chars> {
+    pub fn entered_as(&self, id: ObjectId) -> Option<&alloc::sync::Arc<crate::chars::Chars>> {
         self.core.entered_as.iter().rev().find(|(o, _)| *o == id).map(|(_, c)| c)
     }
 

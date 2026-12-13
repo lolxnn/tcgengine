@@ -15,6 +15,7 @@
 
 use alloc::collections::BTreeMap;
 use alloc::string::String;
+use alloc::sync::Arc;
 use alloc::vec::Vec;
 
 use tcg_ir::{Ability, CardType, ColorIndex, EventKind, ManaCost, Mod, Pred, Rule, Supertype, ZoneName};
@@ -151,7 +152,8 @@ pub(crate) struct Legal {
 
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Projection {
-    pub chars: BTreeMap<ObjectId, Chars>,
+    /// Shared: `chars()` hands out the `Arc`, not a copy (the copy was 13% of the bench's samples).
+    pub chars: BTreeMap<ObjectId, Arc<Chars>>,
     pub legal: Vec<Legal>,
     /// 601.2f: (spells matching, extra generic mana, context).
     pub cost_increases: Vec<(Pred, tcg_ir::Expr, Ctx, Vec<crate::value::Value>)>,
@@ -304,7 +306,10 @@ fn reads_pt(e: &tcg_ir::Expr) -> bool {
     f.0
 }
 
-type Partial = BTreeMap<ObjectId, Chars>;
+type Partial = BTreeMap<ObjectId, Arc<Chars>>;
+
+/// Objects' characteristics, shared (a projection's, or the objects of an event as it happened).
+pub(crate) type CharsMap = BTreeMap<ObjectId, Arc<Chars>>;
 
 /// 122.1b: the keywords a counter can give.
 const KEYWORD_COUNTERS: [&str; 15] = [
@@ -524,10 +529,10 @@ impl Game {
         q: &tcg_ir::Pred,
     ) -> bool {
         const TOKEN: ObjectId = ObjectId(tcg_base::Id { slot: u32::MAX - 1, generation: u32::MAX });
-        let chars = match copy.and_then(|c| c.values.as_deref()) {
+        let chars = Arc::new(match copy.and_then(|c| c.values.as_deref()) {
             Some(v) => Chars { controller, ..v.clone() },
             None => self.card_chars(card, controller, true),
-        };
+        });
         self.matches_in(&|id| if id == TOKEN { Some(chars.clone()) } else { self.chars(id) }, ctx, env, TOKEN, q)
     }
 
@@ -602,9 +607,9 @@ impl Game {
             return Some(crate::state::ManaSource {
                 object: id,
                 permanent,
-                types: c.types,
-                supertypes: c.supertypes,
-                subtypes: c.subtypes,
+                types: c.types.clone(),
+                supertypes: c.supertypes.clone(),
+                subtypes: c.subtypes.clone(),
             });
         }
         let card = self.state.object(id).map(|o| o.card).or_else(|| self.state.lki(id).map(|l| l.card))?;
@@ -618,7 +623,9 @@ impl Game {
         })
     }
 
-    pub fn chars(&self, id: ObjectId) -> Option<Chars> {
+    /// The object's characteristics now, shared with the projection that computed them (cloning the
+    /// `Arc` is a reference count; a caller that changes them takes its own copy).
+    pub fn chars(&self, id: ObjectId) -> Option<Arc<Chars>> {
         crate::stats::CHARS.bump();
         // 702.26b, 608.2h: a phased-out permanent is treated as though it doesn't exist: it is
         // read as it last existed, before it phased out (a phased-out source's power and the
@@ -628,14 +635,14 @@ impl Game {
         {
             return Some(l.chars.clone());
         }
-        let c = self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id));
+        let c = self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id).map(Arc::new));
         if self.casting_probe.get() == Some(id) {
             // 708.4, 702.37c: cast face down, it is judged as the face-down spell it would be (a
             // 2/2 creature with no name or color: "face-down creature spells cost {1} less").
             if let Some(down) = self.probe_down.get() {
                 let o = self.state.object(id)?;
                 let you = self.probe_face.get().map_or(o.controller, |f| f.1);
-                return Some(self.face_down_chars(o.card, you, down, true));
+                return Some(Arc::new(self.face_down_chars(o.card, you, down, true)));
             }
             if let Some((face, you)) = self.probe_face.get() {
                 return self.chars_as_cast(id, c, face, you);
@@ -650,12 +657,12 @@ impl Game {
     pub(crate) fn chars_as_cast(
         &self,
         id: ObjectId,
-        c: Option<Chars>,
+        c: Option<Arc<Chars>>,
         face: crate::cast::CastFace,
         you: PlayerId,
-    ) -> Option<Chars> {
+    ) -> Option<Arc<Chars>> {
         use crate::cast::CastFace;
-        let mut c = c?;
+        let mut c = Arc::unwrap_or_clone(c?);
         let o = self.state.object(id)?;
         // 112.2: its controller is the player who casts it ("spells you cast but don't own").
         c.controller = you;
@@ -710,7 +717,7 @@ impl Game {
                 provenance: Provenance::Granted { source, key: (3, 0, 0, 0) },
             });
         }
-        Some(c)
+        Some(Arc::new(c))
     }
 
     /// 601.2f, 702.51a: the keywords "[PRED] spells you cast have [keyword]" gives `card` as a spell `you` would
@@ -739,7 +746,7 @@ impl Game {
     }
 
     /// Creatures on the battlefield, in battlefield order.
-    pub(crate) fn creatures(&self) -> Vec<(ObjectId, Chars)> {
+    pub(crate) fn creatures(&self) -> Vec<(ObjectId, Arc<Chars>)> {
         self.state
             .battlefield()
             .iter()
@@ -831,7 +838,12 @@ impl Game {
                     // 611.3: a static ability whose condition is false generates no effect.
                     if let Some(cond) = &opts.cond
                         && !self
-                            .eval_in(&|o| partial.get(&o).cloned().or_else(|| self.base_chars(o)), ctx, args, cond)
+                            .eval_in(
+                                &|o| partial.get(&o).cloned().or_else(|| self.base_chars(o).map(Arc::new)),
+                                ctx,
+                                args,
+                                cond,
+                            )
                             .truthy()
                     {
                         continue;
@@ -914,7 +926,8 @@ impl Game {
         env: &[crate::value::Value],
         set: &tcg_ir::Expr,
     ) -> Vec<Subject> {
-        let v = self.eval_in(&|id| partial.get(&id).cloned().or_else(|| self.base_chars(id)), ctx, env, set);
+        let v =
+            self.eval_in(&|id| partial.get(&id).cloned().or_else(|| self.base_chars(id).map(Arc::new)), ctx, env, set);
         let mut out: Vec<Subject> = v.objects().into_iter().map(Subject::Object).collect();
         out.extend(v.players().into_iter().map(Subject::Player));
         out
@@ -1042,7 +1055,7 @@ impl Game {
                         c.toughness = Some(2);
                     }
                 }
-                partial.insert(id, c);
+                partial.insert(id, Arc::new(c));
             }
         }
         let recorded = self.recorded(hyp);
@@ -1136,7 +1149,7 @@ impl Game {
                         let Mod::CantHave(k) = m else { continue };
                         for s in &l.set {
                             if let Subject::Object(id) = s
-                                && let Some(c) = partial.get_mut(id)
+                                && let Some(c) = partial.get_mut(id).map(Arc::make_mut)
                             {
                                 c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(x) if is_keyword(x, k)));
                             }
@@ -1150,7 +1163,7 @@ impl Game {
                 for l in latched.iter().filter(|l| applied.contains(&l.key) && l.mods.iter().any(gains_subtypes)) {
                     for s in &l.set {
                         if let Subject::Object(id) = s
-                            && let Some(c) = partial.get_mut(id)
+                            && let Some(c) = partial.get_mut(id).map(Arc::make_mut)
                         {
                             own_subtypes(c);
                         }
@@ -1360,7 +1373,7 @@ impl Game {
 
     /// The amounts of an effect in a sublayer of layer 7, for each object it applies to.
     fn pt_amounts(&self, partial: &Partial, layer: Layer, inst: &Inst) -> Vec<(i64, i64)> {
-        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o).map(Arc::new));
         let mut out = Vec::new();
         for s in &inst.set {
             let Subject::Object(id) = s else { continue };
@@ -1392,7 +1405,7 @@ impl Game {
     /// counters' timestamps aren't kept, so an earlier "loses all abilities" effect removes them
     /// too (a recorded bound).
     fn apply_keyword_counters(&self, partial: &mut Partial) {
-        for (id, c) in partial.iter_mut() {
+        for (id, c) in partial.iter_mut().map(|(i, c)| (i, Arc::make_mut(c))) {
             let Some(o) = self.state.object(*id) else { continue };
             for (k, n) in &o.counters {
                 if *n == 0 || !KEYWORD_COUNTERS.contains(&k.as_str()) {
@@ -1418,7 +1431,7 @@ impl Game {
     /// 122.1a, 613.4c: every +X/+Y and -X/-Y counter (+1/+0, -0/-1, +2/+2, …) adds X and Y, in
     /// layer 7c.
     fn apply_counters(&self, partial: &mut Partial) {
-        for (id, c) in partial.iter_mut() {
+        for (id, c) in partial.iter_mut().map(|(i, c)| (i, Arc::make_mut(c))) {
             let Some(o) = self.state.object(*id) else { continue };
             let (mut dp, mut dt) = (0, 0);
             for (kind, n) in &o.counters {
@@ -1453,13 +1466,17 @@ impl Game {
                 // Read what the modification needs before changing anything (no copy of the
                 // partial projection).
                 let (copy, ctrl, pt_a, pt_b) = {
-                    let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+                    let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o).map(Arc::new));
                     let num = |e: &tcg_ir::Expr| self.eval_in(&view, ctx, &inst.env, e).int() as i32;
                     match m {
                         // 707.2b: a recorded copy effect uses the values it got as it began.
                         Mod::CopyOf(e, _) => (
                             self.recorded_copy(inst).or_else(|| {
-                                self.eval_in(&view, ctx, &inst.env, e).objects().first().and_then(|&o| view(o))
+                                self.eval_in(&view, ctx, &inst.env, e)
+                                    .objects()
+                                    .first()
+                                    .and_then(|&o| view(o))
+                                    .map(Arc::unwrap_or_clone)
                             }),
                             None,
                             0,
@@ -1487,7 +1504,7 @@ impl Game {
                 // referents; its provenance becomes this effect).
                 let lend: Vec<AbilityInst> = match m {
                     Mod::AbilitiesOf { from, kind } => {
-                        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+                        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o).map(Arc::new));
                         let db = &self.db;
                         let wanted = |a: &AbilityInst| match (&a.def, kind) {
                             (_, tcg_ir::AbilityKind::All) => true,
@@ -1518,7 +1535,7 @@ impl Game {
                                 self.state.object(o).is_some_and(|x| self.db.support(x.card).is_some_and(|r| r.is_ok()))
                             })
                             .filter_map(view)
-                            .flat_map(|c| c.abilities.into_iter())
+                            .flat_map(|c| c.abilities.clone())
                             .filter(wanted)
                             .collect()
                     }
@@ -1528,7 +1545,7 @@ impl Game {
                 // abilities, or all).
                 let lend_mana: u8 = match m {
                     Mod::AbilitiesOf { from, kind: tcg_ir::AbilityKind::Activated | tcg_ir::AbilityKind::All } => {
-                        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+                        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o).map(Arc::new));
                         self.eval_in(&view, ctx, &inst.env, from)
                             .objects()
                             .into_iter()
@@ -1566,7 +1583,7 @@ impl Game {
                     Mod::Grant { args, .. } => self.grant_values(inst, id, mi as u32, args, partial),
                     _ => Vec::new(),
                 };
-                let Some(c) = partial.get_mut(&id) else { continue };
+                let Some(c) = partial.get_mut(&id).map(Arc::make_mut) else { continue };
                 match m {
                     // 707.2: the copiable values; controller and status aren't copied.
                     Mod::CopyOf(_, except) => {
@@ -1988,7 +2005,7 @@ impl Game {
     }
 
     /// 608.2h: an object's characteristics, or for one that left its zone, as it last existed.
-    pub(crate) fn chars_or_lki(&self, id: ObjectId) -> Option<Chars> {
+    pub(crate) fn chars_or_lki(&self, id: ObjectId) -> Option<Arc<Chars>> {
         self.chars(id).or_else(|| self.state.lki(id).map(|l| l.chars.clone()))
     }
 
@@ -2024,7 +2041,7 @@ impl Game {
         // 707.9d: a characteristic-defining ability that defines a characteristic the exceptions
         // provide isn't copied.
         let db = &self.db;
-        if let Some(c) = partial.get_mut(&id) {
+        if let Some(c) = partial.get_mut(&id).map(Arc::make_mut) {
             if except.iter().any(|m| matches!(m, Mod::SetBasePt(..))) {
                 c.abilities.retain(|a| match &a.def {
                     AbilityRef::Card { card, index } => {
@@ -2054,7 +2071,7 @@ impl Game {
         for layer in [Layer::Type, Layer::Color, Layer::Ability, Layer::PtSet] {
             self.apply_layer(partial, layer, &x);
         }
-        if let Some(c) = partial.get_mut(&id) {
+        if let Some(c) = partial.get_mut(&id).map(Arc::make_mut) {
             // 702.73a, 604.3a: changeling got from the copy effect defines its types.
             let changeling = |m: &Mod| {
                 matches!(m, Mod::AddAbility(a)
@@ -2101,7 +2118,7 @@ impl Game {
             return self.copy_source(o).map(|s| self.source_chars(o, &s));
         };
         let mut partial: Partial = BTreeMap::new();
-        partial.insert(o, base);
+        partial.insert(o, Arc::new(base));
         for (e, i) in self.copy_effects(o) {
             let Rule::Affect { mods, .. } = &e.rules[i] else { continue };
             let inst = Inst {
@@ -2115,7 +2132,7 @@ impl Game {
             };
             self.apply_layer(&mut partial, Layer::Copy, &inst);
         }
-        partial.remove(&o).map(|c| self.unbestowed(c))
+        partial.remove(&o).map(|c| self.unbestowed(Arc::unwrap_or_clone(c)))
     }
 
     /// 707.2: what a token that copies this object is created from. A plain object's is its
@@ -2185,7 +2202,7 @@ impl Game {
             (c.power, c.toughness) = (Some(p), Some(t));
         }
         let mut partial: Partial = BTreeMap::new();
-        partial.insert(o, c);
+        partial.insert(o, Arc::new(c));
         for (mods, this, you, env, card) in &s.except {
             let inst = Inst {
                 key: (4, 0, 0, 0),
@@ -2198,7 +2215,7 @@ impl Game {
             };
             self.apply_exceptions(&mut partial, &inst, o, mods);
         }
-        partial.remove(&o).expect("inserted above")
+        Arc::unwrap_or_clone(partial.remove(&o).expect("inserted above"))
     }
 
     pub(crate) fn cant_win(&self, p: PlayerId) -> bool {
@@ -2223,7 +2240,7 @@ impl Game {
         {
             return g.3.clone();
         }
-        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o).map(Arc::new));
         let ctx = Ctx { it: Some(subject), ..inst.ctx };
         es.iter()
             .map(|e| self.half_cost(subject, e).unwrap_or_else(|| self.eval_in(&view, ctx, &inst.env, e)))
@@ -2258,7 +2275,7 @@ impl Game {
     /// definition, arguments).
     pub(crate) fn ability_instances(&self, id: ObjectId) -> Vec<(CardId, u16, u16, Vec<crate::value::Value>)> {
         let mut out: Vec<(CardId, u16, u16, Vec<crate::value::Value>)> = Vec::new();
-        for a in self.chars(id).map(|c| c.abilities).unwrap_or_default() {
+        for a in self.chars(id).map(|c| c.abilities.clone()).unwrap_or_default() {
             match &a.def {
                 AbilityRef::Card { card, index } => {
                     let (card, index) = (*card, *index);

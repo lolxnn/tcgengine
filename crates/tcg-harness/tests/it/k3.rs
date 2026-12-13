@@ -5,7 +5,7 @@ use tcg_harness::{Driver, P0, P1, P2, Spec, scenario, scenario_n, scenario_start
 use tcg_ir::CardType;
 use tcg_kernel::*;
 
-fn named(d: &Driver, p: PlayerId, name: &str) -> Chars {
+fn named(d: &Driver, p: PlayerId, name: &str) -> std::sync::Arc<Chars> {
     d.game.chars(d.find(p, name, true)).unwrap()
 }
 

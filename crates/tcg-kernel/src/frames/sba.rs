@@ -215,7 +215,7 @@ impl Game {
 
     /// 704.5j: a player controlling two or more legendary permanents with the same name.
     pub(crate) fn legend_violation(&self) -> Option<(PlayerId, Vec<ObjectId>)> {
-        let legends: Vec<(ObjectId, crate::chars::Chars)> = self
+        let legends: Vec<(ObjectId, alloc::sync::Arc<crate::chars::Chars>)> = self
             .state
             .battlefield()
             .iter()

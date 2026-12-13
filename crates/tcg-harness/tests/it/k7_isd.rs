@@ -177,7 +177,7 @@ fn cards_at_random() {
         d.pass_until(|g| g.stack_len() == 0);
         let v = d.game.view(Audience::Omniscient);
         let mut hand: Vec<String> =
-            v.players[0].hand.iter().filter_map(|o| d.game.chars(o.id).map(|c| c.name)).collect();
+            v.players[0].hand.iter().filter_map(|o| d.game.chars(o.id).map(|c| c.name.clone())).collect();
         hand.sort();
         (hand, v.players[0].graveyard.len())
     };
