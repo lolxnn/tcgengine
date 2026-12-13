@@ -60,6 +60,11 @@ let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
 - Kernel counters per decision go to stderr.
 - `scripts/check.sh bench [--save]` compares against `scripts/bench-baseline.txt`. The check
   fails below 85% of the baseline. Only `--save` with a reason recorded in the file's comments.
+- The bench builds its own binary without incremental codegen (`target/bench/release/tcg`). The
+  everyday incremental release build moves by about 4% on a pure code move (codegen units), so never
+  judge a change's speed with it. Compare two commits by A/B: build each with `CARGO_INCREMENTAL=0`
+  and its own `CARGO_TARGET_DIR`, then alternate their `tcg bench` runs. Background load slows both
+  sides alike.
 
 ## The gate (before every commit)
 

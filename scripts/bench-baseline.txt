@@ -7,4 +7,6 @@
 # unchanged, read 84% of it three times, as did the next change, which doesn't touch the benched code.
 # 2026-12-13: raised (owner's call) after 8f6ba3f7 (chars() shares Arc<Chars>), which reads 11,362-11,524 on a
 # quiet machine; 11000 leaves room for a busier desktop.
+# 2026-12-13: the bench builds its own binary without incremental codegen (owner's call, check.sh). Kept 11000:
+# that build of b847953e read 11,130-11,309 at load average 5 (re-measure on a quiet machine).
 11000

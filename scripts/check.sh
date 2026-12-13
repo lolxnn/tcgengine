@@ -18,7 +18,8 @@
 #                                     runtime invariants on (all of them run checked) at SEEDS
 #                                     seeds (default 1000), and the hidden-zone captures over them
 #                                     printed for judgement (master plan step 6)
-#   scripts/check.sh bench [--save]   decisions/s per core on fixed random games, run side by side
+#   scripts/check.sh bench [--save]   decisions/s per core (its own non-incremental build in target/bench)
+#                                     on fixed random games, run side by side
 #                                     on a quarter of the hardware threads (decks from the frozen
 #                                     pool scripts/bench-pool.txt) vs scripts/bench-baseline.txt
 #                                     (fails below 85% of it; --save records a new baseline)
@@ -77,11 +78,15 @@ page() {
 bench() {
   local start=$SECONDS
   note "▶ bench"
-  cargo build -q --release -p tcg-cli || { note "✘ bench: the build failed"; exit 1; }
+  # Its own build, not incremental (owner's decision, 2026-12-13): an incremental release build splits each
+  # crate into many codegen units, and a pure move of code shifted its speed by 4% (refactor step 5: an
+  # incremental A/B read 4% slower, a non-incremental one level). Only the crates that changed rebuild.
+  CARGO_INCREMENTAL=0 CARGO_TARGET_DIR=target/bench cargo build -q --release -p tcg-cli ||
+    { note "✘ bench: the build failed"; exit 1; }
   # Best of two runs (the machine's noise only ever slows a run down).
   local best=0 r
   for _ in 1 2; do
-    r=$(./target/release/tcg bench --games 80 --pool scripts/bench-pool.txt | sed -E 's/.* ([0-9]+) decisions\/s per core.*/\1/')
+    r=$(./target/bench/release/tcg bench --games 80 --pool scripts/bench-pool.txt | sed -E 's/.* ([0-9]+) decisions\/s per core.*/\1/')
     [ "$r" -gt "$best" ] && best=$r
   done
   local file=scripts/bench-baseline.txt
