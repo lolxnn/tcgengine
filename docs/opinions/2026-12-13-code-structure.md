@@ -1,6 +1,6 @@
-# Code structure: a principled pass (draft, 2026-12-13)
+# Code structure: a principled pass (draft, 2026-12-13; revised the same day with step 1's listing)
 
-A draft for the owner. Nothing is decided until the owner approves it. It replaces the size-driven split proposed earlier
+A draft for the owner. The owner's decisions so far are at the end; the rest waits for approval. It replaces the size-driven split proposed earlier
 in the session: the earlier split (2026-11-19, commits `2925202f`, `4707b512`, `7fc5af19`) cut files by size, and the
 pieces grew back about threefold in a month (`interp/eval.rs` 513 → 1,596, `interp/verbs.rs` 584 → 1,567). Splitting
 by size doesn't stop growth. Splitting by concept does: a file then grows only when its concept grows.
@@ -36,6 +36,73 @@ and what the kernel actually does.
    values and ability costs. `cast/check.rs` (2,092) holds castability, permissions, the cost of each way to cast
    and activation.
 
+## Step 1: the listing (done, 2026-12-13, at `8f6ba3f7`)
+
+Measured with scratch scripts over the sources (`fns.py`: each function's length to the next `fn`; `arms.py`: the
+arms of one `match` and their lengths) and with `scripts/lang-ref.py`'s `FAMILIES` table, which says which compiler
+function each family's forms are matched in.
+
+**Where each family compiles.** The two cells left open below are settled: **rules** compile in `abilities.rs::rule`
+(544 lines), **costs** in `programs.rs::cost` (297). The forms per family, from `docs/language-reference.md`:
+
+| Family | Forms | Compiler function (lines) | Kernel (lines) |
+|---|---|---|---|
+| card fields | 26 | `mod.rs::compile_card_inner` (312) | `db.rs` |
+| abilities | 6 | `abilities.rs::ability_body` (470) | `chars.rs`, `triggers.rs` |
+| rules | 12 | `abilities.rs::rule` (544) | `chars.rs`, `replace.rs` |
+| statements | 26 | `programs.rs::stmt` (932) | `interp/exec.rs::exec` (408) |
+| verbs | 66 | `verbs.rs::verb` | `interp/verbs.rs::verb` (1,440) |
+| costs | 20 | `programs.rs::cost` (297) | `cast/pay.rs` |
+| expressions | 98 | `exprs.rs::expr` (810) | `interp/eval.rs::eval_in` (890) |
+| predicates | 75 | `exprs.rs::pred` (386) | `interp/eval.rs::matches_in` (358) |
+| modifications | 89 | `mods.rs::modification` (957) | `chars.rs::apply_layer` (359) |
+| patterns | 40 | `patterns.rs::pattern` | `triggers.rs::event_matches` (496), `replace.rs::pattern_env_in` (185) |
+
+**The verbs' subfamilies (P3)**, from the 68 arms of the kernel's `verb` (1,498 lines in arms; two of them,
+`AddMana` 253 and `Move` 167, are a quarter):
+
+| Subfamily | Verbs | Lines |
+|---|---|---|
+| zones | `Move`, `Destroy`, `Sacrifice`, `Discard`, `Draw`, `ExileLinked`, `ExileUntil`, `Shuffle`, `Reveal`, `LookAt`, `CraftReturn`, `Foretell`, `Plot`, `Warp`, `EnterTapped`, `EnterWithCounters` | ≈370 |
+| mana | `AddMana` | 253 |
+| faces and status | `Transform`, `TurnFace`, `PutFaceDown`, `PhaseOut`, `Tap`, `Untap`, `Prepare`, `Unprepare`, `UnlockDoor`, `Encode` | ≈200 |
+| counters | `PutCounters`, `RemoveCounters`, `MoveCounters`, `DoubleCounters`, `PutCountersOf`, `AddCounterOfEachKind` | ≈140 |
+| the stack | `Counter`, `Retarget`, `CastPaying`, `PlayFree` | ≈135 |
+| tokens and copies | `CreateTokens`, `CreateTokensWithCounters`, `CreateTokenCopy`, `CreateEmblem`, `CopyCard`, `CopySpell` | ≈130 |
+| damage and life | `Damage`, `GainLife`, `LoseLife`, `RemoveDamage`, `LoseGame`, `WinGame` | ≈85 |
+| control and attachment | `Attach`, `Unattach`, `Pair`, `ControlNextTurn` | ≈80 |
+| designations and chance | `Designate`, `BecomeMonarch`, `GetCityBlessing`, `BecomeDayNight`, `KeywordAction`, `FlipCoin`, `RollDie` | ≈70 |
+| turn and combat | `ExtraTurn`, `EndTurn`, `AddPhases`, `SkipNextCombat`, `RemoveFromCombat`, `BecomeSaddled` | ≈60 |
+
+The expressions' 104 arms of `eval_in` are short (only 3 over 30 lines): their subfamilies are grouping, not size,
+and are listed when step 6 reaches them.
+
+**Grown since the first draft, or missed by it** (functions of 900 lines or more, each one `match`):
+
+- the compiler's own dispatchers: `stmt` 932, `modification` 957, `expr` 810. P3 applies to them as to the kernel's.
+- `cast/casting.rs::step_cast` 988: one function for every step of casting a spell (601.2a–i).
+- `state/apply.rs::State::apply` 1,282: the only writer of the state (one arm per `Event`); it stays the only writer,
+  but its arms can be dispatched by the same subfamilies as the verbs that cause them.
+
+## What the refactor gains besides clarity
+
+Moving code between files and modules of one crate doesn't change what the compiler emits: steps 2–4 are expected to
+leave the bench where it is, and the dispatchers of step 6 may cost or gain a little from inlining (measured). The
+gain is what the new layout makes visible and possible. The profile after `8f6ba3f7` (samply, the bench's 80 games,
+16,813 samples, 10,972 decisions/s under the profiler):
+
+| Where | Inclusive | What the refactor does to it |
+|---|---|---|
+| `apply_events_after` → `with_projection` → `project_now` | **47.9%** | After each batch of events the cache is stale (it is keyed by the log's length), so the whole projection is recomputed: every effect instantiated again, every object's characteristics rebuilt. `chars/project.rs` isolates this so that a dependency-tracked projection (recompute only what an event can change) becomes a contained change. That is a design of its own, proposed after this pass. |
+| `instantiate` | 31.0% | Inside the above. `unhidden` alone is 2.6% here: each ability's definition is unwrapped again for every recompute. |
+| event-pattern matching, twice | (small) | Step 5's shared matcher removes the risk of the two disagreeing; speed is a side effect. |
+| string formatting in `ident` | 0.6% | The granted path of the rule identity still formats; with `chars/abilities.rs` it can hash bytes as the printed path does (changes granted rules' keys, so the gate's golden check must agree). |
+| `with_keywords`, `color_identity`, compiling the pool | ≈2% | Loading the card database, once per run: not per decision. |
+
+So the clearest structural gain is the projection. Recomputing it after every batch is about half of all time, and
+step 4's `chars/` split is what makes replacing it tractable. That replacement is not part of this pass (P6: behaviour
+and performance work stay out of pure moves), but it is the reason to do step 4 early.
+
 ## Principles
 
 - **P1. One family, one name, in every crate.** The ten family names of the language reference are the file (or
@@ -65,16 +132,16 @@ and what the kernel actually does.
 |---|---|---|---|
 | card fields | `card.rs` | `mod.rs` (as now) | `db.rs` (as now) |
 | abilities | `abilities.rs` | `abilities.rs` | `chars/abilities.rs` |
-| rules | `rules.rs` | *(to locate; see below)* | `chars/rules.rs` (rule objects), `events/` (applying them) |
+| rules | `rules.rs` | `rules.rs` (out of `abilities.rs::rule`) | `chars/rules.rs` (rule objects), `events/` (applying them) |
 | statements | `statements.rs` | `statements.rs` (from `programs.rs`) | `interp/statements.rs` (from `exec.rs`) |
 | verbs | `verbs.rs` | `verbs.rs` | `interp/verbs/` by subfamily (P3) |
-| costs | `costs.rs` | *(to locate)* | `cast/pay.rs` (as now) |
+| costs | `costs.rs` | `costs.rs` (out of `programs.rs::cost`) | `cast/pay.rs` (as now) |
 | expressions | `expressions.rs` | `expressions.rs` (from `exprs.rs`) | `interp/expressions/` by subfamily (P3) |
 | predicates | `predicates.rs` | `predicates.rs` (out of `exprs.rs`) | `interp/predicates.rs` (`matches_in`, `turn_matches`) |
 | modifications | `modifications.rs` | `modifications.rs` (from `mods.rs`) | `chars/layers.rs` (`apply_layer`) |
 | patterns | `patterns.rs` | `patterns.rs` | `patterns.rs`: one matcher (P2) |
 
-The two cells marked *to locate* are what the first step settles: a pure listing, no decision.
+(The two compiler cells for rules and costs were open in the first draft; step 1 settled them.)
 
 ### The kernel around the families
 
@@ -112,6 +179,8 @@ The two cells marked *to locate* are what the first step settles: a pure listing
   - `afford_env` (545)
   - `apply_layer` (355)
   - `cast_modes` (379)
+  - `step_cast` (988) and `handle_pay` (440): one procedure each, but `step_cast` is long enough that its steps
+    (601.2a–i) are the obvious first proposal after this pass.
 
   Breaking any of them up is a change of code, one function at a time, after this pass, and each is its own proposal.
 - **The harness:** `tcg-harness/src/xmage.rs` (2,589 lines) and the test files. A later pass, on the same principles.
@@ -120,7 +189,7 @@ The two cells marked *to locate* are what the first step settles: a pure listing
 
 Each step is one commit, and the gate runs after each:
 
-1. **Listing:** where `rules` and `costs` compile, and how each family's arms fall into subfamilies. No code changes.
+1. **Listing:** done (above).
 2. **IR:** `prog.rs` becomes `prog/` by family. A pure move: every crate imports through the same paths.
 3. **Compiler:** files renamed and split to the family names. The language reference and the generated
    `signatures.rs` and `forms.rs` must come out unchanged apart from paths.
@@ -128,12 +197,19 @@ Each step is one commit, and the gate runs after each:
    annotations' code paths are updated with `scripts/repoint-cr-notes.py`, then `cargo cr check` and the code map.
 5. **The shared pattern matcher (P2):** the two matchers become one. The 168 + 142 round-11 scenarios and the XMage
    ratchet guard it.
-6. **The dispatchers (P3):** `verbs` and then `expressions`, with the bench measured on a quiet machine before and
-   after each.
+6. **The dispatchers (P3):** the kernel's `verbs` (by the subfamilies above) and then `expressions`, with the bench
+   measured on a quiet machine before and after each. Then, if the owner agrees, the compiler's `stmt`,
+   `modification` and `expr`, and `State::apply` by the verbs' subfamilies.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
 
-When: on master, with no builders or batches in flight (every move conflicts with work on other branches), and after
-the bench has been measured on a quiet machine, so that step 6's cost can be seen.
+When: on master, with no builders or batches in flight (every move conflicts with work on other branches). The bench
+has a clean baseline (11,000, raised on 2026-12-13 after `8f6ba3f7`), so step 6's cost can be seen.
+
+After the pass, proposals of their own, in this order: a dependency-tracked projection (≈48% of the bench's time is
+the full recompute), then `step_cast` by step.
+
+The order the owner chose (decision 7 below), each step one commit with the gate after it: **1** (done), **4**
+(kernel moves), **2** (IR), **3** (compiler), **5** (shared matcher), **6** (dispatchers), **7** (size warning).
 
 ## The owner's decisions (2026-12-13)
 
@@ -145,3 +221,13 @@ the bench has been measured on a quiet machine, so that step 6's cost can be see
    (step 6).
 4. **Size check:** the gate warns at 1,200 lines for non-test source files, with an exceptions list carrying
    reasons. It doesn't fail (step 7).
+
+From the second questionnaire (2026-12-13, on the listing):
+
+5. **Verb files:** the ten subfamilies become `interp/verbs/` files: `zones.rs`, `mana.rs`, `faces.rs`,
+   `counters.rs`, `stack.rs`, `tokens.rs`, `damage.rs`, `control.rs`, `designations.rs`, `turn.rs`; `verb()` becomes
+   a short dispatcher. The language reference groups the verbs under the same ten headings.
+6. **More dispatchers in step 6:** the compiler's `stmt`, `modification` and `expr`, and `State::apply` (still the
+   only writer), by the same subfamilies.
+7. **Kernel first:** step 4 comes right after the listing, so the projection work can start sooner; the IR and
+   compiler moves follow.
