@@ -221,9 +221,21 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/subtypes.rs`** (222 lines): Subtype sets (205.3), generated from `docs/cr/cr.txt` (CR effective Nov 6, 2026) by the list in each rule; `subtype_sets_match_the_cr` (tcg-harness) checks them against the CR.
   - types: `SubtypeSet`
   - fns: `normalized`, `correlated`, `set_of`
-- **`src/triggers.rs`** (2112 lines): Triggered abilities (v0.5 §5.6; 603).
-  - types: `ActionEvent`, `Listener`, `Before`, `Seen`
-  - fns: `zone_in_set`, `did_once`, `looks_back`, `from_anywhere`, `looked_back_at`, `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `triggerable`, `seen`, `history_kind`, `history_objects`, `irradiated`, `paired_with`, `paired_with_by`, `first_in_draw_step`, `cast_zone`, `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`, `before_batch`, `before_control_change`, `remember_history`, `match_triggers`, `trigger_times`, `put_by`, `chapter_crossed`, `chapters`, `once_ok`, `did_once_this_turn`, `action_event`, `trigger_matches`, `event_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`, `nth_of_turn`, `event_amount`, `every_triggerable_kind_can_match`
+- **`src/triggers/collect.rs`** (710 lines): Collecting triggered abilities after a batch (603.2, 603.10): each event against the listeners, looking back for leaves-the-battlefield events (603.10a), with the trigger …
+  - types: `Before`, `Seen`
+  - fns: `did_once`, `looks_back`, `from_anywhere`, `looked_back_at`, `monarch_draw`, `monarch_steal`, `kernel_only`, `seen`, `before_batch`, `before_control_change`, `match_triggers`, `trigger_times`, `put_by`, `chapter_crossed`, `chapters`, `once_ok`, `did_once_this_turn`
+- **`src/triggers/history.rs`** (102 lines): The turn history (608.2i): what each event was about, as it happened.
+  - fns: `history_kind`, `history_objects`, `remember_history`
+- **`src/triggers/listen.rs`** (198 lines): The listeners: the triggered abilities of the projected abilities of objects (603.2), and state triggers (603.8).
+  - types: `Listener`
+  - fns: `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`
+- **`src/triggers/matching.rs`** (763 lines): Whether an event that happened matches an event pattern (603.2): the trigger side of pattern matching (step 5 of the code-structure plan merges it with the replacement side).
+  - types: `ActionEvent`
+  - fns: `zone_in_set`, `irradiated`, `paired_with`, `paired_with_by`, `first_in_draw_step`, `cast_zone`, `action_event`, `trigger_matches`, `event_matches`, `nth_of_turn`, `event_amount`
+- **`src/triggers/mod.rs`** (284 lines): Triggered abilities (v0.5 §5.6; 603).
+  - fns: `triggerable`, `every_triggerable_kind_can_match`
+- **`src/triggers/stack.rs`** (85 lines): Putting pending triggered abilities on the stack (603.3): APNAP order, each player ordering their own (603.3b).
+  - fns: `step_name`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`
 - **`src/value.rs`** (174 lines): Runtime values of program bindings (ir-v2 §6.2).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`

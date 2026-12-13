@@ -700,7 +700,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             return Err("an exhaust or power-up mana ability (702.177a, 605.3a): its \"only once\" isn't kept".into());
         }
     }
-    // Every trigger pattern it has must be one the kernel can match (triggers.rs, triggerable):
+    // Every trigger pattern it has must be one the kernel can match (triggers/mod.rs, triggerable):
     // its triggered abilities, the delayed triggers its effects create, and trigger modifiers.
     let pattern_ok = |p: &tcg_ir::EventPattern| -> Result<(), String> {
         if crate::triggers::triggerable(p.kind) {
