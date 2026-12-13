@@ -2068,541 +2068,555 @@ Atom: an object with {X} in its mana cost (107.3, 202.1); a spell's X chosen as 
 
 ## Modifications: what an `affect` or an effect changes
 
-Compiled in `crates/tcg-lang/src/compile/modifications.rs` (`fn modification`).
+Compiled in `crates/tcg-lang/src/compile/modifications/`: one file per subfamily below (`fn modification_…`), dispatched by `fn modification`.
 
-### `abilities-of`
+### Copy and control: layers 1 and 2 (613.1a-b)
 
-`(abilities-of OBJECTS [:kind activated|triggered|static|all])`
-
-Objects: they have the abilities OBJECTS have, of that kind (default: all). Layer 6 (613.1f).
-
-### `activated-abilities-of`
-
-`(activated-abilities-of OBJECTS)`
-
-Objects: they have the activated abilities OBJECTS have (613.1f): `(abilities-of OBJECTS :kind activated)`.
-
-### `add-ability`
-
-`(add-ability (keyword NAME ARG…) | ABILITY)`
-
-Objects: they gain the keyword with those arguments, or the ability written inline (activated, triggered, static…), which may use `granter` (this effect's source) and every name in scope. Layer 6 (613.1f).
-
-### `add-colors`
-
-`(add-colors COLOR…)`
-
-Objects: they are these colors in addition to their other colors (105.3). Layer 5 (613.1e).
-
-### `add-subtype-value`
-
-`(add-subtype-value TYPE)`
-
-Objects: they are the creature type TYPE in addition to their other types, TYPE being a value such as `(chosen)` ("the chosen type") and not a written name. Layer 4 (613.1d).
-
-### `add-subtypes`
-
-`(add-subtypes SUBTYPE…)`
-
-Objects: they have these subtypes in addition to their other subtypes (205.1b). Layer 4 (613.1d).
-
-### `add-supertypes`
-
-`(add-supertypes SUPERTYPE…)`
-
-Objects: they have these supertypes in addition to their others (205.4b). Layer 4 (613.1d).
-
-### `add-types`
-
-`(add-types TYPE…)`
-
-Objects: they are these card types in addition to their other types (205.1b). Layer 4 (613.1d).
-
-### `all-creature-types`
-
-`(all-creature-types)`
-
-Objects: they are every creature type (205.3m), in addition to their other subtypes. Layer 4 (613.1d).
-
-### `alternative-cost`
-
-`(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn] [:during STEP])`
-
-Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost". `:once-each-turn`: for one spell each turn, for its source ("once each turn, you may pay {0} rather than …"; 118.9, 601.3). `:during STEP` (with `:as`): only during that step of the player's own turn, and then any time they could cast an instant, whatever the card's timing (702.190a). What the cost's parts were paid with is `(paid-with SPELL)`.
-
-### `ascends`
-
-`(ascends)`
-
-Players: any time they control ten or more permanents, they get the city's blessing (702.131b).
-
-### `assign-as-though-unblocked`
-
-`(assign-as-though-unblocked)`
-
-Objects: when one of these attackers is blocked, its controller may have it assign its combat damage as though it weren't blocked, to what it attacks (510.1b) instead of to its blockers (510.1c).
-
-### `attack-tax`
-
-`(attack-tax PLAYER (cost …) [:player-only])`
-
-Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement forces paying it (508.1d). `:player-only`: attacking that player only, not their planeswalkers ("creatures can't attack you unless …").
-
-### `attacks-despite-defender`
-
-`(attacks-despite-defender)`
-
-Objects: they can attack as though they didn't have defender: it lifts `(cant-attack :defender)` (702.3b), no other restriction.
-
-### `block-additional`
-
-`(block-additional [N])`
-
-Objects: each can block N more creatures each combat than the one it normally can (509.1a); N is a number, 1 if omitted, and several of these add up.
-
-### `block-restriction`
-
-`(block-restriction PRED)`
-
-Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or (has flying) (has reach))` (702.9b). In PRED, `it` is the attacker: `(not (power > (power it)))`.
-
-### `can-block-only`
-
-`(can-block-only PRED)`
-
-Objects: these creatures can block only attackers matching PRED (509.1b).
-
-### `cant-activate`
-
-`(cant-activate [:non-mana])`
-
-Objects: their activated abilities can't be activated; players: they can't activate abilities (602.5). `:non-mana` leaves mana abilities out of the prohibition.
-
-### `cant-attack`
-
-`(cant-attack [:defender | :unless NAME CONDITION])`
-
-Objects: these creatures can't attack (508.1c). `:defender` is the restriction of defender (702.3b), which `attacks-despite-defender` lifts. `:unless` forbids attacking a player, or a planeswalker they control, for whom CONDITION, with NAME bound to that player, is false.
-
-### `cant-be-countered`
-
-`(cant-be-countered)`
-
-Objects (spells and abilities on the stack): they can't be countered (101.2). A spell's own ability saying so functions on the stack (113.6g): write it in a `(static :zone stack …)`.
-
-### `cant-be-countered-by`
-
-`(cant-be-countered-by PRED)`
-
-Objects (spells and abilities on the stack): they can't be countered by a spell, or by an ability of a source, matching PRED (101.2).
-
-### `cant-be-regenerated`
-
-`(cant-be-regenerated)`
-
-Objects: they can't be regenerated: a regeneration shield isn't applied to their destruction (701.19c).
-
-### `cant-be-targeted-by`
-
-`(cant-be-targeted-by PRED)`
-
-Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2); `(cant-be-targeted-by any)` is shroud (702.18a). `controlled-by` in PRED reads the controller of the spell or ability (113.8), not of its source ("spells or abilities your opponents control"). On players too: they can't be the target of such a spell or ability (`cant-be-countered-by` is for spells only).
-
-### `cant-block`
-
-`(cant-block)`
-
-Objects: these creatures can't block (509.1b).
-
-### `cant-cast`
-
-`(cant-cast [PRED] [:more-than N])`
-
-Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED is omitted. `:more-than N`: "can't cast more than N [PRED] spells each turn": each of them can't once they have cast N spells matching PRED this turn, each judged as it was cast (608.2i); "each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells" is `(cant-cast (not artifact) :more-than 1)`.
-
-### `cant-gain-life`
-
-`(cant-gain-life)`
-
-Players: they can't gain life (119.7).
-
-### `cant-have`
-
-`(cant-have KEYWORD)`
-
-Objects: they can't have that keyword ability (113.11): they lose every instance of it, and no effect or keyword counter can add it, whatever its timestamp ("creatures your opponents control lose flying and can't have or gain flying"). Layer 6 (613.1f).
-
-### `cant-have-counters`
-
-`(cant-have-counters [KIND])`
-
-Objects or players: counters can't be put on them (122.1); with KIND, only counters of that kind.
-
-### `cant-pay-life-for-costs`
-
-`(cant-pay-life-for-costs)`
-
-Players: they can't pay life to cast a spell or activate an ability, a mana ability's included (118.3); a Phyrexian mana symbol is then paid with mana. Paying life as a spell or ability resolves ("unless", "you may", 118.12) or for a special action (116.1) is still allowed (unlike `life-cant-change`, which forbids every payment, 119.8).
-
-### `cant-play-lands`
-
-`(cant-play-lands [PRED])`
-
-Players: they can't play lands (305.1, 101.2), or only those matching PRED, judged where the card is: "can't play land cards from graveyards" is `(cant-play-lands (in-zone graveyard))`. A land put onto the battlefield by an effect isn't played (305.4).
-
-### `cant-sacrifice-for-costs`
-
-`(cant-sacrifice-for-costs PRED)`
-
-Players: they can't sacrifice permanents matching PRED to pay the cost of casting a spell or activating an ability, a mana ability's included (118.3). Sacrificing them for an effect is still allowed, a cost paid as a spell or ability resolves too ("unless", "you may", 118.12), and so is a special action's cost (116.1).
-
-### `cant-search`
-
-`(cant-search)`
-
-Players: they can't search libraries (701.23); `(can-search)` leaves them out.
-
-### `cast-from-top`
-
-`(cast-from-top [PRED] [:additional (cost …)] [:once-each-turn])`
-
-Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), which this doesn't reveal. `:additional`: by paying that cost as well ("by removing a counter from a creature you control in addition to paying their other costs"; 118.8, 601.2f). `:once-each-turn`: one spell each turn ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`): the spell cast with it uses it up until the next turn, for its source (601.3).
-
-### `cda-pt`
-
-`(cda-pt P T)`
-
-Objects: a characteristic-defining ability setting their power and toughness to P and T ("*/*"; 604.3): it functions in every zone. Layer 7a (613.4a).
-
-### `control`
+#### `control`
 
 `(control PLAYER)`
 
 Objects: PLAYER controls them, in layer 2 (613.1b). Not spells (`(spells …)`, refused): a spell's controller is who cast it (112.2).
 
-### `copy-enters-with`
+#### `copy-enters-with`
 
 `(copy-enters-with KIND N [:if PRED])`
 
 Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except it enters with N additional KIND counters on it" (707.9e): an additional effect, not part of the copiable values. It happens only if that copy effect is the last one applied as the object enters. `:if`: only if the copy matches PRED (707.9f). N is fixed as the copy effect begins. In a static it is refused.
 
-### `copy-of`
+#### `copy-of`
 
 `(copy-of OBJECT [:except MOD…])`
 
 Objects: each becomes a copy of OBJECT, taking its copiable values (707.2), in layer 1 (613.1a). The exceptions become part of the copiable values (707.9b): only add-types, add-subtypes, remove-supertypes, grant-own, set-base-pt with literal numbers, and add-ability of a keyword with literal arguments.
 
-### `damage-by-toughness`
+### Types and colors: layers 4 and 5 (613.1d-e)
 
-`(damage-by-toughness)`
+#### `add-colors`
 
-Objects: each of these creatures assigns combat damage equal to its toughness rather than its power (an exception to 510.1a). Its power doesn't change, and other damage it deals isn't affected.
+`(add-colors COLOR…)`
 
-### `damage-cant-be-prevented`
+Objects: they are these colors in addition to their other colors (105.3). Layer 5 (613.1e).
 
-`(damage-cant-be-prevented [:combat] [:source PRED])`
+#### `add-subtype-value`
 
-Players: while it applies to any player, no damage at all can be prevented, whoever would be dealt it (615.12); write it on `(players)`. `:combat`: only combat damage ("combat damage can't be prevented"); `:source`: only damage a source matching PRED would deal, read as it last existed.
+`(add-subtype-value TYPE)`
 
-### `extra-land-drops`
+Objects: they are the creature type TYPE in addition to their other types, TYPE being a value such as `(chosen)` ("the chosen type") and not a written name. Layer 4 (613.1d).
 
-`(extra-land-drops N)`
+#### `add-subtypes`
 
-Players: they may play N additional lands on each of their turns, N a literal number (305.2); several of these add up.
+`(add-subtypes SUBTYPE…)`
 
-### `extra-vote`
+Objects: they have these subtypes in addition to their other subtypes (205.1b). Layer 4 (613.1d).
 
-`(extra-vote N [:optional])`
+#### `add-supertypes`
 
-Players: while voting they get N additional votes, cast at the same time as their vote (701.38d); `:optional`: they may cast them ("you may vote an additional time"). N a literal number.
+`(add-supertypes SUPERTYPE…)`
 
-### `flash-for`
+Objects: they have these supertypes in addition to their others (205.4b). Layer 4 (613.1d).
 
-`(flash-for PRED)`
+#### `add-types`
 
-Players: they may cast spells matching PRED as though those spells had flash (601.3b).
+`(add-types TYPE…)`
 
-### `goaded`
+Objects: they are these card types in addition to their other types (205.1b). Layer 4 (613.1d).
 
-`(goaded PLAYERS)`
+#### `all-creature-types`
 
-Objects: these creatures are goaded by PLAYERS: each attacks each combat if able, and attacks a player other than those if able (701.15b). The prelude's `(goad X)` writes it.
+`(all-creature-types)`
 
-### `grant-own`
+Objects: they are every creature type (205.3m), in addition to their other subtypes. Layer 4 (613.1d).
 
-`(grant-own ABILITY-NAME)`
-
-Objects: each gains the ability this card declares as `(hidden ABILITY-NAME …)`, in layer 6 (613.1f).
-
-### `hexproof`
-
-`(hexproof [PRED])`
-
-Objects or players: they can't be the target of spells or abilities controlled by an opponent of the object's controller (702.11b), or of the player (702.11c). With PRED, "hexproof from [quality]": only of spells matching PRED and of abilities whose source matches it (702.11d). On objects write the keyword, `(keyword hexproof)`, `(keyword hexproof-from PRED)`: it is what "has hexproof" and "loses hexproof" find (702.11e).
-
-### `indestructible`
-
-`(indestructible)`
-
-Objects: they can't be destroyed, and lethal damage doesn't destroy them (702.12b).
-
-### `keep-mana`
-
-`(keep-mana [COLOR])`
-
-Players: they don't lose unspent mana, or unspent mana of that color, as steps and phases end (an exception to 106.4, 500.5). One effect's own mana only: `add-mana`'s `:until`.
-
-### `lands-from-top`
-
-`(lands-from-top)`
-
-Players: they may play lands from the top of their library (305.1, 401.5).
-
-### `landwalk`
-
-`(landwalk SUBTYPE)`
-
-Objects: these attackers can't be blocked as long as the defending player controls a land with that subtype (702.14c), a land type (205.3i; `urzas` for Urza's).
-
-### `life-cant-change`
-
-`(life-cant-change)`
-
-Players: their life total can't change: they neither gain life (119.7) nor lose it, nor pay life (119.8).
-
-### `look-at-top`
-
-`(look-at-top)`
-
-Players: they may look at the top card of their library any time (401.5).
-
-### `lose-ability`
-
-`(lose-ability KEYWORD)`
-
-Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f). KEYWORD is a keyword's name (a prelude keyword or an intrinsic one); anything else is refused, since it would remove nothing.
-
-### `lose-all-abilities`
-
-`(lose-all-abilities)`
-
-Objects: they lose all abilities they have so far in layer 6 (613.1f); one granted by a later effect stays.
-
-### `lure`
-
-`(lure)`
-
-Objects: all creatures able to block one of these attackers do so (a blocking requirement on each, 509.1c).
-
-### `max-hand-size`
-
-`(max-hand-size N [:change])`
-
-Players: their maximum hand size is N, which they discard down to in their cleanup step (402.2, 514.1); `:change`: it changes by N instead ("is reduced by seven" is `-7`). Several apply in timestamp order (613.11), starting from seven; `no-max-hand-size` overrides them all.
-
-### `may-cast`
-
-`(may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED] [:transformed])`
-
-Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid. `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card") covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3). `:once-each-turn`: one spell each turn, for the permission's source ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`, 601.3): used up by a spell cast with it when no other permission would allow that spell. `:as-spell PRED`: "you may cast [PRED] spells from …" (an Aura or Equipment spell, a creature spell): each way the card could be cast (a face, face down, an alternative cost) is allowed when the spell it would become matches PRED (601.3e: the back face of a modal double-faced card, an Adventure, a face-down creature spell); the set is then the cards it may cover, `(cards-in you graveyard)`. Not with `:as`. `:transformed`: "cast it transformed" (712.8a): a double-faced card is put on the stack back face up, judged by that face alone (712.8c) with its front face's mana value (202.3b), and the permanent it becomes enters back face up (712.10: disturb, 702.146a-b). Only with `:cost`: a nonmodal back face has no mana cost to pay (118.6).
-
-### `may-exert-as-attacks`
-
-`(may-exert-as-attacks)`
-
-Objects: "you may exert this creature as it attacks" (701.43d): an optional cost to attack, its controller asked as it is declared an attacker (508.1g) and the exert paid with the other costs to attack (508.1h-j). "When you do" is `(triggered (performs x (is this) :action exert) …)`, linked to it (607.2h): a card with this has no other way to exert itself. "If this creature hasn't been exerted this turn, you may …" is a `:if` on its static.
-
-### `may-play`
-
-`(may-play [:free | :lands])`
-
-Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost (118.9a), so neither bestowed nor face down. `:lands`: only as lands ("you may play lands from your graveyard", 305.1). A set of cards in a library, the command zone, or another player's hand or graveyard is refused: playing is offered from your hand and graveyard and from exile (601.3).
-
-### `min-blockers`
-
-`(min-blockers N)`
-
-Objects: these attackers can't be blocked except by N or more creatures, N a literal number (509.1b); menace is 2 (702.111b). Of several, the largest counts.
-
-### `modify-pt`
-
-`(modify-pt P T)`
-
-Objects: they get +P/+T; negative numbers for -P/-T. Layer 7c (613.4c).
-
-### `must-attack`
-
-`(must-attack [OBJECT|PLAYER])`
-
-Objects: these creatures attack each combat if able (508.1d); with an argument, they attack that player or that planeswalker if able. A cost to attack is never paid for it.
-
-### `must-attack-other-than`
-
-`(must-attack-other-than PLAYERS)`
-
-Objects: these creatures attack each combat if able and attack a player other than PLAYERS if able (508.1d), without being goaded (Kardur, Doomscourge). Each such effect is its own requirement.
-
-### `must-be-blocked`
-
-`(must-be-blocked)`
-
-Objects: each of these attackers must be blocked if able, by at least one creature (509.1c).
-
-### `must-block`
-
-`(must-block [ATTACKER])`
-
-Objects: these creatures block ATTACKER (an object, or several) if able; without ATTACKER, they block if able, whichever attacker ("blocks each combat if able", "blocks this turn if able"; 509.1c).
-
-### `no-creature-types`
+#### `no-creature-types`
 
 `(no-creature-types)`
 
 Objects: they lose all creature types (205.3m); their other subtypes stay. Layer 4 (613.1d).
 
-### `no-mana-cost`
-
-`(no-mana-cost)`
-
-A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its mana value is 0 (707.9b, 202.3a; embalm, eternalize). In an `affect` it is refused.
-
-### `no-max-hand-size`
-
-`(no-max-hand-size)`
-
-Players: they have no maximum hand size, so they discard nothing in their cleanup step (402.2).
-
-### `optional-cost`
-
-`(optional-cost (cost …) :as NAME [:opponent] [:repeatable])`
-
-Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack (affect this …))`: anywhere else it is refused (601.2b). `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`. `:repeatable`: it may be paid any number of times (squad, 702.157a), read by `times-paid`.
-
-### `play-from-top`
-
-`(play-from-top [PRED])`
-
-Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), and that top card is revealed to every player. Lands aren't played with it.
-
-### `protection`
-
-`(protection PRED)`
-
-Objects: protection from what matches PRED (702.16a): they can't be targeted (702.16b), enchanted or equipped (702.16c) by it, or blocked by it (702.16f), and its damage to them is prevented (702.16e). On players only `(protection any)` compiles: it is `(protection-from-everything)` (702.16j).
-
-### `protection-from-everything`
-
-`(protection-from-everything)`
-
-Players: they can't be the target of spells or abilities, and all damage that would be dealt to them is prevented (702.16j).
-
-### `remove-supertypes`
+#### `remove-supertypes`
 
 `(remove-supertypes SUPERTYPE…)`
 
 Objects: they lose these supertypes ("except it isn't legendary"). Layer 4 (613.1d).
 
-### `remove-types`
+#### `remove-types`
 
 `(remove-types TYPE…)`
 
 Objects: they lose these card types ("isn't a creature"), keeping their others; the subtypes of a type lost go with it unless a remaining type shares them (205.1a). Layer 4 (613.1d).
 
-### `repeat-action`
-
-`(repeat-action ACTION N)`
-
-Players: if they would take the keyword action, they take it N times instead, N a literal number (614.1a); several of these multiply. Read by the actions whose definition says so (proliferate).
-
-### `reveal-top`
-
-`(reveal-top)`
-
-Players: they play with the top card of their library revealed (401.5).
-
-### `set-base-power`
-
-`(set-base-power P)`
-
-Objects: their base power becomes P, the toughness unchanged ("this creature's base power becomes …", 208.4a). Layer 7b (613.4b).
-
-### `set-base-pt`
-
-`(set-base-pt P T)`
-
-Objects: their base power and toughness become P and T, numbers that may refer to the object as `it`. Layer 7b (613.4b).
-
-### `set-base-toughness`
-
-`(set-base-toughness T)`
-
-Objects: their base toughness becomes T, the power unchanged: the toughness side of an exchange with another number (701.12g). Layer 7b (613.4b).
-
-### `set-colors`
+#### `set-colors`
 
 `(set-colors COLOR…)`
 
 Objects: their colors become these, replacing the others (105.3); `colorless` alone makes them colorless (105.2c). Layer 5 (613.1e).
 
-### `set-subtypes`
+#### `set-subtypes`
 
 `(set-subtypes SUBTYPE…)`
 
 Objects: these subtypes replace the ones they have of the same set (creature types, land types, …; 205.1a). A land given a basic land type also loses the abilities it had (305.7). Layer 4 (613.1d).
 
-### `set-types`
+#### `set-types`
 
 `(set-types TYPE…)`
 
 Objects: their card types become these, replacing the others; instant and sorcery are kept (205.1a). Layer 4 (613.1d).
 
-### `skip-step`
+### Abilities: layer 6 (613.1f)
 
-`(skip-step untap|upkeep|draw)`
+#### `abilities-of`
 
-Players: they skip that step of their turns (614.10): the turn goes on as though it didn't exist (500.11). "Skip your draw step" is a static of it on `you`; "skip your draw step this turn", an `(effect :end-of-turn …)`. Judged as the step would begin. "Your next untap step" isn't this.
+`(abilities-of OBJECTS [:kind activated|triggered|static|all])`
 
-### `spells-have`
+Objects: they have the abilities OBJECTS have, of that kind (default: all). Layer 6 (613.1f).
 
-`(spells-have PRED (keyword NAME ARG…))`
+#### `activated-abilities-of`
 
-Players, in a static ability: "[PRED] spells you cast have [keyword]" (convoke, improvise, affinity, replicate …). The spells they control on the stack matching PRED have the keyword (layer 6), and a card is judged with it as the spell it would become before it is cast: whether it can be cast and paid for, its total cost and its optional costs (601.2f, 702.51a). In ARG…, `it` is the spell ("the replicate cost is equal to its mana cost": `(mana-cost-of it)`). Not in an effect: its spells would be fixed as it begins (611.2c).
+`(activated-abilities-of OBJECTS)`
 
-### `spend-mana-as`
+Objects: they have the activated abilities OBJECTS have (613.1f): `(abilities-of OBJECTS :kind activated)`.
 
-`(spend-mana-as any-color|any-type [PRED])`
+#### `add-ability`
 
-Players: they may spend mana as though it were mana of any color (of any type: {C} too) to pay for what matches PRED: a spell they cast, or an ability whose source it is (tell them apart with `spell`); left out, for any cost (609.4b). Objects: the effect's controller may, to cast that card from where it is, or to activate that permanent's abilities. It changes neither the cost nor what mana was spent.
+`(add-ability (keyword NAME ARG…) | ABILITY)`
 
-### `spend-only-from`
+Objects: they gain the keyword with those arguments, or the ability written inline (activated, triggered, static…), which may use `granter` (this effect's source) and every name in scope. Layer 6 (613.1f).
 
-`(spend-only-from PRED)`
+#### `cant-have`
 
-Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast them. In a card's own static ability, not an effect.
+`(cant-have KEYWORD)`
 
-### `switch-pt`
+Objects: they can't have that keyword ability (113.11): they lose every instance of it, and no effect or keyword counter can add it, whatever its timestamp ("creatures your opponents control lose flying and can't have or gain flying"). Layer 6 (613.1f).
+
+#### `grant-own`
+
+`(grant-own ABILITY-NAME)`
+
+Objects: each gains the ability this card declares as `(hidden ABILITY-NAME …)`, in layer 6 (613.1f).
+
+#### `lose-ability`
+
+`(lose-ability KEYWORD)`
+
+Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f). KEYWORD is a keyword's name (a prelude keyword or an intrinsic one); anything else is refused, since it would remove nothing.
+
+#### `lose-all-abilities`
+
+`(lose-all-abilities)`
+
+Objects: they lose all abilities they have so far in layer 6 (613.1f); one granted by a later effect stays.
+
+### Power and toughness: layer 7 (613.4)
+
+#### `cda-pt`
+
+`(cda-pt P T)`
+
+Objects: a characteristic-defining ability setting their power and toughness to P and T ("*/*"; 604.3): it functions in every zone. Layer 7a (613.4a).
+
+#### `modify-pt`
+
+`(modify-pt P T)`
+
+Objects: they get +P/+T; negative numbers for -P/-T. Layer 7c (613.4c).
+
+#### `set-base-power`
+
+`(set-base-power P)`
+
+Objects: their base power becomes P, the toughness unchanged ("this creature's base power becomes …", 208.4a). Layer 7b (613.4b).
+
+#### `set-base-pt`
+
+`(set-base-pt P T)`
+
+Objects: their base power and toughness become P and T, numbers that may refer to the object as `it`. Layer 7b (613.4b).
+
+#### `set-base-toughness`
+
+`(set-base-toughness T)`
+
+Objects: their base toughness becomes T, the power unchanged: the toughness side of an exchange with another number (701.12g). Layer 7b (613.4b).
+
+#### `switch-pt`
 
 `(switch-pt)`
 
 Objects: their power and toughness are switched. Layer 7d (613.4d).
 
-### `toxic-value`
+### Combat rules: attacking and blocking (508, 509)
 
-`(toxic-value N)`
+#### `assign-as-though-unblocked`
 
-Objects: a toxic ability's N (702.164a): combat damage a creature deals to a player also gives that player poison counters equal to the sum of its toxic values (702.164b-c). The keyword `toxic` is this.
+`(assign-as-though-unblocked)`
 
-### `unblockable`
+Objects: when one of these attackers is blocked, its controller may have it assign its combat damage as though it weren't blocked, to what it attacks (510.1b) instead of to its blockers (510.1c).
+
+#### `attack-tax`
+
+`(attack-tax PLAYER (cost …) [:player-only])`
+
+Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement forces paying it (508.1d). `:player-only`: attacking that player only, not their planeswalkers ("creatures can't attack you unless …").
+
+#### `attacks-despite-defender`
+
+`(attacks-despite-defender)`
+
+Objects: they can attack as though they didn't have defender: it lifts `(cant-attack :defender)` (702.3b), no other restriction.
+
+#### `block-additional`
+
+`(block-additional [N])`
+
+Objects: each can block N more creatures each combat than the one it normally can (509.1a); N is a number, 1 if omitted, and several of these add up.
+
+#### `block-restriction`
+
+`(block-restriction PRED)`
+
+Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or (has flying) (has reach))` (702.9b). In PRED, `it` is the attacker: `(not (power > (power it)))`.
+
+#### `can-block-only`
+
+`(can-block-only PRED)`
+
+Objects: these creatures can block only attackers matching PRED (509.1b).
+
+#### `cant-attack`
+
+`(cant-attack [:defender | :unless NAME CONDITION])`
+
+Objects: these creatures can't attack (508.1c). `:defender` is the restriction of defender (702.3b), which `attacks-despite-defender` lifts. `:unless` forbids attacking a player, or a planeswalker they control, for whom CONDITION, with NAME bound to that player, is false.
+
+#### `cant-block`
+
+`(cant-block)`
+
+Objects: these creatures can't block (509.1b).
+
+#### `damage-by-toughness`
+
+`(damage-by-toughness)`
+
+Objects: each of these creatures assigns combat damage equal to its toughness rather than its power (an exception to 510.1a). Its power doesn't change, and other damage it deals isn't affected.
+
+#### `goaded`
+
+`(goaded PLAYERS)`
+
+Objects: these creatures are goaded by PLAYERS: each attacks each combat if able, and attacks a player other than those if able (701.15b). The prelude's `(goad X)` writes it.
+
+#### `lure`
+
+`(lure)`
+
+Objects: all creatures able to block one of these attackers do so (a blocking requirement on each, 509.1c).
+
+#### `may-exert-as-attacks`
+
+`(may-exert-as-attacks)`
+
+Objects: "you may exert this creature as it attacks" (701.43d): an optional cost to attack, its controller asked as it is declared an attacker (508.1g) and the exert paid with the other costs to attack (508.1h-j). "When you do" is `(triggered (performs x (is this) :action exert) …)`, linked to it (607.2h): a card with this has no other way to exert itself. "If this creature hasn't been exerted this turn, you may …" is a `:if` on its static.
+
+#### `min-blockers`
+
+`(min-blockers N)`
+
+Objects: these attackers can't be blocked except by N or more creatures, N a literal number (509.1b); menace is 2 (702.111b). Of several, the largest counts.
+
+#### `must-attack`
+
+`(must-attack [OBJECT|PLAYER])`
+
+Objects: these creatures attack each combat if able (508.1d); with an argument, they attack that player or that planeswalker if able. A cost to attack is never paid for it.
+
+#### `must-attack-other-than`
+
+`(must-attack-other-than PLAYERS)`
+
+Objects: these creatures attack each combat if able and attack a player other than PLAYERS if able (508.1d), without being goaded (Kardur, Doomscourge). Each such effect is its own requirement.
+
+#### `must-be-blocked`
+
+`(must-be-blocked)`
+
+Objects: each of these attackers must be blocked if able, by at least one creature (509.1c).
+
+#### `must-block`
+
+`(must-block [ATTACKER])`
+
+Objects: these creatures block ATTACKER (an object, or several) if able; without ATTACKER, they block if able, whichever attacker ("blocks each combat if able", "blocks this turn if able"; 509.1c).
+
+#### `unblockable`
 
 `(unblockable)`
 
 Objects: these attackers can't be blocked (509.1b).
 
-### `untaps-during-others-untap-steps`
+### Rules on objects: casting, costs, protection and what can be done to them
+
+#### `cant-activate`
+
+`(cant-activate [:non-mana])`
+
+Objects: their activated abilities can't be activated; players: they can't activate abilities (602.5). `:non-mana` leaves mana abilities out of the prohibition.
+
+#### `cant-be-countered`
+
+`(cant-be-countered)`
+
+Objects (spells and abilities on the stack): they can't be countered (101.2). A spell's own ability saying so functions on the stack (113.6g): write it in a `(static :zone stack …)`.
+
+#### `cant-be-countered-by`
+
+`(cant-be-countered-by PRED)`
+
+Objects (spells and abilities on the stack): they can't be countered by a spell, or by an ability of a source, matching PRED (101.2).
+
+#### `cant-be-regenerated`
+
+`(cant-be-regenerated)`
+
+Objects: they can't be regenerated: a regeneration shield isn't applied to their destruction (701.19c).
+
+#### `cant-be-targeted-by`
+
+`(cant-be-targeted-by PRED)`
+
+Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2); `(cant-be-targeted-by any)` is shroud (702.18a). `controlled-by` in PRED reads the controller of the spell or ability (113.8), not of its source ("spells or abilities your opponents control"). On players too: they can't be the target of such a spell or ability (`cant-be-countered-by` is for spells only).
+
+#### `cant-have-counters`
+
+`(cant-have-counters [KIND])`
+
+Objects or players: counters can't be put on them (122.1); with KIND, only counters of that kind.
+
+#### `hexproof`
+
+`(hexproof [PRED])`
+
+Objects or players: they can't be the target of spells or abilities controlled by an opponent of the object's controller (702.11b), or of the player (702.11c). With PRED, "hexproof from [quality]": only of spells matching PRED and of abilities whose source matches it (702.11d). On objects write the keyword, `(keyword hexproof)`, `(keyword hexproof-from PRED)`: it is what "has hexproof" and "loses hexproof" find (702.11e).
+
+#### `indestructible`
+
+`(indestructible)`
+
+Objects: they can't be destroyed, and lethal damage doesn't destroy them (702.12b).
+
+#### `landwalk`
+
+`(landwalk SUBTYPE)`
+
+Objects: these attackers can't be blocked as long as the defending player controls a land with that subtype (702.14c), a land type (205.3i; `urzas` for Urza's).
+
+#### `may-cast`
+
+`(may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED] [:transformed])`
+
+Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid. `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card") covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3). `:once-each-turn`: one spell each turn, for the permission's source ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`, 601.3): used up by a spell cast with it when no other permission would allow that spell. `:as-spell PRED`: "you may cast [PRED] spells from …" (an Aura or Equipment spell, a creature spell): each way the card could be cast (a face, face down, an alternative cost) is allowed when the spell it would become matches PRED (601.3e: the back face of a modal double-faced card, an Adventure, a face-down creature spell); the set is then the cards it may cover, `(cards-in you graveyard)`. Not with `:as`. `:transformed`: "cast it transformed" (712.8a): a double-faced card is put on the stack back face up, judged by that face alone (712.8c) with its front face's mana value (202.3b), and the permanent it becomes enters back face up (712.10: disturb, 702.146a-b). Only with `:cost`: a nonmodal back face has no mana cost to pay (118.6).
+
+#### `may-play`
+
+`(may-play [:free | :lands])`
+
+Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost (118.9a), so neither bestowed nor face down. `:lands`: only as lands ("you may play lands from your graveyard", 305.1). A set of cards in a library, the command zone, or another player's hand or graveyard is refused: playing is offered from your hand and graveyard and from exile (601.3).
+
+#### `no-mana-cost`
+
+`(no-mana-cost)`
+
+A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its mana value is 0 (707.9b, 202.3a; embalm, eternalize). In an `affect` it is refused.
+
+#### `optional-cost`
+
+`(optional-cost (cost …) :as NAME [:opponent] [:repeatable])`
+
+Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack (affect this …))`: anywhere else it is refused (601.2b). `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`. `:repeatable`: it may be paid any number of times (squad, 702.157a), read by `times-paid`.
+
+#### `protection`
+
+`(protection PRED)`
+
+Objects: protection from what matches PRED (702.16a): they can't be targeted (702.16b), enchanted or equipped (702.16c) by it, or blocked by it (702.16f), and its damage to them is prevented (702.16e). On players only `(protection any)` compiles: it is `(protection-from-everything)` (702.16j).
+
+#### `spells-have`
+
+`(spells-have PRED (keyword NAME ARG…))`
+
+Players, in a static ability: "[PRED] spells you cast have [keyword]" (convoke, improvise, affinity, replicate …). The spells they control on the stack matching PRED have the keyword (layer 6), and a card is judged with it as the spell it would become before it is cast: whether it can be cast and paid for, its total cost and its optional costs (601.2f, 702.51a). In ARG…, `it` is the spell ("the replicate cost is equal to its mana cost": `(mana-cost-of it)`). Not in an effect: its spells would be fixed as it begins (611.2c).
+
+#### `spend-only-from`
+
+`(spend-only-from PRED)`
+
+Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast them. In a card's own static ability, not an effect.
+
+#### `toxic-value`
+
+`(toxic-value N)`
+
+Objects: a toxic ability's N (702.164a): combat damage a creature deals to a player also gives that player poison counters equal to the sum of its toxic values (702.164b-c). The keyword `toxic` is this.
+
+#### `untaps-during-others-untap-steps`
 
 `(untaps-during-others-untap-steps)`
 
 Objects: these permanents untap during each other player's untap step too, with that player's (502.3).
+
+### Rules on players
+
+#### `alternative-cost`
+
+`(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn] [:during STEP])`
+
+Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost". `:once-each-turn`: for one spell each turn, for its source ("once each turn, you may pay {0} rather than …"; 118.9, 601.3). `:during STEP` (with `:as`): only during that step of the player's own turn, and then any time they could cast an instant, whatever the card's timing (702.190a). What the cost's parts were paid with is `(paid-with SPELL)`.
+
+#### `ascends`
+
+`(ascends)`
+
+Players: any time they control ten or more permanents, they get the city's blessing (702.131b).
+
+#### `cant-cast`
+
+`(cant-cast [PRED] [:more-than N])`
+
+Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED is omitted. `:more-than N`: "can't cast more than N [PRED] spells each turn": each of them can't once they have cast N spells matching PRED this turn, each judged as it was cast (608.2i); "each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells" is `(cant-cast (not artifact) :more-than 1)`.
+
+#### `cant-gain-life`
+
+`(cant-gain-life)`
+
+Players: they can't gain life (119.7).
+
+#### `cant-pay-life-for-costs`
+
+`(cant-pay-life-for-costs)`
+
+Players: they can't pay life to cast a spell or activate an ability, a mana ability's included (118.3); a Phyrexian mana symbol is then paid with mana. Paying life as a spell or ability resolves ("unless", "you may", 118.12) or for a special action (116.1) is still allowed (unlike `life-cant-change`, which forbids every payment, 119.8).
+
+#### `cant-play-lands`
+
+`(cant-play-lands [PRED])`
+
+Players: they can't play lands (305.1, 101.2), or only those matching PRED, judged where the card is: "can't play land cards from graveyards" is `(cant-play-lands (in-zone graveyard))`. A land put onto the battlefield by an effect isn't played (305.4).
+
+#### `cant-sacrifice-for-costs`
+
+`(cant-sacrifice-for-costs PRED)`
+
+Players: they can't sacrifice permanents matching PRED to pay the cost of casting a spell or activating an ability, a mana ability's included (118.3). Sacrificing them for an effect is still allowed, a cost paid as a spell or ability resolves too ("unless", "you may", 118.12), and so is a special action's cost (116.1).
+
+#### `cant-search`
+
+`(cant-search)`
+
+Players: they can't search libraries (701.23); `(can-search)` leaves them out.
+
+#### `cast-from-top`
+
+`(cast-from-top [PRED] [:additional (cost …)] [:once-each-turn])`
+
+Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), which this doesn't reveal. `:additional`: by paying that cost as well ("by removing a counter from a creature you control in addition to paying their other costs"; 118.8, 601.2f). `:once-each-turn`: one spell each turn ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`): the spell cast with it uses it up until the next turn, for its source (601.3).
+
+#### `damage-cant-be-prevented`
+
+`(damage-cant-be-prevented [:combat] [:source PRED])`
+
+Players: while it applies to any player, no damage at all can be prevented, whoever would be dealt it (615.12); write it on `(players)`. `:combat`: only combat damage ("combat damage can't be prevented"); `:source`: only damage a source matching PRED would deal, read as it last existed.
+
+#### `extra-land-drops`
+
+`(extra-land-drops N)`
+
+Players: they may play N additional lands on each of their turns, N a literal number (305.2); several of these add up.
+
+#### `extra-vote`
+
+`(extra-vote N [:optional])`
+
+Players: while voting they get N additional votes, cast at the same time as their vote (701.38d); `:optional`: they may cast them ("you may vote an additional time"). N a literal number.
+
+#### `flash-for`
+
+`(flash-for PRED)`
+
+Players: they may cast spells matching PRED as though those spells had flash (601.3b).
+
+#### `keep-mana`
+
+`(keep-mana [COLOR])`
+
+Players: they don't lose unspent mana, or unspent mana of that color, as steps and phases end (an exception to 106.4, 500.5). One effect's own mana only: `add-mana`'s `:until`.
+
+#### `lands-from-top`
+
+`(lands-from-top)`
+
+Players: they may play lands from the top of their library (305.1, 401.5).
+
+#### `life-cant-change`
+
+`(life-cant-change)`
+
+Players: their life total can't change: they neither gain life (119.7) nor lose it, nor pay life (119.8).
+
+#### `look-at-top`
+
+`(look-at-top)`
+
+Players: they may look at the top card of their library any time (401.5).
+
+#### `max-hand-size`
+
+`(max-hand-size N [:change])`
+
+Players: their maximum hand size is N, which they discard down to in their cleanup step (402.2, 514.1); `:change`: it changes by N instead ("is reduced by seven" is `-7`). Several apply in timestamp order (613.11), starting from seven; `no-max-hand-size` overrides them all.
+
+#### `no-max-hand-size`
+
+`(no-max-hand-size)`
+
+Players: they have no maximum hand size, so they discard nothing in their cleanup step (402.2).
+
+#### `play-from-top`
+
+`(play-from-top [PRED])`
+
+Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), and that top card is revealed to every player. Lands aren't played with it.
+
+#### `protection-from-everything`
+
+`(protection-from-everything)`
+
+Players: they can't be the target of spells or abilities, and all damage that would be dealt to them is prevented (702.16j).
+
+#### `repeat-action`
+
+`(repeat-action ACTION N)`
+
+Players: if they would take the keyword action, they take it N times instead, N a literal number (614.1a); several of these multiply. Read by the actions whose definition says so (proliferate).
+
+#### `reveal-top`
+
+`(reveal-top)`
+
+Players: they play with the top card of their library revealed (401.5).
+
+#### `skip-step`
+
+`(skip-step untap|upkeep|draw)`
+
+Players: they skip that step of their turns (614.10): the turn goes on as though it didn't exist (500.11). "Skip your draw step" is a static of it on `you`; "skip your draw step this turn", an `(effect :end-of-turn …)`. Judged as the step would begin. "Your next untap step" isn't this.
+
+#### `spend-mana-as`
+
+`(spend-mana-as any-color|any-type [PRED])`
+
+Players: they may spend mana as though it were mana of any color (of any type: {C} too) to pay for what matches PRED: a spell they cast, or an ability whose source it is (tell them apart with `spell`); left out, for any cost (609.4b). Objects: the effect's controller may, to cast that card from where it is, or to activate that permanent's abilities. It changes neither the cost nor what mana was spent.
 
 ## Event patterns: what triggers and replacements match
 

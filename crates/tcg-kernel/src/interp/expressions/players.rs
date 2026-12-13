@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §8): Players: who, their life, whose turn it is.
+//! Expressions (ir-v2 §7): Players: who, their life, whose turn it is.
 
 use super::*;
 

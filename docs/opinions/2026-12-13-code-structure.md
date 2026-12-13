@@ -224,6 +224,11 @@ Each step is one commit, and the gate runs after each:
    (`this`, `x`, `you`…, "Atoms" in the reference), bindings, selectors and the dispatcher. One arm names three forms
    (`some-player`, `max-over`, `sum-over`), so `some-player` is under values here and `SomePlayer` under players in the
    kernel. 670 forms, `signatures.rs` unchanged, the construct inventory identical.
+   *Compiler modifications done 2026-12-13:* `compile/modifications/`, the layered forms by their layer (613.1, as
+   `Mod::layer` says): copy and control, types and colors, abilities, power and toughness; then the rules that
+   aren't layered: combat, rules on objects (`permissions.rs`), rules on players (the `PLAYERS_ONLY` list and the
+   doc lines that begin "Players:"). The kernel's `apply_layer` has no subfamilies yet; this grouping is the one it
+   would take. 670 forms, the construct inventory identical.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
 
 When: on master, with no builders or batches in flight (every move conflicts with work on other branches). The bench

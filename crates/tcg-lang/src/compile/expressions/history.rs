@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §8): History: what happened this turn and this game.
+//! Expressions (ir-v2 §7): History: what happened this turn and this game.
 
 use super::*;
 

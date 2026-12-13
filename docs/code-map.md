@@ -216,22 +216,22 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `only`, `all`, `with`, `contains`, `canon`
 - **`src/interp/exec.rs`** (1293 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `choosable`, `among_ok`, `among_alone`, `name_or_last`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `effect_event`, `grant_args_now`
-- **`src/interp/expressions/casting.rs`** (51 lines): Expressions (ir-v2 §8): Casting and payment: the mana spent, the costs paid, kicker.
+- **`src/interp/expressions/casting.rs`** (51 lines): Expressions (ir-v2 §7): Casting and payment: the mana spent, the costs paid, kicker.
   - fns: `eval_casting`
-- **`src/interp/expressions/characteristics.rs`** (169 lines): Expressions (ir-v2 §8): Characteristics and counters: power, mana value, colors, types, names, devotion.
+- **`src/interp/expressions/characteristics.rs`** (169 lines): Expressions (ir-v2 §7): Characteristics and counters: power, mana value, colors, types, names, devotion.
   - fns: `eval_characteristics`
-- **`src/interp/expressions/history.rs`** (160 lines): Expressions (ir-v2 §8): History: what happened this turn and this game.
+- **`src/interp/expressions/history.rs`** (160 lines): Expressions (ir-v2 §7): History: what happened this turn and this game.
   - fns: `eval_history`
 - **`src/interp/expressions/mod.rs`** (338 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - types: `Departed`
   - fns: `vote_matches`, `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `dealt_this_way_from`, `times_resolved_this_turn`, `stack_data_or_lki`, `power_or_lki`, `controller_or_lki`, `with_departed`, `players_now`, `drop`, `names_of`
-- **`src/interp/expressions/objects.rs`** (261 lines): Expressions (ir-v2 §8): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
+- **`src/interp/expressions/objects.rs`** (261 lines): Expressions (ir-v2 §7): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
   - fns: `eval_objects`
-- **`src/interp/expressions/players.rs`** (131 lines): Expressions (ir-v2 §8): Players: who, their life, whose turn it is.
+- **`src/interp/expressions/players.rs`** (131 lines): Expressions (ir-v2 §7): Players: who, their life, whose turn it is.
   - fns: `eval_players`
-- **`src/interp/expressions/values.rs`** (165 lines): Expressions (ir-v2 §8): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+- **`src/interp/expressions/values.rs`** (165 lines): Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
   - fns: `eval_values`
-- **`src/interp/expressions/votes.rs`** (77 lines): Expressions (ir-v2 §8): Votes and designations: votes, the monarch, the city's blessing, day and night.
+- **`src/interp/expressions/votes.rs`** (77 lines): Expressions (ir-v2 §7): Votes and designations: votes, the monarch, the city's blessing, day and night.
   - fns: `eval_votes`
 - **`src/interp/mod.rs`** (528 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
@@ -319,28 +319,43 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `craft`, `is_this`, `pattern_used`
 - **`src/compile/costs.rs`** (312 lines): Cost parts (118, ir-v2 §7): `(cost …)` and its parts, mana costs.
   - fns: `mana`, `constant_cost`, `cost`
-- **`src/compile/expressions/casting.rs`** (72 lines): Expressions (ir-v2 §8): Casting and payment: the mana spent, the costs paid, kicker.
+- **`src/compile/expressions/casting.rs`** (72 lines): Expressions (ir-v2 §7): Casting and payment: the mana spent, the costs paid, kicker.
   - fns: `expr_casting`
-- **`src/compile/expressions/characteristics.rs`** (82 lines): Expressions (ir-v2 §8): Characteristics and counters: power, mana value, colors, types, names, devotion.
+- **`src/compile/expressions/characteristics.rs`** (82 lines): Expressions (ir-v2 §7): Characteristics and counters: power, mana value, colors, types, names, devotion.
   - fns: `expr_characteristics`
-- **`src/compile/expressions/history.rs`** (106 lines): Expressions (ir-v2 §8): History: what happened this turn and this game.
+- **`src/compile/expressions/history.rs`** (106 lines): Expressions (ir-v2 §7): History: what happened this turn and this game.
   - fns: `expr_history`
-- **`src/compile/expressions/mod.rs`** (152 lines): Expressions (ir-v2 §8): Atoms.
+- **`src/compile/expressions/mod.rs`** (152 lines): Expressions (ir-v2 §7): Atoms.
   - types: `Subfamily`
   - fns: `expr`, `selector_call`, `vote_named`, `step_named`
-- **`src/compile/expressions/objects.rs`** (228 lines): Expressions (ir-v2 §8): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
+- **`src/compile/expressions/objects.rs`** (228 lines): Expressions (ir-v2 §7): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
   - fns: `expr_objects`
-- **`src/compile/expressions/players.rs`** (135 lines): Expressions (ir-v2 §8): Players: who, their life, whose turn it is.
+- **`src/compile/expressions/players.rs`** (135 lines): Expressions (ir-v2 §7): Players: who, their life, whose turn it is.
   - fns: `expr_players`
-- **`src/compile/expressions/values.rs`** (118 lines): Expressions (ir-v2 §8): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+- **`src/compile/expressions/values.rs`** (118 lines): Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
   - fns: `expr_values`
-- **`src/compile/expressions/votes.rs`** (86 lines): Expressions (ir-v2 §8): Votes and designations: votes, the monarch, the city's blessing, day and night.
+- **`src/compile/expressions/votes.rs`** (86 lines): Expressions (ir-v2 §7): Votes and designations: votes, the monarch, the city's blessing, day and night.
   - fns: `expr_votes`
 - **`src/compile/mod.rs`** (1220 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
-- **`src/compile/modifications.rs`** (981 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/modifications/abilities.rs`** (124 lines): Modifications (ir-v2 §8): Abilities: layer 6 (613.1f).
+  - fns: `modification_abilities`
+- **`src/compile/modifications/combat.rs`** (152 lines): Modifications (ir-v2 §8): Combat rules: attacking and blocking (508, 509).
+  - fns: `modification_combat`
+- **`src/compile/modifications/copy.rs`** (77 lines): Modifications (ir-v2 §8): Copy and control: layers 1 and 2 (613.1a-b).
+  - fns: `modification_copy`
+- **`src/compile/modifications/mod.rs`** (117 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+  - types: `Subfamily`
   - fns: `colors`, `modification`
+- **`src/compile/modifications/permissions.rs`** (255 lines): Modifications (ir-v2 §8): Rules on objects: casting, costs, protection and what can be done to them.
+  - fns: `modification_permissions`
+- **`src/compile/modifications/players.rs`** (272 lines): Modifications (ir-v2 §8): Rules on players.
+  - fns: `modification_players`
+- **`src/compile/modifications/pt.rs`** (34 lines): Modifications (ir-v2 §8): Power and toughness: layer 7 (613.4).
+  - fns: `modification_pt`
+- **`src/compile/modifications/types.rs`** (70 lines): Modifications (ir-v2 §8): Types and colors: layers 4 and 5 (613.1d-e).
+  - fns: `modification_types`
 - **`src/compile/patterns.rs`** (831 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
 - **`src/compile/predicates.rs`** (428 lines): Predicates (ir-v2 §8): conditions on objects and players.

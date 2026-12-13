@@ -495,7 +495,7 @@
       "reasoning": "(cant-have KEYWORD) on objects (Mod::CantHave): the keyword is removed at apply time and again after every layer-6 effect, whatever its timestamp, so a later grant doesn't give it back (Archetypes, Arcane Lighthouse). Test: cards/scenarios/engine-gap-round-9.sx 'can't have' games; lose-ability is the timestamped form.",
       "code": [
         "crates/tcg-kernel/src/chars/project.rs",
-        "crates/tcg-lang/src/compile/modifications.rs"
+        "crates/tcg-lang/src/compile/modifications/abilities.rs"
       ],
       "tags": [
         "layers"
@@ -4102,7 +4102,7 @@
       "status": "implemented",
       "reasoning": "(extra-vote N [:optional]) on players (Mod::ExtraVote); Expr::VotesCast counts them: the voter casts 1 + N votes in a row when their turn to vote comes, then each optional one under a may ('you may vote an additional time').",
       "code": [
-        "crates/tcg-lang/src/compile/modifications.rs",
+        "crates/tcg-lang/src/compile/modifications/players.rs",
         "crates/tcg-lang/src/compile/statements.rs",
         "crates/tcg-kernel/src/interp/expressions/votes.rs"
       ],
@@ -6056,7 +6056,7 @@
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-lang/src/compile/costs.rs",
-        "crates/tcg-lang/src/compile/modifications.rs",
+        "crates/tcg-lang/src/compile/modifications/players.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [

@@ -53,7 +53,7 @@ FAMILIES = [
     ('costs', 'Cost parts', 'costs.rs', 'cost', (12, 20), True),
     ('expressions', 'Expressions', 'expressions/', 'expr', (8, 12, 20), True),
     ('predicates', 'Predicates', 'predicates.rs', 'pred', (8, 12, 16), True),
-    ('modifications', 'Modifications: what an `affect` or an effect changes', 'modifications.rs', 'modification', (8,), True),
+    ('modifications', 'Modifications: what an `affect` or an effect changes', 'modifications/', 'modification', (8,), True),
     ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), True),
 ]
 # A family whose file is a directory (`verbs/`) is split by subfamily: one file each, its forms in the
@@ -97,7 +97,7 @@ PRELUDE_FAMILIES = [
 VALUES = [
     ('Zone names', 'statements.rs', 'zone'),
     ('Step names', 'expressions/mod.rs', 'step_named'),
-    ('Color names', 'modifications.rs', 'colors'),
+    ('Color names', 'modifications/mod.rs', 'colors'),
     ('Counter kinds with rules of their own', 'mod.rs', 'counter_kind_supported'),
 ]
 FN = re.compile(r'^\s*(?:pub(?:\([a-z]+\))? )?fn ([a-z_0-9]+)')
