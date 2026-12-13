@@ -127,9 +127,22 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `paying_pool`, `restriction_met`, `paying_colorless`, `fix_computed_mana`, `lock_cost`, `finish_pay`, `bind_paid`, `convokable`, `delvable`, `flexible_takes`, `generic_only_fits`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `gather`, `finish_gather`, `remove_among`, `counter_kinds_on`, `remove_for_cost`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (373 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`, `resolved`, `inherited_grants`
-- **`src/chars.rs`** (2351 lines): Characteristics and the projection (P5; v0.5 §5.4).
-  - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `AbilityCostRule`, `Activation`, `RuleKey`, `EventRule`, `Pass`, `Inst`, `Find`, `Partial`, `CharsMap`, `Hyp`
-  - fns: `printed`, `ident`, `is_keyword`, `is`, `intrinsic_mana`, `has`, `effect`, `layer_of`, `copiable_exception`, `colors_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `face_card`, `copied_card`, `face_of`, `room_chars`, `face_down_chars`, `base_chars`, `token_def_matches`, `card_chars`, `mana_source`, `chars`, `chars_as_cast`, `spells_have`, `creatures`, `with_projection`, `projection_now`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `project_now`, `counter_rules`, `depends`, `pt_reader`, `pt_amounts`, `counters_give_statics`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `top_and_ascend`, `lands_from_top`, `legal_mods_env`, `cost_change`, `cost_additions`, `cost_change_of`, `cost_delta`, `ability_cost`, `power_up_cost`, `powered_up`, `exhausted`, `ability_cost_change`, `event_rules`, `cant_lose`, `chars_or_lki`, `unbestowed`, `recorded_copy`, `apply_exceptions`, `copy_effects`, `last_copy_effect`, `copiable_values`, `copy_source`, `source_chars`, `cant_win`, `grant_values`, `half_cost`, `instance_cost`, `ability_instances`, `card_abilities`, `pt_counter`, `power_up_name`, `exhaust_name`, `zones_in`
+- **`src/chars/abilities.rs`** (213 lines): An object's ability instances and the costs of its activated abilities (602.2b, 601.2f).
+  - fns: `ability_cost`, `power_up_cost`, `powered_up`, `exhausted`, `ability_cost_change`, `grant_values`, `half_cost`, `instance_cost`, `ability_instances`, `card_abilities`, `power_up_name`, `exhaust_name`
+- **`src/chars/base.rs`** (274 lines): The printed characteristics of an object: its card's face, a room's unlocked doors, a face-down object (708.2), a token's definition.
+  - fns: `face_card`, `copied_card`, `face_of`, `room_chars`, `face_down_chars`, `base_chars`, `token_def_matches`, `card_chars`, `colors_of`
+- **`src/chars/copy.rs`** (221 lines): Copiable values (707.2): copy effects, their exceptions, and what a token copy is made from.
+  - fns: `unbestowed`, `recorded_copy`, `apply_exceptions`, `copy_effects`, `last_copy_effect`, `copiable_values`, `copy_source`, `source_chars`, `copiable_exception`
+- **`src/chars/layers.rs`** (512 lines): What each modification does in its layer (613.1-613.4), and counters' effects on power, toughness and keywords (122.1a, 613.4c).
+  - types: `Find`
+  - fns: `pt_reader`, `pt_amounts`, `counters_give_statics`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `layer_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `pt_counter`
+- **`src/chars/mod.rs`** (477 lines): Characteristics and the projection (P5; v0.5 §5.4).
+  - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `AbilityCostRule`, `Activation`, `RuleKey`, `EventRule`, `Pass`, `Inst`, `Partial`, `CharsMap`, `Hyp`
+  - fns: `printed`, `ident`, `is_keyword`, `is`, `intrinsic_mana`, `has`, `effect`, `mana_source`, `chars`, `chars_as_cast`, `creatures`, `with_projection`, `projection_now`, `chars_or_lki`, `zones_in`
+- **`src/chars/project.rs`** (527 lines): Computing the projection (613): the continuous effects instantiated from static abilities and recorded effects, ordered by dependency and timestamp, and applied layer by layer.
+  - fns: `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `project_now`, `depends`
+- **`src/chars/rules.rs`** (182 lines): The projection's rule objects other than characteristics: legality (101.2), the counter rules, cost changes of spells (601.2f), event rules, winning and losing.
+  - fns: `spells_have`, `counter_rules`, `legal_mods`, `top_and_ascend`, `lands_from_top`, `legal_mods_env`, `cost_change`, `cost_additions`, `cost_change_of`, `cost_delta`, `event_rules`, `cant_lose`, `cant_win`
 - **`src/combat.rs`** (252 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `subsets`, `choose`, `enumerate`

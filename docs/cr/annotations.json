@@ -435,7 +435,7 @@
       "status": "partial",
       "reasoning": "Triggered abilities are listened for in exile when they say :zone exile (madness).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/project.rs",
         "cards/prelude.card"
       ],
       "tags": [
@@ -468,7 +468,7 @@
       "rule": "113.10",
       "reasoning": "Granted abilities are instances (definition, arguments, provenance); inline quoted abilities are hoisted by the compiler into definitions of the granting card, closed over granter and the bindings in scope (docs/architectures/granting-abilities.md).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars",
         "crates/tcg-lang/src/compile"
       ],
       "tags": [
@@ -481,7 +481,7 @@
       "status": "implemented",
       "reasoning": "(cant-have KEYWORD) on objects (Mod::CantHave): the keyword is removed at apply time and again after every layer-6 effect, whatever its timestamp, so a later grant doesn't give it back (Archetypes, Arcane Lighthouse). Test: cards/scenarios/engine-gap-round-9.sx 'can't have' games; lose-ability is the timestamped form.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/project.rs",
         "crates/tcg-lang/src/compile/mods.rs"
       ],
       "tags": [
@@ -497,7 +497,7 @@
         "crates/tcg-kernel/src/state/access.rs",
         "crates/tcg-kernel/src/state/apply.rs",
         "crates/tcg-kernel/src/state/mod.rs",
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars",
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
@@ -509,7 +509,7 @@
       "rule": "114.4",
       "reasoning": "An emblem's abilities function in the command zone: triggered and static ones (C0), and activated ones, listed from the command zone by its controller (census c4: Ob Nixilis's emblem).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/project.rs",
         "crates/tcg-kernel/src/triggers.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
@@ -645,7 +645,8 @@
       "reasoning": "(static :ignore (cost …) RULE…): Response::Ignore at priority pays the cost in its own scope and records (player, source, ability) for the turn; the ability's effect skips that player.",
       "code": [
         "crates/tcg-kernel/src/cast/abilities.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs",
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "tags": [
         "k7"
@@ -1083,7 +1084,8 @@
       "status": "implemented",
       "reasoning": "A keyword counter gives its keyword in layer 6 (613.1f), applied as layer 6 begins (counters' timestamps aren't kept: an earlier 'loses all abilities' removes it too, a recorded bound). Pitfall: a counter whose keyword has a static ability (decayed: can't block) needs the full layer pass even when nothing else does (counters_give_statics; batch 10).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "k9"
@@ -1095,7 +1097,7 @@
       "status": "implemented",
       "reasoning": "Two rules made by the projection for a permanent with a shield counter, however many: they are the rules', not an ability (losing all abilities doesn't matter). Only a destruction by an effect is replaced: the state-based action for lethal damage has its own cause (Cause::DestroyForDamage, 704.5g-h). Damage that can't be prevented still removes a counter (615.12).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/rules.rs"
       ],
       "tags": [
         "counters"
@@ -1131,7 +1133,7 @@
       "status": "implemented",
       "reasoning": "A rule made by the projection for a permanent with a finality counter: a move from the battlefield to a graveyard goes to exile.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/rules.rs"
       ],
       "tags": [
         "counters"
@@ -1245,7 +1247,7 @@
       "status": "implemented",
       "reasoning": "Colors from the mana cost; color-setting effects in layer 5.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
         "k3"
@@ -1257,7 +1259,7 @@
       "status": "implemented",
       "reasoning": "Stated colors (color indicator, token colors) replace the mana cost's.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
         "k4"
@@ -1269,7 +1271,7 @@
       "status": "partial",
       "reasoning": "chars (permanents) and chars_as_cast (a nonmodal back face cast transformed, disturb) use the front face's mana value. Not done: a copy of a nonmodal back face has mana value 0.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "layouts"
@@ -1293,7 +1295,8 @@
       "status": "implemented",
       "reasoning": "Setting card types (Mod::SetTypes) removes the subtypes correlated with a lost card type unless a remaining type is correlated with them (SubtypeSet::correlated). Fixed 2026-11-23: One with the Stars left a Goblin its creature types.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/base.rs",
+        "crates/tcg-kernel/src/chars/layers.rs",
         "crates/tcg-kernel/src/subtypes.rs"
       ],
       "tags": [
@@ -1315,7 +1318,8 @@
       "status": "implemented",
       "reasoning": "Subtypes gained in layer 4 that correspond to none of the types are dropped as the layer ends.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "text_hash": "57822aa5482e0e13"
     },
@@ -1367,7 +1371,7 @@
       "status": "implemented",
       "reasoning": "Printed power and toughness are in the card's characteristics; a crewed Vehicle is a creature with them (crew test).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars"
       ],
       "text_hash": "30492e0e1703ac3d"
     },
@@ -1486,7 +1490,8 @@
       "status": "implemented",
       "reasoning": "Setting a basic land type on a land removes its rules-text abilities in layer 4 (its intrinsic mana ability follows from the new subtype).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.4.2"
@@ -1627,7 +1632,7 @@
       "code": [
         "crates/tcg-kernel/src/state/apply.rs",
         "crates/tcg-kernel/src/state/mod.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars"
       ],
       "tags": [
         "k7"
@@ -2225,7 +2230,9 @@
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/abilities.rs",
+        "crates/tcg-kernel/src/chars/mod.rs",
+        "crates/tcg-kernel/src/chars/rules.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.8.2"
@@ -2339,7 +2346,8 @@
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/interp",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/abilities.rs",
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "k7"
@@ -2638,7 +2646,7 @@
       "status": "partial",
       "reasoning": "A static whose rules are all cda-pt functions in every zone (instantiate).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "tags": [
         "k6",
@@ -2788,7 +2796,10 @@
       "reasoning": "Designations (701.37c's X) are part of last known information.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/base.rs",
+        "crates/tcg-kernel/src/chars/copy.rs",
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/mod.rs",
         "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
@@ -2981,7 +2992,8 @@
       "status": "implemented",
       "reasoning": "Static abilities with :if conditions ('as long as', 'during your turn') generate no effect while false.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/abilities.rs",
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "tags": [
         "k6"
@@ -2993,7 +3005,9 @@
       "status": "partial",
       "reasoning": "Layer loop over layers 1, 2, 4, 5, 6, 7b–7d. Layer 3 (text) and 7a (characteristic-defining abilities) arrive when a card needs them.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs",
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "k3"
@@ -3005,7 +3019,8 @@
       "status": "implemented",
       "reasoning": "Layer 6 includes (activated-abilities-of OBJECTS): the activated abilities of their printed cards, only from supported cards (Necrotic Ooze).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "k7"
@@ -3017,7 +3032,7 @@
       "status": "partial",
       "reasoning": "Copy effects and merges are in layer 1a. An 'as … enters, it becomes N/N' effect is written as a copy of the object itself with exceptions (affect h (copy-of it :except …)), so it is copiable; a plain set-base-pt inside as-enters applies in layer 7b and isn't (the card lint enters-pt-copiable refuses it). Displaced Dinosaurs.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/copy.rs"
       ],
       "tags": [
         "layers"
@@ -3029,7 +3044,7 @@
       "status": "implemented",
       "reasoning": "copiable_values: the base values and layer 1 alone (copy effects with exceptions, 707.9b; face-down, 613.2b), or last known (Lki.copy).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/copy.rs"
       ],
       "text_hash": "616bebf981e2b7b3"
     },
@@ -3038,7 +3053,8 @@
       "status": "partial",
       "reasoning": "7b set, 7c modify, 7d switch; 7a (CDAs) and counters later.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "k3"
@@ -3050,7 +3066,8 @@
       "status": "implemented",
       "reasoning": "+1/+1 and -1/-1 counters modify power and toughness in layer 7c.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "tags": [
         "k4"
@@ -3062,7 +3079,8 @@
       "status": "implemented",
       "reasoning": "Effects latch with their affected set when they start applying; latched effects keep applying and are never treated as dependent by existence (Humility older than Opalescence: 4/4).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs",
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.4.2"
@@ -3078,7 +3096,7 @@
       "status": "implemented",
       "reasoning": "Statics take the source's timestamp, recorded effects their creation timestamp; ties by stable rule id.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "k3"
@@ -3090,7 +3108,7 @@
       "status": "partial",
       "reasoning": "A static ability's effect has the later of its object's timestamp and that of the effect that granted it. New timestamps on receiving one (613.7e) keep that.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "text_hash": "03a7637bc89614da"
     },
@@ -3122,7 +3140,8 @@
       "status": "partial",
       "reasoning": "613.8: an effect waits for those it depends on (decided by applying the other to a copy), else timestamps. The set of an effect already applying (613.6) or from a resolved spell or ability (611.2c) is fixed; in layer 7 every effect whose amounts read a power or toughness also waits for one that changes them. Counters apply first in layer 7c.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs",
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "tags": [
         "k3",
@@ -3135,7 +3154,7 @@
       "status": "implemented",
       "reasoning": "A dependent effect waits; in a dependency loop, timestamp order.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars"
       ],
       "tags": [
         "k3"
@@ -3147,7 +3166,7 @@
       "status": "implemented",
       "reasoning": "Candidates and dependencies re-evaluated after every application.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars"
       ],
       "tags": [
         "k3"
@@ -3236,7 +3255,8 @@
       "status": "implemented",
       "reasoning": "Replacements of how a permanent enters are found and matched against it as it would exist on the battlefield (hypothetical projection: a face-down 2/2, a back face); face changes are applied before the move is proposed. Of its own static abilities only those whose pattern names just it (is this) apply (Orb of Dreams). Test audit_paths::enters_replacements_see_the_face_that_enters.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/mod.rs",
+        "crates/tcg-kernel/src/chars/project.rs",
         "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
@@ -4467,7 +4487,7 @@
       "status": "implemented",
       "reasoning": "hexproof-from counts as hexproof for what has it and what loses it (is_keyword).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "design": [
         "docs/architectures/ir-v2.md"
@@ -4614,7 +4634,7 @@
       "reasoning": "Fixed 2026-11-23: last known information is recorded as a permanent phases out, and chars() reads a phased-out permanent as it last existed (608.2h): a phased-out source keeps the power and infect its Equipment gave it.",
       "code": [
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "tags": [
         "k4"
@@ -4678,7 +4698,7 @@
       "code": [
         "cards/prelude.card",
         "crates/tcg-kernel/src/db.rs",
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/abilities.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
@@ -4913,7 +4933,8 @@
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/mod.rs",
+        "crates/tcg-kernel/src/chars/rules.rs"
       ],
       "tags": [
         "keywords"
@@ -5029,7 +5050,8 @@
       "rule": "702.73a",
       "reasoning": "Changeling: every creature type of 205.3m (tcg_ir::CREATURE_TYPES), part of the base characteristics (a CDA applied first in layer 4). Test: census_c1::changeling.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs",
+        "crates/tcg-kernel/src/chars/copy.rs"
       ],
       "text_hash": "7222d244fb14563f"
     },
@@ -5323,7 +5345,7 @@
       "reasoning": "The compiler makes colorless (stated color index 5, no bit) the card's own color when it has devoid: a CDA applies before other color effects (613.3). Recorded bound: an effect granting devoid later doesn't recolor.",
       "code": [
         "crates/tcg-lang/src/compile/mod.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars"
       ],
       "tags": [
         "keywords"
@@ -5775,7 +5797,7 @@
       "reasoning": "defkeyword disguise ((c cost)): cast face down like morph (CastMode.down_as = FaceDown::Ward); face down it has ward {2} (base_chars).",
       "code": [
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
         "face-down"
@@ -5866,7 +5888,7 @@
       "reasoning": "(activated COST :exhaust …): activated only once by that object (602.5b; a new object may again, 400.7); the (activates _ :exhaust) pattern; 'exhaust abilities … cost {N} less' is (ability-cost-reduction PRED N :kind exhaust), matched on the ability's own exhaust flag (chars::Activation carries the ability's index), mana abilities included.",
       "code": [
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/abilities.rs"
       ],
       "tags": [
         "costs"
@@ -5944,7 +5966,7 @@
       "status": "partial",
       "reasoning": "(activated … :power-up): ActivationOpts.power_up. Only once: a designation 'powered-up N' on the object, counting activations (400.7: a new object may again; an effect granting 'an additional time' would raise the limit, not built). Reduction: Game::power_up_cost, ManaCost::reduced_by, if (arrived-this-turn) holds for the source, applied before the other generic changes (they commute). 'Power-up abilities … cost {N} less': (ability-cost-reduction PRED N :kind power-up), matched on the ability's own flag (chars::Activation carries the ability's index). Not built: other effects on power-up abilities (an additional activation, 'can't be activated').",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/abilities.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
@@ -6217,7 +6239,10 @@
       "status": "partial",
       "reasoning": "A copied static's grants of its card's own abilities index the copied card (Inst::card), not the copy's printed card. Fixed 2026-11-23: Clever Impersonator or Phyrexian Metamorph copying Harmonic Sliver panicked.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/base.rs",
+        "crates/tcg-kernel/src/chars/copy.rs",
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/mod.rs",
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
@@ -6231,7 +6256,8 @@
       "reasoning": "A recorded copy effect keeps the copiable values it got as it began (RecordedEffect::copied, from copiable_values: the copied object's own copy snapshot, else its printed face). Found by XMage's TwoFacedCardEffectsTest. Test audit_paths::copy_keeps_its_values.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/copy.rs",
+        "crates/tcg-kernel/src/chars/layers.rs"
       ],
       "text_hash": "33a26fb7fd4088a4"
     },
@@ -6240,7 +6266,7 @@
       "status": "implemented",
       "reasoning": "copy_source: a token copy has both faces and enters with the same face up; its recorded exceptions modify both. A copy of an object that is a copy has its values and one face.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/copy.rs"
       ],
       "text_hash": "e9c6ccb47a18ba7d"
     },
@@ -6261,7 +6287,8 @@
       "status": "implemented",
       "reasoning": "Copy exceptions include removing a supertype: Mod::RemoveSupertypes (layer 4, 205.4), on token copies' recorded effect and on copy effects' exceptions. Test: census_c1::copy_except_not_legendary.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/copy.rs",
+        "crates/tcg-kernel/src/chars/layers.rs"
       ],
       "tags": [
         "k4"
@@ -6273,7 +6300,7 @@
       "status": "implemented",
       "reasoning": "A copy exception setting power and toughness drops the copied object's characteristic-defining P/T abilities (Quicksilver Gargantuan).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/copy.rs"
       ],
       "tags": [
         "k7"
@@ -6351,7 +6378,9 @@
       "status": "implemented",
       "reasoning": "move … :face-down :is (…): the listed characteristics are compiled to a card with no name, held by FaceDown::Put; copies read them, morph turns it up.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs",
+        "crates/tcg-kernel/src/chars/layers.rs",
+        "crates/tcg-kernel/src/chars/project.rs"
       ],
       "tags": [
         "face-down"
@@ -6363,7 +6392,7 @@
       "status": "implemented",
       "reasoning": "Entering face down (manifest, cloak) the object is a 2/2 with no subtypes: the 303.4f Aura procedure is skipped for a face-down object (replace.rs; found by the random games of gap round 2, R3: a manifested Aura card stayed in the library face down). Scenario gap2-r3-forms (Killer's Mask).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/base.rs",
         "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
@@ -6463,7 +6492,7 @@
       "status": "implemented",
       "reasoning": "face_card: on the stack, the half being cast (its own characteristics, mana value and spell).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
         "layouts"
@@ -6501,7 +6530,7 @@
       "reasoning": "Rooms: split cards whose halves are Room enchantments (the gate allows them). Unlocked designations per permanent (core.unlocked, bits); on the battlefield a Room has only its unlocked halves' names, mana costs and abilities (base_chars), with the shared types. A half cast enters unlocked (709.5d: a companion Unlock on resolution); Response::UnlockDoor is the special action paying the half's mana cost (709.5e, 116.2m: own main phase, empty stack); (door-unlocked x (is this)) triggers only for the ability's own half (709.5h); (unlocked-doors X). Test audit_paths::rooms; XMage RoomCardTest.",
       "code": [
         "crates/tcg-kernel/src/db.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
         "layouts"
@@ -6513,7 +6542,7 @@
       "status": "implemented",
       "reasoning": "A copy of a Room permanent takes both halves and renders them with its own unlocked designations (Game::room_chars, applied in layer 1); the unlock special action and verb read the effective card. Fixed 2026-11-23 (XMage RoomCardTest::testCopyOnBattlefield).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/layers.rs"
       ],
       "text_hash": "614b03ca051aca69"
     },
@@ -6548,7 +6577,7 @@
       "status": "implemented",
       "reasoning": "A double-faced card's back face is (back-face NAME …) in its file, registered as its own definition; a transformed permanent has the back face's characteristics, with the front face's mana value (712.6d); anywhere else, the front face (a move makes a new, front-up object).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars",
         "crates/tcg-kernel/src/db.rs"
       ],
       "tags": [
@@ -6561,7 +6590,7 @@
       "status": "implemented",
       "reasoning": "chars: a nonmodal card back face up takes its front face's mana value; modal back faces, Adventures and split halves their own.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
         "layouts"
@@ -6781,7 +6810,7 @@
       "status": "implemented",
       "reasoning": "Event::Adventure sets StackData.adventure; face_card gives the Adventure's definition on the stack (characteristics and spell).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/base.rs",
         "crates/tcg-kernel/src/state/apply.rs"
       ],
       "tags": [
@@ -6808,7 +6837,7 @@
       "status": "implemented",
       "reasoning": "face_card: the normal characteristics everywhere except the stack as an Adventure.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
         "layouts"
@@ -6819,7 +6848,8 @@
       "rule": "719.3b",
       "reasoning": "A prototype card cast prototyped (CastFace::Prototype, its own way of casting for the prototype's mana cost) is marked prototyped (Event::Prototyped) before it moves to the stack; face_card gives it the prototype definition (the card with the alternative mana cost, power and toughness, no color indicator so colored by that cost) on the stack and battlefield. Copies take copiable values from it (719.3d). Test audit_paths::prototype_cards; XMage PrototypeTest.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars/base.rs",
+        "crates/tcg-kernel/src/chars/mod.rs"
       ],
       "text_hash": "5b8fa6e6d29db5bf"
     },
@@ -7116,7 +7146,7 @@
       "code": [
         "crates/tcg-kernel/src/frames/leave.rs",
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars/layers.rs",
         "crates/tcg-kernel/src/game.rs"
       ],
       "tags": [
@@ -7129,7 +7159,7 @@
       "status": "partial",
       "reasoning": "Control never changes to a player who left (chars.rs, Mod::Control); no token or token copy is created under their control; an object that would be put onto the battlefield under their control stays where it is (verbs.rs). Not yet: a player controlled by them (724) stops being controlled.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/chars",
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
