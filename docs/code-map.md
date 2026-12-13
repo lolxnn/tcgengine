@@ -224,8 +224,28 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `gathered`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
 - **`src/interp/predicates.rs`** (518 lines): Predicates (ir-v2 §8): whether an object or player matches a `Pred`, now or through a given view of characteristics; and turn-history patterns counted against the log …
   - fns: `matches`, `matches_in`, `count_turn_matches`, `turn_matches`
-- **`src/interp/verbs.rs`** (1568 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
-  - fns: `turn_down_to_enter`, `verb`, `land_faces`, `play_land`, `cast_free`, `face_name`, `tapped_for`
+- **`src/interp/verbs/control.rs`** (94 lines): Verbs (ir-v2 §6.3), control and attachment (701.3, 702.95, 724).
+  - fns: `verb_control`
+- **`src/interp/verbs/counters.rs`** (153 lines): Verbs (ir-v2 §6.3), counters (122).
+  - fns: `verb_counters`
+- **`src/interp/verbs/damage.rs`** (101 lines): Verbs (ir-v2 §6.3), damage and life (120, 119, 104).
+  - fns: `verb_damage`
+- **`src/interp/verbs/designations.rs`** (79 lines): Verbs (ir-v2 §6.3), designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
+  - fns: `verb_designations`
+- **`src/interp/verbs/faces.rs`** (221 lines): Verbs (ir-v2 §6.3), faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
+  - fns: `verb_faces`
+- **`src/interp/verbs/mana.rs`** (144 lines): Verbs (ir-v2 §6.3), mana (106).
+  - fns: `verb_mana`
+- **`src/interp/verbs/mod.rs`** (340 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
+  - fns: `turn_down_to_enter`, `verb`, `verb_events`, `land_faces`, `play_land`, `cast_free`, `face_name`, `tapped_for`
+- **`src/interp/verbs/stack.rs`** (155 lines): Verbs (ir-v2 §6.3), the stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
+  - fns: `verb_stack`
+- **`src/interp/verbs/tokens.rs`** (144 lines): Verbs (ir-v2 §6.3), tokens and copies (111, 707).
+  - fns: `verb_tokens`
+- **`src/interp/verbs/turn.rs`** (71 lines): Verbs (ir-v2 §6.3), turns, phases and combat (500, 506).
+  - fns: `verb_turn`
+- **`src/interp/verbs/zones.rs`** (324 lines): Verbs (ir-v2 §6.3), zones: moving objects, and what an entering permanent is given (400, 614.1c).
+  - fns: `verb_zones`
 - **`src/invariants.rs`** (419 lines): Runtime invariants (master plan, step 6; `docs/reports/2026-12-02-step-6-invariants.md`).
   - types: `Violation`, `Why`, `Batch`
   - fns: `fmt`, `violation`, `set_checked`, `checked`, `take_capture_flags`, `check_invariants`, `after_action`, `fail`, `sba_pass`, `sba_done`, `check_targets_dropped`, `check_players`, `check_turn_start`, `check_combat`, `check_priority`, `check_sba_conditions`, `check_attachments`

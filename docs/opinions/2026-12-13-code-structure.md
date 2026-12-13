@@ -207,6 +207,10 @@ Each step is one commit, and the gate runs after each:
 6. **The dispatchers (P3):** the kernel's `verbs` (by the subfamilies above) and then `expressions`, with the bench
    measured on a quiet machine before and after each. Then, if the owner agrees, the compiler's `stmt`,
    `modification` and `expr`, and `State::apply` by the verbs' subfamilies.
+   *Kernel verbs done 2026-12-13:* `interp/verbs/` (`mod.rs` the dispatcher and the shared tail `verb_events`, one
+   file per subfamily of the table above). Each subfamily function opens with the same helpers (the `verb_kit!`
+   macro) and ends in `verb_events`, so the arms moved byte for byte, `return` and `?` included. The bench, A/B of
+   non-incremental builds (the bench's own build since `09787f4d`): 11,220–11,383 before, 11,295–11,388 after.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
 
 When: on master, with no builders or batches in flight (every move conflicts with work on other branches). The bench
