@@ -10,7 +10,8 @@
         "crates/tcg-kernel/src/events/propose.rs",
         "crates/tcg-kernel/src/events/replace.rs",
         "crates/tcg-kernel/src/interp/verbs.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2"
@@ -207,7 +208,8 @@
       "reasoning": "Spent units keep their source (StackData.spent_from, carried to the permanent and in LKI); (mana-spent X [COLOR] :from PRED) counts them, matched by cast::source_from. Test audit_paths::mana_spent_from_a_treasure.",
       "code": [
         "crates/tcg-kernel/src/state/mod.rs",
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/state/access.rs"
@@ -232,12 +234,14 @@
       "status": "implemented",
       "reasoning": "A spending restriction (:only PRED) is kept on mana of a chosen color too (Wait::Color carries it, with the amount: 'add three mana of any one color'); castability reads the card as the spell it would become (the casting probe), so 'only to cast your commander' pays for the commander. 'Only to activate abilities of artifacts' judges the ability's source as it last existed when the cost has already sacrificed it (601.2h: costs are paid in any order; batch 10). Scenario: engine-batch-10.sx. Gap round 9: the delayed triggered ability is (add-mana P MANA :when-spent (PRED BODY…)), carried on each unit (Restriction.when_spent, with the adding program's bindings): spent on a spell matching PRED, it triggers with the spell as `it` (pay.rs); a unit multiplied by a replacement carries its own (106.6a). Scenario: engine-gap-round-9.sx.",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-lang/src/compile/verbs.rs"
       ],
       "tags": [
@@ -263,7 +267,7 @@
       "status": "implemented",
       "reasoning": "could_produce: what the permanents' activated abilities would add if they resolved now, costs and activation conditions ignored; a fixpoint over permanents that ask about each other. Replacement effects that change the type of mana: none is implemented.",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana/sources.rs"
       ],
       "text_hash": "c6ddc04b6f782dd2"
     },
@@ -285,7 +289,7 @@
       "reasoning": "X for spells is announced (601.2b). \"You may pay {X}\" chooses X up to (mana-potential P), an upper bound on payable mana (pool plus one activation of each mana ability); an unpayable X is simply not paid. X in activation costs (602.2b) is gated.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/ways.rs"
       ],
       "tags": [
         "k4",
@@ -298,7 +302,8 @@
       "status": "implemented",
       "reasoning": "X is announced for any part of a cost that reads it: mana, life, energy, loyalty, counters, and (batch 10) the filter of objects to discard, sacrifice, exile or return ('a card with mana value X', cast/check.rs part_filter_reads_x). The X offered are those some object meets and a target allows (601.2b-c, 118.3). Cast for an alternative cost with X, X is that cost's (107.3b). Bound: a filter's X is looked for from 0 to 40 (MOST_FILTER_X). Scenarios: engine-batch-10.sx.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
@@ -339,7 +344,8 @@
         "crates/tcg-ir/src/lib.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs"
       ],
       "tags": [
         "mana"
@@ -352,7 +358,7 @@
       "reasoning": "Phyrexian symbols in ManaCost.phyrexian (mana value, color); a payment makes one CostPart::Phyrexian per symbol: spending its color's mana pays it (colored first, then Phyrexian, then generic), or PayPart pays 2 life (119.4). Castability: payable by life at 2 life per symbol, else by mana; partial life is Unknown. The phyrexian-mana predicate: a Phyrexian symbol in the object's mana cost (Rage Extractor).",
       "code": [
         "crates/tcg-ir/src/lib.rs",
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/interp/eval.rs"
@@ -365,7 +371,8 @@
       "reasoning": "ManaCost.snow ({S}). Affordability: a unit of mana has bit 6 when a snow source made it (pool units by their recorded source, sources by what they are now, 106.3) and {S} demands it in Hall's condition (cast/mana.rs hall, hall_with_filters; bound_pays counts {S} as generic, an upper bound). Payment: with {S} in a cost every symbol is matched (hybrid_masks, flexible_fit over unit kinds: color x snow), never colored first, so a snow Forest's green spent first still leaves {G}{S} payable. A card with {S} has a spend rule (db spend_rules), so mana of a color from snow and other sources are separate spend choices. Generic reductions never touch {S} (a field of its own; ability_cost's min-one counts it). 'snow mana spent' is (mana-spent X :from (supertype snow)).",
       "code": [
         "crates/tcg-ir/src/lib.rs",
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
@@ -380,7 +387,7 @@
       "reasoning": "Cost part (pay-energy N) removes energy counters from the payer (RemovePlayerCounters), payable only with that many (118.3); getting energy is (put-counters you energy N), the amount (counters you energy). Test: k9_pieces::energy.",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana/afford.rs"
       ],
       "tags": [
         "k9"
@@ -513,7 +520,7 @@
       "code": [
         "crates/tcg-kernel/src/chars/project.rs",
         "crates/tcg-kernel/src/triggers/listen.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/activate.rs"
       ],
       "tags": [
         "commander"
@@ -660,7 +667,6 @@
       "status": "implemented",
       "reasoning": "Instants any time with priority; other spells main phase, own turn, empty stack.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
@@ -733,7 +739,7 @@
       "status": "implemented",
       "reasoning": "Rules forbidding costs: Mod::CantPayLifeForCosts (life parts unpayable; Phyrexian mana paid with mana) and Mod::CantSacrificeForCosts(PRED) (matching permanents aren't sacrifice candidates when checking or paying), on players. Angel of Jubilation. Test audit_paths::cant_pay_life_or_sacrifice_creatures_for_costs.",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
@@ -821,7 +827,7 @@
       "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header; one that comes with a casting permission ('by [cost] in addition to paying their other costs') is :additional of may-cast and cast-from-top (CastMode.extra): another permission for the same card is used without it. All are part of the total cost (601.2f) and of castability, beside an alternative cost too (118.9d). Gap round 9: a choice between additional costs ('sacrifice an artifact or discard a card') is (one-of (cost …) (cost …)) in it: the ways affordable with the spell's mana cost are offered (Reason::CostChoice), as for activation costs (casting.rs, before 601.2b's optional costs).",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
@@ -835,7 +841,7 @@
       "reasoning": "(alternative-cost SPELLS (cost …)) on players; the ways to cast a card are permission × cost (CastMode); when several are payable, the player chooses as it's cast (Reason::CastingCost, 601.2b).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
@@ -878,7 +884,7 @@
       "status": "implemented",
       "reasoning": "(pay-life N) with a literal is PayLife; with an expression (pay-life EXPR) is PayLifeExpr, read as the cost is paid and when affordability is checked (a negative amount is 0).",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
@@ -1355,7 +1361,6 @@
       "status": "implemented",
       "reasoning": "A kernel rule, not a card form (gap round 2, R3): way_check refuses a legendary instant or sorcery, judged as the spell it would become (601.3e), unless its caster controls a legendary creature or planeswalker (controls_legendary_hero); play-free's faces too (legendary_spell_blocked). Scenario gap2-r3-forms (Urza's Ruinous Blast).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/announce.rs"
       ],
       "tags": [
@@ -1421,8 +1426,7 @@
       "status": "implemented",
       "reasoning": "An Aura spell targets what its enchant ability allows (a synthesized target slot). Castability checks the same slot (aura_targets): an Aura with nothing it could enchant isn't offered.",
       "code": [
-        "crates/tcg-kernel/src/cast/announce.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/announce.rs"
       ],
       "tags": [
         "k4"
@@ -1495,7 +1499,7 @@
       "reasoning": "A basic land type's mana ability obeys 'can't activate' like any activated ability. Test audit_paths::intrinsic_mana_ability_obeys_cant_activate.",
       "code": [
         "crates/tcg-kernel/src/cast/abilities.rs",
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs",
         "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
@@ -1539,7 +1543,6 @@
       "status": "implemented",
       "reasoning": "Sorcery timing.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
@@ -1662,7 +1665,7 @@
       "status": "implemented",
       "reasoning": "A card exiled face down has no characteristics; cast, it is judged and cast as its card (spell_program reads its text in exile: until 2026-11-24 an instant or sorcery cast from there, foretold ones included, had no targets and no effect). A land there is played, never cast (305.9).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/ways.rs"
       ],
       "tags": [
         "face-down"
@@ -2203,8 +2206,11 @@
       "reasoning": "Spells with X in the cost: target existence is checked when targets are chosen (after X is announced), as for activated abilities. Found by XMage's Postmortem Lunge test. Test audit_paths::x_dependent_targets_dont_block_casting.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
@@ -2220,7 +2226,7 @@
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-lang/src/compile/programs.rs",
         "crates/tcg-kernel/src/cast/resolve.rs"
@@ -2250,7 +2256,11 @@
       "reasoning": "(cost-increase PRED (cost …)): Rule::CostAdd, an additional cost of any kind added to the spell's total cost (Terror of the Peaks's 3 life). Test forms_3::additional_life_cost_for_targeting.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/chars/abilities.rs",
         "crates/tcg-kernel/src/chars/mod.rs",
         "crates/tcg-kernel/src/chars/rules.rs"
@@ -2271,7 +2281,8 @@
       "status": "implemented",
       "reasoning": "Mana abilities may be activated first (ManaAbilities decision), then Done.",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/mod.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
@@ -2313,7 +2324,9 @@
       "status": "implemented",
       "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names. (may-play) lets the effect's controller play the object from where it is (an opponent's card exiled by Praetor's Grasp); it ends when the card leaves that zone (400.7). A permission with a name and no cost is kept on the spell (Event::CastUnder, StackData::under) and the permanent it becomes, for (cast-via NAME). Gap round 9: :once-each-turn on may-cast, cast-from-top and alternative-cost: each way it gives carries its limit (CastMode.limit: the source and the rule's hash); casting that way records it (Event::PermissionUsed, kept for the turn), and a used one gives no way that turn. A way another permission gives too isn't limited (cast_modes drops the limited copy). 'Once during each of your turns' is the static's :if (your-turn). Scenario: engine-gap-round-9.sx.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
@@ -2327,7 +2340,8 @@
       "reasoning": "judged_as: a card judged as the spell a face of it would become (characteristics of that face, controlled by its caster); as-spell, castable_faces, way_check. Bound: continuous effects on the card where it is aren't applied to an Adventure, back face or half. Gap round 9: (may-cast … :as-spell PRED), 'you may cast [PRED] spells from your graveyard': each way the card has (front, alternative costs, face down with probe_down, Adventure, back face, prototype, bestow) is offered when the spell it would become matches (check.rs way_is, the :as-spell block of cast_modes); :once judges the way too (once_permission). Danitha casts an Equipment back face, Kess an Adventure, Karador a face-down creature spell (engine-gap-round-9.sx).",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "text_hash": "d21bf988a3447866"
@@ -2337,8 +2351,8 @@
       "status": "implemented",
       "reasoning": "Activated abilities take :if COND ('Activate only if …'); checked when offering activations, mana abilities included (Mox Opal).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs"
       ],
       "tags": [
         "k7"
@@ -2352,7 +2366,7 @@
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/activate.rs"
       ],
       "tags": [
         "k2"
@@ -2365,7 +2379,7 @@
       "reasoning": "Activation cost: (static (ability-cost-reduction PRED N [:min-one] [:kind KEYWORD] [:targeting TPRED])) changes the generic part of the activated abilities of sources matching PRED, mana abilities' too (not below {0}; :min-one keeps one mana), applied where the total cost is fixed and where activations are offered. :kind keeps the abilities of that keyword (its generated holder definition: equip and equip-quality, ninjutsu; cycling also every typecycling, 702.29f); :targeting keeps an activation with a target matching TPRED, judged with the targets chosen (601.2c before 601.2f) and assumed when only offered. A keyword's cost parameter is fixed with the instance's arguments before the change (otherwise its generic part is unseen). A self reduction is a computed generic part (mana-x EXPR). X is announced before targets (601.2b, c): when it isn't in the mana cost (-X loyalty, X life, energy, counters), Game::most_x_of_parts bounds it by what the player can pay, and the activation is offered if some X in that range has legal targets.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
         "crates/tcg-kernel/src/interp",
         "crates/tcg-kernel/src/chars/abilities.rs",
         "crates/tcg-kernel/src/chars/mod.rs"
@@ -2380,7 +2394,7 @@
       "status": "partial",
       "reasoning": "cant-activate :non-mana on objects in any zone (Pithing Needle, split second).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/activate.rs"
       ],
       "tags": [
         "k4"
@@ -2699,7 +2713,7 @@
       "status": "implemented",
       "reasoning": "Loyalty abilities are never mana abilities, even when they add mana (Koth's -2): they're offered as activations and resolve on the stack.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
@@ -2725,7 +2739,8 @@
       "status": "implemented",
       "reasoning": "A mana ability's other effects happen as it resolves, at once (Talisman of Progress's 1 damage, tested in census r1).",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs"
       ],
       "tags": [
         "k2",
@@ -2762,7 +2777,7 @@
       "status": "implemented",
       "reasoning": "Loyalty abilities: sorcery timing, one per permanent per turn (turn history).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
@@ -2775,7 +2790,7 @@
       "status": "implemented",
       "reasoning": "A -X cost is CostPart::LoyaltyMinusX: X announced on activation, at most the loyalty counters there are.",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
@@ -2930,7 +2945,8 @@
       "reasoning": "spend-mana-as any-color|any-type on players or objects: PayFrame.wild lets any unit pay colored symbols (and {C}); owed cost and recorded mana are unchanged; afford widens each unit's mask. Not built: one color as though another (Celestial Dawn).",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs"
       ],
       "text_hash": "31fe3f076ddff8fc"
     },
@@ -3487,7 +3503,9 @@
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/frames/mod.rs",
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "text_hash": "fb8376749e11f16c"
     },
@@ -3497,8 +3515,7 @@
       "reasoning": "Castability (cast/check.rs some_mode_possible): a modal spell is offered only if as many of its modes as it must choose have every target slot possible. Found 2026-11-23 by a tcg-play session that cycled casting Ghoulcaller's Chant into an empty graveyard (each mode undone, 734).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-lang/src/compile",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-lang/src/compile"
       ],
       "tags": [
         "k6",
@@ -3525,8 +3542,7 @@
         "crates/tcg-lang/src/compile/mod.rs",
         "crates/tcg-lang/src/compile/programs.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/mod.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "text_hash": "eeefc9fa4f65990c"
     },
@@ -3535,7 +3551,6 @@
       "status": "implemented",
       "reasoning": "Spree: (choose-one :spree (mode :cost (cost …) …) …) with (keyword spree): each mode's additional cost (Header.mode_costs) is added to the total cost of the chosen modes (chosen_mode_costs, frame_cost_parts); castability needs some mode's cost payable with the mana cost (Three Steps Ahead).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-lang/src/compile/programs.rs"
       ],
@@ -3549,7 +3564,6 @@
       "status": "implemented",
       "reasoning": "Pawprints: (choose-one :pawprints N :repeat (mode :pawprints P …) …): copies of each mode up to N/P; a chosen set's pawprint total is at most N (Header.pawprints, pawprint_total; mode_set_legal). Season of the Burrow.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-lang/src/compile/programs.rs"
       ],
       "tags": [
@@ -4075,7 +4089,7 @@
       "status": "implemented",
       "reasoning": "face_up_cost: manifested and a creature card: its mana cost; the TurnFaceUp special action.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/permissions.rs"
       ],
       "tags": [
         "face-down"
@@ -4087,7 +4101,7 @@
       "status": "partial",
       "reasoning": "A manifested card with morph is turned face up its morph way only (face_up_cost prefers the morph cost).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/permissions.rs"
       ],
       "tags": [
         "face-down"
@@ -4099,7 +4113,7 @@
       "status": "implemented",
       "reasoning": "An instant or sorcery manifested isn't offered to turn face up (face_up_cost: creature cards only). turn-face-up reveals it and leaves it face down.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
@@ -4221,7 +4235,7 @@
       "status": "implemented",
       "reasoning": "As 701.40b.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/permissions.rs"
       ],
       "tags": [
         "face-down"
@@ -4246,7 +4260,7 @@
       "status": "implemented",
       "reasoning": "afford_env: Unpayable when the payer's graveyard (less the card being cast) totals less than N, so a spell or ability needing it can't be cast or activated and an optional payment isn't offered; an optional additional cost whose non-mana parts are Unpayable isn't offered either (casting.rs, shared with 701.68b).",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
@@ -4345,8 +4359,9 @@
       "status": "implemented",
       "reasoning": "The cost part is Unpayable in afford_env without a creature of the payer that can have the counters (mana.rs, cost_candidates: Game::counters_barred, 122.1: a creature that 'can't have -1/-1 counters put on it' isn't offered), so a spell with it can't be cast and an optional payment ((pay (cost (blight _ 1)) :by you :optional), 'you may blight 1. If you do') isn't offered. The verb with no creature does nothing and binds nothing.",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/events/propose.rs"
       ],
@@ -4470,9 +4485,7 @@
       "rule": "702.8a",
       "status": "implemented",
       "reasoning": "Flash is an intrinsic keyword read by the casting timing check.",
-      "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
-      ],
+      "code": [],
       "tags": [
         "k7"
       ],
@@ -4495,7 +4508,7 @@
       "status": "implemented",
       "reasoning": "Haste: an intrinsic keyword read by attack and {T} legality.",
       "code": [
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana"
       ],
       "tags": [
         "k4"
@@ -4673,7 +4686,7 @@
       "code": [
         "cards/prelude.card",
         "crates/tcg-kernel/src/interp/exec.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana"
       ],
       "tags": [
         "keywords"
@@ -4759,7 +4772,8 @@
         "cards/prelude.card",
         "crates/tcg-kernel/src/db.rs",
         "crates/tcg-kernel/src/chars/abilities.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "keywords"
@@ -4889,7 +4903,8 @@
       "status": "implemented",
       "reasoning": "Prelude defkeyword morph ((c cost)), read by the kernel from the card's definition (a face-down permanent has no abilities): cast_modes adds a face-down way for {3} wherever the card could be cast.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "cards/prelude.card"
       ],
       "tags": [
@@ -4927,7 +4942,7 @@
       "reasoning": "Response::TurnFaceUp at priority for face-down permanents the player controls with an affordable morph cost; a kernel-made program pays the cost (given, payer = controller) then turns it face up; no stack, priority again.",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/permissions.rs"
       ],
       "tags": [
         "face-down"
@@ -4948,7 +4963,7 @@
       "reasoning": "Prelude defkeyword affinity ((kind pred)): a stack-zone cost reduction counting permanents matching (and kind (controlled-by you)). The parameter is a predicate (Expr::PredLit, bound as Value::Pred, read by Pred::Param in the keyword instance's context); the castability check evaluates a keyword's statics with its arguments.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
@@ -4991,8 +5006,10 @@
       "reasoning": "Payment offers Response::Convoke {creature, color} for a spell with convoke (PayFrame.convoke, set for spells only): tapping an untapped creature you control pays one generic or one mana of one of its colors; summoning sickness doesn't matter. Castability counts each such creature as one more use of its tap (afford_env, sharing the tap with a mana ability it has). Gap round 9: '[PRED] spells you cast have convoke' is (affect you (spells-have PRED (keyword convoke))): the compiler adds the grant to the spells on the stack (abilities.rs spells_have_rules), and castability judges the card with it as the spell it would be (Mod::SpellsHave read by chars_as_cast; the probe is now set before delve, improvise and convoke are read). Affinity and replicate granted so are read by prospective_mana_cost and card_optional_costs.",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/cast/mana.rs",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/chars/mod.rs",
         "crates/tcg-kernel/src/chars/rules.rs"
       ],
@@ -5055,7 +5072,7 @@
       "reasoning": "Prelude keyword (suspend N (cost ...)): a special action from hand gated by :castable (begin_check: timing and can't-cast rules, not targets or costs), exile with N time counters, an upkeep trigger in exile, and (counters-removed x (is this) :kind time :last) casting it free; a creature gains haste for :until-control-lost (its set follows the spell, 400.7a). Tests: k9_pieces::suspend*.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/activate.rs"
       ],
       "tags": [
         "k9"
@@ -5068,7 +5085,7 @@
       "reasoning": "Prelude keyword (suspend N (cost ...)): a special action from hand gated by :castable (begin_check: timing and can't-cast rules, not targets or costs), exile with N time counters, an upkeep trigger in exile, and (counters-removed x (is this) :kind time :last) casting it free; a creature gains haste for :until-control-lost (its set follows the spell, 400.7a). Tests: k9_pieces::suspend*.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast"
       ],
       "tags": [
         "k9"
@@ -5081,7 +5098,7 @@
       "reasoning": "Prelude keyword (suspend N (cost ...)): a special action from hand gated by :castable (begin_check: timing and can't-cast rules, not targets or costs), exile with N time counters, an upkeep trigger in exile, and (counters-removed x (is this) :kind time :last) casting it free; a creature gains haste for :until-control-lost (its set follows the spell, 400.7a). Tests: k9_pieces::suspend*.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/activate.rs"
       ],
       "tags": [
         "k9"
@@ -5136,7 +5153,7 @@
       "status": "implemented",
       "reasoning": "A prelude definition: a static ability in the graveyard, (may-cast :from graveyard :additional (cost (discard a land card))), so it needs no kernel procedure and works when granted. A card's own permission without :cost covers every face the card could be cast as (own_permissions), an Adventure or a back face too.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast",
         "cards/prelude.card"
       ],
       "tags": [
@@ -5275,7 +5292,7 @@
       "status": "implemented",
       "reasoning": "(keyword overload COST) is the alternative cost; (spell :via overload …) the text with 'each': spell_program picks it once the cost is recorded, and each way of casting has its own targets (payable_modes).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast"
       ],
       "text_hash": "8736d2cb45dffd67"
     },
@@ -5428,7 +5445,7 @@
       "code": [
         "cards/prelude.card",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana/afford.rs"
       ],
       "tags": [
         "keywords"
@@ -5500,7 +5517,8 @@
       "status": "implemented",
       "reasoning": "Prelude marker keyword aftermath in a split card's half. cast_modes: that half only from its owner's graveyard (also not by permissions from other zones), and the half's own graveyard way; the other half gets no aftermath way; free_faces drops the half outside a graveyard; casting.rs sets the exile rider when the aftermath half is cast from a graveyard (also via another permission, e.g. flashback).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
@@ -5551,7 +5569,7 @@
       "reasoning": "Prelude keyword (foretell (cost ...)): a special action during your turn paying {2}, (move this :to exile :face-down) known to its owner, (foretell e). The kernel's permission (check.rs permissions): from a later turn its owner may cast it for its printed foretell cost (foretell_cost), at its normal timing (a face-down card is judged by its card, 601.3e). foretold carries to the spell (702.143c); predicate foretold. Test: k9_pieces::foretell.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/permissions.rs"
       ],
       "tags": [
         "k9"
@@ -5564,7 +5582,7 @@
       "reasoning": "Prelude keyword (foretell (cost ...)): a special action during your turn paying {2}, (move this :to exile :face-down) known to its owner, (foretell e). The kernel's permission (check.rs permissions): from a later turn its owner may cast it for its printed foretell cost (foretell_cost), at its normal timing (a face-down card is judged by its card, 601.3e). foretold carries to the spell (702.143c); predicate foretold. Test: k9_pieces::foretell.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast"
       ],
       "tags": [
         "k9"
@@ -5577,7 +5595,7 @@
       "reasoning": "Prelude keyword (foretell (cost ...)): a special action during your turn paying {2}, (move this :to exile :face-down) known to its owner, (foretell e). The kernel's permission (check.rs permissions): from a later turn its owner may cast it for its printed foretell cost (foretell_cost), at its normal timing (a face-down card is judged by its card, 601.3e). foretold carries to the spell (702.143c); predicate foretold. Test: k9_pieces::foretell.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast"
       ],
       "tags": [
         "k9"
@@ -5590,7 +5608,7 @@
       "reasoning": "Prelude keyword disturb: a graveyard permission (may-cast :from graveyard :cost … :as disturb :transformed) on the card; mod_permissions offers the Back face of a nonmodal DFC; casting.rs transforms it as it moves to the stack. Only the owner (cards-in-graveyard permission is on this, castable checks the owner's graveyard).",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
@@ -5856,7 +5874,7 @@
       "status": "implemented",
       "reasoning": "defkeyword disguise ((c cost)): cast face down like morph (CastMode.down_as = FaceDown::Ward); face down it has ward {2} (base_chars).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
         "crates/tcg-kernel/src/chars/base.rs"
       ],
       "tags": [
@@ -5869,7 +5887,7 @@
       "status": "implemented",
       "reasoning": "Turned face up as morph (face_up_cost: its disguise cost).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/permissions.rs"
       ],
       "tags": [
         "face-down"
@@ -5899,7 +5917,7 @@
       "status": "implemented",
       "reasoning": "cast::check permissions: a plotted card plotted on an earlier turn may be cast by its owner for an empty alternative cost (label plot); plot_timing imposes sorcery timing when that is the only permission. Test audit_paths::plot.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/permissions.rs"
       ],
       "text_hash": "ec3a9195c4e54212"
     },
@@ -5947,7 +5965,8 @@
       "status": "implemented",
       "reasoning": "(activated COST :exhaust …): activated only once by that object (602.5b; a new object may again, 400.7); the (activates _ :exhaust) pattern; 'exhaust abilities … cost {N} less' is (ability-cost-reduction PRED N :kind exhaust), matched on the ability's own exhaust flag (chars::Activation carries the ability's index), mana abilities included.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/activate.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/chars/abilities.rs"
       ],
       "tags": [
@@ -5988,7 +6007,9 @@
       "reasoning": "Prelude keyword sneak: an alternative cost (alternative-cost … :as sneak :during declare-blockers) whose cost is the given cost plus (return-to-hand _ unblocked creature you control). :during STEP (Mod::AltCostNamed.during) offers the way only during that step of the caster's own turn, and marks it CastMode::instant: way_check then allows instant timing for that way alone (Game::instant_way, mode_check), so a sorcery or creature can be cast for its sneak cost then, but not for its mana cost. In an alternative cost, (given C) may stand beside other parts (all are the caster's; fix_cost splices it). Ruling (2026-01-27): only during the declare blockers step on your turn, after blockers are declared.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-lang/src/compile/mods.rs"
       ],
       "tags": [
@@ -6028,7 +6049,7 @@
       "code": [
         "crates/tcg-kernel/src/chars/abilities.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/activate.rs"
       ],
       "tags": [
         "costs"
@@ -6527,7 +6548,9 @@
       "status": "implemented",
       "reasoning": "cast_modes turns each way into one per half (CastFace::Half, the half's mana cost); chosen before the card moves; Event::Half records it (StackData.half).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
@@ -6540,7 +6563,7 @@
       "status": "implemented",
       "reasoning": "way_check judges the half cast.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/ways.rs"
       ],
       "tags": [
         "layouts"
@@ -6662,7 +6685,9 @@
       "status": "implemented",
       "reasoning": "cast_modes adds a back-face way (CastFace::Back, its mana cost), chosen before the card moves; it is turned back face up (Transform) before it goes on the stack, and its spell is the back face's.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
@@ -6674,9 +6699,7 @@
       "rule": "712.8c",
       "status": "implemented",
       "reasoning": "way_check judges the face cast (timing, targets, payment).",
-      "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
-      ],
+      "code": [],
       "tags": [
         "layouts"
       ],
@@ -6844,7 +6867,8 @@
       "status": "implemented",
       "reasoning": "A card cast without paying its mana cost by an effect (cascade, Sram's Expertise, …) may be cast as any face it could be cast as: its Adventure, a modal DFC's nonland back face, either split half. The free path forced the front face. Found by XMage's AdventureCardsTest::test_Cascade_CuriousPair. Test audit_paths::free_cast_may_be_an_adventure.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/announce.rs"
       ],
@@ -6858,7 +6882,7 @@
       "status": "partial",
       "reasoning": "way_check judges timing, targets and payment by the Adventure's characteristics. Recorded bound: 'can't cast' rules and cost changes still see the card's normal characteristics.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/announce.rs"
       ],
       "tags": [
         "layouts"
@@ -6885,7 +6909,7 @@
       "code": [
         "crates/tcg-kernel/src/cast/resolve.rs",
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/ways.rs"
       ],
       "tags": [
         "layouts"
@@ -6985,7 +7009,9 @@
       "rule": "723.3c",
       "reasoning": "Event::Prepare creates the copy in exile (token-like, linked to the permanent); it's castable by the permanent's controller while that is on the battlefield and prepared (prepare_caster), exempt from 704.5d/e until then; casting it unprepares the permanent at 601.2i. Test audit_paths::prepare_spells.",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs"
       ],
       "text_hash": "2d0762971ad87a7f"
     },
@@ -7551,7 +7577,8 @@
       "reasoning": "(one-of-identity P), ManaSpec::Identity: a color of P's commanders' combined identity; none without a commander (the affordability check knows such a source makes nothing).",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana/afford.rs",
+        "crates/tcg-kernel/src/cast/mana/sources.rs"
       ],
       "tags": [
         "commander"
@@ -7599,7 +7626,9 @@
       "status": "implemented",
       "reasoning": "(commander-casts X): X players (all their commanders) or X commander objects (each on its own, 702.124d).",
       "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/permissions.rs",
+        "crates/tcg-kernel/src/cast/ways.rs",
         "crates/tcg-kernel/src/state/apply.rs"
       ],
       "tags": [

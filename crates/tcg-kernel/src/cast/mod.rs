@@ -472,12 +472,17 @@ pub(crate) fn flexible_fit(units: &[u8], generic: u32, hybrid: &[u8]) -> (bool, 
 }
 
 mod abilities;
+mod activate;
 mod announce;
 mod casting;
 mod check;
 mod mana;
 mod pay;
+mod permissions;
 mod resolve;
+mod ways;
+
+use ways::*;
 
 /// 608.2: the keyword action that records an ability's resolution (on its stack object), when a
 /// card reads it (`CardDb::ability_resolution_recorded`, `Expr::TimesResolvedThisTurn`).

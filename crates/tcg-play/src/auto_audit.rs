@@ -824,7 +824,7 @@ fn auto_audit() {
 
 /// Auto-pay works (the owner's target, 2026-11-29): in 10 random games, every spell auto-pay can
 /// pay with its own moves it pays, it always knows (a plan is found, or none is proved), and no spell
-/// is offered that no payment covers (the offer check, cast/mana.rs: 85 such offers with Nykthos
+/// is offered that no payment covers (the offer check, cast/mana/: 85 such offers with Nykthos
 /// out, read as any amount). A count, not a time: it holds under any load.
 /// CR: 601.2g, 601.2h, 605.3a, 106.6
 #[test]
