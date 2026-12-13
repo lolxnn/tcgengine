@@ -21,6 +21,7 @@ use crate::value::Value;
 
 mod eval;
 mod exec;
+mod predicates;
 mod verbs;
 
 /// Which program: ability `ability` of `card` (a spell's program is its `Spell` ability).

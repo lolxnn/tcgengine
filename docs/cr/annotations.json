@@ -65,8 +65,7 @@
       "status": "implemented",
       "reasoning": "Starting life 20, or the Commander variant's starting_life (103.4c); (starting-life P) reads the same setup option, no stored state.",
       "code": [
-        "crates/tcg-kernel/src/state/access.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/state/access.rs"
       ],
       "tags": [
         "k1"
@@ -197,7 +196,7 @@
       "rule": "105.2",
       "reasoning": "Predicates colorless (no color), monocolored, multicolored (Pred::ColorCount); (colors-among OBJS) counts the different colors among objects; (add-mana P (one-of-colors OBJS)) adds one mana of a color among those objects' colors, chosen by the player (ManaSpec::ColorsOf; read as they last existed if gone; colorless objects give none).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-kernel/src/interp",
         "crates/tcg-lang/src/compile/verbs.rs"
       ],
       "text_hash": "f232a52ba94c5b0d"
@@ -323,9 +322,7 @@
       "rule": "107.3m",
       "status": "implemented",
       "reasoning": "An enters-the-battlefield triggered ability of a permanent that was a spell reads that spell's X (Game::cast_x, from its stack data or last known information); replacement effects (enters with X counters) read it while the spell becomes the permanent. Fixed 2026-11-23 with Kicker {X} (Verdeloth).",
-      "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
-      ],
+      "code": [],
       "text_hash": "fb621a7fe888bfe7"
     },
     {
@@ -361,7 +358,7 @@
         "crates/tcg-kernel/src/cast/mana/afford.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "text_hash": "bf5d5e5d41f4767e"
     },
@@ -875,7 +872,7 @@
       "rule": "119.3",
       "reasoning": "(life-gained-this-turn P) / (life-lost-this-turn P): the sums of this turn's life-gain and life-loss events' amounts (damage to a player is a life-loss event in the same batch, 120.3a).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "text_hash": "0fc4150cde4c4105"
     },
@@ -1214,7 +1211,7 @@
       "status": "implemented",
       "reasoning": "same-name-as compares current names (a copy has the copied name, 707.2), or last known ones; an object with no name (face down) shares none. Fixed 2026-11-19: it compared the reference object's printed name, so Evil Twin couldn't target what it copied.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/predicates.rs"
       ],
       "text_hash": "3763fcc87104c7dc"
     },
@@ -1223,7 +1220,6 @@
       "status": "implemented",
       "reasoning": "Expr::NamesAmong: distinct non-empty names (face-down objects have none). Test: census_c1::names_among. Choices and target slots: :different-names (tcg_ir::Among::DifferentNames, Game::among_ok/among_alone): each chosen object has a name and none shares one with an object chosen before it (201.2a: a split card's two names). Scenario gap2-r3-forms (Gifts Ungiven).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs",
         "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "text_hash": "9d37a5857783b096"
@@ -1332,7 +1328,7 @@
       "rule": "205.2a",
       "reasoning": "(card-types-among OBJS): the number of different card types among the objects' characteristics (delirium).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "text_hash": "ef9b78510576b38b"
     },
@@ -1350,7 +1346,7 @@
       "rule": "205.3m",
       "reasoning": "The creature types are the rules' list (tcg_ir::CREATURE_TYPES) only, not subtypes found on creature cards (an artifact creature's Equipment). (all-creature-types), (no-creature-types) in layer 4. Test census_c1::all_and_no_creature_types.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-kernel/src/interp",
         "crates/tcg-ir/src/creature_types.rs",
         "crates/tcg-kernel/src/db.rs"
       ],
@@ -1383,9 +1379,7 @@
     {
       "rule": "301.5c",
       "reasoning": "attachment_legal refuses an Equipment that is a creature unless it has reconfigure; the SBA unattaches by the same test. Scenario: Bonesplitter under March of the Machines can't equip.",
-      "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
-      ],
+      "code": [],
       "text_hash": "b3f3e7c0f3c03bd2"
     },
     {
@@ -1564,7 +1558,7 @@
       "reasoning": "Pred::ArrivedThisTurn, (arrived-this-turn [:from ZONE] [:discarded]): the object's move into its zone is in this turn's log (from that zone; with the discard cause).",
       "code": [
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
         "k1"
@@ -1583,9 +1577,7 @@
       "rule": "400.7e",
       "status": "implemented",
       "reasoning": "new-object finds a successor only in a public zone.",
-      "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
-      ],
+      "code": [],
       "text_hash": "c79847a88e8faf7d"
     },
     {
@@ -1784,8 +1776,7 @@
       "status": "implemented",
       "reasoning": "(defending-player): the player an attacking this attacks (or was attacking, 802.2a), else the defending player when there is only one (two players, attack left/right). defending_players() gives the players the active player may attack.",
       "code": [
-        "crates/tcg-kernel/src/frames/attack.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "multiplayer"
@@ -2662,8 +2653,7 @@
       "reasoning": "Pre-batch listeners; PLAYERS and OPPONENTS still count a player who lost and hasn't left yet (losers_are_players). A concession too.",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/triggers/matching.rs"
       ],
       "text_hash": "49d640574f9aaa75"
     },
@@ -2850,7 +2840,10 @@
       "status": "partial",
       "reasoning": "Designations (701.37c's X) are part of last known information.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/interp/mod.rs",
+        "crates/tcg-kernel/src/interp/predicates.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/chars/base.rs",
         "crates/tcg-kernel/src/chars/copy.rs",
         "crates/tcg-kernel/src/chars/layers.rs",
@@ -2866,7 +2859,7 @@
       "rule": "608.2i",
       "reasoning": "(this-turn PATTERN :total EXPR): Expr::ThisTurnTotal sums EXPR over the matching events, objects read as their witnesses (Call Forth the Tempest; a spell's X as cast, 202.3e). Test audit_paths::total_mana_value_of_spells_cast_this_turn.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/predicates.rs"
       ],
       "text_hash": "9adc68ca0dfd42c8"
     },
@@ -3021,8 +3014,7 @@
       "status": "implemented",
       "reasoning": "Recorded effects keep the program's bindings and the value of X when they began (RecordedEffect.x); X evaluated for an effect whose spell has left the stack reads it (Untamed Might).",
       "code": [
-        "crates/tcg-kernel/src/state/mod.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
         "k3",
@@ -3587,9 +3579,7 @@
     {
       "rule": "700.5",
       "reasoning": "Expr::Devotion: colored, Phyrexian and {2/C} symbols of the colors, hybrid once, among mana costs of the player's permanents read through the layer pass (700.5a). Test: census_c1::devotion.",
-      "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
-      ],
+      "code": [],
       "text_hash": "f57f782d39587e29"
     },
     {
@@ -3597,7 +3587,7 @@
       "status": "implemented",
       "reasoning": "(party-size P): the largest assignment of P's creatures to Cleric, Rogue, Warrior and Wizard, one each (reachable role sets, creature by creature).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k9"
@@ -3608,7 +3598,7 @@
       "rule": "700.9",
       "reasoning": "Pred::Modified: any counter, an attached Equipment, or an attached Aura with the same (layered) controller; read through the layer pass's characteristics. Test: census_c1::modified_permanents.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "text_hash": "156e017875752c86"
     },
@@ -3644,7 +3634,6 @@
       "status": "implemented",
       "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen. Attaching to the same host, or something that can't be attached, does nothing.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs",
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
@@ -4039,8 +4028,7 @@
       "reasoning": "(as v (vote :from P (:options (WORD…) | :for SET) [:secret])) compiles to statements that exist: each player of (players-from P), in turn, chooses (choose-number among the words, choose/choose-player among SET) once per vote; Stmt::RecordVote adds (voter, choice) to the Value::Votes bound at v and proposes Event::Voted, so later voters know it (rulings 2024-09-20: votes in turn order, each known); a :secret vote asks from the active player and reveals all votes together (Stmt::RevealVotes) once all have voted. Read by (votes v [CHOICE] [:by P]) and (most-voted v) (ties included). Bound: 'whenever players finish voting' isn't a pattern yet; a set depending on the voter ('another player') isn't sayable.",
       "code": [
         "crates/tcg-lang/src/compile/programs.rs",
-        "crates/tcg-kernel/src/interp/exec.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "tags": [
         "choices"
@@ -4064,8 +4052,7 @@
       "status": "implemented",
       "reasoning": "(extra-vote N [:optional]) on players (Mod::ExtraVote); Expr::VotesCast counts them: the voter casts 1 + N votes in a row when their turn to vote comes, then each optional one under a may ('you may vote an additional time').",
       "code": [
-        "crates/tcg-lang/src/compile/mods.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-lang/src/compile/mods.rs"
       ],
       "tags": [
         "choices"
@@ -4868,7 +4855,7 @@
       "reasoning": "(kicked): Game::kicked reads the log: the spell was kicked, or the permanent entered from a stack object that was (702.33e linked abilities; a later zone change is a new object, 400.7).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "keywords"
@@ -4964,7 +4951,7 @@
       "code": [
         "cards/prelude.card",
         "crates/tcg-kernel/src/cast/ways.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "keywords"
@@ -5861,8 +5848,7 @@
       "reasoning": "CraftReturn marks the card (Event::WillBeCrafted, core.crafting) with the materials in exile; as it enters the battlefield (apply.rs Move) they are recorded in core.crafted_with for the new object. (used-to-craft X) reads them while still in exile (a token used is gone, 111.7).",
       "code": [
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/state/access.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/state/access.rs"
       ],
       "tags": [
         "costs"
@@ -6429,7 +6415,7 @@
       "status": "implemented",
       "reasoning": "could-target: the object must be a legal target for every instance of the word 'target' (so never for a spell with 'another target'). The spell is read as it last existed once it has left the stack (608.2h): countered in response, it is still copied. The copies' targets are set with (retarget COPY OBJ :all).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/predicates.rs"
       ],
       "tags": [
         "targets"
@@ -6600,7 +6586,7 @@
       "status": "partial",
       "reasoning": "Names are compared per name (names_of splits 'A // B'): same-name-as, a named card, (name X) and names-among see a split card's or a fully unlocked Room's two names (201.2a). Still partial: choosing a card name picks a whole card, not one of a split card's names. Test audit_paths::rooms (names-among).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/predicates.rs"
       ],
       "tags": [
         "layouts"
@@ -7329,9 +7315,7 @@
       "rule": "800.4i",
       "status": "partial",
       "reasoning": "A player who left keeps their player record (life, counters) as last known information, and the log keeps what they did. While turn history is read (this-turn, last-turn, life-lost-this-turn, dealt-damage-this-turn), players and opponents include those who left (with_departed). some-player, sum-over and max-over range over them too, a term counting for one who left only if it read turn history (Bloodchief Ascension; Theater of Horrors' ruling 2019-01-25; cards/scenarios/departed-players.sx). Not yet: the 'last turn' limit.",
-      "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
-      ],
+      "code": [],
       "tags": [
         "multiplayer"
       ],
@@ -7392,8 +7376,7 @@
       "status": "implemented",
       "reasoning": "defender_of(): the player each creature attacks, or was attacking before it was removed from combat (Combat::removed); landwalk, blocks and damage are judged per attacker. (defending-player) is the one its attacking this attacks, else the only defending player; a card with several defending players and no attacking creature to fix one composes the controller's choice: (choose-player p (defending-players)) (every converted card uses it from an attacking creature).",
       "code": [
-        "crates/tcg-kernel/src/frames/attack.rs",
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "multiplayer"
@@ -7515,7 +7498,7 @@
       "status": "implemented",
       "reasoning": "Pred::Commander, (commander) in the language: an object whose physical card is a commander, in any zone.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-kernel/src/interp",
         "crates/tcg-lang/src/compile/exprs.rs"
       ],
       "tags": [
