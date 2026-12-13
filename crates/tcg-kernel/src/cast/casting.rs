@@ -190,7 +190,8 @@ impl Game {
                         .iter()
                         .enumerate()
                         .filter(|(_, w)| {
-                            let w = self.ability_cost(c.from, w);
+                            let act = crate::chars::Activation { card: c.key.card, ability: c.ability, object: None };
+                            let w = self.ability_cost(c.from, Some(act), w);
                             self.afford(c.player, ctx, &w, Some(c.from), true) != Afford::Unpayable
                         })
                         .map(|(k, _)| k as u8)
@@ -462,9 +463,17 @@ impl Game {
                         .and_then(|m| m.alt.as_ref())
                         .and_then(|a| a.mana.as_ref())
                         .is_some_and(|m| m.x > 0);
+                // 601.2b: a spell's additional cost with X in its mana ("waterbend {X}"), paid however the spell is.
+                let additional_x = c.ability.is_none()
+                    && self
+                        .header(c.key)
+                        .and_then(|p| p.header.additional_cost.clone())
+                        .and_then(|a| a.mana)
+                        .is_some_and(|m| m.x > 0);
                 if ability_x
                     || kicker_x
                     || alt_x
+                    || additional_x
                     || (!x_unpaid && c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0))
                 {
                     // (Mana with a spending restriction too: what it may pay is judged as it's paid, 106.6.)
@@ -489,10 +498,27 @@ impl Game {
                     let convoke =
                         convoke + if has("improvise") { self.untapped_artifacts(c.player).len() as u32 } else { 0 };
                     let delve = if has("delve") { self.state.player(c.player).graveyard.len() as u32 } else { 0 };
-                    let max = max.max(self.mana_potential(c.player)) + convoke + delve;
+                    // 701.67a: "waterbend {X}": each untapped artifact or creature pays for one of it.
+                    let bend = if parts.iter().any(|p| matches!(p, CostPart::Waterbend(_))) {
+                        let mine = |&&o: &&ObjectId| {
+                            self.state.object(o).is_some_and(|x| !x.tapped)
+                                && self.chars(o).is_some_and(|ch| {
+                                    ch.controller == c.player
+                                        && (ch.is(CardType::Artifact) || ch.is(CardType::Creature))
+                                })
+                        };
+                        self.state.battlefield().iter().filter(mine).count() as u32
+                    } else {
+                        0
+                    };
+                    let max = max.max(self.mana_potential(c.player)) + convoke + delve + bend;
                     // 601.2f: reductions may pay part of it (targets are chosen after: the best ones).
-                    let less =
-                        if c.ability.is_some() { (-self.ability_cost_change(c.from).0).max(0) as u32 } else { 0 };
+                    let less = if c.ability.is_some() {
+                        let act = crate::chars::Activation { card: c.key.card, ability: c.ability, object: None };
+                        (-self.ability_cost_change(c.from, Some(act)).0).max(0) as u32
+                    } else {
+                        0
+                    };
                     let reduced = c.object.filter(|_| c.ability.is_none()).map_or(less, |o| {
                         self.casting_probe.set(Some(o));
                         self.target_pricing.set(Some(c.player));
@@ -662,6 +688,10 @@ impl Game {
                             .unwrap_or_default();
                         let alt = c.mode.as_ref().and_then(|m| m.alt.clone());
                         let mut added = ManaCost::default();
+                        // 601.2f: the additional cost's own mana ("waterbend {X}"), its X the announced one.
+                        if let Some(am) = cost.mana.take() {
+                            added.add(&am);
+                        }
                         // 601.2f: the kicker cost, an additional cost (702.33a).
                         if self.kicked(object)
                             && let Some(k) = self.kicker_cost(object)
@@ -717,7 +747,8 @@ impl Game {
                             (_, true) => self.total_from(object, ManaCost::default(), &added),
                             // 118.9: an alternative cost instead of the mana cost.
                             (Some(a), false) => {
-                                cost.parts.extend(tcg_ir::unbound(&a.parts));
+                                // (What its parts are paid with is recorded on the spell: `Bind::ALT`.)
+                                cost.parts.extend(tcg_ir::alt_bound(&a.parts));
                                 self.total_from(object, a.mana.unwrap_or_default(), &added)
                             }
                             (None, false) => {
@@ -730,11 +761,14 @@ impl Game {
                     }
                     Some(i) => match self.db.def(c.key.card).abilities[i as usize].unhidden() {
                         // 602.2b: with the changes to its source's activated abilities.
-                        // A keyword's cost parameter (plot): fixed with the instance's arguments, its
-                        // first bindings.
+                        // A keyword's cost parameter (plot, equip, cycling): fixed with the instance's
+                        // arguments, its first bindings, before the changes apply to its generic part.
                         // 116.1: a special action's cost isn't an activation cost.
                         Ability::Activated { cost, opts, .. }
-                            if cost.parts.iter().any(|p| matches!(p, CostPart::Given(_))) =>
+                            if cost.parts.iter().any(|p| {
+                                matches!(p, CostPart::Given(_))
+                                    || (matches!(p, CostPart::Mana(_)) && self.db.is_keyword_holder(c.key.card))
+                            }) =>
                         {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                             let ctx = Ctx { this: c.from, you: c.player, it: None };
@@ -796,6 +830,12 @@ impl Game {
                     if let CostPart::ExileX { bind, from } = p {
                         *p = CostPart::ExileFrom { bind: *bind, from: from.clone(), count: announced };
                     }
+                    // 701.67a: "waterbend {X}", its {X} now the announced generic mana.
+                    if let CostPart::Waterbend(e) = p
+                        && *e == tcg_ir::Expr::X
+                    {
+                        *e = tcg_ir::Expr::Int(i64::from(announced));
+                    }
                 }
                 // 601.2f: a mana cost given by an expression is fixed now.
                 let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
@@ -826,7 +866,8 @@ impl Game {
                     cost = self.power_up_cost(c.from, &cost);
                 }
                 if activation {
-                    cost = self.ability_cost(c.from, &cost);
+                    let act = crate::chars::Activation { card: c.key.card, ability: c.ability, object: Some(object) };
+                    cost = self.ability_cost(c.from, Some(act), &cost);
                 }
                 let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
                 // 702.51a: convoke applies to a spell's total cost (702.51b), not to an ability's.

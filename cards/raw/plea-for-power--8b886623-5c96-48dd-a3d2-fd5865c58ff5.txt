@@ -1,0 +1,8 @@
+name: Plea for Power
+oracle_id: 8b886623-5c96-48dd-a3d2-fd5865c58ff5
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Will of the council — Starting with you, each player votes for time or knowledge. If time gets more votes, take an extra turn after this one. If knowledge gets more votes or the vote is tied, draw three cards.
+keywords: Will of the council

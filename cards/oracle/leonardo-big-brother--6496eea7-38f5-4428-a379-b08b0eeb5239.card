@@ -1,0 +1,11 @@
+(card "Leonardo, Big Brother"
+  (oracle-id "6496eea7-38f5-4428-a379-b08b0eeb5239")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 1 3)
+  ; Sneak {W} (You may cast this spell for {W} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  (keyword sneak (cost {W}))
+  ; Leonardo gets +1/+0 for each other creature you control.
+  (static (affect this (modify-pt (count (permanents (and creature other (controlled-by you)))) 0))))

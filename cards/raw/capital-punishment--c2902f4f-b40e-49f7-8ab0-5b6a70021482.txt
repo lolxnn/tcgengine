@@ -1,0 +1,8 @@
+name: Capital Punishment
+oracle_id: c2902f4f-b40e-49f7-8ab0-5b6a70021482
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Council's dilemma — Starting with you, each player votes for death or taxes. Each opponent sacrifices a creature of their choice for each death vote and discards a card for each taxes vote.
+keywords: Council's dilemma

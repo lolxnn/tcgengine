@@ -8,6 +8,4 @@
   ; Equip {2}
   (keyword living-weapon)
   (static (affect (enchanted) (modify-pt 3 1) (add-ability (keyword haste))))
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

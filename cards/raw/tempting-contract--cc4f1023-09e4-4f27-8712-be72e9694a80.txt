@@ -1,0 +1,8 @@
+name: Tempting Contract
+oracle_id: cc4f1023-09e4-4f27-8712-be72e9694a80
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep, each opponent may create a Treasure token. For each opponent who does, you create a Treasure token.
+keywords: Treasure

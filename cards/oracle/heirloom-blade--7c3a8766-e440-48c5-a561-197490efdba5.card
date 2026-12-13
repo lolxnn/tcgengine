@@ -16,6 +16,4 @@
       (choose-random order rest :count (count rest))
       (move order :to library :position bottom)))
   ; Equip {1}
-  (activated (cost {1}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {1}))

@@ -1,0 +1,9 @@
+name: Path of the Ghosthunter
+oracle_id: b79c3ae8-ac25-4a16-a981-a41721040fad
+layout: normal
+mana_cost: {X}{1}{W}
+type_line: Sorcery
+oracle_text:
+  Create X 1/1 white Spirit creature tokens with flying.
+  Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.
+keywords: Will of the Planeswalkers

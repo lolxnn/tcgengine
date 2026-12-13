@@ -1,0 +1,9 @@
+name: Erestor of the Council
+oracle_id: b65e1dff-9423-4840-a6af-78cb3e6f4f31
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 2/4
+oracle_text:
+  Whenever players finish voting, each opponent who voted for a choice you voted for creates a Treasure token. You scry X, where X is the number of opponents who voted for a choice you didn't vote for. Draw a card.
+keywords: Treasure, Scry

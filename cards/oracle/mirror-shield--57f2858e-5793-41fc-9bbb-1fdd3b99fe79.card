@@ -13,6 +13,4 @@
       (add-ability (triggered (blocked-by _ (is this) :blocker (b (and creature (has deathtouch))))
           (destroy b)))))
   ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

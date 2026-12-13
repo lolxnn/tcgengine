@@ -1,0 +1,8 @@
+name: Coercive Portal
+oracle_id: eea4feef-2595-4ed2-92a0-11ccb3e7d40e
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Will of the council — At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card.
+keywords: Will of the council

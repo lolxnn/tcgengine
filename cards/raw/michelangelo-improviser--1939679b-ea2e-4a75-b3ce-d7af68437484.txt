@@ -1,0 +1,10 @@
+name: Michelangelo, Improviser
+oracle_id: 1939679b-ea2e-4a75-b3ce-d7af68437484
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Mutant Ninja Turtle
+power/toughness: 4/4
+oracle_text:
+  Sneak {2}{G}{G} (You may cast this spell for {2}{G}{G} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  Whenever Michelangelo deals combat damage to a player, you may put a creature card and/or a land card from your hand onto the battlefield.
+keywords: Sneak

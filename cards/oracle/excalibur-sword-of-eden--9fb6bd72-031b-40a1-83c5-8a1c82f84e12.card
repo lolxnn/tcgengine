@@ -13,6 +13,4 @@
   ; Equipped creature gets +10/+0 and has vigilance.
   (static (affect (enchanted) (modify-pt 10 0) (add-ability (keyword vigilance))))
   ; Equip legendary creature {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (supertype legendary) (controlled-by you))))
-    (attach this t)))
+  (keyword equip-quality (supertype legendary) {2}))

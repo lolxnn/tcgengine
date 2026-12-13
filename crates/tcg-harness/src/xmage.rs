@@ -392,8 +392,31 @@ fn mana_text(m: &tcg_ir::ManaCost) -> String {
 /// An activated ability's cost as Oracle text, near enough to compare with XMage's prefixes.
 fn cost_text(c: &tcg_ir::Cost) -> String {
     use tcg_ir::CostPart::*;
-    let mut out: Vec<String> = c.mana.as_ref().map(mana_text).into_iter().collect();
+    // "Waterbend {N}" (701.67a): its generic mana is printed with it, not with the cost's mana.
+    let mut mana = c.mana;
+    let mut out: Vec<String> = Vec::new();
     for p in &c.parts {
+        if let Waterbend(e) = p {
+            let n = match e {
+                tcg_ir::Expr::Int(n) => *n as u32,
+                _ => 0,
+            };
+            if let Some(m) = mana.as_mut() {
+                m.generic = m.generic.saturating_sub(n);
+                if *e == tcg_ir::Expr::X {
+                    m.x = m.x.saturating_sub(1);
+                }
+            }
+            out.push(if *e == tcg_ir::Expr::X { "Waterbend {X}".into() } else { format!("Waterbend {{{n}}}") });
+        }
+    }
+    let bent = !out.is_empty();
+    let mana_part = mana.filter(|m| !bent || m.mana_value() > 0 || m.x > 0).map(|m| mana_text(&m));
+    out.splice(0..0, mana_part);
+    for p in &c.parts {
+        if matches!(p, Waterbend(_)) {
+            continue;
+        }
         out.push(match p {
             Tap => "{T}".into(),
             Sacrifice { .. } => "Sacrifice".into(),
@@ -467,15 +490,33 @@ fn copies_mask(mode_of: &[u8], ns: &[u32]) -> Option<u32> {
     Some(mask)
 }
 
-fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &str) -> bool {
+fn ability_matches(
+    db: &CardDb,
+    card: tcg_kernel::CardId,
+    ability: u16,
+    text: &str,
+    instance: Option<&tcg_ir::Cost>,
+) -> bool {
     let Some(d) = db.get(card) else { return false };
-    let t = text.trim();
+    // "Power-up &mdash; {4}{W}", "<i>Delirium</i> &mdash; {2}{G}{G}:": a word naming the ability (a marker
+    // or an ability word, XMage's HTML dash) before its cost: the cost names it.
+    let decoded = text.replace("&mdash;", "—");
+    let t = match decoded.split_once('—') {
+        Some((pre, post)) if !pre.contains('{') && post.trim_start().starts_with('{') => post.trim(),
+        _ => text.trim(),
+    };
     if let Some(k) = d.name.strip_prefix("keyword ") {
         // XMage names an ability by its text or a start of it ("Fore" for "Foretell {1}{U}").
         let (k, t) = (norm(&k.replace('-', " ")), norm(t));
         // 702.29e: typecycling is named by its type ("Basic landcycling", "Swampcycling {2}").
         if k == "typecycling" && t.contains("cycling") && !t.starts_with("cycling") {
             return true;
+        }
+        // "Equip {2}", "Equip legendary creature {3}" (702.6c): told apart by the instance's cost.
+        if t.starts_with("equip") && k.starts_with("equip") {
+            // (`norm` drops spaces: the printed cost is the mana symbols ending the text.)
+            let printed = t.find('{').map(|i| &t[i..]).filter(|m| m.ends_with('}'));
+            return printed.is_none_or(|m| instance.is_none_or(|c| norm(&cost_text(c)) == m));
         }
         return !t.is_empty() && (t.starts_with(&k) || k.starts_with(&t));
     }
@@ -536,7 +577,7 @@ fn spec_mask(m: &tcg_ir::ManaSpec) -> u8 {
             (0..5).filter(|&k| c.colored[k] > 0).fold(u8::from(colorless) << 5, |a, k| a | 1 << k)
         }
         tcg_ir::ManaSpec::OneOf(cs) => cs.iter().fold(0, |a, c| a | 1 << c),
-        tcg_ir::ManaSpec::Identity(_) => 0b11111,
+        tcg_ir::ManaSpec::Identity(_) | tcg_ir::ManaSpec::ColorsOf(_) => 0b11111,
         tcg_ir::ManaSpec::CouldProduce { .. } | tcg_ir::ManaSpec::TappedFor(_) | tcg_ir::ManaSpec::Colors(_) => {
             0b111111
         }
@@ -860,6 +901,7 @@ fn run_logged(
                             .trim_end_matches(" with Warp")
                             .trim_end_matches(" with Blitz")
                             .trim_end_matches(" with Dash")
+                            .trim_end_matches(" with Sneak")
                             .trim_end_matches(" with Impending"))
                         {
                             return o;
@@ -1095,6 +1137,20 @@ fn run_logged(
                     ),
                     _ => None,
                 };
+                // XMage scripts the defender of a creature put onto the battlefield attacking as a target
+                // (addTarget: the player, or the planeswalker by name).
+                let as_target = || match targets[pl.0 as usize].front() {
+                    Some(Tgt::Player(q)) => {
+                        Some(legal.iter().find(|r| **r == Response::Target(TargetChoice::Player(*q))).cloned())
+                    }
+                    Some(Tgt::Card(n)) => Some(
+                        legal
+                            .iter()
+                            .find(|r| matches!(r, Response::Target(TargetChoice::Object(o)) if named(&g, *o, n)))
+                            .cloned(),
+                    ),
+                    _ => None,
+                };
                 match hit {
                     Some(r) => {
                         let c = choices[pl.0 as usize].pop_front();
@@ -1103,7 +1159,16 @@ fn run_logged(
                             first()
                         })
                     }
-                    None => first(),
+                    None => match as_target() {
+                        Some(r) => {
+                            let t = targets[pl.0 as usize].pop_front();
+                            r.unwrap_or_else(|| {
+                                fails.push(format!("attacked {t:?} not offered (turn {turn} {st:?})"));
+                                first()
+                            })
+                        }
+                        None => first(),
+                    },
                 }
             }
             DecisionKind::Priority => {
@@ -1192,13 +1257,14 @@ fn run_logged(
                                 }
                                 _ => (card.as_str(), tcg_kernel::CastFace::Front),
                             };
-                            // "Vandalblast with overload", "Starwinder with Warp", "Riveteers Decoy with Blitz": for its
-                            // alternative cost (702.96a, 702.185a, 702.152a).
+                            // "Vandalblast with overload", "Starwinder with Warp", "Riveteers Decoy with Blitz", "Foot
+                            // Ninjas with Sneak": for its alternative cost (702.96a, 702.185a, 702.152a, 702.190a).
                             let card = match card
                                 .strip_suffix(" with overload")
                                 .or(card.strip_suffix(" with Warp"))
                                 .or(card.strip_suffix(" with Blitz"))
                                 .or(card.strip_suffix(" with Dash"))
+                                .or(card.strip_suffix(" with Sneak"))
                                 .or(card.strip_suffix(" with Impending"))
                             {
                                 Some(c) => {
@@ -1303,13 +1369,17 @@ fn run_logged(
                                     }
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     Response::TurnFaceUp(_) => face_up_text(&g, r, text),
-                                    Response::Activate { card, ability, .. } => {
-                                        ability_matches(db, *card, *ability, text)
-                                    }
+                                    Response::Activate { source, card, ability, nth } => ability_matches(
+                                        db,
+                                        *card,
+                                        *ability,
+                                        text,
+                                        g.instance_cost(*source, *card, *ability, *nth).as_ref(),
+                                    ),
                                     Response::ActivateMana {
                                         ability: tcg_kernel::ManaAbility::Printed { card, ability },
                                         ..
-                                    } => ability_matches(db, *card, *ability, text),
+                                    } => ability_matches(db, *card, *ability, text, None),
                                     _ => false,
                                 }),
                             };
@@ -1339,9 +1409,13 @@ fn run_logged(
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     // 116.2b: "{2}{W}{W}: Turn this face-down permanent face up." too.
                                     Response::TurnFaceUp(_) => face_up_text(&g, r, text),
-                                    Response::Activate { card, ability, .. } => {
-                                        ability_matches(db, *card, *ability, text)
-                                    }
+                                    Response::Activate { source, card, ability, nth } => ability_matches(
+                                        db,
+                                        *card,
+                                        *ability,
+                                        text,
+                                        g.instance_cost(*source, *card, *ability, *nth).as_ref(),
+                                    ),
                                     Response::ActivateMana {
                                         ability: tcg_kernel::ManaAbility::Intrinsic(c), ..
                                     } => {
@@ -1354,7 +1428,7 @@ fn run_logged(
                                     Response::ActivateMana {
                                         ability: tcg_kernel::ManaAbility::Printed { card, ability },
                                         ..
-                                    } => ability_matches(db, *card, *ability, text),
+                                    } => ability_matches(db, *card, *ability, text, None),
                                     _ => false,
                                 })
                                 .cloned();
@@ -1994,6 +2068,16 @@ fn run_logged(
                 let Some(Choice::Name(t)) = choices[pl.0 as usize].pop_front() else { unreachable!() };
                 let i = labels.iter().position(|l| l.eq_ignore_ascii_case(&t)).expect("matched above");
                 Response::Number(i as u32)
+            }
+            // XMage asks a choice between two words (a vote for one of two options: its two-choice vote) as a
+            // yes/no question: yes is the first word, no the second.
+            DecisionKind::ChooseNumber { reason: Reason::Options { labels }, .. }
+                if labels.len() == 2 && matches!(choices[pl.0 as usize].front(), Some(Choice::Yes | Choice::No)) =>
+            {
+                match choices[pl.0 as usize].pop_front() {
+                    Some(Choice::Yes) => Response::Number(0),
+                    _ => Response::Number(1),
+                }
             }
             // XMage sets X (and other numbers) with a choice "X=2".
             DecisionKind::ChooseNumber { .. } => {

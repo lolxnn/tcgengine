@@ -1,0 +1,15 @@
+(card "Shark Shredder, Killer Clone"
+  (oracle-id "dabd0867-ee3f-40cb-8314-b4a3966f8b24")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes shark octopus ninja)
+  (pt 4 4)
+  ; Sneak {3}{B}{B}
+  (keyword sneak (cost {3}{B}{B}))
+  ; First strike
+  (keyword first-strike)
+  ; Whenever Shark Shredder deals combat damage to a player, put up to one target creature card from that player's graveyard onto the battlefield under your control. It enters tapped and attacking that player.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (target t (cards-in p graveyard creature) :up-to 1)
+    (move t :to battlefield :under you :tapped :attacks p)))

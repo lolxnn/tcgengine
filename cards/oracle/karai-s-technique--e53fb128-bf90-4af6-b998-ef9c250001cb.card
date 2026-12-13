@@ -1,0 +1,17 @@
+(card "Karai's Technique"
+  (oracle-id "e53fb128-bf90-4af6-b998-ef9c250001cb")
+  (cost {1}{W}{B})
+  (types sorcery)
+  ; Sneak {W}{B} (You may cast this spell for {W}{B} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  (keyword sneak (cost {W}{B}))
+  ; Choose one or both —
+  ; • Target creature gets +3/+3 until end of turn.
+  ; • Target creature gets -3/-3 until end of turn.
+  (spell
+    (choose-one :one-or-more
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt 3 3))))
+      (mode
+        (target u creature-permanent)
+        (effect :end-of-turn (affect u (modify-pt -3 -3)))))))

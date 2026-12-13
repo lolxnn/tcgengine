@@ -1,0 +1,12 @@
+(card "Fateful Tempest"
+  (oracle-id "9d2f02f7-adcd-4d23-a051-ebca70f22ba5")
+  (cost {2}{R})
+  (types sorcery)
+  ; Council's dilemma — Starting with you, each player votes for past or present. You mill a card for each past vote, then Fateful Tempest deals damage to each opponent equal to the total mana value of cards milled this way. Exile the top card of your library for each present vote. Until the end of your next turn, you may play the exiled cards.
+  (spell
+    (as v (vote :from you :options (past present)))
+    (as m (mill you (votes v past)))
+    (let n (sum-over c (milled-cards m any) (mana-value c)))
+    (together (for-each p (opponents) (damage this n p)))
+    (as e (exile (top-of-library you (votes v present))))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

@@ -1,0 +1,10 @@
+name: Foggy Swamp Vinebender
+oracle_id: 82fefb82-a436-488d-8ecd-594686117e34
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Plant Ally
+power/toughness: 4/3
+oracle_text:
+  This creature can't be blocked by creatures with power 2 or less.
+  Waterbend {5}: Put a +1/+1 counter on this creature. Activate only during your turn. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+keywords: Waterbend

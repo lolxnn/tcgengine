@@ -8,6 +8,4 @@
   ; Equipped creature gets +2/+1 and has vigilance.
   (static (affect (enchanted) (modify-pt 2 1) (add-ability (keyword vigilance))))
   ; Equip {3}{W} ({3}{W}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {3}{W}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}{W}))

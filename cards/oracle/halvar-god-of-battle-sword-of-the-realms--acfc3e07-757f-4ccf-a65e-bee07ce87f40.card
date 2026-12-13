@@ -27,6 +27,4 @@
     ; Whenever equipped creature dies, return it to its owner's hand.
     (triggered (dies x (and creature (is (enchanted)))) (move (new-object x) :to hand))
     ; Equip {1}{W}
-    (activated (cost {1}{W}) :sorcery
-      (target t (permanents (and creature (controlled-by you))))
-      (attach this t))))
+    (keyword equip {1}{W})))

@@ -1,0 +1,6 @@
+name: Illusion of Choice
+oracle_id: e3ad9287-ef13-4b66-9df8-b17e15bb4b0f
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): If another player controls Ballot Broker, that player first takes their “normal” vote with you choosing the result, then that player decides whether they are taking the additional vote. If there is an additional vote, you again choose the result.
+- 2016-08-23 (wotc): If multiple players cast Illusion of Choice during the same turn, the controller of the one that resolved most recently will choose how each player votes that turn.

@@ -1,0 +1,8 @@
+name: Brago's Representative
+oracle_id: 8877b896-8458-4828-9ff6-9e0ecc180cf7
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Advisor
+power/toughness: 1/4
+oracle_text:
+  While voting, you get an additional vote. (The votes can be for different choices or for the same choice.)

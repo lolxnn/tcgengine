@@ -1,0 +1,10 @@
+name: Dream Seizer
+oracle_id: c7e4bc5d-e1d9-4fbc-8d53-0cec73086828
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Faerie Rogue
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, you may blight 1. If you do, each opponent discards a card. (To blight 1, put a -1/-1 counter on a creature you control.)
+keywords: Blight, Flying

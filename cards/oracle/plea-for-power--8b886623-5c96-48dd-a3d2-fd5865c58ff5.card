@@ -1,0 +1,9 @@
+(card "Plea for Power"
+  (oracle-id "8b886623-5c96-48dd-a3d2-fd5865c58ff5")
+  (cost {3}{U})
+  (types sorcery)
+  ; Will of the council — Starting with you, each player votes for time or knowledge. If time gets more votes, take
+  ; an extra turn after this one. If knowledge gets more votes or the vote is tied, draw three cards.
+  (spell
+    (as v (vote :from you :options (time knowledge)))
+    (if (> (votes v time) (votes v knowledge)) (extra-turn you) :else (draw you 3))))

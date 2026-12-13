@@ -147,6 +147,42 @@ impl Game {
                 None
             }
             Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
+            // 701.38a: a secret vote's votes, revealed together.
+            Stmt::RevealVotes(into) => {
+                let Value::Votes(v) = &f.env[into.0 as usize] else { return None };
+                let events: Vec<Event> =
+                    v.iter().map(|(voter, choice)| Event::Voted { voter: *voter, choice: choice.clone() }).collect();
+                if events.is_empty() {
+                    return None;
+                }
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, events)))
+            }
+            // 701.38a: one vote, added to the vote's record (and made known, unless secret).
+            Stmt::RecordVote { into, voter, choice, secret } => {
+                let voter = self.eval(ctx, &env, voter).players().first().copied();
+                let choice = match self.eval(ctx, &env, choice) {
+                    Value::Objects(v) if v.len() == 1 => Value::Object(v[0]),
+                    Value::Players(v) if v.len() == 1 => Value::Player(v[0]),
+                    c @ (Value::Int(_) | Value::Object(_) | Value::Player(_)) => c,
+                    _ => Value::None,
+                };
+                if let Some(voter) = voter
+                    && choice != Value::None
+                {
+                    let slot = &mut f.env[into.0 as usize];
+                    let mut votes = match core::mem::take(slot) {
+                        Value::Votes(v) => v,
+                        _ => Vec::new(),
+                    };
+                    votes.push((voter, choice.clone()));
+                    *slot = Value::Votes(votes);
+                    if !*secret {
+                        let e = Event::Voted { voter, choice };
+                        return Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])));
+                    }
+                }
+                None
+            }
             Stmt::Choose { bind, from, by, count, ordered, onto, total, purpose, among, .. } => {
                 let total = total.as_ref().map(|(k, e)| (*k, self.eval(ctx, &env, e).int()));
                 let mut from = self.eval(ctx, &env, from).objects();
@@ -258,15 +294,22 @@ impl Game {
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
             Stmt::Yield(e) => {
-                let add = self.eval(ctx, &env, e).objects();
+                let add = self.eval(ctx, &env, e);
                 let acc = f.work.iter().rev().find_map(|w| match w {
                     Work::ForEach { acc: Some(a), .. } => Some(*a),
                     _ => None,
                 });
                 if let Some(a) = acc {
-                    let mut all = f.env[a as usize].objects();
-                    all.extend(add);
-                    f.env[a as usize] = Value::Objects(all);
+                    // Players (`each-may`: those who chose to), or objects.
+                    f.env[a as usize] = if let Value::Player(_) | Value::Players(_) = add {
+                        let mut all = f.env[a as usize].players();
+                        all.extend(add.players());
+                        Value::Players(all)
+                    } else {
+                        let mut all = f.env[a as usize].objects();
+                        all.extend(add.objects());
+                        Value::Objects(all)
+                    };
                 }
                 None
             }

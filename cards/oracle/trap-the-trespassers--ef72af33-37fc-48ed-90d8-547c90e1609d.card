@@ -1,0 +1,11 @@
+(card "Trap the Trespassers"
+  (oracle-id "ef72af33-37fc-48ed-90d8-547c90e1609d")
+  (cost {2}{U})
+  (types instant)
+  ; Secret council — Each player secretly votes for a creature you don't control, then those votes are revealed. For each creature with one or more votes, put that many stun counters on it, then tap it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (spell
+    (as v (vote :from you :for (permanents (and creature (not (controlled-by you)))) :secret))
+    (for-each c (permanents (and creature (not (controlled-by you))))
+      (if (> (votes v c) 0)
+        (put-counters c stun (votes v c))
+        (tap c)))))

@@ -1,0 +1,32 @@
+(card "Wernog, Rider's Chaplain"
+  (oracle-id "6cd03270-54cc-43e1-9b86-70c76960c841")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 1 2)
+  ; When Wernog, Rider's Chaplain enters or leaves the battlefield, each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of opponents who investigated this way.
+  (triggered (enters _ (is this))
+    (as ys
+      (each-may p (opponents)
+        (create-tokens 1
+          (token "Clue"
+            (types artifact)
+            (subtypes clue)
+            (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))
+          :under p)))
+    (together (for-each q (except (opponents) ys) (lose-life q 1)))
+    (for-each _ (+ 1 (count ys)) (investigate)))
+  (triggered (moves _ (is this) :from battlefield)
+    (as ys
+      (each-may p (opponents)
+        (create-tokens 1
+          (token "Clue"
+            (types artifact)
+            (subtypes clue)
+            (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))
+          :under p)))
+    (together (for-each q (except (opponents) ys) (lose-life q 1)))
+    (for-each _ (+ 1 (count ys)) (investigate)))
+  ; Partner—Friends forever (You can have two commanders if both have this ability.)
+  (keyword partner-friends-forever))

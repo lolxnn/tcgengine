@@ -1,0 +1,18 @@
+(card "Dawnhand Dissident"
+  (oracle-id "2cabf7a4-17af-45c7-b314-a84f5dc0d070")
+  (cost {B})
+  (types creature)
+  (subtypes elf warlock)
+  (pt 1 2)
+  ; {T}, Blight 1: Surveil 1.
+  (activated (cost (tap) (blight _ 1)) (surveil you 1))
+  ; {T}, Blight 2: Exile target card from a graveyard.
+  (activated (cost (tap) (blight _ 2))
+    (target c (cards-in (players) graveyard))
+    (exile-linked c))
+  ; During your turn, you may cast creature spells from among cards you own exiled with this creature by removing three counters from among creatures you control in addition to paying their other costs.
+  (static :if (your-turn)
+    (affect (objects exile (and (is (linked)) (owned-by you)))
+      (may-cast :from exile
+        :additional (cost (remove-counters-from (permanents (and creature (controlled-by you))) 3))
+        :as-spell creature))))

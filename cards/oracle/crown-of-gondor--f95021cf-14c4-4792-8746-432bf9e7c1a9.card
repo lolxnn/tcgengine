@@ -14,7 +14,5 @@
     :if (not (some-player q (players) (is-monarch q)))
     (become-monarch you))
   ; Equip {4}. This ability costs {3} less to activate if you're the monarch.
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t))
+  (keyword equip {4})
   (static :if (is-monarch you) (ability-cost-reduction (is this) 3)))

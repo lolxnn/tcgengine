@@ -118,6 +118,11 @@ pub enum DamageTarget {
     Object(ObjectId),
 }
 
+/// 111.1, 614.1a: all a `CreateTokens` event creates: its `count`, and those a replacement added.
+pub(crate) fn token_count(count: u32, plus: &[(CardId, u32)]) -> u32 {
+    plus.iter().fold(count, |n, (_, k)| n.saturating_add(*k))
+}
+
 /// What a token copy has beyond its definition (707.2): 707.8a the back face up; the copied
 /// object's copiable values, if a copy effect or being face down changed them; 707.9 its exceptions,
 /// in the order they apply.
@@ -426,6 +431,12 @@ pub enum Event {
         object: ObjectId,
         value: Value,
     },
+    /// 701.38a: a player voted for this (an option's number, an object or a player): public as it is cast
+    /// (the voters after know it), or, in a secret vote, once all have voted. Changes nothing.
+    Voted {
+        voter: PlayerId,
+        choice: Value,
+    },
     /// 702.34a: the spell is being cast with flashback.
     Flashback {
         object: ObjectId,
@@ -575,6 +586,11 @@ pub enum Event {
         /// 707.2, 707.9: a token copy's copiable values beyond its definition's, applied as it's
         /// created (so enters triggers see them).
         copy: Option<alloc::boxed::Box<CopyOrigin>>,
+        /// 614.1a: tokens of other definitions a replacement added ("those tokens plus an additional
+        /// Food token"), created by the same event after the others (614.5: one event for the
+        /// replacements still to apply). Tapped, attacking and counters apply to them too; the copy
+        /// doesn't. The event's amount is `count` plus these.
+        plus: Vec<(CardId, u32)>,
     },
     /// 114.1: a player gets an emblem (`created`: filled in when applied).
     CreateEmblem {

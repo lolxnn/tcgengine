@@ -1,0 +1,12 @@
+(card "Orchard Elemental"
+  (oracle-id "189b7c2b-81df-41c3-94ae-6b32dbd48cec")
+  (cost {5}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; Council's dilemma — When this creature enters, starting with you, each player votes for sprout or harvest. Put
+  ; two +1/+1 counters on this creature for each sprout vote. You gain 3 life for each harvest vote.
+  (triggered (enters _ (is this))
+    (as v (vote :from you :options (sprout harvest)))
+    (put-counters this +1/+1 (* 2 (votes v sprout)))
+    (gain-life you (* 3 (votes v harvest)))))

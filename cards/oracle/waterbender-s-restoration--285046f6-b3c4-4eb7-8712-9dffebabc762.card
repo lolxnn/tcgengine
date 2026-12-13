@@ -1,0 +1,12 @@
+(card "Waterbender's Restoration"
+  (oracle-id "285046f6-b3c4-4eb7-8712-9dffebabc762")
+  (cost {U}{U})
+  (types instant)
+  (subtypes lesson)
+  ; As an additional cost to cast this spell, waterbend {X}.
+  ; Exile X target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+  (spell
+    (additional-cost (cost (waterbend x)))
+    (target ts (permanents (and creature (controlled-by you))) :count x)
+    (as e (exile ts))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner))))

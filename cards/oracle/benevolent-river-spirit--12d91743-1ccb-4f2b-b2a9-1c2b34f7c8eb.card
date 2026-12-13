@@ -1,0 +1,13 @@
+(card "Benevolent River Spirit"
+  (oracle-id "12d91743-1ccb-4f2b-b2a9-1c2b34f7c8eb")
+  (cost {U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 5)
+  ; As an additional cost to cast this spell, waterbend {5}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  (additional-cost (cost (waterbend 5)))
+  ; Flying, ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword flying)
+  (keyword ward {2})
+  ; When this creature enters, scry 2.
+  (triggered (enters _ (is this)) (scry you 2)))

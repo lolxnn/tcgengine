@@ -1,0 +1,9 @@
+name: Donatello's Technique
+oracle_id: 194284f7-cf92-4d9f-a8ce-e4dc3505ab7a
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Sneak {U} (You may cast this spell for {U} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  Draw two cards.
+keywords: Sneak

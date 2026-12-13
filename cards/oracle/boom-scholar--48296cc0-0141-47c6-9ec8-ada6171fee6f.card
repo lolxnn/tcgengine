@@ -1,0 +1,15 @@
+(card "Boom Scholar"
+  (oracle-id "48296cc0-0141-47c6-9ec8-ada6171fee6f")
+  (cost {1}{R}{G})
+  (types creature)
+  (subtypes goblin advisor)
+  (pt 3 3)
+  ; Exhaust abilities of other permanents you control cost {2} less to activate.
+  (static
+    (ability-cost-reduction (and (in-zone battlefield) other (controlled-by you)) 2 :kind exhaust))
+  ; Exhaust — {4}{R}{G}: Creatures and Vehicles you control gain trample until end of turn. Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {4}{R}{G}) :exhaust
+    (effect :end-of-turn
+      (affect (permanents (and (or creature (subtype vehicle)) (controlled-by you)))
+        (add-ability (keyword trample))))
+    (put-counters this +1/+1 2)))

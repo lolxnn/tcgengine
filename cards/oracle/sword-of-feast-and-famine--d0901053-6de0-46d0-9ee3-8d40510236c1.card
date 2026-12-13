@@ -12,6 +12,4 @@
     (choose d (cards-in p hand) :by p :hidden)
     (discard d)
     (untap (permanents (and land (controlled-by you)))))
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

@@ -1,0 +1,8 @@
+(card "Jennika's Technique"
+  (oracle-id "90b1226f-4c90-47fd-98f3-ad4edd3b3518")
+  (cost {2}{R})
+  (types instant)
+  ; Sneak {R} (You may cast this spell for {R} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  (keyword sneak (cost {R}))
+  ; Jennika's Technique deals 2 damage to each creature.
+  (spell (together (for-each c (permanents creature) (damage this 2 c)))))

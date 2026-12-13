@@ -1,0 +1,6 @@
+name: Erestor of the Council
+oracle_id: b65e1dff-9423-4840-a6af-78cb3e6f4f31
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If an opponent has multiple votes, it's possible for them to count as both an opponent who voted for a choice you voted for and an opponent who voted for a choice you didn't vote for.
+- 2023-06-16 (wotc): When Erestor of the Council's ability resolves, you'll draw a card at the end no matter how other players voted.

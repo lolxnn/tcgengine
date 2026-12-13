@@ -10,6 +10,4 @@
     (if (and (holds x creature) (>= (power x) (max-over c (permanents creature) (power c))))
       (draw you 1)))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

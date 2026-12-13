@@ -1,0 +1,9 @@
+name: Gristle Glutton
+oracle_id: b7163800-41fc-410a-9650-50ae90842170
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Scout
+power/toughness: 1/3
+oracle_text:
+  {T}, Blight 1: Discard a card. If you do, draw a card. (To blight 1, put a -1/-1 counter on a creature you control.)
+keywords: Blight

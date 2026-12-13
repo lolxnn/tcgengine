@@ -1,0 +1,9 @@
+name: Council Guardian
+oracle_id: 4f212675-e34d-4387-a125-e17b25757083
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Giant Soldier
+power/toughness: 5/5
+oracle_text:
+  Will of the council — When this creature enters, starting with you, each player votes for blue, black, red, or green. This creature gains protection from each color with the most votes or tied for most votes.
+keywords: Will of the council

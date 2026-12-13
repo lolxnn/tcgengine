@@ -1,0 +1,9 @@
+name: Splinter's Technique
+oracle_id: 532ee9c3-391c-44db-8ed5-a1d28fd7f876
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Sneak {1}{B} (You may cast this spell for {1}{B} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  Search your library for a card, put that card into your hand, then shuffle.
+keywords: Sneak

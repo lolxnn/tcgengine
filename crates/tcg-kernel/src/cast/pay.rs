@@ -108,6 +108,13 @@ impl Game {
         }
         self.last_pay = Some(paid);
         self.last_bound = if paid { f.bound.clone() } else { Vec::new() };
+        // 701.67c: paying a waterbend cost, however it was paid, is waterbending.
+        if paid && f.waterbends {
+            return Next::Then(propose(
+                Cause::Procedure,
+                vec![Event::KeywordAction { player: f.player, action: "waterbend".into(), object: None, with: None }],
+            ));
+        }
         Next::Pop
     }
 
@@ -117,6 +124,10 @@ impl Game {
     fn bind_paid(f: &mut PayFrame, slot: u16, value: Value) -> Option<Event> {
         if let Some(object) = f.object {
             return Some(Event::Bound { object, slot, value });
+        }
+        // (An alternative cost's part, `Bind::ALT`, is recorded only on a spell.)
+        if slot == tcg_ir::Bind::ALT.0 {
+            return None;
         }
         let i = usize::from(slot);
         if f.env.len() <= i {
@@ -135,10 +146,26 @@ impl Game {
     pub(super) fn convokable(&self, f: &PayFrame) -> Vec<Response> {
         let mut out = Vec::new();
         // 702.126a: each untapped artifact, for generic mana only (not toward a hybrid symbol).
-        if f.improvise && f.generic > 0 && f.hybrid.is_empty() {
+        if f.improvise && Self::generic_only_fits(f) {
             for &o in self.state.battlefield() {
                 if self.state.object(o).is_some_and(|x| !x.tapped)
                     && self.chars(o).is_some_and(|c| c.is(CardType::Artifact) && c.controller == f.player)
+                {
+                    out.push(Response::Convoke { creature: o, color: None });
+                }
+            }
+        }
+        // 701.67a, b: while waterbend mana is owed, each untapped artifact or creature, for one generic mana
+        // (not the source a {T} of the same cost still has to tap).
+        if f.waterbend > 0 && Self::generic_only_fits(f) {
+            let tap_left = f.parts.iter().any(|(_, p)| *p == CostPart::Tap);
+            for &o in self.state.battlefield() {
+                if self.state.object(o).is_some_and(|x| !x.tapped)
+                    && !(tap_left && f.subject == Some(o))
+                    && self.chars(o).is_some_and(|c| {
+                        c.controller == f.player && (c.is(CardType::Artifact) || c.is(CardType::Creature))
+                    })
+                    && !out.contains(&Response::Convoke { creature: o, color: None })
                 {
                     out.push(Response::Convoke { creature: o, color: None });
                 }
@@ -182,6 +209,18 @@ impl Game {
         }
         let mut units = f.spent.clone();
         units.push(if f.wild > 0 { 6 | (unit & 8) } else { unit });
+        flexible_fit(&units, f.generic, &f.hybrid).0
+    }
+
+    /// Whether one more payment of one generic mana only (a tap for improvise or waterbend, 702.126a,
+    /// 701.67b) can go to the generic symbols: with hybrid symbols owed, the matching of 107.4e decides
+    /// (it never pays a hybrid symbol).
+    fn generic_only_fits(f: &PayFrame) -> bool {
+        if f.hybrid.is_empty() {
+            return f.generic > 0;
+        }
+        let mut units = f.spent.clone();
+        units.push(5);
         flexible_fit(&units, f.generic, &f.hybrid).0
     }
 
@@ -534,6 +573,16 @@ impl Game {
                 CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. }
                 | CostPart::ReturnToHand { from, count, .. } => (self.eval(f.ctx, f.env_of(i), from).objects(), *count),
+                // 701.68a: the one creature that gets the counters.
+                // 701.68b: not one that can't have them.
+                CostPart::Blight { from, .. } => (
+                    self.eval(f.ctx, f.env_of(i), from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| !self.counters_barred(o, "-1/-1", f.player))
+                        .collect(),
+                    1,
+                ),
                 CostPart::TapUntapped { from, count, .. } => (
                     self.eval(f.ctx, f.env_of(i), from)
                         .objects()
@@ -621,6 +670,15 @@ impl Game {
             }
             // 702.51a: tap a creature instead of paying one mana.
             Response::Convoke { creature, color } => {
+                // 701.67b: a tap that neither convoke nor improvise allows pays the waterbend's mana.
+                if color.is_none() && f.waterbend > 0 {
+                    let ch = self.chars(creature);
+                    let improvised = f.improvise && ch.as_ref().is_some_and(|c| c.is(CardType::Artifact));
+                    let convoked = f.convoke && ch.as_ref().is_some_and(|c| c.is(CardType::Creature));
+                    if !improvised && !convoked {
+                        f.waterbend -= 1;
+                    }
+                }
                 match color {
                     Some(k) if f.colored[k as usize] > 0 => f.colored[k as usize] -= 1,
                     // 107.4e: toward the generic and hybrid symbols.
@@ -836,6 +894,7 @@ impl Game {
                     | CostPart::ReturnToHand { .. }
                     | CostPart::TapUntapped { .. }
                     | CostPart::TapPower { .. }
+                    | CostPart::Blight { .. }
                     | CostPart::RemoveFrom { .. } => {
                         f.choosing = Some((i, Vec::new()));
                         Next::Keep(Frame::Pay(f))
@@ -846,6 +905,7 @@ impl Game {
                     | CostPart::GenericMana(_)
                     | CostPart::ExileX { .. }
                     | CostPart::OneOf(_)
+                    | CostPart::Waterbend(_)
                     | CostPart::Given(_) => Next::Keep(Frame::Pay(f)),
                 }
             }
@@ -881,6 +941,25 @@ impl Game {
                     f.choosing = Some((i, chosen));
                     return Next::Keep(Frame::Pay(f));
                 }
+                // 701.68a, c, d: N -1/-1 counters on the creature chosen, then the player has blighted.
+                if let CostPart::Blight { bind, n, .. } = part {
+                    f.parts.retain(|(j, _)| *j != i);
+                    let mut events: Vec<Event> = Vec::new();
+                    if bind != tcg_ir::Bind::NONE {
+                        events.extend(Self::bind_paid(&mut f, bind.0, Value::Object(o)));
+                    }
+                    let player = f.player;
+                    if n > 0 {
+                        events.push(Event::PutCounters {
+                            object: o,
+                            kind: "-1/-1".into(),
+                            amount: n,
+                            by: Some(player),
+                        });
+                    }
+                    events.push(Event::KeywordAction { player, action: "blight".into(), object: None, with: Some(o) });
+                    return Next::Call(Frame::Pay(f), propose(Cause::Cost, events));
+                }
                 if let CostPart::TapUntapped { bind, count, .. } = part {
                     if (chosen.len() as u32) < count {
                         f.choosing = Some((i, chosen));
@@ -913,7 +992,7 @@ impl Game {
                 if bind != tcg_ir::Bind::NONE {
                     let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
                     events.extend(Self::bind_paid(&mut f, bind.0, value));
-                    if cause != Cause::Sacrifice {
+                    if cause != Cause::Sacrifice && bind != tcg_ir::Bind::ALT {
                         f.rebind = Some((bind.0, chosen.clone(), count != 1));
                     }
                 }
@@ -990,6 +1069,7 @@ impl Game {
                     .collect(),
                 CostPart::Discard { from, .. }
                 | CostPart::ExileFrom { from, .. }
+                | CostPart::Blight { from, .. }
                 | CostPart::ReturnToHand { from, .. } => self.eval(f.ctx, env, from).objects(),
                 CostPart::TapUntapped { from, .. } => self
                     .eval(f.ctx, env, from)

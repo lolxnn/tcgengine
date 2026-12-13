@@ -1,0 +1,10 @@
+(card "Giant Koi"
+  (oracle-id "c93bb65a-a74a-499b-a538-65272079aab8")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes fish)
+  (pt 5 7)
+  ; Waterbend {3}: This creature can't be blocked this turn. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  (activated (cost (waterbend 3)) (effect :end-of-turn (affect this (unblockable))))
+  ; Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype island) {2}))

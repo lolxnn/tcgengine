@@ -1,0 +1,12 @@
+(card "Lieutenants of the Guard"
+  (oracle-id "80745dea-2335-43fc-9915-f62e0436e73b")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Council's dilemma — When this creature enters, starting with you, each player votes for strength or numbers. Put a +1/+1 counter on this creature for each strength vote and create a 1/1 white Soldier creature token for each numbers vote.
+  (triggered (enters _ (is this))
+    (as v (vote :from you :options (strength numbers)))
+    (put-counters this +1/+1 (votes v strength))
+    (create-tokens (votes v numbers)
+      (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

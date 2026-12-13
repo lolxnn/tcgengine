@@ -1,0 +1,9 @@
+name: Sourbread Auntie
+oracle_id: 6b087ae1-1412-4dd9-9b96-3b45be52d386
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, you may blight 2. If you do, create two 1/1 black and red Goblin creature tokens. (To blight 2, put two -1/-1 counters on a creature you control.)
+keywords: Blight

@@ -1,0 +1,8 @@
+name: Vault 11: Voter's Dilemma
+oracle_id: e2c00aff-696c-4b20-acd4-95b71b5f8b10
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): Abilities that trigger "whenever players finish voting" trigger once all players have voted or once all secret votes are revealed, but they won't go on the stack until the current spell or ability finishes resolving.
+- 2024-03-08 (wotc): Before secret votes are revealed, players may announce how they intend to vote, but they can't reveal what they actually wrote down until all votes are simultaneously revealed. Players can lie about how they intend to vote before the votes are revealed.
+- 2024-03-08 (wotc): No player votes until Vault 11's last ability resolves. Any responses to the ability must be made without knowing the outcome of the vote.
+- 2024-03-08 (wotc): To secretly vote, each player writes down their chosen option without showing it to anyone else. Each player then keeps their vote secret until all players simultaneously reveal their votes.

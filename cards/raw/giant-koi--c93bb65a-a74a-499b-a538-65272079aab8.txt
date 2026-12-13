@@ -1,0 +1,10 @@
+name: Giant Koi
+oracle_id: c93bb65a-a74a-499b-a538-65272079aab8
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Fish
+power/toughness: 5/7
+oracle_text:
+  Waterbend {3}: This creature can't be blocked this turn. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)
+keywords: Islandcycling, Landcycling, Typecycling, Waterbend, Cycling

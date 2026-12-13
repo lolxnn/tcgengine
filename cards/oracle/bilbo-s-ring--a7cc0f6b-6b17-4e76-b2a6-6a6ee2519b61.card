@@ -11,11 +11,6 @@
     (draw you 1)
     (lose-life you 1))
   ; Equip Halfling {1} ({1}: Attach to target Halfling you control. Equip only as a sorcery.)
-  (activated (cost {1}) :sorcery
-    ; (A creature with the quality, 702.6c: a noncreature Halfling isn't a legal target.)
-    (target t (permanents (and creature (subtype halfling) (controlled-by you))))
-    (attach this t))
+  (keyword equip-quality (subtype halfling) {1})
   ; Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {4}))

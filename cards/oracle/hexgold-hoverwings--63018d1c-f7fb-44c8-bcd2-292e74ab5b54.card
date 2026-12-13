@@ -10,6 +10,4 @@
   ; Creatures you control that are equipped get +1/+0.
   (static (affect (permanents (and creature (controlled-by you) equipped)) (modify-pt 1 0)))
   ; Equip {2}{W}
-  (activated (cost {2}{W}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}{W}))

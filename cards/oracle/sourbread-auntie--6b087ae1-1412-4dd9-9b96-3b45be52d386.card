@@ -1,0 +1,12 @@
+(card "Sourbread Auntie"
+  (oracle-id "6b087ae1-1412-4dd9-9b96-3b45be52d386")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 4 3)
+  ; When this creature enters, you may blight 2. If you do, create two 1/1 black and red Goblin creature tokens. (To blight 2, put two -1/-1 counters on a creature you control.)
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (blight _ 2)) :by you :optional))
+    (if paid
+      (create-tokens 2
+        (token "Goblin" (types creature) (subtypes goblin) (colors black red) (pt 1 1))))))

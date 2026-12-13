@@ -1,0 +1,9 @@
+name: Water Whip
+oracle_id: 2015f455-988e-444c-93df-23fab179ef87
+layout: normal
+mana_cost: {U}{U}
+type_line: Sorcery — Lesson
+oracle_text:
+  As an additional cost to cast this spell, waterbend {5}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  Return up to two target creatures to their owners' hands. Draw two cards.
+keywords: Waterbend

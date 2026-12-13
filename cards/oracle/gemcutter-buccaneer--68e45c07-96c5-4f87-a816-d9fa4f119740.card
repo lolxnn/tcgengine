@@ -18,9 +18,5 @@
     (affect (permanents (and (subtype treasure) (controlled-by you)))
       (add-subtypes equipment)
       (add-ability (static (affect (enchanted) (modify-pt 2 0))))
-      (add-ability (activated (cost {1}) :sorcery
-          (target t (permanents (and creature (subtype pirate) (controlled-by you))))
-          (attach this t)))
-      (add-ability (activated (cost {3}) :sorcery
-          (target t (permanents (and creature (controlled-by you))))
-          (attach this t))))))
+      (add-ability (keyword equip-quality (subtype pirate) {1}))
+      (add-ability (keyword equip {3})))))

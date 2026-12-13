@@ -278,7 +278,10 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: - `become-monarch`: the player becomes the monarch (726.3);
         //: - `commit-crime`: the player casts a spell, activates an ability or puts a triggered ability on
         //:   the stack that targets an opponent, a permanent, spell or ability an opponent controls, or a
-        //:   card in an opponent's graveyard (700.13: once for each spell or ability).
+        //:   card in an opponent's graveyard (700.13: once for each spell or ability);
+        //: - `waterbend`: the player pays a cost with a `(waterbend N)` part, however they paid it (701.67c);
+        //: - `blight`: the player pays a `(blight NAME N)` cost part, `:with` the blighted creature (701.68d; the
+        //:   prelude verb raises it too).
         "acts" => {
             let mut p = players_kind(EventKind::KeywordAction, cx, false)?;
             action_names(&mut p, named.get("action").copied().flatten(), x, "(acts NAME PLAYERS :action ACTION)")?;
@@ -515,17 +518,22 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             p
         }
-        //: (tokens-created [[NAME] PLAYERS] [:amount N] [:token (T PRED)])
+        //: (tokens-created [[NAME] PLAYERS] [:amount N] [:of PRED] [:token (T PRED)])
         //: Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out):
-        //: NAME is that player, N the number of tokens of that one event. `:token`: one event for each token
+        //: NAME is that player, N the number of tokens of that one event. `:of`: only tokens matching PRED,
+        //: judged from what the event would create, before they exist ("if one or more Treasure tokens would be
+        //: created", 614.1a; one event creates tokens of one definition). `:token`: one event for each token
         //: created, the token bound as T and matching PRED as it enters (111.1, 603.2c: "whenever you create
         //: a token" triggers once for each token; "a Blood token" is `(_ (subtype blood))`); with it, `:amount`
-        //: is refused. Triggers only.
+        //: and `:of` are refused, and a replacement can't use it.
         "tokens-created" => {
             let mut p = players_kind(EventKind::CreateTokens, cx, true)?;
+            if let Some(f) = named.get("of").copied().flatten() {
+                p.object_pred = Some(pred(f, cx)?);
+            }
             if let Some((n, f)) = named_pair("token", cx)? {
-                if p.amount.is_some() {
-                    return err(x, "(tokens-created … :token (T PRED)) is one event per token: no :amount");
+                if p.amount.is_some() || p.object_pred.is_some() {
+                    return err(x, "(tokens-created … :token (T PRED)) is one event per token: no :amount, no :of");
                 }
                 p.object_pred = Some(pred(f, cx)?);
                 p.object = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);

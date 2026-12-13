@@ -6,6 +6,4 @@
   ; Equipped creature has deathtouch.
   (static (affect (enchanted) (add-ability (keyword deathtouch))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

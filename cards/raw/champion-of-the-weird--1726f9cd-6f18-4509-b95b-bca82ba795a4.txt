@@ -1,0 +1,11 @@
+name: Champion of the Weird
+oracle_id: 1726f9cd-6f18-4509-b95b-bca82ba795a4
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Goblin Berserker
+power/toughness: 5/5
+oracle_text:
+  As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control or a Goblin card from your hand.)
+  Pay 1 life, Blight 2: Target opponent blights 2. Activate only as a sorcery.
+  When this creature leaves the battlefield, return the exiled card to its owner's hand.
+keywords: Blight, Behold

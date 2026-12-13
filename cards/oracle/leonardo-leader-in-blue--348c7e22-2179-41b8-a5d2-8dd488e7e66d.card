@@ -1,0 +1,14 @@
+(card "Leonardo, Leader in Blue"
+  (oracle-id "348c7e22-2179-41b8-a5d2-8dd488e7e66d")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 2 1)
+  ; Sneak {3}{W}{W}
+  (keyword sneak (cost {3}{W}{W}))
+  ; When Leonardo enters, if his sneak cost was paid, creatures you control get +2/+0 until end of turn.
+  (triggered (enters _ (is this)) :if (holds this (cast-via sneak))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 0))))
+  ; {1}{W}: Leonardo gains first strike until end of turn.
+  (activated (cost {1}{W}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

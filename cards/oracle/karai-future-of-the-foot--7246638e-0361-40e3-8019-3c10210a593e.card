@@ -1,0 +1,15 @@
+(card "Karai, Future of the Foot"
+  (oracle-id "7246638e-0361-40e3-8019-3c10210a593e")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja)
+  (pt 3 3)
+  ; Sneak {2}{W}{B} (You may cast this spell for {2}{W}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. She enters tapped and attacking.)
+  (keyword sneak (cost {2}{W}{B}))
+  ; Whenever Karai deals combat damage to a player, return target creature card from your graveyard to your hand. If her sneak cost was paid this turn, instead return that card to the battlefield.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (target t (cards-in you graveyard creature))
+    (if (> (this-turn (enters _ (and (is this) (cast-via sneak)))) 0)
+      (move t :to battlefield)
+      :else (move t :to hand))))

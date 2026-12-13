@@ -1,0 +1,14 @@
+(card "Helitrooper"
+  (oracle-id "a2900c79-8e55-49f9-b548-5890a753932e")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, another target attacking creature gains flying until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature attacking other)))
+    (effect :end-of-turn (affect t (add-ability (keyword flying)))))
+  ; Equip abilities you activate that target this creature cost {2} less to activate.
+  (static (ability-cost-reduction (controlled-by you) 2 :kind equip :targeting (is this))))

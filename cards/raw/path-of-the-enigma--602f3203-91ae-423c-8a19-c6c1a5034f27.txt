@@ -1,0 +1,9 @@
+name: Path of the Enigma
+oracle_id: 602f3203-91ae-423c-8a19-c6c1a5034f27
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Target player draws four cards.
+  Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.
+keywords: Will of the Planeswalkers

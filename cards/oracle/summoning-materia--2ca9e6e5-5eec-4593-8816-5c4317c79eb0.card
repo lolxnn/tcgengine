@@ -14,6 +14,4 @@
       (add-ability (keyword vigilance))
       (add-ability (activated (cost (tap)) (add-mana you {G})))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

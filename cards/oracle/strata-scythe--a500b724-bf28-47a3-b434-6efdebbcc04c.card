@@ -15,6 +15,4 @@
       (modify-pt (sum-over e (linked) (count (permanents (and land (same-name-as e)))))
         (sum-over e (linked) (count (permanents (and land (same-name-as e))))))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

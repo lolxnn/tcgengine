@@ -1,0 +1,5 @@
+name: Trial of a Time Lord
+oracle_id: a5425d4f-cd6c-4240-89a4-dd13e0e1a95f
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): The cards that didn't get put on the bottom of their owners' libraries will return to the battlefield as Trial of a Time Lord leaves the battlefield.

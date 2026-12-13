@@ -1,0 +1,13 @@
+(card "Yasmin Khan"
+  (oracle-id "93637599-d9b4-4f7e-a5c0-5a92656e941e")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human detective)
+  (pt 3 3)
+  ; {T}: Exile the top card of your library. Until your next end step, you may play it.
+  (activated (cost (tap))
+    (as e (exile (top-of-library you 1)))
+    (effect :until-your-next-end-step (affect e (may-play))))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

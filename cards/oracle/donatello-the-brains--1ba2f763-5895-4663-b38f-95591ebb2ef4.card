@@ -1,0 +1,19 @@
+(card "Donatello, the Brains"
+  (oracle-id "1ba2f763-5895-4663-b38f-95591ebb2ef4")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 2 4)
+  ; If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead.
+  (static
+    (replace (tokens-created you)
+      (modify (plus-tokens 1
+          (token "Mutagen"
+            (types artifact)
+            (subtypes mutagen)
+            (activated (cost {1} (tap) (sacrifice _ (permanents (is this)))) :sorcery
+              (target t (permanents creature))
+              (put-counters t +1/+1 1)))))))
+  ; Partner—Character select (You can have two commanders if both have this ability.)
+  (keyword partner-character-select))

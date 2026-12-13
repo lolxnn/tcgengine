@@ -371,6 +371,58 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (has-city-blessing PLAYER)
         //: Whether the player has the city's blessing (702.131c). Yields yes/no.
         "has-city-blessing" => (Expr::HasCityBlessing(b(one(cx, &[Ty::Player])?)), Ty::Bool),
+        //: (votes VOTE [CHOICE] [:by P])
+        //: The number of votes of the vote bound by `(as v (vote …))` (701.38): for CHOICE (one of its options in
+        //: words, or an object or player it was for), cast by P; with neither, all of them. "If grace gets more
+        //: votes" is `(> (votes v grace) (votes v condemnation))`; "for each money vote, … the voter" is
+        //: `(for-each p (players) (for-each _ (votes v money :by p) …))`. Yields a number.
+        "votes" => {
+            const SHAPE: &str = "(votes VOTE [CHOICE] [:by P])";
+            let (v, words, kind) = vote_named(l.get(1), x, cx)?;
+            let (pos, named) = super::args(&l[2..], &[]);
+            let choice = match pos[..] {
+                [] => None,
+                [c] => Some(b(match &words {
+                    Some(words) => {
+                        let w = atom(c, "an option of the vote")?;
+                        let i = words.iter().position(|o| o == w).ok_or_else(|| Error {
+                            message: format!("`{w}` isn't an option of the vote: {}", words.join(", ")),
+                            span: c.span(),
+                        })?;
+                        Expr::Int(i as i64)
+                    }
+                    None => {
+                        let (e, t) = expr(c, cx)?;
+                        expect(c, t, &[kind], "what the vote is for")?;
+                        e
+                    }
+                })),
+                _ => return err(x, SHAPE),
+            };
+            let by = match named.get("by").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Some(b(e))
+                }
+                None => None,
+            };
+            named.finish(x)?;
+            (Expr::VotesFor { votes: b(v), choice, by }, Ty::Int)
+        }
+        //: (most-voted VOTE)
+        //: The objects or players with the most votes, or tied for the most, in a vote for objects or players
+        //: (701.38): "each permanent with the most votes or tied for most votes". Yields objects or players.
+        "most-voted" => {
+            let (v, words, kind) = vote_named(l.get(1), x, cx)?;
+            if words.is_some() || l.len() != 2 {
+                return err(
+                    x,
+                    "(most-voted VOTE): of a vote for objects or players (options are compared with `votes`)",
+                );
+            }
+            (Expr::MostVoted(b(v)), if kind == Ty::Player { Ty::Players } else { Ty::Objects })
+        }
         //: (cost-opponent OBJECT NAME)
         //: The opponent chosen as the optional cost NAME (`:opponent`) was paid for the spell, or the permanent
         //: it became (702.174a); no player if it wasn't. Yields a player.
@@ -496,9 +548,15 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::LastTurn(Box::new(p)), Ty::Int)
         }
         //: (attack-target ATTACKER)
-        //: What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b). Yields a
-        //: player or an object.
-        "attack-target" => (Expr::AttackTarget(b(one(cx, &[Ty::Object])?)), Ty::Target),
+        //: What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b); of a set, what
+        //: its first attacking creature attacks. Yields a player or an object.
+        "attack-target" => (Expr::AttackTarget(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Target),
+        //: (paid-with SPELL)
+        //: The objects the alternative cost the spell was cast with was paid with (the creature returned, the
+        //: cards exiled), as they were then (118.9, 601.2h); on the permanent the spell became too. None if it
+        //: wasn't cast with one. `(attack-target (paid-with this))` is what the returned creature attacked.
+        //: Yields objects.
+        "paid-with" => (Expr::PaidWith(b(one(cx, &[Ty::Object])?)), Ty::Objects),
         //: (mana-potential PLAYER)
         //: An upper bound on the mana the player could have now: their mana pool (106.4) plus one activation of
         //: each mana ability they can activate. The maximum of a "you may pay {X}" choice. Yields a number.
@@ -1159,6 +1217,20 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         }
         other => return err(x, format!("unknown predicate `{other}`")),
     })
+}
+
+/// 701.38: the vote `x` names (bound by `(as v (vote …))`): its binding as an expression, its options in
+/// words if it has them, and what a vote is for.
+fn vote_named(x: Option<&Sx>, at: &Sx, cx: &mut Cx) -> Result<(Expr, Option<Vec<String>>, Ty), Error> {
+    let x = x.ok_or_else(|| Error { message: "a vote, bound by (as v (vote …))".into(), span: at.span() })?;
+    let (e, t) = expr(x, cx)?;
+    let found = match &e {
+        Expr::Var(b) if t == Ty::Votes => cx.votes.iter().find(|(v, ..)| v == b).cloned(),
+        _ => None,
+    };
+    let (_, words, kind) =
+        found.ok_or_else(|| Error { message: "a vote, bound by (as v (vote …))".into(), span: x.span() })?;
+    Ok((e, words, kind))
 }
 
 /// A step's name (500.1).

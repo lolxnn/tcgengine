@@ -1,0 +1,9 @@
+name: Path of the Schemer
+oracle_id: 9cdb1cf6-2bf1-401b-83ae-6f3f7512e5a6
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Each player mills two cards. Then you put a creature card from a graveyard onto the battlefield under your control. It's an artifact in addition to its other types.
+  Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.
+keywords: Will of the Planeswalkers, Mill

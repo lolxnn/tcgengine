@@ -1,0 +1,9 @@
+name: Mob Verdict
+oracle_id: cb91e09e-f7fb-44bc-b78f-de29705bd2d6
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Abilities that trigger “whenever players finish voting” trigger once all players have voted or once all secret votes are revealed, but they won’t go on the stack until the current spell or ability finishes resolving.
+- 2024-02-02 (wotc): Before secret votes are revealed, players may announce how they intend to vote, but they can’t reveal what they actually wrote down until all votes are simultaneously revealed. Players can lie about how they intend to vote before the votes are revealed.
+- 2024-02-02 (wotc): Each player must vote for another player. They can’t abstain.
+- 2024-02-02 (wotc): To secretly vote, each player writes down their chosen option without showing it to anyone else. Each player then keeps their vote secret until all players simultaneously reveal their votes.
+- 2024-02-02 (wotc): Votes are cast during the resolution of Mob Verdict, so any responses to Mob Verdict must be made without knowing the outcome of the vote.

@@ -10,6 +10,4 @@
       (add-ability (keyword menace))
       (add-ability (triggered (attacks _ (is this)) (mobilize (power this))))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

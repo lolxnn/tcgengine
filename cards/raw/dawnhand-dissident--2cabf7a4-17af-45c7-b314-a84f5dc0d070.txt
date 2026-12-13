@@ -1,0 +1,11 @@
+name: Dawnhand Dissident
+oracle_id: 2cabf7a4-17af-45c7-b314-a84f5dc0d070
+layout: normal
+mana_cost: {B}
+type_line: Creature — Elf Warlock
+power/toughness: 1/2
+oracle_text:
+  {T}, Blight 1: Surveil 1.
+  {T}, Blight 2: Exile target card from a graveyard.
+  During your turn, you may cast creature spells from among cards you own exiled with this creature by removing three counters from among creatures you control in addition to paying their other costs.
+keywords: Blight, Surveil

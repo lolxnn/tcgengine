@@ -501,6 +501,11 @@ impl State {
                 }
                 d.targets[i] = Some(*target);
             }
+            // 118.9: what a part of the alternative cost was paid with, recorded on the spell.
+            Event::Bound { object, slot, value } if *slot == tcg_ir::Bind::ALT.0 => {
+                let d = self.stack_data_mut(*object);
+                d.paid_with.extend(value.objects());
+            }
             Event::Bound { object, slot, value } => {
                 let d = self.stack_data_mut(*object);
                 let i = *slot as usize;
@@ -1018,6 +1023,8 @@ impl State {
                 self.core.memory.retain(|(o, _)| o != object);
                 self.core.memory.push((*object, value.clone()));
             }
+            // 701.38a: a vote is made known; the vote's record is the program's.
+            Event::Voted { .. } => {}
             // 122.1: counters on a player.
             Event::PutPlayerCounters { player, kind, amount, .. } => {
                 let max = self.limits.max_magnitude as u32;
@@ -1060,11 +1067,14 @@ impl State {
                 }
             }
             // 111.1: tokens enter the battlefield under that player's control.
-            Event::CreateTokens { card, controller, count, attacking, pt, created, copy, .. } => {
+            Event::CreateTokens { card, controller, count, pt, created, copy, plus, .. } => {
                 // 707.8a: a copy of a double-faced permanent with its back face up.
                 let transformed = copy.as_ref().is_some_and(|c| c.transformed);
-                for i in 0..*count {
-                    let attacks = attacking.get(i as usize).copied();
+                // 614.1a: those a replacement added follow, of their own definitions (no copy, no
+                // power and toughness the effect set: Chatterfang's rulings).
+                let kinds = core::iter::repeat_n((*card, *pt, transformed), *count as usize)
+                    .chain(plus.iter().flat_map(|&(c, k)| core::iter::repeat_n((c, None, false), k as usize)));
+                for (card, pt, transformed) in kinds {
                     if self.core.objects.len() >= self.limits.max_objects {
                         return Err(Limit::Objects);
                     }
@@ -1075,7 +1085,7 @@ impl State {
                         self.core
                             .objects
                             .insert(Object {
-                                card: *card,
+                                card,
                                 instance,
                                 owner: *controller,
                                 controller: *controller,
@@ -1097,7 +1107,7 @@ impl State {
                                 transformed_at: 0,
                                 prototyped: false,
                                 bestowed: false,
-                                base_pt: *pt,
+                                base_pt: pt,
                                 attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
                             })
@@ -1105,11 +1115,12 @@ impl State {
                     );
                     self.core.staging.push(id);
                     created.push(id);
-                    let _ = attacks;
                 }
                 // 707.2, 707.9: the copied values and the copy's exceptions (part of its copiable
-                // values too, 707.9b), copy effects on the tokens from the moment they exist.
-                if let Some(c) = copy.as_ref().filter(|_| !created.is_empty()) {
+                // values too, 707.9b), copy effects on the tokens from the moment they exist: the
+                // copies only, not those a replacement added.
+                let copies: Vec<ObjectId> = created.iter().take(*count as usize).copied().collect();
+                if let Some(c) = copy.as_ref().filter(|_| !copies.is_empty()) {
                     let mut effects = c.except.clone();
                     if c.values.is_some() {
                         effects.insert(0, (Vec::new(), created[0], *controller, Vec::new(), None));
@@ -1127,7 +1138,7 @@ impl State {
                                 set: tcg_ir::Expr::This,
                                 mods: alloc::vec![tcg_ir::Mod::CopyOf(tcg_ir::Expr::It, mods)],
                             }],
-                            sets: alloc::vec![created.clone()],
+                            sets: alloc::vec![copies.clone()],
                             players: alloc::vec![Vec::new()],
                             started: false,
                             used: 0,
@@ -1322,6 +1333,7 @@ impl State {
         optional.extend(self.stack_data(id).and_then(|d| d.under.clone()));
         let spent = self.stack_data(id).map(|d| d.spent).unwrap_or_default();
         let spent_from = self.stack_data(id).map(|d| d.spent_from.clone()).unwrap_or_default();
+        let paid_with = self.stack_data(id).map(|d| d.paid_with.clone()).unwrap_or_default();
         self.core.stack_data.retain(|(x, _)| *x != id);
         let list = match old.zone {
             Zone::Library => &mut self.core.players[old.owner.0 as usize].library,
@@ -1438,6 +1450,10 @@ impl State {
         // 118.9: the named alternative cost it was cast with stays known on the permanent.
         if spell_to_permanent && let Some(l) = via {
             self.core.cast_via.push((new_id, l));
+        }
+        // 118.9: and what that cost was paid with.
+        if spell_to_permanent {
+            self.core.paid_with.extend(paid_with.into_iter().map(|p| (new_id, p)));
         }
         // 601.2b: and the optional additional costs paid ("if it was bargained", offspring).
         if spell_to_permanent {

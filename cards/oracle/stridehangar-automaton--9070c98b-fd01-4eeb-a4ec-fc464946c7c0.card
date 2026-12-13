@@ -1,0 +1,14 @@
+(card "Stridehangar Automaton"
+  (oracle-id "9070c98b-fd01-4eeb-a4ec-fc464946c7c0")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 4)
+  ; Thopters you control get +1/+1.
+  (static
+    (affect (permanents (and (subtype thopter) creature (controlled-by you))) (modify-pt 1 1)))
+  ; If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.
+  (static
+    (replace (tokens-created you :of artifact)
+      (modify (plus-tokens 1
+          (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))))

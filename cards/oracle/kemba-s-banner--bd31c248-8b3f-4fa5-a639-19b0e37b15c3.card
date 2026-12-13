@@ -11,6 +11,4 @@
       (modify-pt (count (permanents (and creature (controlled-by you))))
         (count (permanents (and creature (controlled-by you)))))))
   ; Equip {2}{W}
-  (activated (cost {2}{W}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}{W}))

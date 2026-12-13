@@ -1,0 +1,11 @@
+(card "New Generation's Technique"
+  (oracle-id "e7ae3ee7-824f-4dcb-8f28-7de99e4d8c3e")
+  (cost {3}{G})
+  (types sorcery)
+  ; Sneak {2}{G} (You may cast this spell for {2}{G} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  (keyword sneak (cost {2}{G}))
+  ; Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

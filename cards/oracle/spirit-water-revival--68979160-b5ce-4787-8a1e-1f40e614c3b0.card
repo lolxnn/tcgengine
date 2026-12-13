@@ -1,0 +1,16 @@
+(card "Spirit Water Revival"
+  (oracle-id "68979160-b5ce-4787-8a1e-1f40e614c3b0")
+  (cost {1}{U}{U})
+  (types sorcery)
+  ; As an additional cost to cast this spell, you may waterbend {6}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  (static :zone stack (affect this (optional-cost (cost (waterbend 6)) :as waterbend)))
+  ; Draw two cards. If this spell's additional cost was paid, instead shuffle your graveyard into your library, draw seven cards, and you have no maximum hand size for the rest of the game.
+  ; Exile Spirit Water Revival.
+  (spell
+    (if (holds this (cast-via waterbend))
+      (move (cards-in you graveyard) :to library)
+      (shuffle you)
+      (draw you 7)
+      (effect :forever (affect you (no-max-hand-size)))
+      :else (draw you 2))
+    (exile this)))

@@ -1,0 +1,13 @@
+(card "Donatello, Gadget Master"
+  (oracle-id "bb6aef0d-052b-44e6-b4cd-2d2eafd84969")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 3 2)
+  ; Sneak {1}{U} (You may cast this spell for {1}{U} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  (keyword sneak (cost {1}{U}))
+  ; Whenever Donatello deals combat damage to a player, create a token that's a copy of target artifact you control.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (target t (permanents (and artifact (controlled-by you))))
+    (create-token-copy t)))

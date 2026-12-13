@@ -199,7 +199,8 @@ impl Game {
         }
         // 716.3a: each way is judged by its own characteristics: the card's, or its Adventure's.
         // 712.8c: and a modal double-faced card's by the face it is cast as.
-        let mut faces: Vec<CastFace> = self.cast_modes(p, o).iter().map(|m| m.face).collect();
+        let modes = self.cast_modes(p, o);
+        let mut faces: Vec<CastFace> = modes.iter().map(|m| m.face).collect();
         faces.retain(|f| *f != CastFace::Front);
         faces.dedup();
         let mut r = self.way_check(p, o, CastFace::Front);
@@ -211,6 +212,22 @@ impl Game {
                 r = Ok(());
             }
         }
+        // 702.190a: or a way used any time an instant could be cast.
+        if r.is_err() {
+            for m in modes.iter().filter(|m| m.instant) {
+                if self.mode_check(p, o, m).is_ok() {
+                    return Ok(());
+                }
+            }
+        }
+        r
+    }
+
+    /// `way_check` for one way of casting `o`, with its own timing (702.190a).
+    pub(crate) fn mode_check(&self, p: PlayerId, o: ObjectId, m: &CastMode) -> Result<(), Unplayable> {
+        let was = self.instant_way.replace(m.instant);
+        let r = self.way_check(p, o, m.face);
+        self.instant_way.set(was);
         r
     }
 
@@ -369,7 +386,9 @@ impl Game {
         // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
         // effect letting the player cast it as though it had flash.
         let flash_for = judged(&|m, ctx, env| matches!(m, Mod::FlashFor(pred) if self.matches(ctx, env, o, pred)));
-        if !(is(CardType::Instant) || has_flash || flash_for) || self.plot_timing(p, o) {
+        // 702.190a: or the way judged may be used any time an instant could be cast.
+        let instant_way = self.instant_way.get();
+        if !(is(CardType::Instant) || has_flash || flash_for || instant_way) || self.plot_timing(p, o) {
             if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
                 return Err(Unplayable::SorceryTiming);
             }
@@ -475,7 +494,10 @@ impl Game {
                 .collect(),
             None => vec![extra],
         };
-        if !ways.iter().any(|e| self.payable_modes(p, o, e.as_ref()).iter().any(|m| m.face == way)) {
+        if !ways
+            .iter()
+            .any(|e| self.payable_modes(p, o, e.as_ref()).iter().any(|m| m.face == way && (!instant_way || m.instant)))
+        {
             return Err(Unplayable::CantPay);
         }
         Ok(())
@@ -491,7 +513,15 @@ impl Game {
                 return true;
             }
             let from = alloc::format!("{:?}", t.from);
-            if !from.contains("Var(") {
+            // Every name it reads has its value already (a keyword's arguments, its predicate among them):
+            // judged now. A name still unknown (an earlier target, a cost's choice) is judged below or later.
+            let known = from.split("Var(Bind(").skip(1).all(|r| {
+                r.split(')').next().and_then(|n| n.parse::<usize>().ok()).is_some_and(|b| {
+                    !slots[..i].iter().any(|e| usize::from(e.bind.0) == b)
+                        && env.get(b).is_some_and(|v| !matches!(v, Value::None))
+                })
+            });
+            if known {
                 return !target_candidates(self, ctx, env, &t.from).is_empty();
             }
             // Goblin Welder: an artifact whose controller has an artifact card in their graveyard.
@@ -788,6 +818,7 @@ impl Game {
                 extra: None,
                 under: None,
                 limit: Vec::new(),
+                instant: false,
             });
         }
         // 702.185a: a warped card's owner may cast it after the turn it was exiled.
@@ -805,6 +836,7 @@ impl Game {
                 extra: None,
                 under: None,
                 limit: Vec::new(),
+                instant: false,
             });
         }
         // 702.143a: a foretold card's owner may cast it after the turn it was foretold, for its
@@ -827,6 +859,7 @@ impl Game {
                 extra: None,
                 under: None,
                 limit: Vec::new(),
+                instant: false,
             });
         }
         out
@@ -879,6 +912,7 @@ impl Game {
                             extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
                             under: None,
                             limit,
+                            instant: false,
                         })
                     }
                     Mod::MayCastNamed { from, cost, exile, label, additional, .. }
@@ -898,6 +932,7 @@ impl Game {
                             extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
                             under,
                             limit,
+                            instant: false,
                         })
                     }
                     Mod::MayPlay | Mod::MayPlayFree if ctx.you == p => Some(CastMode {
@@ -911,6 +946,7 @@ impl Game {
                         extra: None,
                         under: None,
                         limit: Vec::new(),
+                        instant: false,
                     }),
                     _ => None,
                 }
@@ -1059,7 +1095,9 @@ impl Game {
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(obj) = self.state.object(o) else { return Vec::new() };
         // (`it` in the cost: the card cast, "the blitz cost is equal to its mana cost", Henzie.)
-        let alts: Vec<(Cost, Option<alloc::string::String>, Limits)> = self
+        // 702.190a: a cost given `:during` a step: only during that step of the player's own turn.
+        let now = self.state.step().map(crate::triggers::step_name);
+        let alts: Vec<(Cost, Option<alloc::string::String>, Limits, bool)> = self
             .legal_mods_env(Subject::Player(p))
             .into_iter()
             .filter_map(|(m, ctx, env)| {
@@ -1071,10 +1109,12 @@ impl Game {
                 };
                 match m {
                     Mod::AltCost { spells, cost, .. } if self.matches(ctx, &env, o, &spells) => {
-                        Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), None, limit))
+                        Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), None, limit, false))
                     }
-                    Mod::AltCostNamed { spells, cost, label, .. } if self.matches(ctx, &env, o, &spells) => {
-                        Some((self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost), Some(label), limit))
+                    Mod::AltCostNamed { during: Some(st), .. } if p != self.state.active() || now != Some(st) => None,
+                    Mod::AltCostNamed { spells, cost, label, during, .. } if self.matches(ctx, &env, o, &spells) => {
+                        let fixed = self.fix_cost(Ctx { it: Some(o), ..ctx }, &env, cost);
+                        Some((fixed, Some(label), limit, during.is_some()))
                     }
                     _ => None,
                 }
@@ -1097,8 +1137,9 @@ impl Game {
                 extra: None,
                 under: None,
                 limit: Vec::new(),
+                instant: false,
             })
-            .chain(alts.iter().map(move |(c, label, limit)| CastMode {
+            .chain(alts.iter().map(move |(c, label, limit, instant)| CastMode {
                 alt: Some(c.clone()),
                 exile,
                 coupled: false,
@@ -1109,6 +1150,7 @@ impl Game {
                 extra: None,
                 under: None,
                 limit: limit.clone(),
+                instant: *instant,
             }))
             .chain(morph.then(|| CastMode {
                 alt: Some(three.clone()),
@@ -1121,6 +1163,7 @@ impl Game {
                 extra: None,
                 under: None,
                 limit: Vec::new(),
+                instant: false,
             }))
         };
         // 716.3: an adventurer card may be cast as its Adventure, for the Adventure's mana cost.
@@ -1135,6 +1178,7 @@ impl Game {
             extra: None,
             under: None,
             limit: Vec::new(),
+            instant: false,
         });
         // 712.8b: a modal double-faced card may be cast as its back face (not a land: played).
         let back = self.db.back_of(obj.card).filter(|_| self.db.def(obj.card).modal).and_then(|b| {
@@ -1150,6 +1194,7 @@ impl Game {
                 extra: None,
                 under: None,
                 limit: Vec::new(),
+                instant: false,
             })
         });
         // 719.3, 702.160a: a prototype card may be cast prototyped, for the prototype's mana cost.
@@ -1164,6 +1209,7 @@ impl Game {
             extra: None,
             under: None,
             limit: Vec::new(),
+            instant: false,
         });
         // 702.103a: a bestow card may be cast bestowed, for its bestow cost (an alternative cost).
         let bestow = self.db.def(obj.card).bestow.as_ref().map(|(_, cost)| CastMode {
@@ -1177,6 +1223,7 @@ impl Game {
             extra: None,
             under: None,
             limit: Vec::new(),
+            instant: false,
         });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
@@ -1594,10 +1641,11 @@ impl Game {
     }
 
     /// A cost with its mana-valued parts fixed (a keyword's cost parameter, 601.2f).
-    pub(super) fn fix_cost(&self, ctx: Ctx, env: &[Value], mut c: Cost) -> Cost {
+    pub(crate) fn fix_cost(&self, ctx: Ctx, env: &[Value], mut c: Cost) -> Cost {
         // A whole cost given by a keyword's cost parameter (escape): that cost, fixed now while
-        // the keyword's bindings are at hand.
-        if let [CostPart::Given(e)] = c.parts.as_slice()
+        // the keyword's bindings are at hand. In an alternative cost, with the other parts (702.190a).
+        if let Some(i) = c.parts.iter().position(|p| matches!(p, CostPart::Given(_)))
+            && let CostPart::Given(e) = &c.parts[i]
             && let Value::Cost(given) = self.eval(ctx, env, e)
         {
             let mut g = (*given).clone();
@@ -1606,6 +1654,8 @@ impl Game {
                 total.add(&m);
                 g.mana = Some(total);
             }
+            c.parts.remove(i);
+            g.parts.extend(c.parts);
             c = g;
         }
         let mut m = c.mana.unwrap_or_default();
@@ -1851,10 +1901,13 @@ impl Game {
         spell_or_ability: bool,
     ) -> Vec<ObjectId> {
         let sacrifice = matches!(part, CostPart::Sacrifice { .. });
+        let blight = matches!(part, CostPart::Blight { .. });
         self.eval(ctx, env, from)
             .objects()
             .into_iter()
             .filter(|&o| !(sacrifice && self.sac_forbidden(ctx.you, o, spell_or_ability)))
+            // 701.68b: a creature that can't have the -1/-1 counters can't be blighted.
+            .filter(|&o| !(blight && self.counters_barred(o, "-1/-1", ctx.you)))
             // 601.2a: the card being cast is on the stack when its costs are paid.
             .filter(|&o| self.casting_probe.get() != Some(o))
             .collect()
@@ -1955,7 +2008,22 @@ impl Game {
                 }
                 // 116.1: nor is its cost an activation cost.
                 let cost = if opts.power_up { self.power_up_cost(o, cost) } else { cost.clone() };
-                let cost = if opts.special { cost } else { self.ability_cost(o, &cost) };
+                // A keyword's cost parameter (equip, cycling): fixed with the instance's arguments first, so
+                // that a change to its generic part applies to it (602.2b, 601.2f). (A card's own `(mana …)`
+                // part may read what another part chooses: fixed as it's paid.)
+                let cost = if cost.parts.iter().any(|x| {
+                    matches!(x, CostPart::Given(_))
+                        || (matches!(x, CostPart::Mana(_)) && self.db.is_keyword_holder(card))
+                }) {
+                    self.fix_cost(ctx, &env, cost)
+                } else {
+                    cost
+                };
+                let cost = if opts.special {
+                    cost
+                } else {
+                    self.ability_cost(o, Some(crate::chars::Activation { card, ability: Some(i), object: None }), &cost)
+                };
                 if self.afford_env(p, ctx, &env, &cost, Some(o), !opts.special) != Afford::Unpayable {
                     out.push((o, card, i, nth));
                 }

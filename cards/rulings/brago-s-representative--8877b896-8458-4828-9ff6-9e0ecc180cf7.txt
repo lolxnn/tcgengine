@@ -1,0 +1,7 @@
+name: Brago's Representative
+oracle_id: 8877b896-8458-4828-9ff6-9e0ecc180cf7
+source: Scryfall rulings API
+
+- 2014-05-29 (wotc): The ability is cumulative. For example, if you control two Brago’s Representatives, you’ll vote three times per vote.
+- 2014-05-29 (wotc): The ability only affects spells and abilities that use the word “vote.” Other cards that involve choices, such as Archangel of Strife, are unaffected.
+- 2014-05-29 (wotc): You make all your votes at the same time. Players who vote after you will know all of your votes when making their own.

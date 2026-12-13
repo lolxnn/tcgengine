@@ -11,6 +11,4 @@
   ; Whenever a Shaman creature enters, you may attach this Equipment to it.
   (triggered (enters x (and creature (subtype shaman))) (may :by you (attach this x)))
   ; Equip {4}
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {4}))

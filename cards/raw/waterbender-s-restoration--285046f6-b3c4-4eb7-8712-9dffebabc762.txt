@@ -1,0 +1,9 @@
+name: Waterbender's Restoration
+oracle_id: 285046f6-b3c4-4eb7-8712-9dffebabc762
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant — Lesson
+oracle_text:
+  As an additional cost to cast this spell, waterbend {X}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  Exile X target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+keywords: Waterbend

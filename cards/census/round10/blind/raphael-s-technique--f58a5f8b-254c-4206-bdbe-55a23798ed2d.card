@@ -1,0 +1,8 @@
+(card "Raphael's Technique"
+  (oracle-id "f58a5f8b-254c-4206-bdbe-55a23798ed2d")
+  (cost {4}{R}{R})
+  (types instant)
+  ; Sneak {2}{R}
+  (keyword sneak (cost {2}{R}))
+  ; Each player may discard their hand and draw seven cards.
+  (spell (each-player p (may :by p (discard (cards-in p hand)) (draw p 7)))))

@@ -1,0 +1,9 @@
+name: Stridehangar Automaton
+oracle_id: 9070c98b-fd01-4eeb-a4ec-fc464946c7c0
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): If an effect changes under whose control a token would be created, that effect applies before this creature’s effect applies. If an effect changes under whose control a token would enter the battlefield, that effect applies after this creature’s effect is able to be applied.
+- 2025-02-07 (wotc): If another effect modifies which or how many tokens you create, you choose the order to apply those effects. For example, if you control this creature and Anointed Procession (“If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.”), each time you create tokens, you can choose to apply Anointed Procession’s effect to double those tokens first, then apply this creature’s effect to create an additional Thopter token. Or you can choose to apply this creature’s effect first followed by Anointed Procession’s effect, allowing you to create double the original tokens plus two additional Thopter tokens.
+- 2025-02-07 (wotc): If you copy a permanent spell, that copy becomes a token on the battlefield, but that’s not the same as creating a token. You won’t get an additional Thopter token that way.
+- 2025-02-07 (wotc): The additional Thopter token won’t have any abilities the other tokens were created with. Anything else specified in the effect creating the token (such as tapped, attacking, or “Exile that token at end of combat”) applies to both the original tokens and the Thopter. Similarly, if the effect that creates the token has an additional effect that gives the token an ability, such as “That token gains haste,” that effect will also apply to the Thopter.
+- 2025-02-07 (wotc): You don’t need to control the spell or ability that creates the tokens, but the tokens do need to be created under your control.

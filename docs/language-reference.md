@@ -13,16 +13,16 @@ workflow of converting a card, are in the card-conversion skill.
 | Card fields | 26 | 0 |
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 12 | 0 |
-| Statements: targets, choices, control flow | 24 | 0 |
+| Statements: targets, choices, control flow | 26 | 0 |
 | Verbs: statements that change the game | 63 | 0 |
-| Cost parts | 16 | 0 |
-| Expressions | 91 | 0 |
+| Cost parts | 18 | 0 |
+| Expressions | 94 | 0 |
 | Predicates | 75 | 0 |
-| Modifications: what an `affect` or an effect changes | 88 | 0 |
+| Modifications: what an `affect` or an effect changes | 89 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 51 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 52 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 5 | 0 |
-| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 131 | 0 |
+| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 134 | 0 |
 
 ## Card fields
 
@@ -230,9 +230,9 @@ Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn rule`).
 
 ### `ability-cost-reduction`
 
-`(ability-cost-reduction PRED N [:min-one])`
+`(ability-cost-reduction PRED N [:min-one] [:kind KEYWORD] [:targeting TPRED])`
 
-Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the generic part is reduced, the announced {X} included, and not below {0} (118.7a); mana abilities' costs too. `:min-one`: "this effect can't reduce the mana in that cost to less than one mana".
+Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the generic part is reduced, the announced {X} included, and not below {0} (118.7a); mana abilities' costs too. `:min-one`: "this effect can't reduce the mana in that cost to less than one mana". `:kind`: only that keyword's abilities: "equip abilities you activate" is `:kind equip` (702.6a, its "Equip [quality]" variant too, 702.6c), "ninjutsu abilities" `:kind ninjutsu`, "cycling abilities" `:kind cycling` (typecycling too, 702.29e), "power-up abilities" `:kind power-up` (702.193a), "exhaust abilities" `:kind exhaust` (702.177a); another word is refused. `:targeting`: only an activation one of whose targets matches TPRED ("equip abilities you activate that target enchanted creature"); targets are chosen before the total cost is determined (601.2c, 601.2f), and while the activation is only offered the best target is assumed.
 
 ### `affect`
 
@@ -280,7 +280,7 @@ A `replace` action: the event doesn't happen and the statements run in its place
 
 `(modify CHANGE…)`
 
-A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent enters tapped (614.1d). `attacking`: it enters attacking what the player it enters under chooses (508.4), if it is a creature of the attacking player (506.3a-b) and the effect that puts it there doesn't already say so; it enters tapped only with `tapped`. `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens. `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't fit the kind of event is refused (`tapped`, `attacking`, `prepared` and `with-counters` need a pattern onto the battlefield).
+A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent enters tapped (614.1d). `attacking`: it enters attacking what the player it enters under chooses (508.4), if it is a creature of the attacking player (506.3a-b) and the effect that puts it there doesn't already say so; it enters tapped only with `tapped`. `(attacks P)`: it enters attacking that player, planeswalker or battle, the effect saying which (508.4); if that can't be attacked then, it enters but isn't attacking (508.4a). `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens. `(to-player P)`: the damage is dealt to that player instead (614.9). `(plus-tokens N (token …))` on `tokens-created`: "those tokens plus N TOKEN are created instead" (614.1a), created with them under the same player's control as part of the same event: a replacement that already modified it doesn't apply to them, another may (614.5, 616.1: Doubling Season doubles them too when it applies after). "That many" is N bound by the pattern's `:amount`. A change that doesn't fit the kind of event is refused (`tapped`, `attacking`, `attacks`, `prepared` and `with-counters` need a pattern onto the battlefield).
 
 ### `prevent`
 
@@ -388,11 +388,17 @@ One of the players chosen at random, bound to NAME.
 
 Create a delayed triggered ability, which keeps this program's bindings (603.7). Its lifetime is always stated (603.7b: once, unless the text states a duration): `:once`: it triggers the next time only; `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only (with `:once`, the first time in it); `:forever`: each time, for the rest of the game (alone). With none of them it is refused. `:if`: an intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are chosen as it is put on the stack (603.3d).
 
+### `each-may`
+
+`(each-may NAME PLAYERS BODY…)`
+
+"Each opponent may …": each player of PLAYERS, in turn order starting with the active player, chooses whether to do the body (NAME is that player), then all who chose to do it at once (101.4: choices first, then the actions, as one event). `as` binds the players who chose to: "for each opponent who does" is `(count ys)`, "each opponent who doesn't" `(except (opponents) ys)`. A payment in the body is refused (it would be paid before the others choose).
+
 ### `effect`
 
-`(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
+`(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | :until-your-next-end-step | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
 
-Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `(:next-time)` is used up the first time it applies (615.8, 701.19a), and its rules are `replace` or `prevent`; `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste, 702.62a): one of its rules affects objects.
+Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `:until-your-next-end-step` as your next end step begins (513.1; not the one under way); `(:next-time)` is used up the first time it applies (615.8, 701.19a), and its rules are `replace` or `prevent`; `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste, 702.62a): one of its rules affects objects.
 
 ### `for-each`
 
@@ -442,6 +448,12 @@ A reflexive triggered ability, "when you do" (603.12): it triggers as this state
 
 The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their links would be lost): collect the objects first, then exile them at once. So is `pay`, which would be paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards are drawn after the rest, one at a time (121.2). One inside another is part of its event.
 
+### `vote`
+
+`(vote [:from P] (:options (WORD…) | :for SET) [:secret])`
+
+701.38a: each player, starting with P and in turn order, votes for one of the options (words naming the effects that follow) or one of the objects or players of SET (read for each voter, `you` being the vote's controller). 701.38d: a player with additional votes (`extra-vote`) casts them as they vote. Each vote is made known as it is cast (the voters after know it); `:secret` ("each player secretly votes, then those votes are revealed"): no player starts it (the active player is asked first) and the votes are revealed together once all have voted. Bound by `as`: `(as v (vote …))`, read by `votes` and `most-voted`.
+
 ### `yield`
 
 `(yield OBJECTS)`
@@ -462,7 +474,7 @@ One more counter of each kind each already has: what proliferate does to what wa
 
 `(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat] [:when-spent (PRED BODY…)])`
 
-Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4). `:when-spent (PRED BODY…)`: "when that mana is spent to cast a [PRED] spell, BODY": a triggered ability of the mana ability's source (603.7a), which triggers as that mana is spent on a spell matching PRED; in BODY, `it` is that spell and the program's other names keep their values. MANA is then one mana, without `:times`. Mana spent on an ability, or lost, triggers nothing (106.6).
+Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(one-of-colors OBJECTS)`: of a color one of those objects has ("any color among legendary creatures you control", "any of the exiled card's colors"; none if they're colorless, read as they last existed if gone), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4). `:when-spent (PRED BODY…)`: "when that mana is spent to cast a [PRED] spell, BODY": a triggered ability of the mana ability's source (603.7a), which triggers as that mana is spent on a spell matching PRED; in BODY, `it` is that spell and the program's other names keep their values. MANA is then one mana, without `:times`. Mana spent on an ability, or lost, triggers nothing (106.6).
 
 ### `additional-phases`
 
@@ -834,6 +846,12 @@ The player wins the game (104.2b), also if an opponent can't lose.
 
 Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn cost`).
 
+### `blight`
+
+`(blight NAME N)`
+
+"Blight N" as a cost (701.68a): the payer puts N -1/-1 counters (N a literal number) on a creature they control, chosen as it's paid; NAME is that creature, the blighted creature (701.68c; `_` when nothing reads it). With no creature it can't be paid, nor chosen as an optional cost (701.68b). Paying it is blighting: `(acts p you :action blight)` triggers, `:with` the creature (701.68d). Ward—Blight 2 is `(keyword ward (cost (blight _ 2)))`. As an effect: the prelude verb `(blight P N)`.
+
 ### `discard`
 
 `(discard NAME SET [:count N])`
@@ -850,7 +868,7 @@ Discard N cards (default 1) the payer chooses from SET, cards in a hand (701.9a)
 
 `(given COST)`
 
-The whole cost given by a keyword's cost parameter ("ward—pay 3 life", 702.21a), written as its payer would write it: `you` is the player paying. It must be the only part of its cost.
+The whole cost given by a keyword's cost parameter ("ward—pay 3 life", 702.21a), written as its payer would write it: `you` is the player paying. It must be the only part of its cost, except in an `alternative-cost`, where every part is the caster's: there it joins the other parts ("paying [cost] and returning an unblocked creature you control", 702.190a).
 
 ### `mana`
 
@@ -930,6 +948,12 @@ Tap any number of untapped permanents of SET with total power N or more: the cos
 
 Tap N untapped permanents (default 1) the payer chooses from SET. It isn't {T}: a creature that just came under its controller's control can be tapped (302.6). NAME is the ones tapped.
 
+### `waterbend`
+
+`(waterbend N)`
+
+"Waterbend {N}" (701.67a): pay {N}, N a number or `x` (the announced X); for each generic mana of it the payer may tap an untapped artifact or creature they control rather than pay that mana, and only for that mana, not the rest of the total cost (701.67b). Paying it, however, is waterbending: `(acts p you :action waterbend)` triggers (701.67c). Ward—Waterbend {4} is `(keyword ward (cost (waterbend 4)))`; "unless you waterbend {2}" `(unless-pays you (cost (waterbend 2)) …)`.
+
 ## Expressions
 
 Compiled in `crates/tcg-lang/src/compile/exprs.rs` (`fn expr`).
@@ -962,7 +986,7 @@ Whether every condition is true. Yields yes/no.
 
 `(attack-target ATTACKER)`
 
-What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b). Yields a player or an object.
+What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b); of a set, what its first attacking creature attacks. Yields a player or an object.
 
 ### `attacked-this-combat`
 
@@ -1258,6 +1282,12 @@ The object's mana value (202.3), as it last existed if it has left (608.2h). Yie
 
 The greatest value of EXPR over a set of players or objects, each bound to NAME in turn; 0 for an empty set. Yields a number.
 
+### `most-voted`
+
+`(most-voted VOTE)`
+
+The objects or players with the most votes, or tied for the most, in a vote for objects or players (701.38): "each permanent with the most votes or tied for most votes". Yields objects or players.
+
 ### `names-among`
 
 `(names-among OBJECTS)`
@@ -1299,6 +1329,12 @@ Whether at least one condition is true. Yields yes/no.
 `(owner-of OBJECT)`
 
 The owner of the object (108.3), as it last existed if it has left (608.2h). Yields a player.
+
+### `paid-with`
+
+`(paid-with SPELL)`
+
+The objects the alternative cost the spell was cast with was paid with (the creature returned, the cards exiled), as they were then (118.9, 601.2h); on the permanent the spell became too. None if it wasn't cast with one. `(attack-target (paid-with this))` is what the returned creature attacked. Yields objects.
 
 ### `paired-with`
 
@@ -1449,6 +1485,12 @@ The objects of every set, in the order given, each once (an object in several se
 `(unlocked-doors OBJECTS)`
 
 The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a number.
+
+### `votes`
+
+`(votes VOTE [CHOICE] [:by P])`
+
+The number of votes of the vote bound by `(as v (vote …))` (701.38): for CHOICE (one of its options in words, or an object or player it was for), cast by P; with neither, all of them. "If grace gets more votes" is `(> (votes v grace) (votes v condemnation))`; "for each money vote, … the voter" is `(for-each p (players) (for-each _ (votes v money :by p) …))`. Yields a number.
 
 ### `was`
 
@@ -1994,9 +2036,9 @@ Objects: they are every creature type (205.3m), in addition to their other subty
 
 ### `alternative-cost`
 
-`(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn])`
+`(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn] [:during STEP])`
 
-Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost". `:once-each-turn`: for one spell each turn, for its source ("once each turn, you may pay {0} rather than …"; 118.9, 601.3).
+Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost". `:once-each-turn`: for one spell each turn, for its source ("once each turn, you may pay {0} rather than …"; 118.9, 601.3). `:during STEP` (with `:as`): only during that step of the player's own turn, and then any time they could cast an instant, whatever the card's timing (702.190a). What the cost's parts were paid with is `(paid-with SPELL)`.
 
 ### `ascends`
 
@@ -2177,6 +2219,12 @@ Players: while it applies to any player, no damage at all can be prevented, whoe
 `(extra-land-drops N)`
 
 Players: they may play N additional lands on each of their turns, N a literal number (305.2); several of these add up.
+
+### `extra-vote`
+
+`(extra-vote N [:optional])`
+
+Players: while voting they get N additional votes, cast at the same time as their vote (701.38d); `:optional`: they may cast them ("you may vote an additional time"). N a literal number.
 
 ### `flash-for`
 
@@ -2484,7 +2532,7 @@ An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i
 
 `(acts [[NAME] PLAYERS] :action ACTION [:with (Y PRED)] [:amount N] [:when COND])`
 
-A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only. `(or ACTION…)`: any of them ("whenever you scry or surveil"). `:with` and `:amount` as on `performs`. Besides those `performs` lists (their player), the kernel raises for players: - `roll-die`: a die is rolled (706.1, one event per die), `:amount` its result (706.2); - `win-flip`, `lose-flip`: the player who flipped a coin wins or loses the flip (705.2); - `become-monarch`: the player becomes the monarch (726.3); - `commit-crime`: the player casts a spell, activates an ability or puts a triggered ability on the stack that targets an opponent, a permanent, spell or ability an opponent controls, or a card in an opponent's graveyard (700.13: once for each spell or ability).
+A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only. `(or ACTION…)`: any of them ("whenever you scry or surveil"). `:with` and `:amount` as on `performs`. Besides those `performs` lists (their player), the kernel raises for players: - `roll-die`: a die is rolled (706.1, one event per die), `:amount` its result (706.2); - `win-flip`, `lose-flip`: the player who flipped a coin wins or loses the flip (705.2); - `become-monarch`: the player becomes the monarch (726.3); - `commit-crime`: the player casts a spell, activates an ability or puts a triggered ability on the stack that targets an opponent, a permanent, spell or ability an opponent controls, or a card in an opponent's graveyard (700.13: once for each spell or ability); - `waterbend`: the player pays a cost with a `(waterbend N)` part, however they paid it (701.67c); - `blight`: the player pays a `(blight NAME N)` cost part, `:with` the blighted creature (701.68d; the prelude verb raises it too).
 
 ### `adds-mana`
 
@@ -2680,9 +2728,9 @@ The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `
 
 ### `tokens-created`
 
-`(tokens-created [[NAME] PLAYERS] [:amount N] [:token (T PRED)] [:when COND])`
+`(tokens-created [[NAME] PLAYERS] [:amount N] [:of PRED] [:token (T PRED)] [:when COND])`
 
-Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out): NAME is that player, N the number of tokens of that one event. `:token`: one event for each token created, the token bound as T and matching PRED as it enters (111.1, 603.2c: "whenever you create a token" triggers once for each token; "a Blood token" is `(_ (subtype blood))`); with it, `:amount` is refused. Triggers only.
+Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out): NAME is that player, N the number of tokens of that one event. `:of`: only tokens matching PRED, judged from what the event would create, before they exist ("if one or more Treasure tokens would be created", 614.1a; one event creates tokens of one definition). `:token`: one event for each token created, the token bound as T and matching PRED as it enters (111.1, 603.2c: "whenever you create a token" triggers once for each token; "a Blood token" is `(_ (subtype blood))`); with it, `:amount` and `:of` are refused, and a replacement can't use it.
 
 ### `turned-face-up`
 
@@ -2741,6 +2789,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(assimilate CARD)`
 
 701.72b To assimilate a permanent card that's in a zone other than the battlefield, put it onto the battlefield under your control with a +1/+1 counter on it. It's a Borg artifact creature: from the moment it enters (611.2e), keeping its supertypes, card types and subtypes but its creature types (205.1b). Not for a permanent (701.72a: gain control of it, put the counter, it becomes one).
+
+### `blight`
+
+`(blight P N)`
+
+701.68a To "blight N": P puts N -1/-1 counters on a creature they control. (as b (blight P N)): b is the blighted creature (701.68c). P controlling no creature can't blight: nothing happens and b is empty. "You may blight 1. If you do, …" is the cost part, (as paid (pay (cost (blight _ 1)) :by you :optional)) then (if paid …): a player who can't blight isn't offered the choice (701.68b). 701.68d: "whenever you blight" is (acts p you :action blight), raised after the counters.
 
 ### `bolster`
 
@@ -3278,6 +3332,18 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.42a Entwine [cost]: "You may choose all modes of this spell instead of just the number specified. If you do, you pay an additional [cost]." The spell's modes are `(choose-one :entwine (mode …) …)`: choosing all of them is choosing this cost (601.2b), which `(cast-via entwine)` reads; 702.42b, they run in the order written.
 
+### `equip`
+
+`(keyword equip COST)`
+
+702.6a Equip [cost]: "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery." (keyword equip {2}), (keyword equip (cost (pay-life 3))). "Equip abilities" are these (`ability-cost-reduction :kind equip`). Recorded bound: an equip ability the keyword can't take (a choice of two costs, a further "activate only once each turn") is written out as an activated ability, and `:kind equip` doesn't count it.
+
+### `equip-quality`
+
+`(keyword equip-quality PRED COST)`
+
+702.6c "Equip [quality] [cost]": an equip ability that may target only a creature you control with that quality. (keyword equip-quality (supertype legendary) {3}).
+
 ### `escape`
 
 `(keyword escape COST)`
@@ -3704,6 +3770,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.118b Skulk: "A creature with skulk can't be blocked by creatures with greater power."
 
+### `sneak`
+
+`(keyword sneak COST)`
+
+702.190a Sneak [cost]: "Any time you could cast an instant during your declare blockers step, you may cast this spell by paying [cost] and returning an unblocked creature you control to its owner's hand rather than paying this spell's mana cost." 702.190b: a permanent spell whose sneak cost was paid enters tapped and attacking the same player, planeswalker or battle as the creature returned (508.4a: if that can't be attacked any more, it enters tapped, not attacking). "If its sneak cost was paid" is `(cast-via sneak)`.
+
 ### `soulbond`
 
 `(keyword soulbond)`
@@ -3792,7 +3864,7 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 `(keyword typecycling PRED MANA)`
 
-702.29e Typecycling: "[Cost], Discard this card: Search your library for a [type] card, reveal it, and put it into your hand. Then shuffle." The type is any card type, subtype or supertype or a combination ("basic landcycling": (keyword typecycling (and land (supertype basic)) {1})). Recorded bound (702.29f): it is its own keyword, so an effect looking for "cycling" would have to name both; none does yet.
+702.29e Typecycling: "[Cost], Discard this card: Search your library for a [type] card, reveal it, and put it into your hand. Then shuffle." The type is any card type, subtype or supertype or a combination ("basic landcycling": (keyword typecycling (and land (supertype basic)) {1})). 702.29f: it is a cycling ability: `ability-cost-reduction :kind cycling` counts it too.
 
 ### `umbra-armor`
 

@@ -13,6 +13,4 @@
               :combat)
             (lose-game p))))))
   ; Equip {B}{B}
-  (activated (cost {B}{B}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {B}{B}))

@@ -1,0 +1,22 @@
+(card "The Last Ronin's Technique"
+  (oracle-id "6a51bb21-0c01-4ad8-99d7-17685db90b69")
+  (cost {3}{W})
+  (types instant)
+  ; Sneak {1}{W} (You may cast this spell for {1}{W} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  (keyword sneak (cost {1}{W}))
+  ; Create three 1/1 white Ninja Turtle Spirit creature tokens. If this spell's sneak cost was paid, they enter tapped and attacking.
+  (spell
+    (if (holds this (cast-via sneak))
+      (create-tokens 3
+        (token "Ninja Turtle Spirit"
+          (types creature)
+          (subtypes ninja turtle spirit)
+          (colors white)
+          (pt 1 1))
+        :tapped :attacking)
+      :else (create-tokens 3
+        (token "Ninja Turtle Spirit"
+          (types creature)
+          (subtypes ninja turtle spirit)
+          (colors white)
+          (pt 1 1))))))

@@ -181,6 +181,11 @@ impl State {
                 s.u8(0x5a);
                 spent_from_canon(&d.spent_from, s);
             }
+            // 118.9: written only when there are some (earlier encodings unchanged).
+            if !d.paid_with.is_empty() {
+                s.u8(0x72);
+                d.paid_with.canon(s);
+            }
             // 709.3b: written only when set (earlier encodings unchanged).
             if d.half != 0 {
                 s.u8(0x53);
@@ -503,6 +508,14 @@ impl State {
             for (o, l) in &c.cast_via {
                 o.canon(s);
                 l.canon(s);
+            }
+        }
+        if !c.paid_with.is_empty() {
+            s.u8(0x72);
+            s.len(c.paid_with.len());
+            for (o, p) in &c.paid_with {
+                o.canon(s);
+                p.canon(s);
             }
         }
         // 709.5c: written only when some Room has an unlocked half (earlier encodings unchanged).

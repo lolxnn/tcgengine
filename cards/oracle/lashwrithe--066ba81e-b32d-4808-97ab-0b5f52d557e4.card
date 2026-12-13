@@ -11,6 +11,4 @@
     (affect (enchanted)
       (modify-pt (count (permanents (and (subtype swamp) (controlled-by you))))
         (count (permanents (and (subtype swamp) (controlled-by you)))))))
-  (activated (cost {B/P}{B/P}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {B/P}{B/P}))

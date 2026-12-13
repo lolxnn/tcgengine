@@ -1,0 +1,10 @@
+(card "Haste Magic"
+  (oracle-id "5249dd0d-3bda-452e-ac6e-774c0ebc2e41")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature gets +3/+1 and gains haste until end of turn. Exile the top card of your library. You may play it until your next end step.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 3 1) (add-ability (keyword haste))))
+    (as e (exile (top-of-library you 1)))
+    (effect :until-your-next-end-step (affect e (may-play)))))

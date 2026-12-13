@@ -1,0 +1,20 @@
+(card "Katara, Seeking Revenge"
+  (oracle-id "124cc815-0877-40f2-98c8-e7c4f8cd6598")
+  (cost {3}{U/B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 3)
+  ; As an additional cost to cast this spell, you may waterbend {2}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  (static :zone stack (affect this (optional-cost (cost (waterbend 2)) :as waterbend)))
+  ; When Katara enters, draw a card, then discard a card unless her additional cost was paid.
+  (triggered (enters _ (is this))
+    (draw you 1)
+    (if (not (was this (cast-via waterbend)))
+      (choose d (cards-in you hand) :by you)
+      (discard d)))
+  ; Katara gets +1/+1 for each Lesson card in your graveyard.
+  (static
+    (affect this
+      (modify-pt (count (cards-in you graveyard (subtype lesson)))
+        (count (cards-in you graveyard (subtype lesson)))))))

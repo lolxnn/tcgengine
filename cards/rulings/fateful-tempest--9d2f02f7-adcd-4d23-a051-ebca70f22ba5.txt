@@ -1,0 +1,10 @@
+name: Fateful Tempest
+oracle_id: 9d2f02f7-adcd-4d23-a051-ebca70f22ba5
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Abilities that trigger "whenever players finish voting" trigger once all players have voted or once all secret votes are revealed, but they won't go on the stack until the current spell or ability finishes resolving.
+- 2026-03-20 (wotc): Each player must vote for one of the available options. They can't abstain.
+- 2026-03-20 (wotc): If a milled card has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2026-03-20 (wotc): No player votes until the spell or ability resolves. Any responses to that spell or ability must be made without knowing the outcome of the vote.
+- 2026-03-20 (wotc): Votes are cast in turn order, and each player will know the votes of players who voted beforehand.
+- 2026-03-20 (wotc): You pay all costs and follow all timing rules for cards played this way. For example, if one of the exiled cards is a land card, you may play it only during your main phase while the stack is empty and only if you have an available land play remaining.

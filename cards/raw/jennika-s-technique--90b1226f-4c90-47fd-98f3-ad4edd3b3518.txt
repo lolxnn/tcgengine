@@ -1,0 +1,9 @@
+name: Jennika's Technique
+oracle_id: 90b1226f-4c90-47fd-98f3-ad4edd3b3518
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Sneak {R} (You may cast this spell for {R} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  Jennika's Technique deals 2 damage to each creature.
+keywords: Sneak

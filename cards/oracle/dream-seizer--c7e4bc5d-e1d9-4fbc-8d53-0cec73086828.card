@@ -1,0 +1,13 @@
+(card "Dream Seizer"
+  (oracle-id "c7e4bc5d-e1d9-4fbc-8d53-0cec73086828")
+  (cost {3}{B})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may blight 1. If you do, each opponent discards a card. (To blight 1, put a -1/-1 counter on a creature you control.)
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (blight _ 1)) :by you :optional))
+    (if paid
+      (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))))

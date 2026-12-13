@@ -1,0 +1,10 @@
+name: Peregrin Took
+oracle_id: 188da0ad-8524-4fb2-915e-1876dc9df89f
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Halfling Citizen
+power/toughness: 2/3
+oracle_text:
+  If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Sacrifice three Foods: Draw a card.
+keywords: Food

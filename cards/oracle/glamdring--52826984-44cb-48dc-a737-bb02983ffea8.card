@@ -16,6 +16,4 @@
       :by you :up-to 1)
     (for-each o c (play-free o :as-spell (and (or instant sorcery) (mana-value <= n)))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

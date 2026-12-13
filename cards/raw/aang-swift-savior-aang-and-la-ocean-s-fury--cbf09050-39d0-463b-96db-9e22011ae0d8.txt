@@ -1,0 +1,21 @@
+name: Aang, Swift Savior // Aang and La, Ocean's Fury
+oracle_id: cbf09050-39d0-463b-96db-9e22011ae0d8
+layout: transform
+faces: 2
+face 1: Aang, Swift Savior
+  mana_cost: {1}{W}{U}
+  type_line: Legendary Creature — Human Avatar Ally
+  power/toughness: 2/3
+  oracle_text:
+    Flash
+    Flying
+    When Aang enters, airbend up to one other target creature or spell. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)
+    Waterbend {8}: Transform Aang.
+face 2: Aang and La, Ocean's Fury
+  mana_cost: 
+  type_line: Legendary Creature — Avatar Spirit Ally
+  power/toughness: 5/5
+  oracle_text:
+    Reach, trample
+    Whenever Aang and La attack, put a +1/+1 counter on each tapped creature you control.
+keywords: Flying, Reach, Airbend, Transform, Trample, Flash, Waterbend

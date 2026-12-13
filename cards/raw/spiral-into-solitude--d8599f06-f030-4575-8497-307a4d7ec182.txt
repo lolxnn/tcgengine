@@ -1,0 +1,10 @@
+name: Spiral into Solitude
+oracle_id: d8599f06-f030-4575-8497-307a4d7ec182
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't attack or block.
+  {1}{W}, Blight 1, Sacrifice this Aura: Exile enchanted creature. (To blight 1, put a -1/-1 counter on a creature you control.)
+keywords: Blight, Enchant

@@ -1,0 +1,10 @@
+name: Raphael, the Nightwatcher
+oracle_id: 8c1e5b25-ee5a-4ea9-a715-08dd1a4f51c4
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Mutant Ninja Turtle
+power/toughness: 2/3
+oracle_text:
+  Sneak {1}{R}{R} (You may cast this spell for {1}{R}{R} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  Attacking creatures you control have double strike.
+keywords: Sneak

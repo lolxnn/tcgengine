@@ -8,6 +8,4 @@
   ; Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.
   (triggered (unattached _ (is this) :host (h any)) (sacrifice h))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

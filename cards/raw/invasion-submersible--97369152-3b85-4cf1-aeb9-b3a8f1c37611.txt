@@ -1,0 +1,10 @@
+name: Invasion Submersible
+oracle_id: 97369152-3b85-4cf1-aeb9-b3a8f1c37611
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Vehicle
+power/toughness: 0/0
+oracle_text:
+  When this Vehicle enters, return up to one other target nonland permanent to its owner's hand.
+  Exhaust — Waterbend {3}: This Vehicle becomes an artifact creature. Put three +1/+1 counters on it. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}. Activate each exhaust ability only once.)
+keywords: Exhaust, Waterbend

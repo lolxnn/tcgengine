@@ -1,0 +1,14 @@
+name: Expropriate
+oracle_id: a69265b2-0e37-4d86-866e-e4a923233b4d
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): Because the votes are made in turn order, each player will know the votes of players who voted beforehand.
+- 2016-08-23 (wotc): If a creature with an enters-the-battlefield council's dilemma ability leaves the battlefield before that ability resolves, players can still vote for any option that would put +1/+1 counters on that creature, even though—or perhaps especially because—those votes won't generate an effect.
+- 2016-08-23 (wotc): No player votes until the spell or ability resolves. Any responses to that spell or ability must be made without knowing the outcome of the vote.
+- 2016-08-23 (wotc): Players can't do anything between voting and finishing the resolution of the spell or ability that included the vote.
+- 2016-08-23 (wotc): The effects of each council's dilemma ability happen in the stated order. First the vote occurs, then the first effect, and finally the second effect.
+- 2016-08-23 (wotc): Unlike the will of the council cards from the original Conspiracy set, where a majority of votes determined what happened, each vote made for a council's dilemma card adds to the ultimate effect.
+- 2016-08-23 (wotc): You must vote for one of the available options. You can't abstain.
+- 2024-09-20 (wotc): Each player must vote for one of the available options. They can't abstain.
+- 2024-09-20 (wotc): No player votes until Expropriate resolves. Any responses to the spell must be made without knowing the outcome of the vote.
+- 2024-09-20 (wotc): Votes are cast in turn order, and each player will know the votes of players who voted beforehand.

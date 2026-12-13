@@ -1,0 +1,14 @@
+(card "Yue, the Moon Spirit"
+  (oracle-id "961f1883-2f97-4249-90f9-416279d7a9dd")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit ally)
+  (pt 3 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Waterbend {5}, {T}: You may cast a noncreature spell from your hand without paying its mana cost. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  (activated (cost (waterbend 5) (tap))
+    (choose c (objects hand (and (owned-by you) (as-spell (not creature)))) :by you :up-to 1)
+    (for-each o c (play-free o :as-spell (not creature)))))

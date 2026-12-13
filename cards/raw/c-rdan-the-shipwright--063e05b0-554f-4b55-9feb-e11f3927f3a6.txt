@@ -1,0 +1,10 @@
+name: Círdan the Shipwright
+oracle_id: 063e05b0-554f-4b55-9feb-e11f3927f3a6
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 3/4
+oracle_text:
+  Vigilance
+  Secret council — Whenever Círdan enters or attacks, each player secretly votes for a player, then those votes are revealed. Each player draws a card for each vote they received. Each player who received no votes may put a permanent card from their hand onto the battlefield.
+keywords: Vigilance, Secret council

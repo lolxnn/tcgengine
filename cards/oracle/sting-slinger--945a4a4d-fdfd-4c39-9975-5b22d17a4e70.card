@@ -1,0 +1,8 @@
+(card "Sting-Slinger"
+  (oracle-id "945a4a4d-fdfd-4c39-9975-5b22d17a4e70")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 3 3)
+  ; {1}{R}, {T}, Blight 1: This creature deals 2 damage to each opponent. (To blight 1, put a -1/-1 counter on a creature you control.)
+  (activated (cost {1}{R} (tap) (blight _ 1)) (together (for-each p (opponents) (damage this 2 p)))))

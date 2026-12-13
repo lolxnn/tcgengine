@@ -1,0 +1,9 @@
+name: Kitsune's Technique
+oracle_id: 3e0f8ab3-75a6-49a2-a228-fa720cbde3d8
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Instant
+oracle_text:
+  Sneak {1}{U} (You may cast this spell for {1}{U} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  Target opponent mills half their library, rounded up.
+keywords: Mill, Sneak

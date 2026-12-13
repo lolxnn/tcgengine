@@ -1,0 +1,11 @@
+name: Karai's Technique
+oracle_id: e53fb128-bf90-4af6-b998-ef9c250001cb
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Sorcery
+oracle_text:
+  Sneak {W}{B} (You may cast this spell for {W}{B} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  Choose one or both —
+  • Target creature gets +3/+3 until end of turn.
+  • Target creature gets -3/-3 until end of turn.
+keywords: Sneak

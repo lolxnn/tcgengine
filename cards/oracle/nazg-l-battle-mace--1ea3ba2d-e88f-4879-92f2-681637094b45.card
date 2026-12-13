@@ -12,6 +12,4 @@
       (add-ability (triggered (sacrificed s (and (not token) (controlled-by (opponents))))
           (unless-pays (controller-of s) (cost (pay-life 3)) (move (new-object s) :to battlefield))))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

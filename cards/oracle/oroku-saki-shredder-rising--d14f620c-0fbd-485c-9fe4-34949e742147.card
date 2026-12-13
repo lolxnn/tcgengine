@@ -1,0 +1,13 @@
+(card "Oroku Saki, Shredder Rising"
+  (oracle-id "d14f620c-0fbd-485c-9fe4-34949e742147")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja)
+  (pt 3 1)
+  ; Sneak {1}{B} (You may cast this spell for {1}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  (keyword sneak (cost {1}{B}))
+  ; Whenever Oroku Saki deals combat damage to a player, you draw a card and lose 1 life.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (draw you 1)
+    (lose-life you 1)))

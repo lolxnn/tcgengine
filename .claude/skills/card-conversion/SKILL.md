@@ -259,7 +259,19 @@ count); a search with one is a `:hidden` `choose` over `(cards-in (can-search yo
 Targets are rechecked against each other on resolution: two that no longer relate are both illegal.
 "Can't cast more than N … spells each turn": `(cant-cast PRED :more-than N)` in an `affect` on players. A legendary
 instant or sorcery needs only `(supertypes legendary)`: the kernel enforces 205.4e.
-"Starting with you, each player": `(for-each p (players-from you) …)`. "You may cast a creature spell
+"Starting with you, each player": `(for-each p (players-from you) …)`.
+**Votes** (701.38): `(as v (vote :from you :options (WORD…)))` or `(vote :from you :for SET)`, `:secret` for "secretly
+votes"; read with `(votes v WORD)`, `(votes v X :by p)`, `(most-voted v)` (ties included). "If A gets more votes" is
+`(> (votes v a) (votes v b))` with the tie in `:else` as the text says; "while voting, you get an additional vote" is
+`(static (affect you (extra-vote 1)))` (`:optional`: "you may vote an additional time"). Not sayable yet: "whenever players
+finish voting", options relative to the voter ("another player"), colors as options, "up to one". **Sneak**: `(keyword
+sneak (cost …))`; "if its sneak cost was paid" `(cast-via sneak)` (`holds` on the spell, `was` on the permanent, "this turn":
+`(this-turn (enters _ (and (is this) (cast-via sneak))))`); the returned creature `(paid-with this)`. **Waterbend {N}** and
+**blight N** are cost parts (`(waterbend N)`, `(blight _ N)`); an optional one is `(optional-cost (cost (blight _ 1)) :as
+NAME)` read by `(cast-via NAME)`. "Each opponent may …; for each who does": `(as ys (each-may p (opponents) …))`, `(count
+ys)`. "Equip/ninjutsu/cycling/power-up/exhaust abilities cost {N} less": `(ability-cost-reduction PRED N :kind K)`. "Until
+your next end step": `:until-your-next-end-step`. "Sacrifice X and destroy Y" is two instructions in order (608.2c), not
+one `together`; "for each card drawn this way, discard a card" is one discard of that many. "You may cast a creature spell
 from your graveyard this turn" (one spell): `(may-cast :from graveyard :once)`.
 **Improvise**, **sunburst**, **vanishing N**, **melee** are `(keyword …)`; **multikicker** is
 `(keyword multikicker {2})` with `(times-kicked)`; **converge** is `(colors-spent this)`. "Whenever/if

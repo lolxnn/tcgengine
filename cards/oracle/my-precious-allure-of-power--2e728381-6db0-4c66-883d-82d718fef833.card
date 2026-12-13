@@ -7,9 +7,7 @@
   ; Equipped creature has hexproof and can't be blocked.
   (static (affect (enchanted) (add-ability (keyword hexproof)) (unblockable)))
   ; Equip—{2}, Pay 2 life.
-  (activated (cost {2} (pay-life 2)) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t))
+  (keyword equip (cost {2} (pay-life 2)))
   ; Allure of Power {1}{B} — Instant — Adventure
   (adventure "Allure of Power"
     (cost {1}{B})

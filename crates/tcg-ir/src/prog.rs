@@ -21,6 +21,28 @@ impl Bind {
     /// slot number is another program's; it used to overwrite the spell's own: Abolish's
     /// discarded Plains became its target, found by XMage).
     pub const NONE: Bind = Bind(u16::MAX);
+    /// A part of the alternative cost a spell is cast with (118.9): what it is paid with is recorded on
+    /// the spell, and on the permanent it becomes (`Expr::PaidWith`), not bound in a program.
+    pub const ALT: Bind = Bind(u16::MAX - 1);
+}
+
+/// A cost's parts with their bindings set to `Bind::ALT` (see there).
+pub fn alt_bound(parts: &[CostPart]) -> Vec<CostPart> {
+    let mut out = unbound(parts);
+    for p in &mut out {
+        match p {
+            CostPart::Sacrifice { bind, .. }
+            | CostPart::Discard { bind, .. }
+            | CostPart::ExileFrom { bind, .. }
+            | CostPart::ReturnToHand { bind, .. }
+            | CostPart::ExileX { bind, .. }
+            | CostPart::TapUntapped { bind, .. }
+            | CostPart::TapPower { bind, .. }
+            | CostPart::Blight { bind, .. } => *bind = Bind::ALT,
+            _ => {}
+        }
+    }
+    out
 }
 
 /// A cost's parts with their bindings set to `Bind::NONE` (see there).
@@ -36,7 +58,8 @@ pub fn unbound(parts: &[CostPart]) -> Vec<CostPart> {
                 | CostPart::ReturnToHand { bind, .. }
                 | CostPart::ExileX { bind, .. }
                 | CostPart::TapUntapped { bind, .. }
-                | CostPart::TapPower { bind, .. } => *bind = Bind::NONE,
+                | CostPart::TapPower { bind, .. }
+                | CostPart::Blight { bind, .. } => *bind = Bind::NONE,
                 _ => {}
             }
             p
@@ -53,7 +76,8 @@ pub fn binds_of(parts: &[CostPart]) -> impl Iterator<Item = Bind> + '_ {
         | CostPart::ReturnToHand { bind, .. }
         | CostPart::ExileX { bind, .. }
         | CostPart::TapUntapped { bind, .. }
-        | CostPart::TapPower { bind, .. } => (*bind != Bind::NONE).then_some(*bind),
+        | CostPart::TapPower { bind, .. }
+        | CostPart::Blight { bind, .. } => (*bind != Bind::NONE && *bind != Bind::ALT).then_some(*bind),
         _ => None,
     })
 }
@@ -331,6 +355,21 @@ pub enum Expr {
     ActionTimes(Box<Expr>, alloc::string::String),
     /// 508.1b: the players this player attacked with a creature this combat.
     AttackedThisCombat(Box<Expr>),
+    /// 118.9, 601.2h: the objects the alternative cost the spell was cast with was paid with (the creature
+    /// returned, the cards exiled), as they were then; for the permanent the spell became too.
+    PaidWith(Box<Expr>),
+    /// 701.38a, d: how many votes the player casts in a vote: one plus the additional votes they get
+    /// (`Mod::ExtraVote`); with `true`, the additional votes they may cast.
+    VotesCast(Box<Expr>, bool),
+    /// 701.38: the number of votes (`Stmt::RecordVote`) for this choice (an option's number, an object or a
+    /// player; any, if none), cast by this player (any, if none).
+    VotesFor {
+        votes: Box<Expr>,
+        choice: Option<Box<Expr>>,
+        by: Option<Box<Expr>>,
+    },
+    /// 701.38: the objects or players with the most votes, or tied for the most.
+    MostVoted(Box<Expr>),
     /// 702.174a: the opponent chosen as this named optional cost was paid, for the spell or the permanent
     /// it became (no player if it wasn't).
     CostOpponent(Box<Expr>, alloc::string::String),
@@ -516,6 +555,9 @@ pub enum ManaSpec {
     /// card's color identity, 903.4) or a color index computed (0..5 W U B R G C: "mana of the
     /// chosen color", "of that color": no symbol is printed).
     Colors(Vec<Expr>),
+    /// "One mana of any color among [objects]" / "of any of the exiled card's colors": a color one
+    /// of these objects has (202.2, 105.2); none when they have no color (no mana is added).
+    ColorsOf(Expr),
 }
 
 /// ir-v2 §6.3: core verbs, one event kind each.
@@ -937,6 +979,17 @@ pub enum Stmt {
         from: Expr,
         by: Expr,
     },
+    /// 701.38a: the voter's vote for `choice` (an option's number, an object or a player) is added to the
+    /// votes bound at `into` (nothing when nothing was chosen), and made known unless the vote is `secret`.
+    /// Placed by the compiler for `vote`.
+    RecordVote {
+        into: Bind,
+        voter: Expr,
+        choice: Expr,
+        secret: bool,
+    },
+    /// 701.38a: the votes of a secret vote bound at this binding are revealed, all at once.
+    RevealVotes(Bind),
     /// 115.7, 707.10c: a player may choose new targets for a spell (any legal target, the current
     /// one included), slot by slot: `by`, or the effect's controller ("you", 115.7d), whoever
     /// controls the spell (Deflecting Swat on an opponent's spell).
@@ -1042,6 +1095,18 @@ pub enum CostPart {
     /// 606.4, 107.3: remove X loyalty counters from this permanent ("−X"), X announced as the ability is
     /// activated (602.2b).
     LoyaltyMinusX,
+    /// 701.67a, b: "waterbend {N}": its N generic mana is in the cost's mana; this part says how many of
+    /// them the payer may pay by tapping an untapped artifact or creature they control instead (`Int`,
+    /// or `X` until the announced X is known). Paying a cost with it is waterbending (701.67c).
+    Waterbend(Expr),
+    /// 701.68a: "blight N" as a cost: put N -1/-1 counters on a creature of `from` (the payer's creatures),
+    /// chosen as it's paid (`bind`: the blighted creature, 701.68c); none to choose, it can't be paid
+    /// (701.68b). Paying it is blighting (701.68d).
+    Blight {
+        bind: Bind,
+        from: Expr,
+        n: u32,
+    },
 }
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default, Canon)]
@@ -1643,6 +1708,16 @@ pub enum Mod {
         label: alloc::string::String,
         #[canon(added)]
         each_turn: bool,
+        /// 702.190a: only during this step of the player's own turn, and then any time they could cast
+        /// an instant.
+        #[canon(added)]
+        during: Option<StepName>,
+    },
+    /// 701.38d Players: while voting, they get N additional votes, cast at the same time as their vote; with
+    /// `optional`, they may cast them ("you may vote an additional time").
+    ExtraVote {
+        n: u32,
+        optional: bool,
     },
     /// Players: they don't lose unspent mana (of this color) as steps and phases end (an exception to
     /// 106.4, 500.5).
@@ -2071,8 +2146,15 @@ pub enum Change {
     /// 508.4: the permanent enters attacking, what its controller chooses (a companion `JoinCombat`
     /// in the same batch); not tapped by this.
     Attacking,
+    /// 508.4: the permanent enters attacking this player, planeswalker or battle, which the effect
+    /// specifies; 508.4a: if it can't be attacked then, the permanent enters but isn't attacking.
+    Attacks(Expr),
     /// 723.3a: the permanent enters prepared (a companion `Prepare` in the same batch).
     Prepared,
+    /// 614.1a: "those tokens plus N TOKEN are created instead": a companion `CreateTokens` of that
+    /// definition under the same controller, part of the modified event (614.5: the replacements
+    /// already applied to it don't apply to these; the others may).
+    PlusTokens(Expr, alloc::boxed::Box<CardDef>),
 }
 
 /// What a replacement or prevention effect does (614, 615).
@@ -2107,8 +2189,18 @@ pub enum Rule {
     AsYouCascade { exiled: Bind, program: alloc::sync::Arc<Program> },
     /// 602.2b, 601.2f: activated abilities (mana abilities too) of sources matching cost {N}
     /// more or less; the generic part can't go below {0}, and with `min_one` the mana in the
-    /// cost can't go below one mana ("can't reduce … to less than one mana").
-    AbilityCostChange { sources: Pred, generic: Expr, min_one: bool },
+    /// cost can't go below one mana ("can't reduce … to less than one mana"). `kind`: only the abilities
+    /// of that keyword ("equip abilities you activate", 702.6a; ninjutsu; cycling and typecycling, 702.29).
+    /// `targeting`: only an activation with a target matching it ("that target enchanted creature").
+    AbilityCostChange {
+        sources: Pred,
+        generic: Expr,
+        min_one: bool,
+        #[canon(added)]
+        kind: Option<alloc::string::String>,
+        #[canon(added)]
+        targeting: Option<Pred>,
+    },
     /// 101.2: matching events can't happen.
     Forbid(EventPattern),
     /// 614, 615 (ir-v2 §8.3). `cond` must hold when the event would happen; with `optional`, that
@@ -2160,4 +2252,7 @@ pub enum Duration {
     /// the first time no object it affects exists under its controller's control. Its sets follow
     /// a spell onto the battlefield (400.7a).
     UntilControlLost,
+    /// "Until your next end step": ends as the controller's next end step begins (513.1), not the one
+    /// that is under way as it was created.
+    UntilYourNextEndStep,
 }

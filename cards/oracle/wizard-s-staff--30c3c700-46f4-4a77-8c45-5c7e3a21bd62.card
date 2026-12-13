@@ -8,10 +8,6 @@
   ; If a triggered ability of equipped creature triggers, that ability triggers an additional time.
   (static (trigger-mod any :of (permanents (is (enchanted))) (additional 1)))
   ; Equip Wizard {1}
-  (activated (cost {1}) :sorcery
-    (target t (permanents (and creature (subtype wizard) (controlled-by you))))
-    (attach this t))
+  (keyword equip-quality (subtype wizard) {1})
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

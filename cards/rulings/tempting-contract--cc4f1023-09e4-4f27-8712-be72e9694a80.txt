@@ -1,0 +1,5 @@
+name: Tempting Contract
+oracle_id: cc4f1023-09e4-4f27-8712-be72e9694a80
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Each opponent in turn order decides whether or not to create a Treasure token. They will each know the decisions of players before them. Those Treasure tokens are all created at the same time. Then you create your Treasure tokens all at the same time.

@@ -1,0 +1,13 @@
+(card "Splinter, Hamato Yoshi"
+  (oracle-id "41fbdaa2-7a7a-44d5-a8f4-77624350eedd")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja rat)
+  (pt 1 3)
+  ; Sneak {B} (You may cast this spell for {B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  (keyword sneak (cost {B}))
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Other Ninjas you control get +1/+1.
+  (static (affect (permanents (and (subtype ninja) other (controlled-by you))) (modify-pt 1 1))))

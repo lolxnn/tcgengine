@@ -1,0 +1,5 @@
+name: Xorn
+oracle_id: 11d8fab8-93af-4291-80bd-cf9436e99f4b
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If you control multiple copies of Xorn, you'll create that many additional Treasure tokens.

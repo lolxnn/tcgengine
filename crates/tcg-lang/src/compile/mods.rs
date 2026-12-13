@@ -28,7 +28,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
     let head = x.head().unwrap_or("");
     // The rules only about players (their doc lines begin "Players:" and say nothing of objects)
     // apply to no object.
-    const PLAYERS_ONLY: [&str; 22] = [
+    const PLAYERS_ONLY: [&str; 23] = [
         "alternative-cost",
         "ascends",
         "cant-cast",
@@ -40,6 +40,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "cast-from-top",
         "damage-cant-be-prevented",
         "extra-land-drops",
+        "extra-vote",
         "flash-for",
         "keep-mana",
         "lands-from-top",
@@ -525,6 +526,21 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 _ => return err(s, "only untap, upkeep or draw can be skipped with `skip-step`"),
             }
         }
+        //: (extra-vote N [:optional])
+        //: Players: while voting they get N additional votes, cast at the same time as their vote (701.38d);
+        //: `:optional`: they may cast them ("you may vote an additional time"). N a literal number.
+        "extra-vote" => {
+            let (n, optional) = match l {
+                [_, n] => (n, false),
+                [_, n, o] if o.atom() == Some(":optional") => (n, true),
+                _ => return err(x, "(extra-vote N [:optional])"),
+            };
+            let n = n.atom().and_then(|a| a.parse().ok()).ok_or_else(|| Error {
+                message: "(extra-vote N [:optional]): N a literal number".into(),
+                span: n.span(),
+            })?;
+            Mod::ExtraVote { n, optional }
+        }
         //: (cant-activate [:non-mana])
         //: Objects: their activated abilities can't be activated; players: they can't activate abilities
         //: (602.5). `:non-mana` leaves mana abilities out of the prohibition.
@@ -855,12 +871,14 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 repeatable,
             }
         }
-        //: (alternative-cost PRED (cost …) [:as NAME] [:once-each-turn])
+        //: (alternative-cost PRED (cost …) [:as NAME] [:once-each-turn] [:during STEP])
         //: Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9).
         //: `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes. In the
         //: cost, `it` is the card cast: `(cost (mana (mana-cost-of it)))` is "equal to its mana cost".
         //: `:once-each-turn`: for one spell each turn, for its source ("once each turn, you may pay {0} rather
-        //: than …"; 118.9, 601.3).
+        //: than …"; 118.9, 601.3). `:during STEP` (with `:as`): only during that step of the player's own
+        //: turn, and then any time they could cast an instant, whatever the card's timing (702.190a). What the
+        //: cost's parts were paid with is `(paid-with SPELL)`.
         "alternative-cost" => {
             let p = l
                 .get(1)
@@ -870,23 +888,32 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 .ok_or_else(|| Error { message: "(alternative-cost PRED (cost …))".into(), span: x.span() })?;
             // In the cost, `it` is the spell cast ("the blitz cost is equal to its mana cost").
             let saved = cx.it.replace(Ty::Object);
+            let was = core::mem::replace(&mut cx.alt_cost, true);
             let the_cost = cost(c, cx);
+            cx.alt_cost = was;
             cx.it = saved;
             let the_cost = the_cost?;
             // (alternative-cost PRED (cost …) :as NAME): a named alternative cost (118.9).
             let (rest, named) = args(&l[3..], &["once-each-turn"]);
             if !rest.is_empty() {
-                return err(x, "(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn])");
+                return err(x, "(alternative-cost PRED (cost …) [:as NAME] [:once-each-turn] [:during STEP])");
             }
             let each_turn = named.contains_key("once-each-turn");
+            let during = match named.get("during") {
+                Some(Some(st)) => Some(super::exprs::step_named(st)?),
+                Some(None) => return err(x, ":during STEP"),
+                None => None,
+            };
             match named.get("as").copied().flatten() {
                 Some(name) => Mod::AltCostNamed {
                     spells: pred(p, cx)?,
                     cost: the_cost,
                     label: atom(name, "a cost name")?.to_string(),
                     each_turn,
+                    during,
                 },
                 None if named.contains_key("as") => return err(x, ":as NAME"),
+                None if during.is_some() => return err(x, ":during STEP needs :as NAME"),
                 None => Mod::AltCost { spells: pred(p, cx)?, cost: the_cost, each_turn },
             }
         }

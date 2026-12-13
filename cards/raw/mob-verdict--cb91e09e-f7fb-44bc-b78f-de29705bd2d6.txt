@@ -1,0 +1,8 @@
+name: Mob Verdict
+oracle_id: cb91e09e-f7fb-44bc-b78f-de29705bd2d6
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Secret council — Each player secretly votes for another player, then those votes are revealed. For each vote an opponent received, Mob Verdict deals 2 damage to that player and each creature that player controls. For each vote you received, draw a card.
+keywords: Secret council

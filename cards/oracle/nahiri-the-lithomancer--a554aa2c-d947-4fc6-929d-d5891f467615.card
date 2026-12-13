@@ -26,8 +26,6 @@
         (subtypes equipment)
         (keyword indestructible)
         (static (affect (enchanted) (modify-pt 5 5) (add-ability (keyword double-strike))))
-        (activated (cost {0}) :sorcery
-          (target t (permanents (and creature (controlled-by you))))
-          (attach this t)))))
+        (keyword equip {0}))))
   ; Nahiri, the Lithomancer can be your commander.
   (keyword can-be-your-commander))

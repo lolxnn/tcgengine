@@ -1,0 +1,14 @@
+(card "Aang's Iceberg"
+  (oracle-id "646f9ad8-9d18-4b42-954a-e21a62e9f0e8")
+  (cost {2}{W})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; When this enchantment enters, exile up to one other target nonland permanent until this enchantment leaves the battlefield.
+  (triggered (enters _ (is this))
+    (target t (permanents (and (not land) other)) :up-to 1)
+    (exile-until t))
+  ; Waterbend {3}: Sacrifice this enchantment. If you do, scry 2. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  (activated (cost (waterbend 3))
+    (as s (sacrifice this))
+    (if (exists s) (scry you 2))))

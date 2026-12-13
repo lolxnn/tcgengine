@@ -8,6 +8,4 @@
   ; Equipped creature gets +3/+2 and is a Warrior in addition to its other types.
   (static (affect (enchanted) (modify-pt 3 2) (add-subtypes warrior)))
   ; Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {5}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {5}))

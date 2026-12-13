@@ -1,0 +1,11 @@
+name: Katara, Seeking Revenge
+oracle_id: 124cc815-0877-40f2-98c8-e7c4f8cd6598
+layout: normal
+mana_cost: {3}{U/B}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 3/3
+oracle_text:
+  As an additional cost to cast this spell, you may waterbend {2}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  When Katara enters, draw a card, then discard a card unless her additional cost was paid.
+  Katara gets +1/+1 for each Lesson card in your graveyard.
+keywords: Waterbend

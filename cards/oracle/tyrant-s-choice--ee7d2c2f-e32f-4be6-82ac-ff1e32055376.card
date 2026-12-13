@@ -1,0 +1,13 @@
+(card "Tyrant's Choice"
+  (oracle-id "ee7d2c2f-e32f-4be6-82ac-ff1e32055376")
+  (cost {1}{B})
+  (types sorcery)
+  ; Will of the council — Starting with you, each player votes for death or torture. If death gets more votes, each opponent sacrifices a creature of their choice. If torture gets more votes or the vote is tied, each opponent loses 4 life.
+  (spell
+    (as v (vote :from you :options (death torture)))
+    (if (> (votes v death) (votes v torture))
+      (together
+        (for-each p (opponents)
+          (choose c (permanents (and creature (controlled-by p))) :by p)
+          (sacrifice c)))
+      :else (together (for-each p (opponents) (lose-life p 4))))))

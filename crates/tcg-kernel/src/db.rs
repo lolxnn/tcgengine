@@ -535,6 +535,24 @@ impl CardDb {
         self.keyword_holders.iter().any(|(n, c)| *c == card && n.ends_with("cycling"))
     }
 
+    /// Whether a definition holds a keyword's abilities (a keyword ability's cost may read the
+    /// instance's arguments).
+    pub(crate) fn is_keyword_holder(&self, card: CardId) -> bool {
+        self.keyword_holders.iter().any(|(_, c)| *c == card)
+    }
+
+    /// Whether a definition is a keyword's holder of that kind (`ability-cost-reduction :kind`): the
+    /// keyword itself, its variants named `KIND-…` (702.6c "Equip [quality]" as `equip-quality`), and for
+    /// cycling every cycling keyword (702.29f: typecycling abilities are cycling abilities).
+    pub(crate) fn holds_keyword_kind(&self, card: CardId, kind: &str) -> bool {
+        if kind == "cycling" {
+            return self.is_cycling_holder(card);
+        }
+        self.keyword_holders
+            .iter()
+            .any(|(n, c)| *c == card && (n == kind || n.strip_prefix(kind).is_some_and(|r| r.starts_with('-'))))
+    }
+
     /// The definition with no characteristics.
     pub(crate) fn blank(&self) -> CardId {
         self.blank

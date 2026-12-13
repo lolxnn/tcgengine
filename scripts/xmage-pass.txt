@@ -167,6 +167,7 @@ abilities/keywords/MorphTest.java::testCastMorphCreatureWithoutMorph
 abilities/keywords/MorphTest.java::testReflectorMageBouncesMorphCreatureReplayAsFaceup
 abilities/keywords/MorphTest.java::testRuleModifyingEffectsFromManifestedCardWontBeAppliedAbilities
 abilities/keywords/MorphTest.java::test_LandWithMorph_PlayLand
+abilities/keywords/OverloadTest.java::test_MarchOfProgress_SingleEvent
 abilities/keywords/OverloadTest.java::test_OverloadTargetPlayer
 abilities/keywords/ParleyTest.java::testNothingHappens
 abilities/keywords/ParleyTest.java::testTwoMana
@@ -231,6 +232,9 @@ abilities/keywords/RevoltTest.java::testTrueCondition
 abilities/keywords/RippleTest.java::testRippleWhenSameCardFoundMoreThanOnce
 abilities/keywords/RippleTest.java::testRippleWhenSameCardFoundOnce
 abilities/keywords/RippleTest.java::testRippleWhenSameCardNotFound
+abilities/keywords/SneakTest.java::test_SneakAndEntersTrigger_TurncoatKunoichi
+abilities/keywords/SneakTest.java::test_SneakAndTokensAttackChosenDefenders_TheLastRoninsTechnique
+abilities/keywords/SneakTest.java::test_Sneak_AttackSamePlayer
 abilities/keywords/SoulbondKeywordTest.java::testAngelsTombOnly
 abilities/keywords/SoulbondKeywordTest.java::testBothPairedCreaturesChangeControl
 abilities/keywords/SoulbondKeywordTest.java::testChangeControllerAndGettingBack
@@ -585,6 +589,8 @@ cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Playable_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_GlasspoolMimic_NormalPlay
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_GlasspoolMimic_PutToHand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Single_MalakirRebirth
+cost/modification/AbilitiesCostReductionTest.java::test_PowerUpOfItselfNotLess_HulkGammaGoliath
+cost/modification/AbilitiesCostReductionTest.java::test_PowerUpOfOtherCreaturesCostLess_HulkGammaGoliath
 cost/modification/CostModificationTest.java::AnimarSoulOfElementsTest
 cost/modification/CostModificationTest.java::ReduceCostToCastZoeticCavern
 cost/modification/CostModificationTest.java::testCard
@@ -596,6 +602,9 @@ cost/modification/CostReductionConditionPlayableTest.java::test_InstantsAndSorce
 cost/modification/CostReductionConditionPlayableTest.java::test_OpponentControlsNoBasicLands_HagraMauling
 cost/modification/CostReductionConditionPlayableTest.java::test_OpponentsControlCreatures_LashwhipPredator
 cost/modification/DefenseGridTest.java::testCostIncrease
+cost/modification/FluctuatorTest.java::testFluctuatorReducedBy2
+cost/modification/FluctuatorTest.java::testFluctuatorReducedNotBy3
+cost/modification/FluctuatorTest.java::testTwoFluctuatorsReduceBy4
 cost/modification/KaradorGhostChieftainTest.java::castReducedSeven
 cost/modification/KaradorGhostChieftainTest.java::castReducedTwo
 cost/modification/MonohybridCostReduceTest.java::test_CostReduction_First
@@ -626,6 +635,7 @@ enchantments/CircleOfAfflictionTest.java::testTwoAttackersDamage
 enchantments/CircleOfAfflictionTest.java::testTwoAttackersDamageDifferentColors
 enchantments/MindsDilationTest.java::testExileNonLandCardAndCastIt
 enchantments/MindsDilationTest.java::testExileNonLandCardDontCastIt
+enchantments/NestOfScarabsTest.java::noTriggerOpponentBlight
 enchantments/SagaTest.java::testLoreCounterCount
 enchantments/SagaTest.java::testSagaToken
 enchantments/SagesReverieTest.java::testNoCardDrawIfTargetIllegal
@@ -654,6 +664,9 @@ mana/RiverOfTearsTest.java::testBlueInSecondTurn
 mana/RosheenMeandererManaXTest.java::test_SimpleDragon
 mana/RosheenMeandererManaXTest.java::test_SimpleKicker
 mana/SpendManaAsThoughItWereManaOfAnyColorTest.java::testDaxosOfMeletis
+mana/WaterbendTest.java::testManaAndCreature
+mana/WaterbendTest.java::testNoMana
+mana/WaterbendTest.java::testSpellCost
 mana/conditional/ConditionalManaTest.java::EmpoweredAutogeneratorAddsCountWithMana
 mana/conditional/ConditionalManaTest.java::EmpoweredAutogeneratorAddsDoubleCountersWithDoubleSeason
 mana/conditional/ConditionalManaTest.java::EmpoweredAutogeneratorAddsDoubleCountersWithDoubleSeason_AutoPay
@@ -790,6 +803,7 @@ rules/ManaAbilityActivationTriggersTest.java::test_IllusionistsBracers_NotEquipp
 rules/ManaAbilityActivationTriggersTest.java::test_KurkeshOnakkeAncient_ArtifactAbility_Copy
 rules/ManaAbilityActivationTriggersTest.java::test_KurkeshOnakkeAncient_NonArtifactAbility_NoTrigger
 rules/ManaAbilityActivationTriggersTest.java::test_RingsOfBrighthearth_NonManaAbility_Copy
+rules/MeliraSylvokOutcastTest.java::testBlight
 rules/PutDoubleFacedCardOntoBattlefieldTest.java::test_DanceOfTheManse
 rules/PutDoubleFacedCardOntoBattlefieldTest.java::test_WakeThePast
 rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerOnceEachTurn
@@ -812,6 +826,7 @@ single/acr/SenuKeenEyedProtectorTest.java::test_NoTrigger_FromHand
 single/acr/SenuKeenEyedProtectorTest.java::test_NoTrigger_NonLegendaryAttack
 single/acr/SenuKeenEyedProtectorTest.java::test_NoTrigger_OpponentAttack
 single/acr/SenuKeenEyedProtectorTest.java::test_Trigger
+single/acr/SigurdJarlOfRavensthorpeTest.java::testSigurd
 single/aer/AjanisAidTest.java::test_DamageNonCombat_NoPrevent
 single/aer/AjanisAidTest.java::test_DamageOnCreature_Prevent
 single/aer/AjanisAidTest.java::test_DamageOnYou_Prevent
@@ -968,6 +983,7 @@ single/dka/WerewolfRansackerTest.java::testCard1
 single/dka/WerewolfRansackerTest.java::testCard2
 single/dka/ZombieApocalypseTest.java::testCard
 single/dmc/ActivatedSleeperTest.java::test_CopyIsPhyrexian
+single/dmc/ShanidSleepersScourgeTest.java::testShanidSleepersScourge
 single/dmc/ShanidSleepersScourgeTest.java::testShanidSleepersScourgeNoTrigger
 single/dmu/BriarHydraTest.java::test_Domain_2
 single/dmu/BriarHydraTest.java::test_NoDomain
@@ -992,6 +1008,8 @@ single/dst/DemonsHornTest.java::testSpellWithBlackManaOnlyInTriggeredOptionalCos
 single/dtk/CommuneWithLavaTest.java::test_MayPlayUntilEndOfYourNextTurn
 single/dtk/LivingLoreTest.java::testCastSpell
 single/dtk/LivingLoreTest.java::testCountersAdded
+single/ecl/DoseOfDawnglowTest.java::test_BlightOutsideMainPhase
+single/ecl/DoseOfDawnglowTest.java::test_NoBlightDuringMainPhase
 single/ecl/MaralenFaeAscendantTest.java::test_CastDoubleFacedCard
 single/ecl/TasterOfWaresTest.java::testBasic
 single/eld/BarteredCowTest.java::testDiesTrigger
@@ -1148,6 +1166,8 @@ single/lrw/HostilityTest.java::testCombatDamage
 single/lrw/HostilityTest.java::testOpponentSpellDamage
 single/lrw/HostilityTest.java::testSpellDamage
 single/lrw/MulldrifterTest.java::testMulldrifterFlickered
+single/ltc/SailIntoTheWestTest.java::testExileSelfReturn
+single/ltc/SailIntoTheWestTest.java::testNoExileSelfWheel
 single/ltc/TauntFromTheRampartTest.java::testBlock
 single/ltr/FriendlyRivalryTest.java::test_target_both
 single/ltr/FriendlyRivalryTest.java::test_target_single
@@ -1643,6 +1663,7 @@ single/vow/SaviorOfOllenbockTest.java::test_ExilePermanentAndReturn
 single/war/KioraTest.java::kioraUntapLand
 single/war/ObNixilisTheHateTwistedTest.java::testNixilis
 single/who/TraverseEternityTest.java::test_greatest_3
+single/who/TrialOfATimeLordTest.java::test_SimplePlay
 single/who/WeepingAngelTests.java::testCreatureTypeRegain
 single/woc/ShadowPuppeteersTest.java::testSublayer
 single/woe/AshPartyCrasherTest.java::celebrationBearThenItself

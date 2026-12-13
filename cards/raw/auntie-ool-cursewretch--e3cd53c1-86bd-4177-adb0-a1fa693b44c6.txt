@@ -1,0 +1,10 @@
+name: Auntie Ool, Cursewretch
+oracle_id: e3cd53c1-86bd-4177-adb0-a1fa693b44c6
+layout: normal
+mana_cost: {1}{B}{R}{G}
+type_line: Legendary Creature — Goblin Warlock
+power/toughness: 4/4
+oracle_text:
+  Ward—Blight 2. (To blight 2, a player puts two -1/-1 counters on a creature they control.)
+  Whenever one or more -1/-1 counters are put on a creature, draw a card if you control that creature. If you don't control it, its controller loses 1 life.
+keywords: Blight, Ward

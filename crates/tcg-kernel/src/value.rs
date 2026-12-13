@@ -27,6 +27,9 @@ pub enum Value {
     Pred(alloc::sync::Arc<tcg_ir::Pred>),
     /// A cost: a keyword's cost argument ("ward—pay 3 life").
     Cost(alloc::sync::Arc<tcg_ir::Cost>),
+    /// 701.38a: the votes of a vote, in the order cast: each its voter and what it's for (an option's
+    /// number, an object or a player).
+    Votes(Vec<(PlayerId, Value)>),
 }
 
 impl Value {
@@ -143,6 +146,14 @@ impl Canon for Value {
             Value::Cost(c) => {
                 s.u8(11);
                 alloc::format!("{c:?}").canon(s);
+            }
+            Value::Votes(v) => {
+                s.u8(12);
+                s.len(v.len());
+                for (p, c) in v {
+                    p.canon(s);
+                    c.canon(s);
+                }
             }
         }
     }

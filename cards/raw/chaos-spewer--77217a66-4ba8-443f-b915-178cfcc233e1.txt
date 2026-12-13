@@ -1,0 +1,9 @@
+name: Chaos Spewer
+oracle_id: 77217a66-4ba8-443f-b915-178cfcc233e1
+layout: normal
+mana_cost: {2}{B/R}
+type_line: Creature — Goblin Warlock
+power/toughness: 5/4
+oracle_text:
+  When this creature enters, you may pay {2}. If you don't, blight 2. (To blight 2, put two -1/-1 counters on a creature you control.)
+keywords: Blight

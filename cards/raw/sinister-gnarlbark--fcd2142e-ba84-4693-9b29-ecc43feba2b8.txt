@@ -1,0 +1,9 @@
+name: Sinister Gnarlbark
+oracle_id: fcd2142e-ba84-4693-9b29-ecc43feba2b8
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Treefolk Warlock
+power/toughness: 0/4
+oracle_text:
+  At the beginning of your end step, draw a card and blight 1. (Put a -1/-1 counter on a creature you control.)
+keywords: Blight

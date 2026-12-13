@@ -12,6 +12,4 @@
     (gain-life you 3)
     (may :by you (move t :to hand)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

@@ -1,0 +1,14 @@
+(card "High Perfect Morcant"
+  (oracle-id "dd27c5fa-4355-4e5c-8219-b74cfe209da0")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf noble)
+  (pt 4 4)
+  ; Whenever High Perfect Morcant or another Elf you control enters, each opponent blights 1. (They each put a -1/-1 counter on a creature they control.)
+  (triggered (enters _ (or (is this) (and (subtype elf) (controlled-by you))))
+    (together (for-each p (opponents) (blight p 1))))
+  ; Tap three untapped Elves you control: Proliferate. Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (activated (cost (tap-untapped _ (permanents (and (subtype elf) (controlled-by you))) :count 3))
+    :sorcery
+    (proliferate you)))

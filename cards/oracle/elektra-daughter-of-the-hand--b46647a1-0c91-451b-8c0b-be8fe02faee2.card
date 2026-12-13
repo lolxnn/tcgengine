@@ -1,0 +1,13 @@
+(card "Elektra, Daughter of the Hand"
+  (oracle-id "b46647a1-0c91-451b-8c0b-be8fe02faee2")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja villain)
+  (pt 3 3)
+  ; Sneak {1}{B}{B} (You may cast this spell for {1}{B}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. She enters tapped and attacking.)
+  (keyword sneak (cost {1}{B}{B}))
+  ; When Elektra enters, destroy target creature an opponent controls with power 3 or less.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)) (power <= 3))))
+    (destroy t)))

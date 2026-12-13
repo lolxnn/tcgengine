@@ -13,6 +13,4 @@
     (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
       (draw you (count (permanents (and creature modified (controlled-by you)))))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

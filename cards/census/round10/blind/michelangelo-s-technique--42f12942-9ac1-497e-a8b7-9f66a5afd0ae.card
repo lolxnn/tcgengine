@@ -1,0 +1,16 @@
+(card "Michelangelo's Technique"
+  (oracle-id "42f12942-9ac1-497e-a8b7-9f66a5afd0ae")
+  (cost {4}{G})
+  (types sorcery)
+  ; Sneak {3}{G}
+  (keyword sneak (cost {3}{G}))
+  ; Look at the top eight cards of your library. Put up to two creature cards with total mana value 6 or less from among them onto the battlefield and the rest on the bottom of your library in a random order.
+  (spell
+    (let top (top-of-library you 8))
+    (look-at you top)
+    (let pool (objects library (and (is top) creature)))
+    (choose c pool :by you :up-to 2 :total-mana-value-at-most 6)
+    (move c :to battlefield)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

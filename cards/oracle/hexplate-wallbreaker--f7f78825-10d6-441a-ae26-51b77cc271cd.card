@@ -12,6 +12,4 @@
     (untap (permanents (and creature attacking)))
     (additional-phases combat))
   ; Equip {3}{R}
-  (activated (cost {3}{R}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}{R}))

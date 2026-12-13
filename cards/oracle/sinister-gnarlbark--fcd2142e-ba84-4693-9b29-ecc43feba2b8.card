@@ -1,0 +1,10 @@
+(card "Sinister Gnarlbark"
+  (oracle-id "fcd2142e-ba84-4693-9b29-ecc43feba2b8")
+  (cost {2}{B})
+  (types creature)
+  (subtypes treefolk warlock)
+  (pt 0 4)
+  ; At the beginning of your end step, draw a card and blight 1. (Put a -1/-1 counter on a creature you control.)
+  (triggered (step-begins end :of you)
+    (draw you 1)
+    (blight you 1)))

@@ -152,6 +152,8 @@ enum Ty {
     Pred,
     /// A cost: a keyword's parameter only (`(c cost)`); a mana literal is one too.
     Cost,
+    /// 701.38: the votes of a vote (`(as v (vote …))`), read by `votes` and `most-voted`.
+    Votes,
 }
 
 /// A keyword's argument of the type its parameter wants: a predicate is compiled as one
@@ -195,6 +197,12 @@ struct Cx<'p> {
     depth: u32,
     /// In an activated ability's cost (`one-of` is allowed).
     one_of: bool,
+    /// In an alternative cost (118.9), whose parts are all paid from the caster's point of view: `given` may
+    /// stand beside other parts.
+    alt_cost: bool,
+    /// 701.38: each vote's binding, its options in words (none: a vote for objects or players), and what a
+    /// vote is for (`Ty::Int`, an option's number; `Ty::Object`; `Ty::Player`).
+    votes: Vec<(Bind, Option<Vec<String>>, Ty)>,
     /// How deep inside other statements (`may`, `if`, `for-each`, …) compilation is.
     nest: u32,
     /// Inside `as-enters`: `enter-tapped` is allowed.
@@ -333,6 +341,8 @@ impl<'p> Cx<'p> {
             depth: 0,
             nest: 0,
             one_of: false,
+            alt_cost: false,
+            votes: Vec::new(),
             modes_any: false,
             as_enters: false,
             modes_any_if: None,

@@ -9,8 +9,6 @@
   ; Equipped creature has double strike.
   (static (affect (enchanted) (add-ability (keyword double-strike))))
   ; Equip {4}
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t))
+  (keyword equip {4})
   ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn. Creatures can't be attached to other permanents.)
   (keyword crew 2))

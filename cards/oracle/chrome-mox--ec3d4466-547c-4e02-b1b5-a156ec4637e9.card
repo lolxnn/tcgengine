@@ -1,0 +1,10 @@
+(card "Chrome Mox"
+  (oracle-id "ec3d4466-547c-4e02-b1b5-a156ec4637e9")
+  (cost {0})
+  (types artifact)
+  ; Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.
+  (triggered (enters _ (is this))
+    (choose c (cards-in you hand (not (or artifact land))) :by you :up-to 1)
+    (exile-linked c))
+  ; {T}: Add one mana of any of the exiled card's colors.
+  (activated (cost (tap)) (add-mana you (one-of-colors (linked)))))

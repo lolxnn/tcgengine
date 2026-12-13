@@ -70,6 +70,7 @@ impl State {
                 pairs: Vec::new(),
                 unlocked: Vec::new(),
                 cast_via: Vec::new(),
+                paid_with: Vec::new(),
                 saddled: Vec::new(),
                 saddlers: Vec::new(),
                 plotted: Vec::new(),
@@ -304,6 +305,17 @@ impl State {
             .filter(|n| *n > 0)
             // The permanent the spell became.
             .unwrap_or_else(|| self.core.cast_via.iter().filter(|(x, l)| *x == o && l == label).count())
+    }
+
+    /// 118.9, 601.2h: what the alternative cost a spell, or the permanent it became, was cast with was
+    /// paid with (608.2h: as it last existed on the stack).
+    pub(crate) fn paid_with(&self, o: ObjectId) -> Vec<ObjectId> {
+        self.stack_data(o)
+            .map(|d| d.paid_with.clone())
+            .filter(|v| !v.is_empty())
+            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.paid_with.clone()))
+            .filter(|v| !v.is_empty())
+            .unwrap_or_else(|| self.core.paid_with.iter().filter(|(x, _)| *x == o).map(|(_, p)| *p).collect())
     }
 
     /// 118.9: the named alternative cost a spell, or the permanent it became, was cast with.

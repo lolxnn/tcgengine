@@ -1,0 +1,9 @@
+name: Michelangelo's Technique
+oracle_id: 42f12942-9ac1-497e-a8b7-9f66a5afd0ae
+layout: normal
+mana_cost: {4}{G}
+type_line: Sorcery
+oracle_text:
+  Sneak {3}{G} (You may cast this spell for {3}{G} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  Look at the top eight cards of your library. Put up to two creature cards with total mana value 6 or less from among them onto the battlefield and the rest on the bottom of your library in a random order.
+keywords: Sneak

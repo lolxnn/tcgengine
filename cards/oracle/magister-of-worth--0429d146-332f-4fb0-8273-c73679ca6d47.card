@@ -1,0 +1,14 @@
+(card "Magister of Worth"
+  (oracle-id "0429d146-332f-4fb0-8273-c73679ca6d47")
+  (cost {4}{W}{B})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Will of the council — When this creature enters, starting with you, each player votes for grace or condemnation. If grace gets more votes, each player returns each creature card from their graveyard to the battlefield. If condemnation gets more votes or the vote is tied, destroy all creatures other than this creature.
+  (triggered (enters _ (is this))
+    (as v (vote :from you :options (grace condemnation)))
+    (if (> (votes v grace) (votes v condemnation))
+      (move (cards-in (players) graveyard creature) :to battlefield :under owner)
+      :else (destroy (permanents (and creature other))))))

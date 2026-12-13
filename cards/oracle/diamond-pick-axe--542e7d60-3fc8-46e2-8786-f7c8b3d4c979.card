@@ -11,6 +11,4 @@
       (modify-pt 1 1)
       (add-ability (triggered (attacks _ (is this)) (create-treasures 1)))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

@@ -168,6 +168,8 @@ pub(crate) struct StackData {
     pub tax: u32,
     /// 118.9: the named alternative cost it was cast with (`:as evoke`).
     pub via: Option<alloc::string::String>,
+    /// 118.9, 601.2h: what the parts of its alternative cost were paid with, as they were then (`Bind::ALT`).
+    pub paid_with: Vec<ObjectId>,
     /// 601.3: the named permission it was cast under, one that sets no cost. A copy has none: it isn't cast
     /// (707.10), and a permission is no cost it copies.
     pub under: Option<alloc::string::String>,
@@ -560,6 +562,9 @@ pub(crate) struct Core {
     foretold: Vec<(ObjectId, u32)>,
     /// 118.9: permanents that were spells cast with a named alternative cost.
     cast_via: Vec<(ObjectId, alloc::string::String)>,
+    /// 118.9: (permanent, object) for what the alternative cost of the spell it was was paid with
+    /// (`StackData::paid_with`).
+    paid_with: Vec<(ObjectId, ObjectId)>,
     /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).
     unlocked: Vec<(ObjectId, u8)>,
     /// 702.95: paired creatures (soulbond) and the player who controlled both when paired.

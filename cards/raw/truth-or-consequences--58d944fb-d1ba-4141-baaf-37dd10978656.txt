@@ -1,0 +1,8 @@
+name: Truth or Consequences
+oracle_id: 58d944fb-d1ba-4141-baaf-37dd10978656
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Sorcery
+oracle_text:
+  Secret council — Each player secretly votes for truth or consequences, then those votes are revealed. You draw cards equal to the number of truth votes. Then choose an opponent at random. Truth or Consequences deals 3 damage to that player for each consequences vote.
+keywords: Secret council

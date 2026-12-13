@@ -1,0 +1,8 @@
+(card "Ballot Broker"
+  (oracle-id "e8df915f-f509-4c6c-9261-a5a16c3f06c5")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; While voting, you may vote an additional time.
+  (static (affect you (extra-vote 1 :optional))))

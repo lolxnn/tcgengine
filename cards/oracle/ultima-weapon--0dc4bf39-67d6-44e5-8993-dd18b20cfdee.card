@@ -11,6 +11,4 @@
   ; Equipped creature gets +7/+7.
   (static (affect (enchanted) (modify-pt 7 7)))
   ; Equip {7}
-  (activated (cost {7}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {7}))

@@ -16,6 +16,4 @@
         (token "Monk" (types creature) (subtypes monk) (colors white) (pt 1 1) (keyword prowess))))
     (may :by you (for-each u m (attach this u))))
   ; Equip {1}{R}
-  (activated (cost {1}{R}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {1}{R}))

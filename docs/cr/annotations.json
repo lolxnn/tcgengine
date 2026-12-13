@@ -24,9 +24,10 @@
     {
       "rule": "101.4",
       "status": "implemented",
-      "reasoning": "together: decisions in APNAP order, events in one batch.",
+      "reasoning": "together: decisions in APNAP order, events in one batch. 'Each opponent may …' is (each-may p PLAYERS BODY…): PLAYERS ordered from the active player, each chooses in turn (seeing the earlier choices, 101.4b), then those who chose act in one batch; (as ys …) binds the players who chose (Tempting offer's 'for each opponent who does', Braids's 'each opponent who doesn't' as (except (opponents) ys)). Composed in the compiler (a together over a for-each whose may yields the player).",
       "code": [
-        "crates/tcg-kernel/src/interp"
+        "crates/tcg-kernel/src/interp",
+        "crates/tcg-lang/src/compile/programs.rs"
       ],
       "tags": [
         "k2"
@@ -192,9 +193,10 @@
     },
     {
       "rule": "105.2",
-      "reasoning": "Predicates colorless (no color), monocolored, multicolored (Pred::ColorCount); (colors-among OBJS) counts the different colors among objects.",
+      "reasoning": "Predicates colorless (no color), monocolored, multicolored (Pred::ColorCount); (colors-among OBJS) counts the different colors among objects; (add-mana P (one-of-colors OBJS)) adds one mana of a color among those objects' colors, chosen by the player (ManaSpec::ColorsOf; read as they last existed if gone; colorless objects give none).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-lang/src/compile/verbs.rs"
       ],
       "text_hash": "f232a52ba94c5b0d"
     },
@@ -1866,7 +1868,7 @@
     {
       "rule": "508.4",
       "status": "implemented",
-      "reasoning": "Cards put onto the battlefield attacking ((move … :attacking), or a replacement's (modify attacking)) join combat after the move through Event::JoinCombat (by their old id's successor); never declared, so no attack triggers. Test: census_c1::put_onto_battlefield_attacking.",
+      "reasoning": "Cards put onto the battlefield attacking ((move … :attacking), or a replacement's (modify attacking)) join combat after the move through Event::JoinCombat (by their old id's successor); never declared, so no attack triggers. A replacement may say what it attacks, (modify (attacks P)) (Change::Attacks, 702.190b): joined only if that is among what can be attacked now (508.4a). Test: census_c1::put_onto_battlefield_attacking.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
@@ -2291,7 +2293,7 @@
     {
       "rule": "602.2b",
       "status": "implemented",
-      "reasoning": "Activation cost: (static (ability-cost-reduction PRED N [:min-one])) changes the generic part of the activated abilities of sources matching PRED (not below {0}; :min-one keeps one mana), applied where the total cost is fixed and where activations are offered; a self reduction is a computed generic part (mana-x EXPR). Mana abilities aren't changed. X is announced before targets (601.2b, c): when it isn't in the mana cost (-X loyalty, X life, energy, counters), Game::most_x_of_parts bounds it by what the player can pay, and the activation is offered if some X in that range has legal targets.",
+      "reasoning": "Activation cost: (static (ability-cost-reduction PRED N [:min-one] [:kind KEYWORD] [:targeting TPRED])) changes the generic part of the activated abilities of sources matching PRED, mana abilities' too (not below {0}; :min-one keeps one mana), applied where the total cost is fixed and where activations are offered. :kind keeps the abilities of that keyword (its generated holder definition: equip and equip-quality, ninjutsu; cycling also every typecycling, 702.29f); :targeting keeps an activation with a target matching TPRED, judged with the targets chosen (601.2c before 601.2f) and assumed when only offered. A keyword's cost parameter is fixed with the instance's arguments before the change (otherwise its generic part is unseen). A self reduction is a computed generic part (mana-x EXPR). X is announced before targets (601.2b, c): when it isn't in the mana cost (-X loyalty, X life, energy, counters), Game::most_x_of_parts bounds it by what the player can pay, and the activation is offered if some X in that range has legal targets.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
@@ -3204,6 +3206,19 @@
       "text_hash": "15f3e8a4fe4d9a09"
     },
     {
+      "rule": "614.16",
+      "status": "implemented",
+      "reasoning": "Token replacements (replace (tokens-created …)) apply to any token creation, whatever created it. The tokens one effect creates at once (one batch, one controller: overloaded March of Progress's copies, a CreateTokens event each) are one creation: a rule applied to the first applies to the batch's others it matches (token_group), once; N (:amount) is their total; (amount Q) multiplies every kind alike (bound: an amount not a multiple of N changes the first kind's); (plus-tokens N TOKEN) adds to the event's plus list once (Peregrin Took's XMage test SingleEvent: one Food). Extra tokens are part of the event: a later replacement modifies them with it (Doubling Season after Xorn doubles the added Treasure), an earlier one doesn't apply again (614.5); tapped, attacking, counters and 'that token' apply to them, the copy and :pt don't (Chatterfang's, Peregrin's rulings). :of PRED judges the definitions (token_def_matches; bound: a copy's 707.9 exceptions aren't seen).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "ee60b40cff307974"
+    },
+    {
       "rule": "615.1",
       "status": "partial",
       "reasoning": "Prevention as a replacement action on Damage (all, or up to an amount). Amount shields that decrease (UpdateEffect) later.",
@@ -3847,6 +3862,45 @@
       "text_hash": "1aef094ad45496ce"
     },
     {
+      "rule": "701.38a",
+      "status": "implemented",
+      "reasoning": "(as v (vote :from P (:options (WORD…) | :for SET) [:secret])) compiles to statements that exist: each player of (players-from P), in turn, chooses (choose-number among the words, choose/choose-player among SET) once per vote; Stmt::RecordVote adds (voter, choice) to the Value::Votes bound at v and proposes Event::Voted, so later voters know it (rulings 2024-09-20: votes in turn order, each known); a :secret vote asks from the active player and reveals all votes together (Stmt::RevealVotes) once all have voted. Read by (votes v [CHOICE] [:by P]) and (most-voted v) (ties included). Bound: 'whenever players finish voting' isn't a pattern yet; a set depending on the voter ('another player') isn't sayable.",
+      "code": [
+        "crates/tcg-lang/src/compile/programs.rs",
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "tags": [
+        "choices"
+      ],
+      "text_hash": "6316e8e414304da4"
+    },
+    {
+      "rule": "701.38b",
+      "status": "implemented",
+      "reasoning": "The choices: words connected to effects (:options), objects or players (:for SET, read with the vote's controller as you).",
+      "code": [
+        "crates/tcg-lang/src/compile/programs.rs"
+      ],
+      "tags": [
+        "choices"
+      ],
+      "text_hash": "0d46dc8f455e42b4"
+    },
+    {
+      "rule": "701.38d",
+      "status": "implemented",
+      "reasoning": "(extra-vote N [:optional]) on players (Mod::ExtraVote); Expr::VotesCast counts them: the voter casts 1 + N votes in a row when their turn to vote comes, then each optional one under a may ('you may vote an additional time').",
+      "code": [
+        "crates/tcg-lang/src/compile/mods.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "tags": [
+        "choices"
+      ],
+      "text_hash": "4263f7b003f45ecc"
+    },
+    {
       "rule": "701.40a",
       "status": "implemented",
       "reasoning": "(manifest OBJS): Verb::PutFaceDown: TurnFace (known to you, FaceDown::Manifested) then a move onto the battlefield under your control, one batch. Recorded bound (701.40e): several at once, not one at a time.",
@@ -4041,6 +4095,95 @@
       "text_hash": "0dd3fe3cdc209b36"
     },
     {
+      "rule": "701.67a",
+      "status": "implemented",
+      "reasoning": "Cost part (waterbend N), N a number or x: the compiler adds {N} (or {X}) to the cost's mana and keeps CostPart::Waterbend as the number of generic mana that may be paid by tapping; PayFrame.waterbend counts them down, offered as Response::Convoke { color: None } for each untapped artifact or creature the payer controls (not the source a {T} of the same cost still taps). afford_env counts the tappable objects against the generic part (Unknown when some of them are also mana sources). Ward—Waterbend is (keyword ward (cost (waterbend 4))), paid by the opponent with their own permanents.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "3eb160ba90f71be6"
+    },
+    {
+      "rule": "701.67b",
+      "status": "implemented",
+      "reasoning": "The taps pay only the waterbend's own generic mana (PayFrame.waterbend), not the rest of the total cost; a tap convoke or improvise allows doesn't use it up. While hybrid symbols are owed a tap is offered when one more generic-only payment still fits the 107.4e matching (pay.rs generic_only_fits; it was refused outright, so a hybrid spell with an additional waterbend couldn't tap). An X in an additional cost ('waterbend {X}') is announced (601.2b) and its mana now joins the spell's total.",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "5970def0bfccbf6d"
+    },
+    {
+      "rule": "701.67c",
+      "status": "implemented",
+      "reasoning": "A payment whose cost had a waterbend part raises KeywordAction 'waterbend' for the payer once it is paid, however it was paid: (acts p you :action waterbend). No card using the trigger is converted yet (Avatar Aang is blocked by prose/colored-cost-reduction).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "6504576f87b0da1c"
+    },
+    {
+      "rule": "701.68a",
+      "status": "implemented",
+      "reasoning": "Effect: prelude verb (blight P N): P chooses a creature they control and puts N -1/-1 counters on it, (as b …) binding it. Cost: part (blight NAME N) = CostPart::Blight, paid by choosing one of the payer's creatures (the counters all on one, per the 2025-11-17 rulings); Ward—Blight 2 is (keyword ward (cost (blight _ 2))).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "9a7ad66c07dc667a"
+    },
+    {
+      "rule": "701.68b",
+      "status": "implemented",
+      "reasoning": "The cost part is Unpayable in afford_env without a creature of the payer that can have the counters (mana.rs, cost_candidates: Game::counters_barred, 122.1: a creature that 'can't have -1/-1 counters put on it' isn't offered), so a spell with it can't be cast and an optional payment ((pay (cost (blight _ 1)) :by you :optional), 'you may blight 1. If you do') isn't offered. The verb with no creature does nothing and binds nothing.",
+      "code": [
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "2dc17f23d6e6dff5"
+    },
+    {
+      "rule": "701.68c",
+      "status": "implemented",
+      "reasoning": "The blighted creature is the binding: the cost part's NAME, or (as b (blight P N)) for the verb.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "60b139b4c2bc5b18"
+    },
+    {
+      "rule": "701.68d",
+      "status": "implemented",
+      "reasoning": "KeywordAction 'blight' (with: the creature) is raised after the counters are put, by the verb and by the cost part: (acts p PLAYERS :action blight [:with (c PRED)]).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "30353de43a7fdd4a"
+    },
+    {
       "rule": "701.72b",
       "status": "implemented",
       "reasoning": "Prelude verb assimilate, for a card outside the battlefield. 701.72a (a permanent) and 701.72c (assimilated with) have no card yet and no form.",
@@ -4096,6 +4239,24 @@
         "k3"
       ],
       "text_hash": "4ff5d0a410e06abf"
+    },
+    {
+      "rule": "702.6a",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword equip ((c cost)): [cost], sorcery speed: attach this to target creature you control. 'Equip abilities' are its instances (ability-cost-reduction :kind equip). Recorded bound: an equip ability with a choice of two costs or a further restriction (activate only once each turn) is written out as an activated ability and isn't counted as an equip ability by :kind.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "3385f748a3491792"
+    },
+    {
+      "rule": "702.6c",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword equip-quality ((q pred) (c cost)): the target is a creature you control with the quality; :kind equip counts it (holders named equip-…).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "64a1d37fcef65c73"
     },
     {
       "rule": "702.7b",
@@ -4434,8 +4595,11 @@
     },
     {
       "rule": "702.29f",
-      "status": "partial",
-      "reasoning": "Typecycling is its own keyword: costs and triggers keyed on 'cycling' would have to name it too. No effect reads cycling abilities yet (cycle triggers are a gap).",
+      "status": "implemented",
+      "reasoning": "Typecycling is its own prelude keyword, and every keyword whose name ends in cycling is a cycling ability (CardDb::is_cycling_holder): (cycles …) triggers on a typecycling discard, and ability-cost-reduction :kind cycling changes its cost. No effect stops cycling or looks for a card with cycling yet.",
+      "code": [
+        "crates/tcg-kernel/src/db.rs"
+      ],
       "tags": [
         "keywords"
       ],
@@ -5088,7 +5252,7 @@
     {
       "rule": "702.126a",
       "status": "implemented",
-      "reasoning": "Improvise: the payment offers each untapped artifact for one generic mana (as convoke does creatures), not toward a hybrid symbol; castability and X count them.",
+      "reasoning": "Improvise: the payment offers each untapped artifact for one generic mana (as convoke does creatures), never toward a hybrid symbol: with hybrid symbols owed, offered when one more generic-only payment fits the 107.4e matching (pay.rs generic_only_fits); castability and X count them.",
       "code": [
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
@@ -5320,6 +5484,19 @@
       "text_hash": "4d483ce0744f7a82"
     },
     {
+      "rule": "702.177a",
+      "status": "implemented",
+      "reasoning": "(activated COST :exhaust …): activated only once by that object (602.5b; a new object may again, 400.7); the (activates _ :exhaust) pattern; 'exhaust abilities … cost {N} less' is (ability-cost-reduction PRED N :kind exhaust), matched on the ability's own exhaust flag (chars::Activation carries the ability's index), mana abilities included.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "8716c932139e66e7"
+    },
+    {
       "rule": "702.184a",
       "status": "implemented",
       "reasoning": "Prelude keyword station (tap-untapped another creature you control, sorcery: charge counters equal to its power); station symbols are statics (static :if (>= (counters this charge) N) (affect this ...)); a station card has no P/T of its own (tcg check skips the printed box). Test: k9_pieces::station.",
@@ -5347,6 +5524,34 @@
       "text_hash": "c61eff9769348604"
     },
     {
+      "rule": "702.190a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword sneak: an alternative cost (alternative-cost … :as sneak :during declare-blockers) whose cost is the given cost plus (return-to-hand _ unblocked creature you control). :during STEP (Mod::AltCostNamed.during) offers the way only during that step of the caster's own turn, and marks it CastMode::instant: way_check then allows instant timing for that way alone (Game::instant_way, mode_check), so a sorcery or creature can be cast for its sneak cost then, but not for its mana cost. In an alternative cost, (given C) may stand beside other parts (all are the caster's; fix_cost splices it). Ruling (2026-01-27): only during the declare blockers step on your turn, after blockers are declared.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-lang/src/compile/mods.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "adb13f4bcfeb6aeb"
+    },
+    {
+      "rule": "702.190b",
+      "status": "implemented",
+      "reasoning": "The parts of the alternative cost a spell is cast with are bound to Bind::ALT: what they were paid with is recorded on the spell (StackData::paid_with) and carried to the permanent (core.paid_with), read by (paid-with X). The prelude's enters replacement (modify tapped (attacks (attack-target (paid-with this)))) puts it onto the battlefield attacking what the returned creature attacked (Change::Attacks; combat still lists the returned creature's old id this combat); 508.4a: if that can't be attacked any more, it enters tapped, not attacking.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "d23e2d0036264c00"
+    },
+    {
       "rule": "702.192a",
       "status": "implemented",
       "reasoning": "defkeyword/defverb paradigm in the prelude: (paradigm) last in the spell; 'the first time … has resolved' counts KeywordAction 'resolve' events (recorded at 608.2 when a card reads them, db.resolution_recorded), this one included; the delayed trigger copies the card (copy-card, 707.12) each precombat main phase. Test census_c1::paradigm.",
@@ -5360,7 +5565,7 @@
     {
       "rule": "702.193a",
       "status": "partial",
-      "reasoning": "(activated … :power-up): ActivationOpts.power_up. Only once: a designation 'powered-up N' on the object, counting activations (400.7: a new object may again; Wonder Man's 'an additional time' would raise the limit, not built). Reduction: Game::power_up_cost, ManaCost::reduced_by, if (arrived-this-turn) holds for the source, applied before the other generic changes (they commute). Not built: effects on power-up abilities (Wonder Man, Kang's 'can't be activated', Hulk's 'cost {3} less').",
+      "reasoning": "(activated … :power-up): ActivationOpts.power_up. Only once: a designation 'powered-up N' on the object, counting activations (400.7: a new object may again; an effect granting 'an additional time' would raise the limit, not built). Reduction: Game::power_up_cost, ManaCost::reduced_by, if (arrived-this-turn) holds for the source, applied before the other generic changes (they commute). 'Power-up abilities … cost {N} less': (ability-cost-reduction PRED N :kind power-up), matched on the ability's own flag (chars::Activation carries the ability's index). Not built: other effects on power-up abilities (an additional activation, 'can't be activated').",
       "code": [
         "crates/tcg-kernel/src/chars.rs",
         "crates/tcg-kernel/src/cast/casting.rs",

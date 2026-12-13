@@ -1,0 +1,13 @@
+(card "Raphael, the Nightwatcher"
+  (oracle-id "8c1e5b25-ee5a-4ea9-a715-08dd1a4f51c4")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 2 3)
+  ; Sneak {1}{R}{R}
+  (keyword sneak (cost {1}{R}{R}))
+  ; Attacking creatures you control have double strike.
+  (static
+    (affect (permanents (and creature attacking (controlled-by you)))
+      (add-ability (keyword double-strike)))))

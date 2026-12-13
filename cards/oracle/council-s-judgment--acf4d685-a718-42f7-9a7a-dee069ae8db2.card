@@ -1,0 +1,9 @@
+(card "Council's Judgment"
+  (oracle-id "acf4d685-a718-42f7-9a7a-dee069ae8db2")
+  (cost {1}{W}{W})
+  (types sorcery)
+  ; Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each
+  ; permanent with the most votes or tied for most votes.
+  (spell
+    (as v (vote :from you :for (permanents (and (not land) (not (controlled-by you))))))
+    (exile (most-voted v))))

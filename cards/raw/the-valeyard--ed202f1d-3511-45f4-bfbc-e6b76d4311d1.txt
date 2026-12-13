@@ -1,0 +1,9 @@
+name: The Valeyard
+oracle_id: ed202f1d-3511-45f4-bfbc-e6b76d4311d1
+layout: normal
+mana_cost: {2}{U}{B}{R}
+type_line: Legendary Creature — Time Lord Noble
+power/toughness: 4/5
+oracle_text:
+  If an opponent would face a villainous choice, they face that choice an additional time. (They can make the same or different choices.)
+  While voting, you may vote an additional time.

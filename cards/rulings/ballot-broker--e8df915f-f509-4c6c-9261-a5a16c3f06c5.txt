@@ -1,0 +1,8 @@
+name: Ballot Broker
+oracle_id: e8df915f-f509-4c6c-9261-a5a16c3f06c5
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): Ballot Broker’s ability is cumulative. If you control two of them, you can vote up to three times.
+- 2016-08-23 (wotc): The ability only affects spells and abilities that use the word “vote.” Other cards that involve choices, such as Archangel of Strife, are unaffected.
+- 2016-08-23 (wotc): You make all your votes at the same time. Players who vote after you will know all of your votes when making their own.
+- 2016-08-23 (wotc): You must make your initial vote, even if you decline to vote an additional time.

@@ -1,0 +1,11 @@
+(card "The Grey Havens"
+  (oracle-id "a1a9695e-073b-4a65-b3ec-2cfddc23202a")
+  (supertypes legendary)
+  (types land)
+  ; When The Grey Havens enters, scry 1.
+  (triggered (enters _ (is this)) (scry you 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color among legendary creature cards in your graveyard.
+  (activated (cost (tap))
+    (add-mana you (one-of-colors (cards-in you graveyard (and creature (supertype legendary)))))))

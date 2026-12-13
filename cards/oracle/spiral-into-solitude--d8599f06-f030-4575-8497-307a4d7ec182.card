@@ -1,0 +1,11 @@
+(card "Spiral into Solitude"
+  (oracle-id "d8599f06-f030-4575-8497-307a4d7ec182")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature can't attack or block.
+  (static (affect (enchanted) (cant-attack) (cant-block)))
+  ; {1}{W}, Blight 1, Sacrifice this Aura: Exile enchanted creature. (To blight 1, put a -1/-1 counter on a creature you control.)
+  (activated (cost {1}{W} (blight _ 1) (sacrifice _ (permanents (is this)))) (exile (enchanted))))

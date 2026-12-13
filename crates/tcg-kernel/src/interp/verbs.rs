@@ -854,6 +854,7 @@ impl Game {
                         counters: enter_counters.clone().filter(|(_, n)| *n > 0),
                         created: Vec::new(),
                         copy: None,
+                        plus: Vec::new(),
                     }],
                     _ => Vec::new(),
                 };
@@ -919,6 +920,7 @@ impl Game {
                             counters: None,
                             created: Vec::new(),
                             copy,
+                            plus: Vec::new(),
                         }]
                     }
                     _ => Vec::new(),
@@ -1290,6 +1292,17 @@ impl Game {
                     ManaSpec::CouldProduce { of, colors } => {
                         let mask = self.could_produce(&ev(self, of).objects(), *colors);
                         let colors: Vec<u8> = (0..6u8).filter(|c| mask & (1 << c) != 0).collect();
+                        if colors.is_empty() || k == 0 {
+                            (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
+                        } else {
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction, until });
+                            return Some(self.ask_wait(f));
+                        }
+                    }
+                    // "Of any color among [objects]": a color they have; none if they have none.
+                    ManaSpec::ColorsOf(of) => {
+                        let mask = self.colors_of_mask(ctx, &env, of);
+                        let colors: Vec<u8> = (0..5u8).filter(|c| mask & (1 << c) != 0).collect();
                         if colors.is_empty() || k == 0 {
                             (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
                         } else {

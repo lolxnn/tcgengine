@@ -1,0 +1,11 @@
+name: Leonardo, Sewer Samurai
+oracle_id: 74e3243b-6707-4769-8767-7cf2ef71009a
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Mutant Ninja Turtle Samurai
+power/toughness: 3/3
+oracle_text:
+  Sneak {2}{W}{W}
+  Double strike
+  During your turn, you may cast creature spells with power or toughness 1 or less from your graveyard. If you cast a spell this way, that creature enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)
+keywords: Double strike, Sneak

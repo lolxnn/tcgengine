@@ -1,0 +1,9 @@
+name: Orchard Elemental
+oracle_id: 189b7c2b-81df-41c3-94ae-6b32dbd48cec
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Elemental
+power/toughness: 2/2
+oracle_text:
+  Council's dilemma — When this creature enters, starting with you, each player votes for sprout or harvest. Put two +1/+1 counters on this creature for each sprout vote. You gain 3 life for each harvest vote.
+keywords: Council's dilemma

@@ -1,0 +1,15 @@
+(card "Xorn"
+  (oracle-id "11d8fab8-93af-4291-80bd-cf9436e99f4b")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 2)
+  ; If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.
+  (static
+    (replace (tokens-created you :of (subtype treasure))
+      (modify (plus-tokens 1
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
+            (activated (cost (tap) (sacrifice _ (permanents (is this))))
+              (add-mana you (one-of W U B R G)))))))))

@@ -1,0 +1,10 @@
+(card "Foot Ninjas"
+  (oracle-id "306652a8-9a9c-4b33-96d7-b59234d148e9")
+  (cost {4}{W/B}{W/B})
+  (types creature)
+  (subtypes human ninja)
+  (pt 5 5)
+  ; Sneak {3}{W/B}
+  (keyword sneak (cost {3}{W/B}))
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters _ (is this)) (gain-life you 3)))

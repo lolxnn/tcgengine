@@ -14,6 +14,4 @@
           (move (objects hand (and (is c) enchantment)) :to battlefield :tapped :attacking)
           (move (objects hand (and (is c) (not enchantment))) :to battlefield)))))
   ; Abraxas — Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

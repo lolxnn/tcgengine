@@ -1,0 +1,6 @@
+name: Riveteers Charm
+oracle_id: 54e1b7f3-096a-4eb0-bcce-cce036d6cbe5
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): For Riveteers Charm's first mode, if the target opponent controls more than one creature or planeswalker with the highest mana value among creatures and planeswalkers they control, that player chooses which one to sacrifice as Riveteers Charm resolves.
+- 2022-04-29 (wotc): For the second mode, you must pay all costs and follow all normal timing rules for cards played this way. For example, you may play lands this way only during your main phase while no spells or abilities are on the stack and only if you haven't played a land yet this turn.

@@ -1,0 +1,15 @@
+(card "Galadriel, Elven-Queen"
+  (oracle-id "b97a11c2-7119-4399-9565-bf69520d3988")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf noble)
+  (pt 4 5)
+  ; Will of the council — At the beginning of combat on your turn, if another Elf entered the battlefield under your control this turn, starting with you, each player votes for dominion or guidance. If dominion gets more votes, the Ring tempts you, then you put a +1/+1 counter on your Ring-bearer. If guidance gets more votes or the vote is tied, draw a card.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (this-turn (enters _ (and (subtype elf) (not (is this))) :under (_ you))) 0)
+    (as v (vote :from you :options (dominion guidance)))
+    (if (> (votes v dominion) (votes v guidance))
+      (the-ring-tempts-you)
+      (put-counters (permanents (and (designated ring-bearer) (controlled-by you))) +1/+1 1)
+      :else (draw you 1))))

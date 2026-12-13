@@ -1,0 +1,17 @@
+(card "Blighted Blackthorn"
+  (oracle-id "a294968e-9a7f-4d66-bde0-e775ae5f8197")
+  (cost {4}{B})
+  (types creature)
+  (subtypes treefolk warlock)
+  (pt 3 7)
+  ; Whenever this creature enters or attacks, you may blight 2. If you do, you draw a card and lose 1 life. (To blight 2, put two -1/-1 counters on a creature you control.)
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (blight _ 2)) :by you :optional))
+    (if paid
+      (draw you 1)
+      (lose-life you 1)))
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost (blight _ 2)) :by you :optional))
+    (if paid
+      (draw you 1)
+      (lose-life you 1))))

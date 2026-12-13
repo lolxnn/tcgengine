@@ -10,6 +10,4 @@
     (let card (new-object d))
     (delayed (step-begins end) :once (move card :to battlefield :under owner)))
   ; Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {4}))

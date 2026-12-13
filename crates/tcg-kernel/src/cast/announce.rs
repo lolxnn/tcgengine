@@ -13,11 +13,12 @@ impl Game {
             Some((_, prog)) => prog.header.additional_cost.clone(),
             None => self.card_additional_cost(self.state.object(card).expect("card").card),
         };
-        // 716.3a: only the ways whose own checks pass (an Adventure's timing is its own).
+        // 716.3a: only the ways whose own checks pass (an Adventure's timing is its own; 702.190a: so is a
+        // way used any time an instant could be cast).
         let modes: Vec<CastMode> = self
             .payable_modes(player, card, extra.as_ref())
             .into_iter()
-            .filter(|m| self.way_check(player, card, m.face).is_ok())
+            .filter(|m| self.mode_check(player, card, m).is_ok())
             .collect();
         Frame::Cast(Box::new(CastFrame {
             player,
@@ -215,6 +216,7 @@ impl Game {
             extra: None,
             under: None,
             limit: Vec::new(),
+            instant: false,
         }
     }
 

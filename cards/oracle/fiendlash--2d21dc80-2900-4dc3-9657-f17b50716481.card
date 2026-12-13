@@ -10,6 +10,4 @@
     (target t (players-or (permanents planeswalker)))
     (for-each c cs (damage c (power c) t)))
   ; Equip {2}{R}
-  (activated (cost {2}{R}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}{R}))

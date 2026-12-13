@@ -1,0 +1,5 @@
+name: Path of the Pyromancer
+oracle_id: b908fad9-25a6-441b-bba8-0d7fc12ee2dc
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If your hand is empty as Path of the Pyromancer resolves, you won’t add any mana, but you will draw a card.

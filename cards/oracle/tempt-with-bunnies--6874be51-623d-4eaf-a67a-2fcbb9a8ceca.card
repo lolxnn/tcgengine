@@ -1,0 +1,16 @@
+(card "Tempt with Bunnies"
+  (oracle-id "6874be51-623d-4eaf-a67a-2fcbb9a8ceca")
+  (cost {2}{W})
+  (types sorcery)
+  ; Tempting Offer — Draw a card and create a 1/1 white Rabbit creature token. Then each opponent may draw a card and create a 1/1 white Rabbit creature token. For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token.
+  (spell
+    (draw you 1)
+    (create-tokens 1 (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1)))
+    (as ys
+      (each-may p (opponents)
+        (draw p 1)
+        (create-tokens 1 (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1))
+          :under p)))
+    (for-each _ (count ys)
+      (draw you 1)
+      (create-tokens 1 (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1))))))

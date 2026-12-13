@@ -1,0 +1,18 @@
+(card "Peregrin Took"
+  (oracle-id "188da0ad-8524-4fb2-915e-1876dc9df89f")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling citizen)
+  (pt 2 3)
+  ; If one or more tokens would be created under your control, those tokens plus an additional Food token are created instead. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (static
+    (replace (tokens-created you)
+      (modify (plus-tokens 1
+          (token "Food"
+            (types artifact)
+            (subtypes food)
+            (activated (cost {2} (tap) (sacrifice _ (permanents (is this)))) (gain-life you 3)))))))
+  ; Sacrifice three Foods: Draw a card.
+  (activated (cost (sacrifice _ (permanents (and (subtype food) (controlled-by you))) :count 3))
+    (draw you 1)))

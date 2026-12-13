@@ -1,0 +1,11 @@
+(card "Splinter's Technique"
+  (oracle-id "532ee9c3-391c-44db-8ed5-a1d28fd7f876")
+  (cost {3}{B})
+  (types sorcery)
+  ; Sneak {1}{B} (You may cast this spell for {1}{B} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  (keyword sneak (cost {1}{B}))
+  ; Search your library for a card, put that card into your hand, then shuffle.
+  (spell
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)))

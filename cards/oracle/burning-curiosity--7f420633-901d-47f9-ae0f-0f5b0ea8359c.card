@@ -1,0 +1,13 @@
+(card "Burning Curiosity"
+  (oracle-id "7f420633-901d-47f9-ae0f-0f5b0ea8359c")
+  (cost {2}{R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)
+  (static :zone stack (affect this (optional-cost (cost (blight _ 1)) :as blight-cost)))
+  ; Exile the top two cards of your library. If this spell's additional cost was paid, exile the top three cards instead. Until the end of your next turn, you may play those cards.
+  (spell
+    (if (holds this (cast-via blight-cost))
+      (as e (exile (top-of-library you 3)))
+      (effect :until-end-of-your-next-turn (affect e (may-play)))
+      :else (as f (exile (top-of-library you 2)))
+      (effect :until-end-of-your-next-turn (affect f (may-play))))))

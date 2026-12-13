@@ -1,0 +1,11 @@
+name: Shark Shredder, Killer Clone
+oracle_id: dabd0867-ee3f-40cb-8314-b4a3966f8b24
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Shark Octopus Ninja
+power/toughness: 4/4
+oracle_text:
+  Sneak {3}{B}{B}
+  First strike
+  Whenever Shark Shredder deals combat damage to a player, put up to one target creature card from that player's graveyard onto the battlefield under your control. It enters tapped and attacking that player.
+keywords: First strike, Sneak

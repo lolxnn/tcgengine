@@ -159,6 +159,9 @@ pub(crate) struct CastMode {
     /// 601.3: the once-each-turn permissions and alternative costs this way uses ("once during each of your
     /// turns, you may cast …"): each its source and the rule's hash, used up for the turn by the spell cast.
     pub limit: Limits,
+    /// 702.190a: this way may be used any time the player could cast an instant (an alternative cost
+    /// given `:during` a step of theirs, offered only then); the card's own timing doesn't apply to it.
+    pub instant: bool,
 }
 
 /// 601.3: once-each-turn limits, each its source and the rule's hash (`CastMode::limit`).
@@ -264,6 +267,10 @@ pub(crate) struct PayFrame {
     /// (`flexible_fit`), never a greedy guess.
     pub(crate) hybrid: Vec<u8>,
     pub(crate) spent: Vec<u8>,
+    /// 701.67a, b: how many more generic mana the payer may pay by tapping an untapped artifact or
+    /// creature they control (the waterbend parts' amounts); `waterbends`: the cost had one (701.67c).
+    pub(crate) waterbend: u32,
+    pub(crate) waterbends: bool,
 }
 
 impl PayFrame {
@@ -316,6 +323,17 @@ impl PayFrame {
         // 107.4h: with {S}, the colored and {C} symbols are matched with the hybrid ones
         // (`hybrid_masks`), not paid first.
         let snow = m.snow > 0;
+        // 701.67a: a waterbend part isn't paid on its own: its mana is in the mana; it is the taps allowed.
+        // (An X still unannounced allows none.)
+        let waterbend = cost
+            .parts
+            .iter()
+            .map(|p| match p {
+                CostPart::Waterbend(tcg_ir::Expr::Int(n)) => (*n).clamp(0, i64::from(u32::MAX)) as u32,
+                _ => 0,
+            })
+            .sum();
+        let waterbends = cost.parts.iter().any(|p| matches!(p, CostPart::Waterbend(_)));
         PayFrame {
             player,
             object,
@@ -323,7 +341,15 @@ impl PayFrame {
             generic: m.generic,
             colored: if snow { [0; 5] } else { m.colored },
             colorless: if snow { 0 } else { m.colorless },
-            parts: cost.parts.iter().cloned().chain(phyrexian).enumerate().map(|(i, p)| (i as u32, p)).collect(),
+            parts: cost
+                .parts
+                .iter()
+                .filter(|p| !matches!(p, CostPart::Waterbend(_)))
+                .cloned()
+                .chain(phyrexian)
+                .enumerate()
+                .map(|(i, p)| (i as u32, p))
+                .collect(),
             abilities_phase: m.mana_value() > 0,
             cancellable,
             own_scope,
@@ -342,6 +368,8 @@ impl PayFrame {
             wild: 0,
             hybrid: hybrid_masks(&m),
             spent: Vec::new(),
+            waterbend,
+            waterbends,
         }
     }
 }

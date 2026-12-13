@@ -1,0 +1,15 @@
+(card "Plaza of Heroes"
+  (oracle-id "9c58d241-4d9f-4b46-b8ee-f4587f9acfd6")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a legendary spell.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (and (supertype legendary) spell)))
+  ; {T}: Add one mana of any color among legendary permanents you control.
+  (activated (cost (tap))
+    (add-mana you (one-of-colors (permanents (and (supertype legendary) (controlled-by you))))))
+  ; {3}, {T}, Exile this land: Target legendary creature gains hexproof and indestructible until end of turn.
+  (activated (cost {3} (tap) (exile-from _ (permanents (is this))))
+    (target t (permanents (and creature (supertype legendary))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))))

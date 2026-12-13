@@ -10,10 +10,6 @@
       (modify-pt (count (permanents (and land (controlled-by you))))
         (count (permanents (and land (controlled-by you)))))))
   ; Equip legendary creature {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (supertype legendary) (controlled-by you))))
-    (attach this t))
+  (keyword equip-quality (supertype legendary) {3})
   ; Equip {7}
-  (activated (cost {7}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {7}))

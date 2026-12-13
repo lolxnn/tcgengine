@@ -1,0 +1,6 @@
+(card "Fluctuator"
+  (oracle-id "5ed0c7cc-9969-4387-90f8-3084dd18026b")
+  (cost {2})
+  (types artifact)
+  ; Cycling abilities you activate cost {2} less to activate.
+  (static (ability-cost-reduction (controlled-by you) 2 :kind cycling)))

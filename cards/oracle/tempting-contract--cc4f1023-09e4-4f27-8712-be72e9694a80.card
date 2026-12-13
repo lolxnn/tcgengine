@@ -1,0 +1,16 @@
+(card "Tempting Contract"
+  (oracle-id "cc4f1023-09e4-4f27-8712-be72e9694a80")
+  (cost {4})
+  (types artifact)
+  ; At the beginning of your upkeep, each opponent may create a Treasure token. For each opponent who does, you create a Treasure token.
+  (triggered (step-begins upkeep :of you)
+    (as ys
+      (each-may p (opponents)
+        (create-tokens 1
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
+            (activated (cost (tap) (sacrifice _ (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
+          :under p)))
+    (create-treasures (count ys))))

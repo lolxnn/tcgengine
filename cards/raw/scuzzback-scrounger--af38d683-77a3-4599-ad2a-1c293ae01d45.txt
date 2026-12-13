@@ -1,0 +1,9 @@
+name: Scuzzback Scrounger
+oracle_id: af38d683-77a3-4599-ad2a-1c293ae01d45
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/2
+oracle_text:
+  At the beginning of your first main phase, you may blight 1. If you do, create a Treasure token. (To blight 1, put a -1/-1 counter on a creature you control. A Treasure token is an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Blight, Treasure

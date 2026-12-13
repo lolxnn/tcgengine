@@ -1,0 +1,27 @@
+(card "The Legend of Kuruk"
+  (oracle-id "201b8936-18f4-4881-a1d4-c308cf3832bf")
+  (cost {2}{U}{U})
+  (types enchantment)
+  (subtypes saga)
+  ; (The Legend of Kuruk)
+  ; I, II — Scry 2, then draw a card.
+  (chapter 1 2 (scry you 2) (draw you 1))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (as e (exile this)) (move e :to battlefield :transformed :under you))
+  (back-face "Avatar Kuruk"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar)
+    (pt 4 3)
+    ; (Avatar Kuruk)
+    ; Whenever you cast a spell, create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures."
+    (triggered (casts _ any :by you)
+      (create-tokens 1
+        (token "Spirit"
+          (types creature)
+          (subtypes spirit)
+          (pt 1 1)
+          (static
+            (affect this (can-block-only (subtype spirit)) (block-restriction (subtype spirit)))))))
+    ; Exhaust — Waterbend {20}: Take an extra turn after this one. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}. Activate each exhaust ability only once.)
+    (activated (cost (waterbend 20)) :exhaust (extra-turn you))))

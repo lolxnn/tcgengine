@@ -1,0 +1,10 @@
+name: Aang's Iceberg
+oracle_id: 646f9ad8-9d18-4b42-954a-e21a62e9f0e8
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Flash
+  When this enchantment enters, exile up to one other target nonland permanent until this enchantment leaves the battlefield.
+  Waterbend {3}: Sacrifice this enchantment. If you do, scry 2. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+keywords: Flash, Waterbend, Scry

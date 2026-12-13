@@ -1,0 +1,17 @@
+(card "Selvala's Stampede"
+  (oracle-id "9d2aea05-f55c-4355-950f-bfdc4e985e80")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.
+  (spell
+    (as v (vote :from you :options (wild free)))
+    (let n (votes v wild))
+    (as cs
+      (for-each c (cards-in you library)
+        (let upto (library-until you (is c)))
+        (if (< (count (objects library (and creature (not (is c)) (is upto)))) n) (yield c))))
+    (reveal cs)
+    (move (objects library (and (is cs) creature)) :to battlefield)
+    (shuffle you)
+    (choose h (cards-in you hand (not (or instant sorcery))) :by you :up-to (votes v free))
+    (move h :to battlefield)))

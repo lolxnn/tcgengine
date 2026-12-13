@@ -10,6 +10,4 @@
     (target t (permanents))
     (destroy t))
   ; Equip {6}
-  (activated (cost {6}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {6}))

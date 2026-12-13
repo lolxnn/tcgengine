@@ -1,0 +1,5 @@
+name: Path of the Schemer
+oracle_id: 9cdb1cf6-2bf1-401b-83ae-6f3f7512e5a6
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): The creature card you put onto the battlefield may be one that was just milled, or it may be one that was already in a graveyard.

@@ -1,0 +1,8 @@
+(card "Donatello's Technique"
+  (oracle-id "194284f7-cf92-4d9f-a8ce-e4dc3505ab7a")
+  (cost {2}{U})
+  (types sorcery)
+  ; Sneak {U}
+  (keyword sneak (cost {U}))
+  ; Draw two cards.
+  (spell (draw you 2)))

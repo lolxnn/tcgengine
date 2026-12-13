@@ -1,0 +1,8 @@
+name: Fateful Tempest
+oracle_id: 9d2f02f7-adcd-4d23-a051-ebca70f22ba5
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Council's dilemma — Starting with you, each player votes for past or present. You mill a card for each past vote, then Fateful Tempest deals damage to each opponent equal to the total mana value of cards milled this way. Exile the top card of your library for each present vote. Until the end of your next turn, you may play the exiled cards.
+keywords: Council's dilemma, Mill

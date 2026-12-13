@@ -1,0 +1,11 @@
+(card "Trial of a Time Lord"
+  (oracle-id "a5425d4f-cd6c-4240-89a4-dd13e0e1a95f")
+  (cost {1}{W}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; I, II, III — Exile target nontoken creature an opponent controls until this Saga leaves the battlefield.
+  (chapter 1 2 3 (target t (permanents (and creature (not token) (controlled-by (opponents)))))
+    (exile-until t))
+  ; IV — Starting with you, each player votes for innocent or guilty. If guilty gets more votes, the owner of each card exiled with this Saga puts that card on the bottom of their library.
+  (chapter 4 (as v (vote :from you :options (innocent guilty)))
+    (if (> (votes v guilty) (votes v innocent)) (move (linked) :to library :position bottom))))

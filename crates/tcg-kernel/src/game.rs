@@ -116,6 +116,9 @@ pub struct Game {
     /// The probed card would be cast face down, as this (708.4, 702.37c): judged as that face-down
     /// spell. Not part of the state.
     pub(crate) probe_down: core::cell::Cell<Option<crate::state::FaceDown>>,
+    /// 702.190a: the way being judged may be used any time an instant could be cast (`CastMode::instant`).
+    /// Not part of the state.
+    pub(crate) instant_way: core::cell::Cell<bool>,
     /// While deciding whether a card could be cast with its optional additional costs paid
     /// (601.2b: bargain's "costs {2} less if it's bargained"): those costs' names, read by
     /// `(cast-via NAME)` on that card. Not part of the state.
@@ -242,6 +245,7 @@ impl Game {
             probe_face: core::cell::Cell::new(None),
             spells_have_guard: core::cell::Cell::new(false),
             probe_down: core::cell::Cell::new(None),
+            instant_way: core::cell::Cell::new(false),
             optional_probe: RefCell::new(None),
             target_pricing: core::cell::Cell::new(None),
             target_probe: core::cell::Cell::new(false),

@@ -1,0 +1,10 @@
+(card "Kitsune's Technique"
+  (oracle-id "3e0f8ab3-75a6-49a2-a228-fa720cbde3d8")
+  (cost {4}{U}{U})
+  (types instant)
+  ; Sneak {1}{U} (You may cast this spell for {1}{U} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  (keyword sneak (cost {1}{U}))
+  ; Target opponent mills half their library, rounded up.
+  (spell
+    (target p (opponents))
+    (mill p (/ (+ (count (cards-in p library)) 1) 2))))

@@ -1,0 +1,9 @@
+name: Sting-Slinger
+oracle_id: 945a4a4d-fdfd-4c39-9975-5b22d17a4e70
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/3
+oracle_text:
+  {1}{R}, {T}, Blight 1: This creature deals 2 damage to each opponent. (To blight 1, put a -1/-1 counter on a creature you control.)
+keywords: Blight

@@ -1,0 +1,10 @@
+(card "Scuzzback Scrounger"
+  (oracle-id "af38d683-77a3-4599-ad2a-1c293ae01d45")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 3 2)
+  ; At the beginning of your first main phase, you may blight 1. If you do, create a Treasure token. (To blight 1, put a -1/-1 counter on a creature you control. A Treasure token is an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (step-begins precombat-main :of you)
+    (as paid (pay (cost (blight _ 1)) :by you :optional))
+    (if paid (create-treasures 1))))

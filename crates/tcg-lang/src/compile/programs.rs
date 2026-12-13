@@ -228,7 +228,8 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
     let mut c = Cost::default();
     for part in &list(x, "cost")?[1..] {
         if part.atom().is_some_and(|a| a.starts_with('{')) {
-            c.mana = Some(mana(part)?);
+            // (With a waterbend part's mana, written before it or after.)
+            c.mana.get_or_insert_with(Default::default).add(&mana(part)?);
             continue;
         }
         let l = list(part, "a cost component")?;
@@ -270,12 +271,15 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
             }
             //: (given COST)
             //: The whole cost given by a keyword's cost parameter ("ward—pay 3 life", 702.21a), written as its
-            //: payer would write it: `you` is the player paying. It must be the only part of its cost.
+            //: payer would write it: `you` is the player paying. It must be the only part of its cost, except in
+            //: an `alternative-cost`, where every part is the caster's: there it joins the other parts
+            //: ("paying [cost] and returning an unblocked creature you control", 702.190a).
             "given" => {
                 let a = pos.first().ok_or_else(|| Error { message: "(given COST)".into(), span: part.span() })?;
                 let (e, t) = expr(a, cx)?;
                 expect(a, t, &[Ty::Cost], "a cost parameter")?;
-                if list(x, "cost")?.len() != 2 {
+                let givens = list(x, "cost")?.iter().filter(|p| p.head() == Some("given")).count();
+                if givens > 1 || (!cx.alt_cost && list(x, "cost")?.len() != 2) {
                     return err(part, "(given COST) is the whole cost: it is paid as its payer would write it");
                 }
                 c.parts.push(CostPart::Given(e));
@@ -372,6 +376,47 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     );
                 }
                 c.parts.push(CostPart::OneOf(costs));
+            }
+            //: (waterbend N)
+            //: "Waterbend {N}" (701.67a): pay {N}, N a number or `x` (the announced X); for each generic mana of it
+            //: the payer may tap an untapped artifact or creature they control rather than pay that mana, and only
+            //: for that mana, not the rest of the total cost (701.67b). Paying it, however, is waterbending:
+            //: `(acts p you :action waterbend)` triggers (701.67c). Ward—Waterbend {4} is
+            //: `(keyword ward (cost (waterbend 4)))`; "unless you waterbend {2}" `(unless-pays you (cost (waterbend 2)) …)`.
+            "waterbend" => {
+                let [n] = pos[..] else { return err(part, "(waterbend N)") };
+                let m = c.mana.get_or_insert_with(Default::default);
+                if n.atom() == Some("x") {
+                    m.x += 1;
+                    c.parts.push(CostPart::Waterbend(Expr::X));
+                } else {
+                    let k: u32 = n
+                        .atom()
+                        .and_then(|a| a.parse().ok())
+                        .ok_or_else(|| Error { message: "(waterbend N): N a number or x".into(), span: n.span() })?;
+                    m.generic += k;
+                    c.parts.push(CostPart::Waterbend(Expr::Int(i64::from(k))));
+                }
+            }
+            //: (blight NAME N)
+            //: "Blight N" as a cost (701.68a): the payer puts N -1/-1 counters (N a literal number) on a creature they
+            //: control, chosen as it's paid; NAME is that creature, the blighted creature (701.68c; `_` when nothing
+            //: reads it). With no creature it can't be paid, nor chosen as an optional cost (701.68b). Paying it is
+            //: blighting: `(acts p you :action blight)` triggers, `:with` the creature (701.68d). Ward—Blight 2 is
+            //: `(keyword ward (cost (blight _ 2)))`. As an effect: the prelude verb `(blight P N)`.
+            "blight" => {
+                let [name, n] = pos[..] else { return err(part, "(blight NAME N)") };
+                let n: u32 = n
+                    .atom()
+                    .and_then(|a| a.parse().ok())
+                    .ok_or_else(|| Error { message: "(blight NAME N): N a number".into(), span: n.span() })?;
+                let set = crate::reader::read("(permanents (and creature (controlled-by you)))")
+                    .ok()
+                    .and_then(|v| v.into_iter().next())
+                    .ok_or_else(|| Error { message: "blight: the creatures you control".into(), span: part.span() })?;
+                let (from, _) = expr(&set, cx)?;
+                let bind = cx.bind_name(name, Ty::Object, BindKind::Live, Blank::Allowed)?;
+                c.parts.push(CostPart::Blight { bind, from, n });
             }
             //: (mana-x Q)
             //: Q generic mana more, Q an expression read when the cost is fixed: "pay {X}" during resolution,
@@ -599,6 +644,29 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a
         //: die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
         //: Inside `together`, `as` on a verb other than a cast is refused: its events join the one event (101.4).
+        "as" if pos.get(1).and_then(|i| i.head()) == Some("each-may") => each_may(pos[1], Some(pos[0]), cx)?,
+        //: (each-may NAME PLAYERS BODY…)
+        //: "Each opponent may …": each player of PLAYERS, in turn order starting with the active player, chooses
+        //: whether to do the body (NAME is that player), then all who chose to do it at once (101.4: choices first,
+        //: then the actions, as one event). `as` binds the players who chose to: "for each opponent who does" is
+        //: `(count ys)`, "each opponent who doesn't" `(except (opponents) ys)`. A payment in the body is refused
+        //: (it would be paid before the others choose).
+        "each-may" => each_may(x, None, cx)?,
+        "as" if pos.get(1).and_then(|i| i.head()) == Some("vote") => {
+            let stmts = vote(pos[1], pos[0], cx)?;
+            named.finish(x)?;
+            out.extend(stmts);
+            return Ok(());
+        }
+        //: (vote [:from P] (:options (WORD…) | :for SET) [:secret])
+        //: 701.38a: each player, starting with P and in turn order, votes for one of the options (words naming
+        //: the effects that follow) or one of the objects or players of SET (read for each voter, `you` being the
+        //: vote's controller). 701.38d: a player with additional votes (`extra-vote`) casts them as they vote.
+        //: Each vote is made known as it is cast (the voters after know it); `:secret` ("each player secretly
+        //: votes, then those votes are revealed"): no player starts it (the active player is asked first) and the
+        //: votes are revealed together once all have voted. Bound by `as`: `(as v (vote …))`, read by `votes`
+        //: and `most-voted`.
+        "vote" => return err(x, "a vote is read through what it binds: (as v (vote …)) (701.38)"),
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
             let mut inner_out = Vec::new();
@@ -1255,10 +1323,11 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             Stmt::Remember(e)
         }
         //: (effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn
-        //:   | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P)
+        //:   | :until-your-next-end-step | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P)
         //:   | (:next-time [:this-turn]) | (:while COND) RULE…)
         //: Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it
         //: affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2);
+        //: `:until-your-next-end-step` as your next end step begins (513.1; not the one under way);
         //: `(:next-time)` is used up the first time it applies (615.8, 701.19a), and its rules are `replace` or
         //: `prevent`; `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b).
         //: `:until-control-lost` ends the first time no object it affects is under your control, following a
@@ -1282,6 +1351,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 (Some(":until-your-next-turn"), _) => Duration::UntilYourNextTurn,
                 (Some(":until-end-of-your-next-turn"), _) => Duration::ThroughYourNextTurn,
                 (Some(":until-control-lost"), _) => Duration::UntilControlLost,
+                (Some(":until-your-next-end-step"), _) => Duration::UntilYourNextEndStep,
                 (_, Some(":during-next-turn-of")) => {
                     let p = list(d, "(:during-next-turn-of P)")?
                         .get(1)
@@ -1377,6 +1447,160 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
     named.finish(x)?;
     out.push(s);
     Ok(())
+}
+
+/// `(each-may NAME PLAYERS BODY…)`, bound by `as` (`name`) or not: each player of PLAYERS, in turn order from
+/// the active player, chooses whether to do the body, then those who did act at once (101.4). Composed: a
+/// `together` over a `for-each` whose `may` yields the player who chose to, the `as` binding those players.
+fn each_may(x: &Sx, name: Option<&Sx>, cx: &mut Cx) -> Result<Stmt, Error> {
+    const SHAPE: &str = "(each-may NAME PLAYERS BODY…)";
+    let l = list(x, SHAPE)?;
+    let [_, p, players, body @ ..] = l else { return err(x, SHAPE) };
+    if body.is_empty() {
+        return err(x, SHAPE);
+    }
+    let sp = x.span();
+    let atom = |s: &str| Sx::Atom(s.into(), sp);
+    let from_active = Sx::List(vec![atom("players-from"), Sx::List(vec![atom("active-player")], sp)], sp);
+    // 101.4: PLAYERS in turn order, starting with the active player.
+    let order = Sx::List(
+        vec![atom("except"), from_active.clone(), Sx::List(vec![atom("except"), from_active, players.clone()], sp)],
+        sp,
+    );
+    let (_, t) = expr(players, cx)?;
+    expect(players, t, &[Ty::Players], "players")?;
+    let (over, _) = expr(&order, cx)?;
+    let ys = name.map(|n| cx.bind_name(n, Ty::Players, BindKind::Result, Blank::Refused)).transpose()?;
+    let outer = std::mem::replace(&mut cx.together, true);
+    let each = cx.scoped(|cx| {
+        let bind = cx.bind_name(p, Ty::Player, BindKind::Result, Blank::Refused)?;
+        cx.fresh += 1;
+        let did = cx.bind(&format!("%did{}", cx.fresh), Ty::Bool, BindKind::Result);
+        let may = Stmt::May { by: Expr::Var(bind), body: nested(body, cx)? };
+        Ok(Stmt::ForEach {
+            bind,
+            over,
+            body: vec![
+                Stmt::As { bind: did, stmt: Box::new(may) },
+                Stmt::If { cond: Expr::Var(did), then: vec![Stmt::Yield(Expr::Var(bind))], otherwise: Vec::new() },
+            ],
+        })
+    });
+    cx.together = outer;
+    let each = each?;
+    let inner = match ys {
+        Some(bind) => Stmt::As { bind, stmt: Box::new(each) },
+        None => each,
+    };
+    if pays(std::slice::from_ref(&inner)) {
+        return err(x, "each-may: a payment would be made before the others choose (101.4)");
+    }
+    Ok(Stmt::Together(vec![inner]))
+}
+
+/// `(as NAME (vote …))` (701.38): the votes' record is reset, then each voter, in turn order from the first,
+/// casts their votes one by one (701.38d: the additional ones with theirs, the optional ones each a `may`),
+/// each a choice (`choose-number` among the options in words, `choose`/`choose-player` among SET) recorded
+/// by `Stmt::RecordVote`.
+fn vote(x: &Sx, name: &Sx, cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
+    const SHAPE: &str = "(vote [:from P] (:options (WORD…) | :for SET) [:secret])";
+    let l = list(x, SHAPE)?;
+    let (pos, named) = super::args(&l[1..], &["secret"]);
+    if !pos.is_empty() {
+        return err(x, SHAPE);
+    }
+    let secret = named.contains_key("secret");
+    let sp = x.span();
+    let atom_ = |s: &str| Sx::Atom(s.into(), sp);
+    let first = match named.get("from").copied().flatten() {
+        Some(p) => p.clone(),
+        None if secret => Sx::List(vec![atom_("active-player")], sp),
+        None => return err(x, "a vote says who votes first: :from P (701.38a)"),
+    };
+    let (_, t) = expr(&first, cx)?;
+    expect(&first, t, &[Ty::Player], "a player")?;
+    let (over, _) = expr(&Sx::List(vec![atom_("players-from"), first], sp), cx)?;
+    let words: Option<Vec<String>> = match named.get("options").copied().flatten() {
+        Some(Sx::List(items, _)) if items.len() >= 2 => {
+            let mut ws = Vec::new();
+            for i in items {
+                let w = atom(i, "an option: a word")?;
+                // (An option word is a name, never an option of the form: `:secret` inside is a mistake.)
+                if w.starts_with(':') || ws.iter().any(|x: &String| x == w) {
+                    return err(i, "an option: a word, each once (:options (WORD WORD …))");
+                }
+                ws.push(w.to_string());
+            }
+            Some(ws)
+        }
+        Some(o) => return err(o, ":options (WORD WORD …): two or more"),
+        None => None,
+    };
+    let set = named.get("for").copied().flatten();
+    let kind = match (&words, set) {
+        (Some(_), None) => Ty::Int,
+        (None, Some(s)) => match expr(s, cx)?.1 {
+            Ty::Objects => Ty::Object,
+            Ty::Players => Ty::Player,
+            _ => return err(s, "a vote is for objects or players"),
+        },
+        _ => return err(x, "a vote is for :options (WORD …) or :for SET, one of them"),
+    };
+    named.finish(x)?;
+    let v = cx.bind_name(name, Ty::Votes, BindKind::Result, Blank::Refused)?;
+    cx.votes.push((v, words.clone(), kind));
+    let each = cx.scoped(|cx| {
+        cx.fresh += 1;
+        let voter_name = format!("%voter{}", cx.fresh);
+        let voter = cx.bind(&voter_name, Ty::Player, BindKind::Result);
+        // One vote of the voter: their choice, recorded.
+        let one = |cx: &mut Cx| -> Result<Vec<Stmt>, Error> {
+            cx.fresh += 1;
+            let choice_name = format!("%vote{}", cx.fresh);
+            let mut out = Vec::new();
+            match (&words, set) {
+                (Some(w), _) => {
+                    let bind = cx.bind(&choice_name, Ty::Int, BindKind::Result);
+                    out.push(Stmt::ChooseNumber {
+                        bind,
+                        by: Expr::Var(voter),
+                        max: Expr::Int(w.len() as i64 - 1),
+                        counters: None,
+                        options: w.clone(),
+                    });
+                }
+                (None, Some(s)) => {
+                    let head = if kind == Ty::Player { "choose-player" } else { "choose" };
+                    let form = Sx::List(
+                        vec![atom_(head), atom_(&choice_name), s.clone(), atom_(":by"), atom_(&voter_name)],
+                        sp,
+                    );
+                    stmt(&form, cx, &mut out)?;
+                }
+                (None, None) => unreachable!("checked"),
+            }
+            let (choice, _) = expr(&atom_(&choice_name), cx)?;
+            out.push(Stmt::RecordVote { into: v, voter: Expr::Var(voter), choice, secret });
+            Ok(out)
+        };
+        cx.fresh += 1;
+        let n = cx.bind(&format!("%votes{}", cx.fresh), Ty::Int, BindKind::Result);
+        let votes = Stmt::ForEach { bind: n, over: Expr::VotesCast(Box::new(Expr::Var(voter)), false), body: one(cx)? };
+        cx.fresh += 1;
+        let m = cx.bind(&format!("%votes{}", cx.fresh), Ty::Int, BindKind::Result);
+        let optional = Stmt::ForEach {
+            bind: m,
+            over: Expr::VotesCast(Box::new(Expr::Var(voter)), true),
+            body: vec![Stmt::May { by: Expr::Var(voter), body: one(cx)? }],
+        };
+        Ok(Stmt::ForEach { bind: voter, over, body: vec![votes, optional] })
+    })?;
+    // (Anything but votes is no votes: the record starts empty.)
+    let mut out = vec![Stmt::Let { bind: v, expr: Expr::Int(0) }, each];
+    if secret {
+        out.push(Stmt::RevealVotes(v));
+    }
+    Ok(out)
 }
 
 pub(super) fn named_expr(named: &Named, key: &str, at: &Sx, cx: &mut Cx, want: &[Ty]) -> Result<Expr, Error> {

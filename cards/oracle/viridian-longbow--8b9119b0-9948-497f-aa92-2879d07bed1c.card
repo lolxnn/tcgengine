@@ -8,6 +8,4 @@
     (affect (enchanted)
       (add-ability (activated (cost (tap)) (target t any-target) (damage this 1 t)))))
   ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

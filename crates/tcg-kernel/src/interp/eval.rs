@@ -4,6 +4,16 @@
 use super::*;
 use crate::invariants::Why;
 
+/// 701.38: whether a vote (an option's number, an object, a player) is for `x`.
+fn vote_matches(vote: &Value, x: &Value) -> bool {
+    match vote {
+        Value::Int(n) => matches!(x, Value::Int(m) if m == n),
+        Value::Object(o) => x.objects().contains(o),
+        Value::Player(p) => x.players().contains(p),
+        _ => false,
+    }
+}
+
 impl Game {
     pub(crate) fn eval(&self, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
         self.eval_in(&|id| self.chars(id), ctx, env, e)
@@ -99,6 +109,53 @@ impl Game {
                     }
                 }
                 Value::Players(out)
+            }
+            // 701.38d: the votes a player casts, and those they may.
+            Expr::VotesCast(p, optional) => {
+                let Some(&p) = ev(p).players().first() else { return Value::Int(0) };
+                let extra: u32 = self
+                    .legal_mods_env(crate::chars::Subject::Player(p))
+                    .iter()
+                    .filter_map(|(m, ..)| match m {
+                        tcg_ir::Mod::ExtraVote { n, optional: o } if o == optional => Some(*n),
+                        _ => None,
+                    })
+                    .sum();
+                Value::Int(i64::from(extra) + i64::from(!*optional))
+            }
+            // 701.38: the votes for a choice, cast by a player.
+            Expr::VotesFor { votes, choice, by } => {
+                let Value::Votes(v) = ev(votes) else { return Value::Int(0) };
+                let choice = choice.as_ref().map(|c| ev(c));
+                let by = by.as_ref().map(|b| ev(b).players());
+                let n = v
+                    .iter()
+                    .filter(|(p, c)| {
+                        choice.as_ref().is_none_or(|x| vote_matches(c, x)) && by.as_ref().is_none_or(|b| b.contains(p))
+                    })
+                    .count();
+                Value::Int(n as i64)
+            }
+            // 701.38: what got the most votes, or tied for the most.
+            Expr::MostVoted(votes) => {
+                let Value::Votes(v) = ev(votes) else { return Value::None };
+                let mut tally: Vec<(Value, usize)> = Vec::new();
+                for (_, c) in &v {
+                    match tally.iter_mut().find(|(x, _)| x == c) {
+                        Some((_, n)) => *n += 1,
+                        None => tally.push((c.clone(), 1)),
+                    }
+                }
+                let most = tally.iter().map(|(_, n)| *n).max().unwrap_or(0);
+                let top = tally.into_iter().filter(|(_, n)| *n == most).map(|(c, _)| c);
+                if v.iter().any(|(_, c)| matches!(c, Value::Player(_))) {
+                    Value::Players(top.flat_map(|c| c.players()).collect())
+                } else {
+                    Value::Objects(top.flat_map(|c| c.objects()).collect())
+                }
+            }
+            Expr::PaidWith(o) => {
+                Value::Objects(ev(o).objects().first().map(|o| self.state.paid_with(*o)).unwrap_or_default())
             }
             Expr::HasCityBlessing(p) => Value::Bool(ev(p).players().first().is_some_and(|p| self.state.blessed(*p))),
             Expr::CostOpponent(o, label) => ev(o)
@@ -235,8 +292,13 @@ impl Game {
                 Value::Objects(out)
             }
             Expr::AttackTarget(o) => {
-                let Some(&a) = ev(o).objects().first() else { return Value::None };
                 let combat = self.state.combat();
+                let attacking = |a: &ObjectId| {
+                    combat.is_some_and(|c| {
+                        c.attackers.iter().any(|x| x.0 == *a) || c.at_planeswalker.iter().any(|x| x.0 == *a)
+                    })
+                };
+                let Some(a) = ev(o).objects().into_iter().find(attacking) else { return Value::None };
                 match combat.and_then(|c| c.at_planeswalker.iter().find(|x| x.0 == a).map(|x| x.1)) {
                     // 506.4c: one removed from combat isn't attacked any more.
                     Some(pw)

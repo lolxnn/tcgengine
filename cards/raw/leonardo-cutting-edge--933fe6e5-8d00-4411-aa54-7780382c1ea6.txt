@@ -1,0 +1,11 @@
+name: Leonardo, Cutting Edge
+oracle_id: 933fe6e5-8d00-4411-aa54-7780382c1ea6
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Mutant Ninja Turtle
+power/toughness: 1/1
+oracle_text:
+  Sneak {W} (You may cast this spell for {W} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  Lifelink
+  Whenever you gain life, put a +1/+1 counter on Leonardo.
+keywords: Lifelink, Sneak

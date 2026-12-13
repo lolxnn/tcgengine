@@ -1,0 +1,12 @@
+(card "Shadow Urchin"
+  (oracle-id "86bd332f-ba61-49a4-ad31-de4d7e3638c6")
+  (cost {2}{B/R})
+  (types creature)
+  (subtypes ouphe)
+  (pt 3 4)
+  ; Whenever this creature attacks, blight 1.
+  (triggered (attacks _ (is this)) (blight you 1))
+  ; Whenever a creature you control with one or more counters on it dies, exile that many cards from the top of your library. Until your next end step, you may play those cards.
+  (triggered (dies x (and creature (controlled-by you) (counters any >= 1)))
+    (as e (exile (top-of-library you (counters x any))))
+    (effect :until-your-next-end-step (affect e (may-play)))))

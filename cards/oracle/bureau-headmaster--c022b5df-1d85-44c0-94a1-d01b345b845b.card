@@ -1,0 +1,10 @@
+(card "Bureau Headmaster"
+  (oracle-id "c022b5df-1d85-44c0-94a1-d01b345b845b")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human assassin)
+  (pt 2 2)
+  ; Equipment spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype equipment) (controlled-by you)) 1))
+  ; Equip abilities you activate cost {1} less to activate.
+  (static (ability-cost-reduction (controlled-by you) 1 :kind equip)))

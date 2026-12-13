@@ -1,0 +1,10 @@
+name: Custodi Squire
+oracle_id: 07c7193e-f591-4aee-a3cc-3a2c52a38f9b
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Spirit Cleric
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Will of the council — When this creature enters, starting with you, each player votes for an artifact, creature, or enchantment card in your graveyard. Return each card with the most votes or tied for most votes to your hand.
+keywords: Flying, Will of the council

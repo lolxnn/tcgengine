@@ -17,6 +17,4 @@
       (for-each p (opponents)
         (damage this (count (permanents (and creature tapped (controlled-by p)))) p))))
   ; Equip {4}
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {4}))

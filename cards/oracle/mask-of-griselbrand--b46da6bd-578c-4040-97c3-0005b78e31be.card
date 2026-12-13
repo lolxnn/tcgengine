@@ -12,6 +12,4 @@
     (as paid (pay (cost (pay-life n)) :by you :optional))
     (if paid (draw you n)))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

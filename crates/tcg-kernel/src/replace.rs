@@ -324,6 +324,16 @@ impl Game {
             )
     }
 
+    /// 122.1: whether counters of `kind` can't be put on permanent `o` (it "can't have" them, or the
+    /// event is forbidden); 701.68b: such a creature can't be chosen to blight.
+    pub(crate) fn counters_barred(&self, o: ObjectId, kind: &str, by: PlayerId) -> bool {
+        self.legal_mods(crate::chars::Subject::Object(o))
+            .iter()
+            .any(|(m, _)| matches!(m, tcg_ir::Mod::CantHaveCounters(k) if k.as_deref().is_none_or(|k| k == kind)))
+            || self
+                .forbidden(&Event::PutCounters { object: o, kind: kind.into(), amount: 1, by: Some(by) }, Cause::Cost)
+    }
+
     /// A predicate of a damage source: one that has left is read as it last existed (113.7a, 608.2h).
     fn source_matches(&self, ctx: crate::interp::Ctx, env: &[Value], source: ObjectId, q: &tcg_ir::Pred) -> bool {
         self.matches_in(&|o| self.chars_or_lki(o), ctx, env, source, q)
@@ -857,6 +867,25 @@ impl Game {
     }
 
     /// Apply a replacement to the first queued event.
+    /// 614.16: when a token replacement applies to the first event of the batch, the token creations it
+    /// applies to with it: the first, then the batch's other `CreateTokens` under the same player that
+    /// it matches and hasn't modified (the tokens one effect creates at once). Empty for other events.
+    fn token_group(&self, f: &ProposeFrame, rule: &EventRule) -> Vec<usize> {
+        let Event::CreateTokens { controller, .. } = f.queue[0].event else { return Vec::new() };
+        let Rule::Replace { pattern, .. } = &rule.rule else { return Vec::new() };
+        if pattern.kind != tcg_ir::EventKind::CreateTokens {
+            return Vec::new();
+        }
+        core::iter::once(0)
+            .chain((1..f.queue.len()).filter(|&i| {
+                let p = &f.queue[i];
+                matches!(p.event, Event::CreateTokens { controller: c, .. } if c == controller)
+                    && !p.applied.contains(&rule.key)
+                    && self.pattern_env(pattern, rule, &p.event, p.cause).is_some()
+            }))
+            .collect()
+    }
+
     fn replace_first(&mut self, f: &mut Box<ProposeFrame>, rule: EventRule, env: Vec<Value>) -> Option<Next> {
         let Rule::Replace { action, .. } = &rule.rule else { unreachable!("a replacement") };
         let next_time = rule.effect().and_then(|id| {
@@ -918,6 +947,26 @@ impl Game {
         let pend = &mut f.queue[0];
         pend.lineage = Some(lineage);
         pend.applied.push(rule.key);
+        let mut env = env;
+        // 614.16: "if an effect would create one or more tokens": the tokens an effect creates at once
+        // (one batch, one controller: March of Progress's copies) are one creation; the rule applies to
+        // all of them once, and N is all they create.
+        let group = self.token_group(f, &rule);
+        if !group.is_empty() {
+            let total = group.iter().fold(0u32, |n, &i| match &f.queue[i].event {
+                Event::CreateTokens { count, plus, .. } => n.saturating_add(crate::event::token_count(*count, plus)),
+                _ => n,
+            });
+            if let Rule::Replace { pattern, .. } = &rule.rule
+                && let Some(b) = pattern.amount
+                && let Some(slot) = env.get_mut(b.0 as usize)
+            {
+                *slot = Value::Int(i64::from(total));
+            }
+            for &i in &group[1..] {
+                f.queue[i].applied.push(rule.key);
+            }
+        }
         match action {
             ReplaceAction::Modify(changes) => {
                 for c in changes {
@@ -932,6 +981,46 @@ impl Game {
                         let who = self.eval(rule.ctx, &env, e).players().first().copied();
                         if let (Event::Damage { to, .. }, Some(p)) = (&mut f.queue[0].event, who) {
                             *to = DamageTarget::Player(p);
+                        }
+                        continue;
+                    }
+                    // 614.1a, 614.5: "those tokens plus N TOKEN": created by the same event (the
+                    // replacements still to apply see them as part of it).
+                    if let (Event::CreateTokens { plus, .. }, Change::PlusTokens(n, def)) = (&mut f.queue[0].event, c) {
+                        let n = self.eval(rule.ctx, &env, n).int().max(0) as u32;
+                        if let Some(card) = self.db.token_id(def)
+                            && n > 0
+                        {
+                            match plus.iter_mut().find(|(c, _)| *c == card) {
+                                Some((_, k)) => *k += n,
+                                None => plus.push((card, n)),
+                            }
+                        }
+                        continue;
+                    }
+                    // 614.1a: "twice that many of those tokens": N is all the creation makes, each of its
+                    // kinds multiplied alike. (Bound: an amount that isn't a multiple of N changes the
+                    // first kind's.)
+                    if let Change::Amount(_) = c
+                        && !group.is_empty()
+                    {
+                        let total = group.iter().fold(0u32, |n, &i| match &f.queue[i].event {
+                            Event::CreateTokens { count, plus, .. } => {
+                                n.saturating_add(crate::event::token_count(*count, plus))
+                            }
+                            _ => n,
+                        });
+                        let exact = total > 0 && amount % total == 0;
+                        for &i in &group {
+                            if let Event::CreateTokens { count, plus, .. } = &mut f.queue[i].event {
+                                if exact {
+                                    let m = amount / total;
+                                    *count *= m;
+                                    plus.iter_mut().for_each(|(_, k)| *k *= m);
+                                } else if i == 0 {
+                                    *count = (*count + amount).saturating_sub(total);
+                                }
+                            }
                         }
                         continue;
                     }
@@ -997,6 +1086,22 @@ impl Game {
                     }
                     self.join_attack(f, object, among[0]);
                 }
+                // 508.4: attacking what the effect specifies; 508.4a: not attacking when that can't be
+                // attacked now.
+                for c in changes {
+                    if let Change::Attacks(e) = c
+                        && let Some((object, _, among)) = self.enters_attacking(f)
+                    {
+                        let t = match self.eval(rule.ctx, &env, e) {
+                            Value::Player(p) => Some(crate::protocol::TargetChoice::Player(p)),
+                            Value::Object(o) => Some(crate::protocol::TargetChoice::Object(o)),
+                            _ => None,
+                        };
+                        if let Some(t) = t.filter(|t| among.contains(t)) {
+                            self.join_attack(f, object, t);
+                        }
+                    }
+                }
                 // 120.8, 119.8 analog: nothing happens with an amount of zero.
                 if matches!(
                     f.queue[0].event,
@@ -1005,8 +1110,8 @@ impl Game {
                         | Event::LifeLoss { amount: 0, .. }
                         | Event::PutCounters { amount: 0, .. }
                         | Event::PutPlayerCounters { amount: 0, .. }
-                        | Event::CreateTokens { count: 0, .. }
-                ) {
+                ) || matches!(&f.queue[0].event, Event::CreateTokens { count: 0, plus, .. } if plus.iter().all(|(_, k)| *k == 0))
+                {
                     f.queue.remove(0);
                 }
                 None
@@ -1448,10 +1553,17 @@ impl Game {
                 set(&mut env, p.amount, Value::Int(i64::from(*amount)));
                 object_ok(&env, *object, &p.object_pred).then_some(env)
             }
-            (EventKind::CreateTokens, Event::CreateTokens { controller, count, .. }) => {
+            (EventKind::CreateTokens, Event::CreateTokens { card, controller, count, copy, plus, .. }) => {
                 set(&mut env, p.player, Value::Player(*controller));
-                set(&mut env, p.amount, Value::Int(i64::from(*count)));
-                player_ok(&env, *controller).then_some(env)
+                set(&mut env, p.amount, Value::Int(i64::from(crate::event::token_count(*count, plus))));
+                // `:of`: what the event would create (614.1a), any of its kinds.
+                let of = p.object_pred.as_ref().is_none_or(|q| {
+                    (*count > 0 && self.token_def_matches(r.ctx, &env, *card, *controller, copy.as_deref(), q))
+                        || plus
+                            .iter()
+                            .any(|(c, k)| *k > 0 && self.token_def_matches(r.ctx, &env, *c, *controller, None, q))
+                });
+                (of && player_ok(&env, *controller)).then_some(env)
             }
             (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount, by }) => {
                 if p.counter.as_ref().is_some_and(|k| k != kind) {

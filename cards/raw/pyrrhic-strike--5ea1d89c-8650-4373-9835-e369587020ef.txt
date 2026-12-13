@@ -1,0 +1,11 @@
+name: Pyrrhic Strike
+oracle_id: 5ea1d89c-8650-4373-9835-e369587020ef
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, you may blight 2. (You may put two -1/-1 counters on a creature you control.)
+  Choose one. If this spell's additional cost was paid, choose both instead.
+  • Destroy target artifact or enchantment.
+  • Destroy target creature with mana value 3 or greater.
+keywords: Blight

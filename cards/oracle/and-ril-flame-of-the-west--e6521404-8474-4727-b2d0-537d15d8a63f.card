@@ -16,6 +16,4 @@
         (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))
         :tapped)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

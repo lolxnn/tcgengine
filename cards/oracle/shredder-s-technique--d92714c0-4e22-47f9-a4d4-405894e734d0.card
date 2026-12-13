@@ -1,0 +1,11 @@
+(card "Shredder's Technique"
+  (oracle-id "d92714c0-4e22-47f9-a4d4-405894e734d0")
+  (cost {2}{B})
+  (types sorcery)
+  ; Sneak {B} (You may cast this spell for {B} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  (keyword sneak (cost {B}))
+  ; Destroy target creature or enchantment. If an enchantment was destroyed this way, you lose 2 life.
+  (spell
+    (target t (permanents (or creature enchantment)))
+    (as d (destroy t))
+    (if (and (exists d) (was t enchantment)) (lose-life you 2))))

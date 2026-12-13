@@ -10,6 +10,4 @@
     (target t any-target)
     (for-each c cs (damage c n t)))
   ; Equip {4}
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {4}))

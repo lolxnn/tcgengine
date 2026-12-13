@@ -1,0 +1,11 @@
+name: The Unagi of Kyoshi Island
+oracle_id: be922360-ee9f-4cfb-bf10-d481c5de5cb1
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Serpent
+power/toughness: 5/5
+oracle_text:
+  Flash
+  Ward—Waterbend {4}. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}. They can tap their artifacts and creatures to help. Each one pays for {1}.)
+  Whenever an opponent draws their second card each turn, you draw two cards.
+keywords: Ward, Flash, Waterbend

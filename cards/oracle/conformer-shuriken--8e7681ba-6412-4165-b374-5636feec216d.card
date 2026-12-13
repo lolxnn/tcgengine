@@ -12,6 +12,4 @@
           (tap t)
           (if (> (power t) (power this)) (put-counters this +1/+1 (- (power t) (power this))))))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

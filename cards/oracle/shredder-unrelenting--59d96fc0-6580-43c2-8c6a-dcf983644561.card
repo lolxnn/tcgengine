@@ -1,0 +1,18 @@
+(card "Shredder, Unrelenting"
+  (oracle-id "59d96fc0-6580-43c2-8c6a-dcf983644561")
+  (cost {4}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja)
+  (pt 6 4)
+  ; Sneak {3}{B} (You may cast this spell for {3}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  (keyword sneak (cost {3}{B}))
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever Shredder enters or attacks, another target creature you control gains deathtouch until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword deathtouch)))))
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature other (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword deathtouch))))))

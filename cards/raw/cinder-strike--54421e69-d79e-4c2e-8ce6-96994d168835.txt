@@ -1,0 +1,9 @@
+name: Cinder Strike
+oracle_id: 54421e69-d79e-4c2e-8ce6-96994d168835
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)
+  Cinder Strike deals 2 damage to target creature. It deals 4 damage to that creature instead if this spell's additional cost was paid.
+keywords: Blight

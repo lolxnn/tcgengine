@@ -14,6 +14,4 @@
       (modify-pt (counters this soul) (counters this soul))
       (add-subtypes assassin)))
   ; Death Sickle — Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

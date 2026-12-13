@@ -12,6 +12,4 @@
       (add-ability (keyword double-strike))
       (add-ability (keyword trample))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

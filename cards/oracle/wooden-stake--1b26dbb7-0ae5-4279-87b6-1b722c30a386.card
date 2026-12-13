@@ -11,6 +11,4 @@
   (triggered (blocked-by _ (is (enchanted)) :blocker (v (subtype vampire)))
     (destroy v :no-regenerate))
   ; Equip {1}
-  (activated (cost {1}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {1}))

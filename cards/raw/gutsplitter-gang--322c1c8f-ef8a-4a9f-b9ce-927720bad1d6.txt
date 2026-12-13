@@ -1,0 +1,9 @@
+name: Gutsplitter Gang
+oracle_id: 322c1c8f-ef8a-4a9f-b9ce-927720bad1d6
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Goblin Berserker
+power/toughness: 6/6
+oracle_text:
+  At the beginning of your first main phase, you may blight 2. If you don't, you lose 3 life. (To blight 2, put two -1/-1 counters on a creature you control.)
+keywords: Blight

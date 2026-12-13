@@ -731,6 +731,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
         //: mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one
         //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or
+        //: `(one-of-colors OBJECTS)`: of a color one of those objects has ("any color among legendary creatures
+        //: you control", "any of the exiled card's colors"; none if they're colorless, read as they last
+        //: existed if gone), or
         //: `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color
         //: index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or
         //: `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land
@@ -750,6 +753,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 Some("one-of-identity") => Some("(one-of-identity P)"),
                 Some("one-of-tapped-for") => Some("(one-of-tapped-for OBJECT)"),
                 Some("one-of-produced") => Some("(one-of-produced OBJECTS [:colors])"),
+                Some("one-of-colors") => Some("(one-of-colors OBJECTS)"),
                 _ => None,
             };
             if let Some(s) = spec {
@@ -779,6 +783,15 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                         args.push(e);
                     }
                     ManaSpec::Colors(args)
+                }
+                // (one-of-colors OBJECTS): a color those objects have.
+                Some("one-of-colors") => {
+                    let a = list(m, "(one-of-colors OBJECTS)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(one-of-colors OBJECTS)".into(), span: m.span() })?;
+                    let (e, t) = expr(a, cx)?;
+                    expect(a, t, &[Ty::Object, Ty::Objects], "objects")?;
+                    ManaSpec::ColorsOf(e)
                 }
                 // (one-of-tapped-for OBJECT): a type that permanent's tap for mana just produced.
                 Some("one-of-tapped-for") => {

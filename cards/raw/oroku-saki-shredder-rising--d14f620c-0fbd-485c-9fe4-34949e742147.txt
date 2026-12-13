@@ -1,0 +1,10 @@
+name: Oroku Saki, Shredder Rising
+oracle_id: d14f620c-0fbd-485c-9fe4-34949e742147
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Ninja
+power/toughness: 3/1
+oracle_text:
+  Sneak {1}{B} (You may cast this spell for {1}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  Whenever Oroku Saki deals combat damage to a player, you draw a card and lose 1 life.
+keywords: Sneak

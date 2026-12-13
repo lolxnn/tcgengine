@@ -11,6 +11,4 @@
   ; As long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.
   (static :if (and (holds (enchanted) creature) (your-turn)) (affect (opponents) (cant-cast any)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

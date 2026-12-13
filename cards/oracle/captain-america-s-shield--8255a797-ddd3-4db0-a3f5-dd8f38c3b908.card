@@ -13,6 +13,4 @@
     (target t (permanents (and creature (controlled-by (defending-player x)))))
     (tap t))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

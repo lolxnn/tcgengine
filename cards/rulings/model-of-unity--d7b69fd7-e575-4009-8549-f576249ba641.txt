@@ -1,0 +1,5 @@
+name: Model of Unity
+oracle_id: d7b69fd7-e575-4009-8549-f576249ba641
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If multiple players are instructed to scry at once, those players each look at the top cards of their library at the same time, then they choose in turn order whether to put those cards on the top or bottom of their library and in what order.

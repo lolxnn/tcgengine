@@ -16,6 +16,4 @@
     (move order :to library :position bottom)
     (for-each o (objects exile (is e)) (may :by you (play-free o :as-spell any))))
   ; Equip {2}{U}
-  (activated (cost {2}{U}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}{U}))

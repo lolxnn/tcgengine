@@ -1,0 +1,9 @@
+name: Bureau Headmaster
+oracle_id: c022b5df-1d85-44c0-94a1-d01b345b845b
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Human Assassin
+power/toughness: 2/2
+oracle_text:
+  Equipment spells you cast cost {1} less to cast.
+  Equip abilities you activate cost {1} less to activate.

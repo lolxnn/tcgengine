@@ -1,0 +1,9 @@
+name: Stridehangar Automaton
+oracle_id: 9070c98b-fd01-4eeb-a4ec-fc464946c7c0
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 1/4
+oracle_text:
+  Thopters you control get +1/+1.
+  If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.

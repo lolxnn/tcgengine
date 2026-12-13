@@ -1,0 +1,8 @@
+(card "Brago's Representative"
+  (oracle-id "8877b896-8458-4828-9ff6-9e0ecc180cf7")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human advisor)
+  (pt 1 4)
+  ; While voting, you get an additional vote.
+  (static (affect you (extra-vote 1))))

@@ -1,0 +1,10 @@
+(card "Dose of Dawnglow"
+  (oracle-id "f852bc33-e2f8-43be-9e6e-7badd1f894ef")
+  (cost {4}{B})
+  (types instant)
+  ; Return target creature card from your graveyard to the battlefield. Then if it isn't your main phase, blight 2.
+  (spell
+    (target t (cards-in you graveyard creature))
+    (move t :to battlefield)
+    (if (not (and (your-turn) (or (during precombat-main) (during postcombat-main))))
+      (blight you 2))))

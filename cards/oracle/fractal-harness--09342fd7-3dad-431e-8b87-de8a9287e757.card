@@ -13,6 +13,4 @@
   ; Whenever equipped creature attacks, double the number of +1/+1 counters on it.
   (triggered (attacks c (is (enchanted))) (double-counters c +1/+1))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

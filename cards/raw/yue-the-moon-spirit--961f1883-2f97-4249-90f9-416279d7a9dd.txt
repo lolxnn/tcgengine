@@ -1,0 +1,10 @@
+name: Yue, the Moon Spirit
+oracle_id: 961f1883-2f97-4249-90f9-416279d7a9dd
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Spirit Ally
+power/toughness: 3/3
+oracle_text:
+  Flying, vigilance
+  Waterbend {5}, {T}: You may cast a noncreature spell from your hand without paying its mana cost. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+keywords: Flying, Vigilance, Waterbend

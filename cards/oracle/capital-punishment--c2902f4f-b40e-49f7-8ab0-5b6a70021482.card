@@ -1,0 +1,17 @@
+(card "Capital Punishment"
+  (oracle-id "c2902f4f-b40e-49f7-8ab0-5b6a70021482")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; Council's dilemma — Starting with you, each player votes for death or taxes. Each opponent sacrifices a creature of their choice for each death vote and discards a card for each taxes vote.
+  (spell
+    (as v (vote :from you :options (death taxes)))
+    (let d (votes v death))
+    (let t (votes v taxes))
+    (together
+      (for-each o (opponents)
+        (choose c (permanents (and creature (controlled-by o))) :by o :count d)
+        (sacrifice c)))
+    (together
+      (for-each o (opponents)
+        (choose h (cards-in o hand) :by o :count t :hidden)
+        (discard h)))))

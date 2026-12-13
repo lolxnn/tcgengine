@@ -1,0 +1,9 @@
+name: Warren Torchmaster
+oracle_id: 20c3c8ab-e996-462e-a1f6-87421fc3ee55
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  At the beginning of combat on your turn, you may blight 1. When you do, target creature gains haste until end of turn. (To blight 1, put a -1/-1 counter on a creature you control.)
+keywords: Blight

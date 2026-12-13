@@ -1,0 +1,9 @@
+name: Path of the Pyromancer
+oracle_id: b908fad9-25a6-441b-bba8-0d7fc12ee2dc
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Discard all the cards in your hand. Add {R} for each card discarded this way, then draw that many cards plus one.
+  Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.
+keywords: Will of the Planeswalkers

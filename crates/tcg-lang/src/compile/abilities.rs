@@ -704,21 +704,51 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let generic = if head == "cost-reduction" { Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)) } else { n };
             Ok(Rule::CostChange { spells: p, generic })
         }
-        //: (ability-cost-reduction PRED N [:min-one])
+        //: (ability-cost-reduction PRED N [:min-one] [:kind KEYWORD] [:targeting TPRED])
         //: Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the
         //: generic part is reduced, the announced {X} included, and not below {0} (118.7a); mana abilities'
         //: costs too. `:min-one`: "this effect can't reduce the mana in that cost to less than one mana".
+        //: `:kind`: only that keyword's abilities: "equip abilities you activate" is `:kind equip` (702.6a, its
+        //: "Equip [quality]" variant too, 702.6c), "ninjutsu abilities" `:kind ninjutsu`, "cycling abilities"
+        //: `:kind cycling` (typecycling too, 702.29e), "power-up abilities" `:kind power-up` (702.193a), "exhaust
+        //: abilities" `:kind exhaust` (702.177a); another word is refused. `:targeting`: only an activation one of whose targets
+        //: matches TPRED ("equip abilities you activate that target enchanted creature"); targets are chosen
+        //: before the total cost is determined (601.2c, 601.2f), and while the activation is only offered the
+        //: best target is assumed.
         "ability-cost-reduction" => {
-            let p = pred(
-                l.get(1).ok_or_else(|| Error { message: "(ability-cost-reduction PRED N)".into(), span: x.span() })?,
-                cx,
-            )?;
-            let a =
-                l.get(2).ok_or_else(|| Error { message: "(ability-cost-reduction PRED N)".into(), span: x.span() })?;
+            const SHAPE: &str = "(ability-cost-reduction PRED N [:min-one] [:kind KEYWORD] [:targeting TPRED])";
+            let p = pred(l.get(1).ok_or_else(|| Error { message: SHAPE.into(), span: x.span() })?, cx)?;
+            let a = l.get(2).ok_or_else(|| Error { message: SHAPE.into(), span: x.span() })?;
             let (n, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Int], "a number")?;
-            let min_one = l.iter().skip(3).any(|a| a.atom() == Some(":min-one"));
-            Ok(Rule::AbilityCostChange { sources: p, generic: Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)), min_one })
+            let (mut min_one, mut kind, mut targeting) = (false, None, None);
+            let mut rest = l.iter().skip(3);
+            while let Some(o) = rest.next() {
+                match o.atom() {
+                    Some(":min-one") => min_one = true,
+                    Some(":kind") => {
+                        let k = rest.next().ok_or_else(|| Error { message: SHAPE.into(), span: o.span() })?;
+                        let name = atom(k, "a keyword's name")?;
+                        // A word no ability is known by would reduce nothing.
+                        if !matches!(name, "power-up" | "exhaust" | "cycling") && !cx.prelude.is_keyword(name) {
+                            return err(k, ":kind: a keyword of the prelude, cycling, power-up or exhaust");
+                        }
+                        kind = Some(name.to_string());
+                    }
+                    Some(":targeting") => {
+                        let q = rest.next().ok_or_else(|| Error { message: SHAPE.into(), span: o.span() })?;
+                        targeting = Some(pred(q, cx)?);
+                    }
+                    _ => return err(o, SHAPE),
+                }
+            }
+            Ok(Rule::AbilityCostChange {
+                sources: p,
+                generic: Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)),
+                min_one,
+                kind,
+                targeting,
+            })
         }
         //: (forbid PATTERN)
         //: Events matching PATTERN can't happen: "can't" wins over what would make them happen (101.2, 614.17).
@@ -809,12 +839,18 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 //: A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent
                 //: enters tapped (614.1d). `attacking`: it enters attacking what the player it enters under
                 //: chooses (508.4), if it is a creature of the attacking player (506.3a-b) and the effect that
-                //: puts it there doesn't already say so; it enters tapped only with `tapped`. `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`:
+                //: puts it there doesn't already say so; it enters tapped only with `tapped`. `(attacks P)`: it
+                //: enters attacking that player, planeswalker or battle, the effect saying which (508.4); if that
+                //: can't be attacked then, it enters but isn't attacking (508.4a). `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`:
                 //: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object
                 //: goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new
                 //: amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens.
-                //: `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't
-                //: fit the kind of event is refused (`tapped`, `attacking`, `prepared` and `with-counters` need a
+                //: `(to-player P)`: the damage is dealt to that player instead (614.9). `(plus-tokens N (token …))`
+                //: on `tokens-created`: "those tokens plus N TOKEN are created instead" (614.1a), created with them
+                //: under the same player's control as part of the same event: a replacement that already modified
+                //: it doesn't apply to them, another may (614.5, 616.1: Doubling Season doubles them too when it
+                //: applies after). "That many" is N bound by the pattern's `:amount`. A change that doesn't
+                //: fit the kind of event is refused (`tapped`, `attacking`, `attacks`, `prepared` and `with-counters` need a
                 //: pattern onto the battlefield).
                 "modify" => {
                     let mut changes = Vec::new();
@@ -856,6 +892,28 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                                 expect(a, t, &[Ty::Player], "a player")?;
                                 Change::DamageToPlayer(e)
                             }
+                            (_, Some("attacks")) => {
+                                super::signature::shape(c, "(attacks P)")?;
+                                let a = list(c, "(attacks P)")?
+                                    .get(1)
+                                    .ok_or_else(|| Error { message: "(attacks P)".into(), span: c.span() })?;
+                                let (e, t) = expr(a, cx)?;
+                                expect(a, t, &[Ty::Player, Ty::Object, Ty::Target], "a player or a permanent")?;
+                                Change::Attacks(e)
+                            }
+                            (_, Some("plus-tokens")) => {
+                                let cl = list(c, "(plus-tokens N (token \"Name\" …))")?;
+                                let [_, n, def] = cl else { return err(c, "(plus-tokens N (token \"Name\" …))") };
+                                let (e, t) = expr(n, cx)?;
+                                expect(n, t, &[Ty::Int], "a number")?;
+                                if def.head() != Some("token") {
+                                    return err(def, "(token \"Name\" …)");
+                                }
+                                let mut items = list(def, "(token \"Name\" …)")?.to_vec();
+                                items[0] = Sx::Atom("card".into(), def.span());
+                                let card = super::compile_card(&Sx::List(items, def.span()), cx.prelude)?;
+                                Change::PlusTokens(e, Box::new(card))
+                            }
                             (_, Some("with-counters")) => {
                                 super::signature::shape(c, "(with-counters KIND Q)")?;
                                 let cl = list(c, "(with-counters KIND Q)")?;
@@ -885,9 +943,17 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                     let enters = pattern.kind == EventKind::Move && pattern.to == Some(ZoneName::Battlefield);
                     for (c, sx) in changes.iter().zip(&al[1..]) {
                         let fits = match c {
-                            Change::Tapped | Change::Attacking | Change::Prepared | Change::WithCounters(..) => enters,
+                            Change::Tapped
+                            | Change::Attacking
+                            | Change::Attacks(_)
+                            | Change::Prepared
+                            | Change::WithCounters(..) => enters,
                             Change::To(..) => pattern.kind == EventKind::Move,
                             Change::DamageToPlayer(_) => pattern.kind == EventKind::Damage,
+                            // Not with `:token` (one event per token, as it enters: they are created by then).
+                            Change::PlusTokens(..) => {
+                                pattern.kind == EventKind::CreateTokens && pattern.object.is_none()
+                            }
                             Change::Amount(_) => matches!(
                                 pattern.kind,
                                 EventKind::Damage

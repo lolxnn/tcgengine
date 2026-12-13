@@ -9,6 +9,4 @@
   (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
     (create-treasures 1))
   ; Equip {1}
-  (activated (cost {1}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {1}))

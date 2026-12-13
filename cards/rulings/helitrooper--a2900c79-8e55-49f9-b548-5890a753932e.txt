@@ -1,0 +1,6 @@
+name: Helitrooper
+oracle_id: a2900c79-8e55-49f9-b548-5890a753932e
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Helitrooper's last ability reduces only the amount of generic mana you pay for equip abilities that target Helitrooper. For example, it will reduce {2} to {0}, but it will have no effect on an equip cost of {G}.
+- 2025-06-06 (wotc): Some Equipment creature cards in other sets have reconfigure, a different ability that attaches them to a creature. Reconfigure is not an equip ability, and reconfigure costs are not reduced by Helitrooper's last ability. Equip variants or equip abilities with restrictions, like the "equip legendary creature" ability of Wrecking Ball Arm, are still equip abilities, and their costs will be reduced by Helitrooper's last ability. (Sure, Helitrooper isn't normally legendary, but there are ways to fix that.)

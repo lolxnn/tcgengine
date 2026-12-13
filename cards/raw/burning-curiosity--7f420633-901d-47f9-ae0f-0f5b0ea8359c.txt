@@ -1,0 +1,9 @@
+name: Burning Curiosity
+oracle_id: 7f420633-901d-47f9-ae0f-0f5b0ea8359c
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)
+  Exile the top two cards of your library. If this spell's additional cost was paid, exile the top three cards instead. Until the end of your next turn, you may play those cards.
+keywords: Blight

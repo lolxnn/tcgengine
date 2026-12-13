@@ -8,6 +8,4 @@
   ; Prevent all noncombat damage that would be dealt to equipped creature.
   (static (prevent (dealt-damage :to-object (_ (is (enchanted))) :noncombat)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

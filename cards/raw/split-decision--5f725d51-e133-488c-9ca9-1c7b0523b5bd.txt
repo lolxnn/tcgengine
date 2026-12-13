@@ -1,0 +1,8 @@
+name: Split Decision
+oracle_id: 5f725d51-e133-488c-9ca9-1c7b0523b5bd
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Will of the council — Choose target instant or sorcery spell. Starting with you, each player votes for denial or duplication. If denial gets more votes, counter the spell. If duplication gets more votes or the vote is tied, copy the spell. You may choose new targets for the copy.
+keywords: Will of the council

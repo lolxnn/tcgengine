@@ -1,0 +1,10 @@
+(card "Chaos Spewer"
+  (oracle-id "77217a66-4ba8-443f-b915-178cfcc233e1")
+  (cost {2}{B/R})
+  (types creature)
+  (subtypes goblin warlock)
+  (pt 5 4)
+  ; When this creature enters, you may pay {2}. If you don't, blight 2. (To blight 2, put two -1/-1 counters on a creature you control.)
+  (triggered (enters _ (is this))
+    (as paid (pay (cost {2}) :by you :optional))
+    (if (not paid) (blight you 2))))

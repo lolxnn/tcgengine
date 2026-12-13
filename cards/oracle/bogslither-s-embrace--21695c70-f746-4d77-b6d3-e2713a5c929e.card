@@ -1,0 +1,10 @@
+(card "Bogslither's Embrace"
+  (oracle-id "21695c70-f746-4d77-b6d3-e2713a5c929e")
+  (cost {1}{B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, blight 1 or pay {3}. (To blight 1, put a -1/-1 counter on a creature you control.)
+  ; Exile target creature.
+  (spell
+    (additional-cost (cost (one-of (cost (blight _ 1)) (cost {3}))))
+    (target t (permanents creature))
+    (exile t)))

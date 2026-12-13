@@ -1,0 +1,8 @@
+name: Selvala's Stampede
+oracle_id: 9d2aea05-f55c-4355-950f-bfdc4e985e80
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.
+keywords: Council's dilemma

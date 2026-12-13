@@ -1,0 +1,13 @@
+(card "Leonardo, Cutting Edge"
+  (oracle-id "933fe6e5-8d00-4411-aa54-7780382c1ea6")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 1 1)
+  ; Sneak {W} (You may cast this spell for {W} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  (keyword sneak (cost {W}))
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever you gain life, put a +1/+1 counter on Leonardo.
+  (triggered (gains-life you) (put-counters this +1/+1 1)))

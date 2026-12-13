@@ -1,0 +1,8 @@
+name: Expropriate
+oracle_id: a69265b2-0e37-4d86-866e-e4a923233b4d
+layout: normal
+mana_cost: {7}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Council's dilemma — Starting with you, each player votes for time or money. For each time vote, take an extra turn after this one. For each money vote, choose a permanent owned by the voter and gain control of it. Exile Expropriate.
+keywords: Council's dilemma

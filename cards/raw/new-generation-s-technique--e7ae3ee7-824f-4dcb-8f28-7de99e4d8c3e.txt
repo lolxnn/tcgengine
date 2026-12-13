@@ -1,0 +1,9 @@
+name: New Generation's Technique
+oracle_id: e7ae3ee7-824f-4dcb-8f28-7de99e4d8c3e
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Sneak {2}{G} (You may cast this spell for {2}{G} if you also return an unblocked attacker you control to hand during the declare blockers step.)
+  Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+keywords: Sneak

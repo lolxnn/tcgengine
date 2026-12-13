@@ -1,0 +1,14 @@
+(card "Pit of Offerings"
+  (oracle-id "044d2788-6daa-4849-a813-1f577eef9295")
+  (types land)
+  (subtypes cave)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this land enters, exile up to three target cards from graveyards.
+  (triggered (enters _ (is this))
+    (target t (objects graveyard any) :up-to 3)
+    (exile-linked t))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any of the exiled cards' colors.
+  (activated (cost (tap)) (add-mana you (one-of-colors (linked)))))

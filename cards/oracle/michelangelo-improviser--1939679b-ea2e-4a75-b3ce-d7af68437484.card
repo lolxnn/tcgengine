@@ -1,0 +1,15 @@
+(card "Michelangelo, Improviser"
+  (oracle-id "1939679b-ea2e-4a75-b3ce-d7af68437484")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 4 4)
+  ; Sneak {2}{G}{G} (You may cast this spell for {2}{G}{G} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  (keyword sneak (cost {2}{G}{G}))
+  ; Whenever Michelangelo deals combat damage to a player, you may put a creature card and/or a land card from your hand onto the battlefield.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (may :by you
+      (choose cr (cards-in you hand creature) :by you :up-to 1)
+      (choose ld (cards-in you hand (and land (not (is cr)))) :by you :up-to 1)
+      (move (union cr ld) :to battlefield))))

@@ -10,6 +10,4 @@
       (add-ability (keyword reach))
       (add-ability (keyword vigilance))))
   ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {1}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {1}))

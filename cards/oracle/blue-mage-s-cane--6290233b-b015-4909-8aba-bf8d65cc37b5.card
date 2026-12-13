@@ -17,6 +17,4 @@
             (as k (copy-card x))
             (may :by you (cast-paying k (cost {3}) :as-spell any)))))))
   ; Spirit of the Whalaqee — Equip {2}
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

@@ -1,0 +1,14 @@
+(card "Invasion Submersible"
+  (oracle-id "97369152-3b85-4cf1-aeb9-b3a8f1c37611")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 0 0)
+  ; When this Vehicle enters, return up to one other target nonland permanent to its owner's hand.
+  (triggered (enters _ (is this))
+    (target t (permanents (and (not land) other)) :up-to 1)
+    (move t :to hand))
+  ; Exhaust — Waterbend {3}: This Vehicle becomes an artifact creature. Put three +1/+1 counters on it. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}. Activate each exhaust ability only once.)
+  (activated (cost (waterbend 3)) :exhaust
+    (effect :forever (affect this (add-types artifact creature)))
+    (put-counters this +1/+1 3)))

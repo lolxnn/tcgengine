@@ -1,0 +1,11 @@
+name: Shredder, Unrelenting
+oracle_id: 59d96fc0-6580-43c2-8c6a-dcf983644561
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Creature — Human Ninja
+power/toughness: 6/4
+oracle_text:
+  Sneak {3}{B} (You may cast this spell for {3}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  Deathtouch
+  Whenever Shredder enters or attacks, another target creature you control gains deathtouch until end of turn.
+keywords: Sneak, Deathtouch

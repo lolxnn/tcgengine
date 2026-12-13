@@ -1,0 +1,10 @@
+name: Council's Judgment
+oracle_id: acf4d685-a718-42f7-9a7a-dee069ae8db2
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Because the votes are cast in turn order, each player will know the votes of players who voted beforehand.
+- 2020-08-07 (wotc): Each player must vote for one of the candidate permanents. They can't abstain.
+- 2020-08-07 (wotc): In the unusual case that no permanents have any votes, nothing is exiled.
+- 2020-08-07 (wotc): No player votes until the spell or ability resolves. Any responses to that spell or ability must be made without knowing the outcome of the vote.
+- 2020-08-07 (wotc): None of the candidate permanents are targeted. Players may vote for a permanent with protection from white, for example.
+- 2020-08-07 (wotc): Players can't do anything after they finishing voting but before the "winning" permanent or permanents are exiled.

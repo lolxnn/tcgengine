@@ -1,0 +1,11 @@
+name: Helitrooper
+oracle_id: a2900c79-8e55-49f9-b548-5890a753932e
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Whenever this creature attacks, another target attacking creature gains flying until end of turn.
+  Equip abilities you activate that target this creature cost {2} less to activate.
+keywords: Flying

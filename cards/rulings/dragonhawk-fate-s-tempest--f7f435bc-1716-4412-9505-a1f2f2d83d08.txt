@@ -1,0 +1,7 @@
+name: Dragonhawk, Fate's Tempest
+oracle_id: f7f435bc-1716-4412-9505-a1f2f2d83d08
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): The delayed triggered ability created by Dragonhawk's last ability counts only cards that were exiled by the ability that created it. It doesn't count cards exiled by previous instances of Dragonhawk's last ability or by the abilities of other Dragonhawks you may have controlled previously.
+- 2024-07-26 (wotc): The value of X is calculated only once, as Dragonhawk's last ability resolves.
+- 2024-07-26 (wotc): You pay all costs and follow all timing rules for cards played this way. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

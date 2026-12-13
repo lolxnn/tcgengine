@@ -1,0 +1,13 @@
+(card "The Unagi of Kyoshi Island"
+  (oracle-id "be922360-ee9f-4cfb-bf10-d481c5de5cb1")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes serpent)
+  (pt 5 5)
+  ; Flash
+  (keyword flash)
+  ; Ward—Waterbend {4}.
+  (keyword ward (cost (waterbend 4)))
+  ; Whenever an opponent draws their second card each turn, you draw two cards.
+  (triggered (draws (opponents)) :nth 2 (draw you 2)))

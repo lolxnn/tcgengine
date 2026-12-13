@@ -1,0 +1,11 @@
+name: Splinter, Hamato Yoshi
+oracle_id: 41fbdaa2-7a7a-44d5-a8f4-77624350eedd
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Mutant Ninja Rat
+power/toughness: 1/3
+oracle_text:
+  Sneak {B} (You may cast this spell for {B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Other Ninjas you control get +1/+1.
+keywords: Menace, Sneak

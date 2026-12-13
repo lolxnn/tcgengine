@@ -1,0 +1,10 @@
+(card "Cinder Strike"
+  (oracle-id "54421e69-d79e-4c2e-8ce6-96994d168835")
+  (cost {R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)
+  (static :zone stack (affect this (optional-cost (cost (blight _ 1)) :as blight)))
+  ; Cinder Strike deals 2 damage to target creature. It deals 4 damage to that creature instead if this spell's additional cost was paid.
+  (spell
+    (target t creature-permanent)
+    (if (holds this (cast-via blight)) (damage this 4 t) :else (damage this 2 t))))

@@ -1,0 +1,9 @@
+name: Trial of a Time Lord
+oracle_id: a5425d4f-cd6c-4240-89a4-dd13e0e1a95f
+layout: saga
+mana_cost: {1}{W}{W}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I, II, III — Exile target nontoken creature an opponent controls until this Saga leaves the battlefield.
+  IV — Starting with you, each player votes for innocent or guilty. If guilty gets more votes, the owner of each card exiled with this Saga puts that card on the bottom of their library.

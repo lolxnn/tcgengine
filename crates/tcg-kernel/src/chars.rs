@@ -157,13 +157,39 @@ pub(crate) struct Projection {
     /// 702.85b: the actions taken "as you cascade": (program, the exiled cards' binding, context
     /// (whose `you` cascades), bindings).
     pub as_you_cascade: Vec<(alloc::sync::Arc<tcg_ir::Program>, tcg_ir::Bind, Ctx, Vec<crate::value::Value>)>,
-    /// 602.2b: activated abilities' cost changes: (sources, generic, min one mana, ctx, env).
-    pub ability_cost_changes: Vec<(Pred, tcg_ir::Expr, bool, Ctx, Vec<crate::value::Value>)>,
+    /// 602.2b: activated abilities' cost changes.
+    pub ability_cost_changes: Vec<AbilityCostRule>,
     /// 101.2: players who can't lose / can't win.
     pub cant_lose: Vec<PlayerId>,
     pub cant_win: Vec<PlayerId>,
     /// `Forbid` and replacement rules (v0.5 §5.3.2 step 1), in canonical key order.
     pub events: Vec<EventRule>,
+}
+
+/// 602.2b, 601.2f: a change to activated abilities' costs (`Rule::AbilityCostChange`), with the
+/// context and bindings of the effect that makes it.
+#[derive(Clone, Debug)]
+pub(crate) struct AbilityCostRule {
+    pub sources: Pred,
+    pub generic: tcg_ir::Expr,
+    pub min_one: bool,
+    /// Only that keyword's abilities (702.6a "equip abilities").
+    pub kind: Option<alloc::string::String>,
+    /// Only an activation with a target matching it.
+    pub targeting: Option<Pred>,
+    pub ctx: Ctx,
+    pub env: Vec<crate::value::Value>,
+}
+
+/// The activated ability whose cost is being determined, when known: the definition holding it
+/// (`ProgKey::card`: a keyword's generated holder for a keyword ability) and, once it's on the stack,
+/// the object with its chosen targets (601.2c before 601.2f); `ability` is its index among the
+/// definition's abilities (to know a power-up or exhaust ability).
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Activation {
+    pub card: CardId,
+    pub ability: Option<u16>,
+    pub object: Option<ObjectId>,
 }
 
 /// Stable identity of a rule object (v0.5 §5.5.2): (0 static | 1 recorded effect, source object or
@@ -478,6 +504,27 @@ impl Game {
             c.mana_value += x * self.state.stack_data(id).map_or(0, |sd| sd.x);
         }
         Some(c)
+    }
+
+    /// 111.1, 614.1a: whether the tokens an event would create ("if one or more artifact tokens would be
+    /// created") match `q`: their definition, or a token copy's copiable values, judged as an object under
+    /// `controller` that doesn't exist yet. A bound: a token copy's exceptions (707.9: "except it's an
+    /// artifact") aren't applied here.
+    pub(crate) fn token_def_matches(
+        &self,
+        ctx: crate::interp::Ctx,
+        env: &[crate::value::Value],
+        card: CardId,
+        controller: PlayerId,
+        copy: Option<&crate::event::CopyOrigin>,
+        q: &tcg_ir::Pred,
+    ) -> bool {
+        const TOKEN: ObjectId = ObjectId(tcg_base::Id { slot: u32::MAX - 1, generation: u32::MAX });
+        let chars = match copy.and_then(|c| c.values.as_deref()) {
+            Some(v) => Chars { controller, ..v.clone() },
+            None => self.card_chars(card, controller, true),
+        };
+        self.matches_in(&|id| if id == TOKEN { Some(chars.clone()) } else { self.chars(id) }, ctx, env, TOKEN, q)
     }
 
     /// The characteristics printed on a definition (a face's, for a card with several).
@@ -1142,8 +1189,16 @@ impl Game {
                 Rule::AsYouCascade { exiled, program } => {
                     proj.as_you_cascade.push((program, exiled, inst.ctx, inst.env.clone()))
                 }
-                Rule::AbilityCostChange { sources, generic, min_one } => {
-                    proj.ability_cost_changes.push((sources, generic, min_one, inst.ctx, inst.env.clone()))
+                Rule::AbilityCostChange { sources, generic, min_one, kind, targeting } => {
+                    proj.ability_cost_changes.push(AbilityCostRule {
+                        sources,
+                        generic,
+                        min_one,
+                        kind,
+                        targeting,
+                        ctx: inst.ctx,
+                        env: inst.env.clone(),
+                    })
                 }
                 Rule::Forbid(ref pat) => {
                     let who = || match &pat.players {
@@ -1806,9 +1861,9 @@ impl Game {
 
     /// 602.2b, 601.2f: an activated ability's cost with the changes to its source's abilities
     /// applied to the generic part (not below {0}; with a min-one change, the mana not below one).
-    pub(crate) fn ability_cost(&self, source: ObjectId, cost: &tcg_ir::Cost) -> tcg_ir::Cost {
+    pub(crate) fn ability_cost(&self, source: ObjectId, act: Option<Activation>, cost: &tcg_ir::Cost) -> tcg_ir::Cost {
         let mut c = cost.clone();
-        let (n, min_one) = self.ability_cost_change(source);
+        let (n, min_one) = self.ability_cost_change(source, act);
         if n != 0
             && let Some(m) = c.mana.as_mut()
         {
@@ -1828,7 +1883,7 @@ impl Game {
         for p in c.parts.iter_mut() {
             if let tcg_ir::CostPart::OneOf(ways) = p {
                 for w in ways.iter_mut() {
-                    *w = self.ability_cost(source, w);
+                    *w = self.ability_cost(source, act, w);
                 }
             }
         }
@@ -1862,15 +1917,49 @@ impl Game {
 
     /// The change to the generic part of the activation costs of `source`'s abilities, and whether it
     /// can't take the mana below one.
-    pub(crate) fn ability_cost_change(&self, source: ObjectId) -> (i32, bool) {
+    pub(crate) fn ability_cost_change(&self, source: ObjectId, act: Option<Activation>) -> (i32, bool) {
         let changes = self.with_projection(|p| p.ability_cost_changes.clone());
         let mut n = 0i32;
         let mut min_one = false;
-        for (pred, e, one, ctx, env) in &changes {
-            if self.matches(*ctx, env, source, pred) {
-                n += self.cost_delta(*ctx, env, e);
-                min_one |= *one;
+        for r in &changes {
+            if !self.matches(r.ctx, &r.env, source, &r.sources) {
+                continue;
             }
+            // Only that keyword's abilities: an ability not known to be one isn't. Power-up and exhaust
+            // (702.193a, 702.177a) mark the ability itself.
+            if let Some(k) = &r.kind
+                && !act.is_some_and(|a| {
+                    let opts = a.ability.and_then(|i| match self.db.def(a.card).abilities.get(i as usize) {
+                        Some(x) => match x.unhidden() {
+                            tcg_ir::Ability::Activated { opts, .. } => Some(opts),
+                            _ => None,
+                        },
+                        None => None,
+                    });
+                    match k.as_str() {
+                        "power-up" => opts.is_some_and(|o| o.power_up),
+                        "exhaust" => opts.is_some_and(|o| o.exhaust),
+                        _ => self.db.holds_keyword_kind(a.card, k),
+                    }
+                })
+            {
+                continue;
+            }
+            // 601.2c: the targets chosen; none chosen yet (an offer): the best ones.
+            if let Some(t) = &r.targeting
+                && let Some(o) = act.and_then(|a| a.object)
+            {
+                let targets = self.state.stack_data(o).map(|d| d.targets.clone()).unwrap_or_default();
+                let any = targets.iter().flatten().any(|c| match c {
+                    crate::protocol::TargetChoice::Object(x) => self.matches(r.ctx, &r.env, *x, t),
+                    crate::protocol::TargetChoice::Player(_) => false,
+                });
+                if !any {
+                    continue;
+                }
+            }
+            n += self.cost_delta(r.ctx, &r.env, &r.generic);
+            min_one |= r.min_one;
         }
         (n, min_one)
     }
@@ -2133,6 +2222,22 @@ impl Game {
         let card = self.state.object(o)?.card;
         (matches!(e, tcg_ir::Expr::ManaCostOf(x) if **x == tcg_ir::Expr::It) && self.db.halves_of(card).is_some())
             .then_some(crate::value::Value::Object(o))
+    }
+
+    /// An activated ability instance's cost as written, with a keyword's cost parameter fixed by the
+    /// instance's arguments ("Equip {2}"), before any change to it; for naming the ability.
+    pub fn instance_cost(&self, source: ObjectId, card: CardId, ability: u16, nth: u16) -> Option<tcg_ir::Cost> {
+        let (_, _, _, args) =
+            self.ability_instances(source).into_iter().find(|x| x.0 == card && x.1 == ability && x.2 == nth)?;
+        let Ability::Activated { cost, program, .. } = self.db.def(card).abilities.get(ability as usize)?.unhidden()
+        else {
+            return None;
+        };
+        let controller = self.chars(source).map_or(self.state.object(source)?.owner, |c| c.controller);
+        let mut env = args;
+        env.resize(program.binds.len().max(env.len()), crate::value::Value::None);
+        let ctx = crate::interp::Ctx { this: source, you: controller, it: None };
+        Some(self.fix_cost(ctx, &env, cost.clone()))
     }
 
     /// An object's card-defined ability instances: (card, index, nth instance of that

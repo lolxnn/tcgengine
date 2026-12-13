@@ -15,6 +15,4 @@
       (may :by you (untap (enchanted)))
       :else (may :by you (tap (enchanted)))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

@@ -1,0 +1,11 @@
+(card "Ruinous Waterbending"
+  (oracle-id "7d3a0216-871b-4c1b-adb1-de99b832f577")
+  (cost {1}{B}{B})
+  (types sorcery)
+  (subtypes lesson)
+  ; As an additional cost to cast this spell, you may waterbend {4}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+  (static :zone stack (affect this (optional-cost (cost (waterbend 4)) :as waterbend)))
+  ; All creatures get -2/-2 until end of turn. If this spell's additional cost was paid, whenever a creature dies this turn, you gain 1 life.
+  (spell
+    (effect :end-of-turn (affect (permanents creature) (modify-pt -2 -2)))
+    (if (holds this (cast-via waterbend)) (delayed (dies _ creature) :this-turn (gain-life you 1)))))

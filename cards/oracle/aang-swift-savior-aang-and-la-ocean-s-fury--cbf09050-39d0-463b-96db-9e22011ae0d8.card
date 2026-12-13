@@ -1,0 +1,30 @@
+(card "Aang, Swift Savior"
+  (oracle-id "cbf09050-39d0-463b-96db-9e22011ae0d8")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human avatar ally)
+  (pt 2 3)
+  ; (Aang, Swift Savior)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When Aang enters, airbend up to one other target creature or spell. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)
+  (triggered (enters _ (is this))
+    (target t (union (permanents (and creature other)) (spells)) :up-to 1)
+    (airbend t))
+  ; Waterbend {8}: Transform Aang.
+  (activated (cost (waterbend 8)) (transform this))
+  (back-face "Aang and La, Ocean's Fury"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar spirit ally)
+    (pt 5 5)
+    ; (Aang and La, Ocean's Fury)
+    ; Reach, trample
+    (keyword reach)
+    (keyword trample)
+    ; Whenever Aang and La attack, put a +1/+1 counter on each tapped creature you control.
+    (triggered (attacks _ (is this))
+      (put-counters (permanents (and creature tapped (controlled-by you))) +1/+1 1))))

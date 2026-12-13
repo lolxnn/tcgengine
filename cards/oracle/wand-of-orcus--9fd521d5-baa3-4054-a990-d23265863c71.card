@@ -17,6 +17,4 @@
   (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat :amount n)
     (create-tokens n (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {3}))

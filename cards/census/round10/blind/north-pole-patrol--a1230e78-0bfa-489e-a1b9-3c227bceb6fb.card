@@ -1,0 +1,14 @@
+(card "North Pole Patrol"
+  (oracle-id "a1230e78-0bfa-489e-a1b9-3c227bceb6fb")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human soldier ally)
+  (pt 2 3)
+  ; {T}: Untap another target permanent you control.
+  (activated (cost (tap))
+    (target t (permanents (and other (controlled-by you))))
+    (untap t))
+  ; Waterbend {3}, {T}: Tap target creature an opponent controls.
+  (activated (cost (waterbend 3) (tap))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)))

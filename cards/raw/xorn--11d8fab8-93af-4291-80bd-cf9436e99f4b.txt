@@ -1,0 +1,9 @@
+name: Xorn
+oracle_id: 11d8fab8-93af-4291-80bd-cf9436e99f4b
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental
+power/toughness: 3/2
+oracle_text:
+  If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.
+keywords: Treasure

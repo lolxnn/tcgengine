@@ -1,0 +1,15 @@
+(card "Sail into the West"
+  (oracle-id "0a8956d0-bd37-4305-8443-4df043796f6e")
+  (cost {2}{G}{U})
+  (types instant)
+  ; Will of the council — Starting with you, each player votes for return or embark. If return gets more votes, each player returns up to two cards from their graveyard to their hand, then you exile Sail into the West. If embark gets more votes or the vote is tied, each player may discard their hand and draw seven cards.
+  (spell
+    (as v (vote :from you :options (return embark)))
+    (if (> (votes v return) (votes v embark))
+      (together
+        (for-each p (players)
+          (choose c (cards-in p graveyard) :by p :up-to 2)
+          (move c :to hand)))
+      (move this :to exile)
+      :else (together
+        (for-each p (players) (may :by p (let h (cards-in p hand)) (discard h) (draw p 7)))))))

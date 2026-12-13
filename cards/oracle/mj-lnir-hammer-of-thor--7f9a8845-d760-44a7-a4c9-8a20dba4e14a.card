@@ -11,13 +11,9 @@
   ; Double all damage equipped creature would deal.
   (static (replace (dealt-damage :source (_ (is (enchanted))) :amount n) (modify (amount (* 2 n)))))
   ; Equip worthy {1} (A creature is worthy if it's a legendary non-Villain that's red and/or white.)
-  (activated (cost {1}) :sorcery
-    (target t
-      (permanents (and creature (controlled-by you)
-          (supertype legendary)
-          (not (subtype villain))
-          (or (color red) (color white)))))
-    (attach this t))
+  (keyword equip-quality
+    (and (supertype legendary) (not (subtype villain)) (or (color red) (color white)))
+    {1})
   ; {2}{R}, Discard this card: It deals 2 damage to each creature.
   (activated (cost {2}{R} (discard _ (cards-in you hand (is this)))) :zone hand
     (together (for-each c (permanents creature) (damage this 2 c)))))

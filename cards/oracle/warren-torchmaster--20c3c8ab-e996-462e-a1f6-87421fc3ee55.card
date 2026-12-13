@@ -1,0 +1,12 @@
+(card "Warren Torchmaster"
+  (oracle-id "20c3c8ab-e996-462e-a1f6-87421fc3ee55")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; At the beginning of combat on your turn, you may blight 1. When you do, target creature gains haste until end of turn. (To blight 1, put a -1/-1 counter on a creature you control.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (as paid (pay (cost (blight _ 1)) :by you :optional))
+    (if paid
+      (reflexive (target t creature-permanent)
+        (effect :end-of-turn (affect t (add-ability (keyword haste))))))))

@@ -172,7 +172,8 @@ impl Game {
                         0 => 0x3f,
                         m => m,
                     };
-                    sources.push((cost.mana.and_then(|_| self.ability_cost(q, cost).mana), made));
+                    let act = crate::chars::Activation { card, ability: Some(i), object: None };
+                    sources.push((cost.mana.and_then(|_| self.ability_cost(q, Some(act), cost).mana), made));
                 }
             }
         }
@@ -241,7 +242,12 @@ impl Game {
                     // bounded without recursion: the pool and the other untapped sources that cost no
                     // mana must cover its amount (Mossfire Valley's {1} with nothing to pay it:
                     // census r2, the simulator's session test).
-                    && cost.mana.and_then(|_| self.ability_cost(o, cost).mana).is_none_or(|m| {
+                    && cost
+                        .mana
+                        .and_then(|_| {
+                            self.ability_cost(o, Some(crate::chars::Activation { card, ability: Some(i), object: None }), cost).mana
+                        })
+                        .is_none_or(|m| {
                         let need = m.generic + m.colored.iter().sum::<u32>();
                         (need == 0 || self.mana_on_hand(p, o) >= need)
                             // 107.4e: a filter land's hybrid symbol takes mana of its colors (two
@@ -271,7 +277,11 @@ impl Game {
             ManaAbility::Intrinsic(_) => Cost { mana: None, parts: alloc::vec![CostPart::Tap] },
             ManaAbility::Printed { card, ability } => {
                 match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
-                    Some(Ability::Activated { cost, .. }) => self.ability_cost(source, cost),
+                    Some(Ability::Activated { cost, .. }) => self.ability_cost(
+                        source,
+                        Some(crate::chars::Activation { card, ability: Some(ability), object: None }),
+                        cost,
+                    ),
                     _ => Cost::default(),
                 }
             }
@@ -383,6 +393,7 @@ impl Game {
                         ManaSpec::Identity(who) => self.commander_identity(&self.eval(ctx, &[], who).players()),
                         ManaSpec::TappedFor(_) => 0,
                         ManaSpec::Colors(args) => self.colors_mask(ctx, args),
+                        ManaSpec::ColorsOf(of) => self.colors_of_mask(ctx, &[], of),
                         ManaSpec::CouldProduce { of, colors } => {
                             let of = self.eval(ctx, &[], of).objects();
                             let mask = of.iter().fold(0, |m, &x| m | *found.entry(x).or_insert(0));
@@ -583,6 +594,14 @@ impl Game {
                             }
                             // (Only in a triggered mana ability: no activation produces it.)
                             ManaSpec::TappedFor(_) => {}
+                            ManaSpec::ColorsOf(of) => {
+                                let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
+                                let bits = self.colors_of_mask(Ctx { this: source, you, it: None }, &[], of);
+                                if bits != 0 {
+                                    mask |= bits;
+                                    units += k;
+                                }
+                            }
                             ManaSpec::Colors(args) => {
                                 let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
                                 let bits = self.colors_mask(Ctx { this: source, you, it: None }, args);
@@ -713,8 +732,22 @@ impl Game {
         // Non-mana components.
         let mut reserved: Vec<ObjectId> = Vec::new();
         let mut extra_mana = tcg_ir::ManaCost::default();
+        // 701.67a: generic mana the payer may pay by tapping artifacts and creatures instead.
+        let mut waterbend = 0u32;
         for part in &cost.parts {
             match part {
+                // 701.68b: a creature to put the counters on (it may still tap for mana: counters take nothing).
+                CostPart::Blight { from, .. } => {
+                    if self.cost_candidates(ctx, env, part, from, spell_or_ability).is_empty() {
+                        return Afford::Unpayable;
+                    }
+                }
+                // (An X not yet announced may be 0.)
+                CostPart::Waterbend(e) => {
+                    if *e != tcg_ir::Expr::X {
+                        waterbend += self.eval(ctx, env, e).int().max(0) as u32;
+                    }
+                }
                 CostPart::Tap => {
                     // A source that left (e.g. sacrificed as another part of this cost) can't tap.
                     let ok = source.is_some_and(|s| {
@@ -856,6 +889,34 @@ impl Game {
         }
         let mut m = cost.mana.unwrap_or_default();
         m.add(&extra_mana);
+        // 701.67a, b: each untapped artifact or creature the payer controls pays one generic mana of the
+        // waterbend, up to its amount (not the source tapped by the same cost). One that could also make
+        // mana or pay another part: either use, so the answer is Unknown.
+        if waterbend > 0 && m.generic > 0 {
+            let taps_source = cost.parts.contains(&CostPart::Tap);
+            let tappable: Vec<ObjectId> = self
+                .state
+                .battlefield()
+                .iter()
+                .copied()
+                .filter(|&o| !(taps_source && source == Some(o)))
+                .filter(|&o| {
+                    self.state.object(o).is_some_and(|x| !x.tapped)
+                        && self.chars(o).is_some_and(|c| {
+                            c.controller == p && (c.is(CardType::Artifact) || c.is(CardType::Creature))
+                        })
+                })
+                .collect();
+            let n = waterbend.min(tappable.len() as u32).min(m.generic);
+            if n > 0 {
+                m.generic -= n;
+                let makers: Vec<ObjectId> = self.mana_abilities(p).into_iter().map(|(o, _)| o).collect();
+                let spare = tappable.iter().filter(|o| !makers.contains(o) && !reserved.contains(o)).count();
+                if (spare as u32) < n {
+                    unknown = true;
+                }
+            }
+        }
         // 107.4f, 119.4: Phyrexian symbols are paid with 2 life each while the life lasts, else
         // with mana of their color. Life for some but not all: which ones is a choice (Unknown).
         let phyrexian: u32 = m.phyrexian.iter().sum();
@@ -1439,6 +1500,15 @@ impl Game {
             _ => m,
         })
     }
+
+    /// The colors `(one-of-colors OBJECTS)` could add: the colors those objects have, as they last
+    /// existed when gone (W U B R G as bits 0..4; none for colorless objects).
+    pub(crate) fn colors_of_mask(&self, ctx: Ctx, env: &[crate::value::Value], of: &tcg_ir::Expr) -> u8 {
+        self.eval(ctx, env, of).objects().into_iter().fold(0u8, |m, x| {
+            let colors = self.chars(x).map(|c| c.colors).or_else(|| self.state.lki(x).map(|l| l.chars.colors));
+            m | (colors.unwrap_or(0) & 0x1f)
+        })
+    }
 }
 
 /// A source tapped for mana in `afford` (its {T} abilities share one tap): the source, the colors and
@@ -1555,6 +1625,7 @@ fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u8, Option<u
                         (g.could_produce(&g.eval(ctx, &[], of).objects(), *colors), 1)
                     }
                     ManaSpec::Colors(args) => (g.colors_mask(ctx, args), 1),
+                    ManaSpec::ColorsOf(of) => (g.colors_of_mask(ctx, &[], of), 1),
                     ManaSpec::Identity(who) => (g.commander_identity(&g.eval(ctx, &[], who).players()), 1),
                 };
                 // No type to make, no mana (106.7: Exotic Orchard against Wastes); a unit of no color

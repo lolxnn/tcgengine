@@ -10,6 +10,4 @@
     (target t (permanents (and creature (controlled-by you))))
     (attach this t))
   (static (affect (enchanted) (modify-pt 3 1)))
-  (activated (cost (sacrifice _ (permanents (and artifact (controlled-by you))))) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip (cost (sacrifice _ (permanents (and artifact (controlled-by you)))))))

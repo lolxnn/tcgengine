@@ -1,0 +1,16 @@
+(card "Travel Through Caradhras"
+  (oracle-id "2d47a98b-5700-4096-b080-32df4d79910c")
+  (cost {5}{G})
+  (types sorcery)
+  ; Council's dilemma — Starting with you, each player votes for Redhorn Pass or Mines of Moria. For each Redhorn Pass vote, search your library for a basic land card and put it onto the battlefield tapped. If you search your library this way, shuffle. For each Mines of Moria vote, return a card from your graveyard to your hand.
+  (spell
+    (as v (vote :from you :options (redhorn-pass mines-of-moria)))
+    (for-each _ (votes v redhorn-pass)
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped))
+    (if (> (votes v redhorn-pass) 0) (shuffle you))
+    (for-each _ (votes v mines-of-moria)
+      (choose g (cards-in you graveyard) :by you)
+      (move g :to hand))
+    ; Exile Travel Through Caradhras.
+    (exile this)))

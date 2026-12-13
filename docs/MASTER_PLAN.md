@@ -108,7 +108,12 @@ is 88.8% playable** (4,429 of 4,989). **Gap round 9 done 2026-12-11** (`docs/rep
 syntax approved by the owner, `:as-spell` too): copies of abilities, `spells-have`, once-each-turn permissions and
 alternative costs, modes not chosen (this turn), spree, `:repeat`, pawprints, `:when-spent` mana, `cant-have`,
 `attack-tax :player-only`, `one-of` additional costs, `copy-card` casts, `may-cast :as-spell`; 14 rows built. **The top
-5,000 is 89.8% playable** (4,479 of 4,989); cards playable 12,865. Next: the owner's call on the next gap round or batch |
+5,000 is 89.8% playable** (4,479 of 4,989); cards playable 12,865. **Gap round 10 done 2026-12-12**
+(`docs/reports/2026-12-12-gap-round-10.md`, syntax approved by the owner): sneak, vote (`:secret`, `extra-vote`),
+waterbend, blight, `each-may`, `plus-tokens`, `one-of-colors`, `:kind` ability-cost reductions (power-up and exhaust
+too), `:until-your-next-end-step`; 9 rows built, 11 new. 122 cards written, 22 blocked; blind 19: 0 wrong; Opus review
+fixed 3 and blocked 2; five engine fixes. **The top 5,000 is 90.3% playable** (4,506 of 4,989); cards playable
+12,987. Next: the owner's call on the next gap round or batch |
 
 ## Starting a session on this plan
 

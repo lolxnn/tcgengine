@@ -1,0 +1,9 @@
+name: Elrond of the White Council
+oracle_id: 5ae4a172-b846-4ec2-8178-a8b762134bfe
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 3/3
+oracle_text:
+  Secret council — When Elrond enters, each player secretly votes for fellowship or aid, then those votes are revealed. For each fellowship vote, the voter chooses a creature they control. You gain control of each creature chosen this way, and they gain "This creature can't attack its owner." Then for each aid vote, put a +1/+1 counter on each creature you control.
+keywords: Secret council

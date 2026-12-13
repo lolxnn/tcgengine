@@ -7,12 +7,6 @@
   (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat :amount n)
     (draw you n))
   ; Equip {4}
-  (activated (cost {4}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t))
+  (keyword equip {4})
   ; Equip Shaman, Warlock, or Wizard {1}
-  (activated (cost {1}) :sorcery
-    (target t
-      (permanents (and creature (or (subtype shaman) (subtype warlock) (subtype wizard))
-          (controlled-by you))))
-    (attach this t)))
+  (keyword equip-quality (or (subtype shaman) (subtype warlock) (subtype wizard)) {1}))

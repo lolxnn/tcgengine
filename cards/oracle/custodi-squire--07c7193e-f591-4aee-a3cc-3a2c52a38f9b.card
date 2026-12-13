@@ -1,0 +1,12 @@
+(card "Custodi Squire"
+  (oracle-id "07c7193e-f591-4aee-a3cc-3a2c52a38f9b")
+  (cost {4}{W})
+  (types creature)
+  (subtypes spirit cleric)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Will of the council — When this creature enters, starting with you, each player votes for an artifact, creature, or enchantment card in your graveyard. Return each card with the most votes or tied for most votes to your hand.
+  (triggered (enters _ (is this))
+    (as v (vote :from you :for (cards-in you graveyard (or artifact creature enchantment))))
+    (move (most-voted v) :to hand)))

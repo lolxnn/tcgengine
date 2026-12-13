@@ -11,6 +11,4 @@
     (affect (enchanted)
       (modify-pt (count (cards-in (players) graveyard creature))
         (count (cards-in (players) graveyard creature)))))
-  (activated (cost {2}) :sorcery
-    (target t (permanents (and creature (controlled-by you))))
-    (attach this t)))
+  (keyword equip {2}))

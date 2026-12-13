@@ -1,0 +1,15 @@
+(card "Expropriate"
+  (oracle-id "a69265b2-0e37-4d86-866e-e4a923233b4d")
+  (cost {7}{U}{U})
+  (types sorcery)
+  ; Council's dilemma — Starting with you, each player votes for time or money. For each time vote, take an extra
+  ; turn after this one. For each money vote, choose a permanent owned by the voter and gain control of it. Exile
+  ; Expropriate.
+  (spell
+    (as v (vote :from you :options (time money)))
+    (for-each _ (votes v time) (extra-turn you))
+    (for-each p (players-from you)
+      (for-each _ (votes v money :by p)
+        (choose c (permanents (owned-by p)) :by you)
+        (effect :forever (affect c (control you)))))
+    (exile this)))

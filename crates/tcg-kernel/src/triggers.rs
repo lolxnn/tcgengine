@@ -1686,10 +1686,18 @@ impl Game {
                 }
             }
             // 111.1: tokens created under a player's control ("whenever you create one or more tokens").
-            (EventKind::CreateTokens, Event::CreateTokens { controller, count, .. }) if p.object.is_none() => {
+            (EventKind::CreateTokens, Event::CreateTokens { card, controller, count, copy, plus, .. })
+                if p.object.is_none() =>
+            {
                 set(env, p.player, Value::Player(*controller));
-                set(env, p.amount, Value::Int(i64::from(*count)));
-                player_ok(env, *controller)
+                set(env, p.amount, Value::Int(i64::from(crate::event::token_count(*count, plus))));
+                // `:of`: the tokens of the event, by their definitions (any of its kinds).
+                p.object_pred.as_ref().is_none_or(|q| {
+                    (*count > 0 && self.token_def_matches(ctx, env, *card, *controller, copy.as_deref(), q))
+                        || plus
+                            .iter()
+                            .any(|(c, k)| *k > 0 && self.token_def_matches(ctx, env, *c, *controller, None, q))
+                }) && player_ok(env, *controller)
             }
             // `:token`: each token created, as it enters by its move from staging (111.1, 603.2c: "whenever
             // you create a token" triggers once for each: the cards' rulings).
@@ -1889,8 +1897,8 @@ fn event_amount(e: &Event) -> i64 {
         | Event::Damage { amount, .. }
         | Event::LifeGain { amount, .. }
         | Event::LifeLoss { amount, .. }
-        | Event::AddMana { amount, .. }
-        | Event::CreateTokens { count: amount, .. } => i64::from(*amount),
+        | Event::AddMana { amount, .. } => i64::from(*amount),
+        Event::CreateTokens { count, plus, .. } => i64::from(crate::event::token_count(*count, plus)),
         _ => 1,
     }
 }
@@ -2054,6 +2062,7 @@ mod tests {
                     counters: None,
                     created: Vec::new(),
                     copy: None,
+                    plus: Vec::new(),
                 },
                 EventKind::BecomesTarget => Event::BecameTarget { object: q, slot: 0, target: TargetChoice::Object(o) },
                 // Not matched against events: state triggers are checked by the kernel (603.8),

@@ -1,0 +1,15 @@
+(card "Boggart Mischief"
+  (oracle-id "ac65ed8c-abe8-4044-9ce5-70b1370d0e19")
+  (cost {2}{B})
+  (types kindred enchantment)
+  (subtypes goblin)
+  ; When this enchantment enters, you may blight 1. If you do, create two 1/1 black and red Goblin creature tokens. (To blight 1, put a -1/-1 counter on a creature you control.)
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (blight _ 1)) :by you :optional))
+    (if paid
+      (create-tokens 2
+        (token "Goblin" (types creature) (subtypes goblin) (colors black red) (pt 1 1)))))
+  ; Whenever a Goblin creature you control dies, each opponent loses 1 life and you gain 1 life.
+  (triggered (dies _ (and creature (subtype goblin) (controlled-by you)))
+    (together (for-each o (opponents) (lose-life o 1)))
+    (gain-life you 1)))

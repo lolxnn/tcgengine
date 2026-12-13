@@ -548,6 +548,7 @@ impl Walk for CostPart {
             | CostPart::ExileFrom { bind, from, .. }
             | CostPart::ReturnToHand { bind, from, .. }
             | CostPart::ExileX { bind, from }
+            | CostPart::Blight { bind, from, .. }
             | CostPart::TapUntapped { bind, from, .. } => {
                 bind.walk(p);
                 from.walk(p);
@@ -561,6 +562,7 @@ impl Walk for CostPart {
             | CostPart::PayLifeExpr(e)
             | CostPart::GenericMana(e)
             | CostPart::Mana(e)
+            | CostPart::Waterbend(e)
             | CostPart::Given(e) => e.walk(p),
             CostPart::RemoveFrom { from, n, .. } => {
                 from.walk(p);
@@ -613,6 +615,7 @@ impl Walk for Duration {
             | Duration::NextTime { .. }
             | Duration::UntilYourNextTurn
             | Duration::ThroughYourNextTurn
+            | Duration::UntilYourNextEndStep
             | Duration::UntilControlLost => {}
         }
     }
@@ -701,6 +704,12 @@ impl Walk for Stmt {
                 spell.walk(p);
                 by.walk(p);
             }
+            Stmt::RecordVote { into, voter, choice, .. } => {
+                into.walk(p);
+                voter.walk(p);
+                choice.walk(p);
+            }
+            Stmt::RevealVotes(into) => into.walk(p),
             Stmt::Effect { duration, rules } => {
                 duration.walk(p);
                 rules.walk(p);
@@ -730,9 +739,12 @@ impl Walk for Rule {
                 exiled.walk(p);
                 program.walk(p);
             }
-            Rule::AbilityCostChange { sources, generic, .. } => {
+            Rule::AbilityCostChange { sources, generic, targeting, .. } => {
                 sources.walk(p);
                 generic.walk(p);
+                if let Some(t) = targeting {
+                    t.walk(p);
+                }
             }
             Rule::Forbid(pattern) => pattern.walk(p),
             Rule::Replace { pattern, cond, optional, action, .. } => {
@@ -767,7 +779,13 @@ impl Walk for ReplaceAction {
 impl Walk for Change {
     fn walk<P: Pass>(&mut self, p: &mut P) {
         match self {
-            Change::Amount(e) | Change::DamageToPlayer(e) | Change::WithCounters(_, e) => e.walk(p),
+            Change::Amount(e) | Change::DamageToPlayer(e) | Change::WithCounters(_, e) | Change::Attacks(e) => {
+                e.walk(p)
+            }
+            Change::PlusTokens(e, def) => {
+                p.card(def);
+                e.walk(p);
+            }
             Change::To(..) | Change::Tapped | Change::Attacking | Change::Prepared => {}
         }
     }
@@ -901,6 +919,7 @@ impl Walk for Mod {
             | Mod::MustBlockAny
             | Mod::DamageByToughness
             | Mod::SkipStep(_)
+            | Mod::ExtraVote { .. }
             | Mod::ProtectionFromEverything => {}
         }
         p.modif(self);
@@ -910,7 +929,10 @@ impl Walk for Mod {
 impl Walk for ManaSpec {
     fn walk<P: Pass>(&mut self, p: &mut P) {
         match self {
-            ManaSpec::Identity(e) | ManaSpec::TappedFor(e) | ManaSpec::CouldProduce { of: e, .. } => e.walk(p),
+            ManaSpec::Identity(e)
+            | ManaSpec::TappedFor(e)
+            | ManaSpec::CouldProduce { of: e, .. }
+            | ManaSpec::ColorsOf(e) => e.walk(p),
             ManaSpec::Colors(v) => v.walk(p),
             ManaSpec::Exactly(_) | ManaSpec::OneOf(_) => {}
         }
@@ -1185,6 +1207,9 @@ impl Walk for Expr {
             | Expr::ColorsSpent(e)
             | Expr::ActionTimes(e, _)
             | Expr::AttackedThisCombat(e)
+            | Expr::PaidWith(e)
+            | Expr::VotesCast(e, _)
+            | Expr::MostVoted(e)
             | Expr::CostOpponent(e, _)
             | Expr::TimesPaid(e, _)
             | Expr::RememberedObjects(e)
@@ -1227,6 +1252,15 @@ impl Walk for Expr {
             | Expr::ManaTimes(a, b) => {
                 a.walk(p);
                 b.walk(p);
+            }
+            Expr::VotesFor { votes, choice, by } => {
+                votes.walk(p);
+                if let Some(c) = choice {
+                    c.walk(p);
+                }
+                if let Some(b) = by {
+                    b.walk(p);
+                }
             }
             Expr::Var(b) => b.walk(p),
             Expr::Objects { owner, pred, .. } => {

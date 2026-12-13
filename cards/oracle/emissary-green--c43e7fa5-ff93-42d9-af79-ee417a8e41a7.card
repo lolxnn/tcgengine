@@ -1,0 +1,12 @@
+(card "Emissary Green"
+  (oracle-id "c43e7fa5-ff93-42d9-af79-ee417a8e41a7")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 3 3)
+  ; Whenever Emissary Green attacks, starting with you, each player votes for profit or security. You create a number of Treasure tokens equal to twice the number of profit votes. Put a number of +1/+1 counters on each creature you control equal to the number of security votes.
+  (triggered (attacks _ (is this))
+    (as v (vote :from you :options (profit security)))
+    (create-treasures (* 2 (votes v profit)))
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 (votes v security))))

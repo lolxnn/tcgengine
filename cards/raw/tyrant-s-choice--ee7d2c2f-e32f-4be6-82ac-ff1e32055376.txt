@@ -1,0 +1,8 @@
+name: Tyrant's Choice
+oracle_id: ee7d2c2f-e32f-4be6-82ac-ff1e32055376
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Will of the council — Starting with you, each player votes for death or torture. If death gets more votes, each opponent sacrifices a creature of their choice. If torture gets more votes or the vote is tied, each opponent loses 4 life.
+keywords: Will of the council

@@ -331,7 +331,15 @@ impl Game {
                 _ => None,
             })
             .collect();
+        // "Until your next end step": ends as that step begins (an end step begun before the effect was
+        // created is in an earlier batch).
+        let end_step = self.state.log()[log_from..]
+            .iter()
+            .any(|e| matches!(e.env.event, Event::StepBegan { step: crate::state::Step::End }));
         for e in self.state.effects().to_vec() {
+            if end_step && e.duration == tcg_ir::Duration::UntilYourNextEndStep && self.state.active() == e.ctx.you {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            }
             if e.duration == tcg_ir::Duration::UntilYourNextTurn && began.contains(&e.ctx.you) {
                 out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
             }
