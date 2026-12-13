@@ -1,0 +1,9 @@
+name: Champions of the Shoal
+oracle_id: fc76ec95-f001-44df-89b2-b0f1b10c8e11
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): If Champions of the Shoal is countered or otherwise fails to resolve, the beheld card will remain in exile indefinitely.
+- 2025-11-17 (wotc): If a card in your hand is already revealed (perhaps because it was revealed to pay a cost of a spell that's still on the stack or due to the effect of a card like Telepathy), you may reveal it again to pay the cost of another spell or ability that requires you to reveal a card from your hand.
+- 2025-11-17 (wotc): If a cost to cast a spell includes revealing a card, that card remains revealed from the time the spell is announced until the time it leaves the stack.
+- 2025-11-17 (wotc): If an effect refers to a "[subtype] card," it refers only to a card that has that subtype. For example, Glen Elendra's Answer creates a Faerie token and features a Faerie in its art, but it isn't a Faerie card.
+- 2025-11-17 (wotc): One or more stun counters on a permanent create a single replacement effect that stops the permanent from untapping. That effect is "If a permanent with a stun counter on it would become untapped, instead remove a stun counter from it."

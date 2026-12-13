@@ -1,0 +1,11 @@
+name: Thoughtweft Trio
+oracle_id: 15fca8d6-8a86-4c24-9178-f0b6496518ab
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Kithkin Soldier
+power/toughness: 5/5
+oracle_text:
+  First strike, vigilance
+  Champion a Kithkin (When this enters, sacrifice it unless you exile another Kithkin you control. When this leaves the battlefield, that card returns to the battlefield.)
+  This creature can block any number of creatures.
+keywords: Vigilance, First strike, Champion

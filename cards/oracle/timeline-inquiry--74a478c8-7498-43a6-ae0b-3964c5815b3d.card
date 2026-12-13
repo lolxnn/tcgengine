@@ -1,0 +1,12 @@
+(card "Timeline Inquiry"
+  (oracle-id "74a478c8-7498-43a6-ae0b-3964c5815b3d")
+  (cost {3}{U})
+  (types instant)
+  ; Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  (keyword teamwork 2)
+  ; Draw three cards. Then discard a card unless this spell was cast using teamwork.
+  (spell
+    (draw you 3)
+    (if (not (holds this (cast-via teamwork)))
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

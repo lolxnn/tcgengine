@@ -1,0 +1,11 @@
+(card "Oscorp Industries"
+  (oracle-id "f432eb6a-f1bf-4ce7-b915-1488dccb4bb9")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this land enters from a graveyard, you lose 2 life.
+  (triggered (enters _ (is this) :from graveyard) (lose-life you 2))
+  ; {T}: Add {U}, {B}, or {R}.
+  (activated (cost (tap)) (add-mana you (one-of U B R)))
+  ; Mayhem (You may play this card from your graveyard if you discarded it this turn. Timing rules still apply.)
+  (static :zone graveyard :if (holds this (arrived-this-turn :discarded)) (affect this (may-play))))

@@ -1,0 +1,10 @@
+(card "Splatter Thug"
+  (oracle-id "3baee36b-d64f-448c-ae45-c1ec124c92ec")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)
+  (keyword unleash))

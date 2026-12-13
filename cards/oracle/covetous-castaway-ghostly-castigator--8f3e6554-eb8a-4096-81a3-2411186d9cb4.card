@@ -1,0 +1,25 @@
+(card "Covetous Castaway"
+  (oracle-id "8f3e6554-eb8a-4096-81a3-2411186d9cb4")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human)
+  (pt 1 3)
+  ; When this creature dies, mill three cards.
+  (triggered (dies _ (is this)) (mill you 3))
+  ; Disturb {3}{U}{U}
+  (keyword disturb (cost {3}{U}{U}))
+  (back-face "Ghostly Castigator"
+    (types creature)
+    (subtypes spirit)
+    (colors blue)
+    (pt 3 4)
+    ; Flying
+    (keyword flying)
+    ; When this creature enters, you may shuffle up to three target cards from your graveyard into your library.
+    (triggered (enters _ (is this))
+      (target ts (cards-in you graveyard) :up-to 3)
+      (may :by you
+        (move ts :to library)
+        (shuffle you)))
+    ; If Ghostly Castigator would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

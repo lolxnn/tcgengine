@@ -1,0 +1,10 @@
+name: Wrecking Beast
+oracle_id: 181a7b5a-3794-46ae-b6ff-48849ee1470f
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Beast
+power/toughness: 6/6
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Trample
+keywords: Trample, Riot

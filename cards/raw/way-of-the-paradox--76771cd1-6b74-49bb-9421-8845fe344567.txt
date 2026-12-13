@@ -1,0 +1,9 @@
+name: Way of the Paradox
+oracle_id: 76771cd1-6b74-49bb-9421-8845fe344567
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Enchantment
+oracle_text:
+  When Way of the Paradox enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  Whenever you activate a loyalty ability, you gain 1 life. You may play an additional land this turn.
+keywords: Surveil, Empower Jace

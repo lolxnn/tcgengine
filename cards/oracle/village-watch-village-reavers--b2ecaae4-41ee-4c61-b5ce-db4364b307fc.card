@@ -1,0 +1,21 @@
+(card "Village Watch"
+  (oracle-id "b2ecaae4-41ee-4c61-b5ce-db4364b307fc")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 4 3)
+  ; Haste
+  (keyword haste)
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Village Reavers"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 5 4)
+    ; Wolves and Werewolves you control have haste.
+    (static
+      (affect (permanents (and (or (subtype wolf) (subtype werewolf)) (controlled-by you)))
+        (add-ability (keyword haste))))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

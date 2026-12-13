@@ -1,0 +1,10 @@
+(card "Caustic Exhale"
+  (oracle-id "c4023e1f-26e3-4225-98d0-3d33f6654616")
+  (cost {B})
+  (types instant)
+  ; As an additional cost to cast this spell, behold a Dragon or pay {1}. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)
+  ; Target creature gets -3/-3 until end of turn.
+  (spell
+    (additional-cost (cost (one-of (cost (behold (subtype dragon))) (cost {1}))))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt -3 -3)))))

@@ -1,0 +1,13 @@
+(card "Way of the Healer"
+  (oracle-id "cb27dc83-85ee-4f54-b032-41cd1806d3ac")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Way of the Healer enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 5))
+  ; Planeswalkers you control have "[−2]: Create a 2/2 colorless Wizard Soldier creature token named Cadet. Surveil 1."
+  (static
+    (affect (permanents (and planeswalker (controlled-by you)))
+      (add-ability (loyalty-ability -2
+          (create-tokens 1 (token "Cadet" (types creature) (subtypes wizard soldier) (pt 2 2)))
+          (surveil you 1))))))

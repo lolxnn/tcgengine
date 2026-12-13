@@ -178,6 +178,11 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (paired-with OBJECT)
         //: The creature the object is paired with by soulbond, none if it is unpaired (702.95b). Yields objects.
         "paired-with" => (Expr::PairedWith(b(one(cx, &[Ty::Object])?)), Ty::Objects),
+        //: (encoded-on CARD)
+        //: The creature the card is encoded on by `encode` (702.99b): none once the card has left exile or the
+        //: creature the battlefield, and the same creature after it changes controller or stops being a
+        //: creature (702.99c). Yields objects.
+        "encoded-on" => (Expr::EncodedOn(b(one(cx, &[Ty::Object])?)), Ty::Objects),
         //: (saddlers OBJECT)
         //: The creatures that saddled the object this turn (702.171c). Yields objects.
         "saddlers" => (Expr::Saddlers(b(one(cx, &[Ty::Object])?)), Ty::Objects),
@@ -448,6 +453,13 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (is-monarch PLAYER)
         //: Whether the player is the monarch (726.1). Yields yes/no.
         "is-monarch" => (Expr::IsMonarch(b(one(cx, &[Ty::Player])?)), Ty::Bool),
+        //: (is-day)
+        //: Whether it is day (732.1): false while it is neither day nor night, as the game starts. "If it's neither
+        //: day nor night" is `(not (or (is-day) (is-night)))`. Yields yes/no.
+        "is-day" => (Expr::IsDayNight(false), Ty::Bool),
+        //: (is-night)
+        //: Whether it is night (732.1); false while it is neither. Yields yes/no.
+        "is-night" => (Expr::IsDayNight(true), Ty::Bool),
         //: (mana-cost-of OBJECT)
         //: The object's mana cost (202.1); no value if it has none. Yields a mana cost.
         "mana-cost-of" => (Expr::ManaCostOf(b(one(cx, &[Ty::Object])?)), Ty::Mana),
@@ -557,6 +569,12 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: wasn't cast with one. `(attack-target (paid-with this))` is what the returned creature attacked.
         //: Yields objects.
         "paid-with" => (Expr::PaidWith(b(one(cx, &[Ty::Object])?)), Ty::Objects),
+        //: (used-to-craft PERMANENT)
+        //: "The exiled cards used to craft it" (702.167c): the cards in exile that were exiled to pay the cost of
+        //: the craft ability that put the permanent onto the battlefield (`(keyword craft …)`), the same objects
+        //: while they stay in exile; an exiled token, gone from exile (111.7), is none of them. None for a
+        //: permanent that wasn't crafted, or once it leaves the battlefield (400.7). Yields objects.
+        "used-to-craft" => (Expr::UsedToCraft(b(one(cx, &[Ty::Object])?)), Ty::Objects),
         //: (mana-potential PLAYER)
         //: An upper bound on the mana the player could have now: their mana pool (106.4) plus one activation of
         //: each mana ability they can activate. The maximum of a "you may pay {X}" choice. Yields a number.

@@ -1,0 +1,18 @@
+(card "HULK SMASH!"
+  (oracle-id "5f97d49c-d0fa-4776-9455-93c1a172cd83")
+  (cost {1}{R})
+  (types instant)
+  ; Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)
+  (keyword teamwork 4)
+  ; Choose one. If this spell was cast using teamwork, choose both instead.
+  ; • Destroy target noncreature artifact.
+  ; • Target creature you control deals damage equal to its power to target creature an opponent controls.
+  (spell
+    (choose-one :all-if (holds this (cast-via teamwork))
+      (mode
+        (target a (permanents (and artifact (not creature))))
+        (destroy a))
+      (mode
+        (target c (permanents (and creature (controlled-by you))))
+        (target o (permanents (and creature (controlled-by (opponents)))))
+        (damage c (power c) o)))))

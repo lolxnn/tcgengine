@@ -38,6 +38,7 @@ pub fn alt_bound(parts: &[CostPart]) -> Vec<CostPart> {
             | CostPart::ExileX { bind, .. }
             | CostPart::TapUntapped { bind, .. }
             | CostPart::TapPower { bind, .. }
+            | CostPart::Materials { bind, .. }
             | CostPart::Blight { bind, .. } => *bind = Bind::ALT,
             _ => {}
         }
@@ -59,6 +60,7 @@ pub fn unbound(parts: &[CostPart]) -> Vec<CostPart> {
                 | CostPart::ExileX { bind, .. }
                 | CostPart::TapUntapped { bind, .. }
                 | CostPart::TapPower { bind, .. }
+                | CostPart::Materials { bind, .. }
                 | CostPart::Blight { bind, .. } => *bind = Bind::NONE,
                 _ => {}
             }
@@ -77,6 +79,7 @@ pub fn binds_of(parts: &[CostPart]) -> impl Iterator<Item = Bind> + '_ {
         | CostPart::ExileX { bind, .. }
         | CostPart::TapUntapped { bind, .. }
         | CostPart::TapPower { bind, .. }
+        | CostPart::Materials { bind, .. }
         | CostPart::Blight { bind, .. } => (*bind != Bind::NONE && *bind != Bind::ALT).then_some(*bind),
         _ => None,
     })
@@ -381,6 +384,8 @@ pub enum Expr {
     RememberedObjects(Box<Expr>),
     /// 726: the player is the monarch.
     IsMonarch(Box<Expr>),
+    /// 732.1: the game has the night designation (`true`) or the day designation (`false`).
+    IsDayNight(bool),
     /// 702.33d: `this` spell was kicked, or `this` permanent was a kicked spell (702.33e: the
     /// abilities linked to its kicker read the spell it was).
     Kicked,
@@ -473,6 +478,9 @@ pub enum Expr {
     EnchantedPlayer,
     /// 702.95b: the creature an object is paired with (none if it's unpaired).
     PairedWith(Box<Expr>),
+    /// 702.99b-c: the creature a card is encoded on (none once the card has left exile or the
+    /// creature the battlefield).
+    EncodedOn(Box<Expr>),
     /// 702.171c: the creatures that saddled this permanent this turn.
     Saddlers(Box<Expr>),
     /// 709.5c: the number of unlocked doors among these Rooms.
@@ -514,6 +522,9 @@ pub enum Expr {
     /// 608.2h: the object matches the predicate as it is now, or as it last existed if it has
     /// left ("if the sacrificed creature was legendary"; `was`).
     Was(Box<Expr>, Pred),
+    /// 702.167c: the exiled cards used to craft this permanent: the cards in exile that were exiled to pay
+    /// the cost of the craft ability that put it onto the battlefield.
+    UsedToCraft(Box<Expr>),
 }
 
 /// Where a moved object goes in its new zone.
@@ -737,6 +748,8 @@ pub enum Verb {
     GetCityBlessing(Expr),
     /// 726.1, 726.3: the player becomes the monarch (the current one ceases to be).
     BecomeMonarch(Expr),
+    /// 732.1: it becomes night (`true`) or day (`false`); nothing happens if it already is.
+    BecomeDayNight(bool),
     /// 500.7: a player takes an extra turn after this one.
     ExtraTurn(Expr),
     /// 122.1: remove N counters of a kind from objects (as an effect).
@@ -775,6 +788,12 @@ pub enum Verb {
     Attach {
         what: Expr,
         to: Expr,
+    },
+    /// 702.99a-b: exile a card (a spell represented by one: not a copy) encoded on a creature on the
+    /// battlefield.
+    Encode {
+        card: Expr,
+        on: Expr,
     },
     /// 607: exile, linked to this object's other abilities (`(linked)`), with no automatic return.
     /// `face_down`: exiled face down (406.3), known only to those who knew the card.
@@ -847,6 +866,10 @@ pub enum Verb {
     /// The player, the action, the object that performed it (connive), if any, and the other
     /// object the action involved (the creature an exploit sacrificed, 702.110b), if any.
     KeywordAction(Expr, alloc::string::String, Option<Expr>, #[canon(added)] Option<Expr>),
+    /// 702.167a, c: a craft ability's effect: return the card (the permanent its cost exiled) to the
+    /// battlefield transformed under its owner's control; the materials its cost exiled, those still in
+    /// exile, become the exiled cards used to craft the permanent it becomes.
+    CraftReturn(Expr, Vec<Expr>),
 }
 
 /// How many objects a choice takes.
@@ -1107,6 +1130,24 @@ pub enum CostPart {
         from: Expr,
         n: u32,
     },
+    /// 701.59a: "collect evidence N": exile any number of cards from the payer's graveyard with total mana
+    /// value N or greater, chosen as it's paid; unable to, the payer can't choose to (701.59b). Paying it is
+    /// collecting evidence (the keyword action `collect-evidence`).
+    CollectEvidence(Expr),
+    /// 701.4a: "behold a [quality]": reveal a card of `from` from the payer's hand or choose a permanent of
+    /// `from` they control (`from` is both), judged as it's chosen (701.4b); `exile`: "and exile it".
+    Behold {
+        from: Expr,
+        exile: bool,
+    },
+    /// 702.167a: the materials of a craft ability: exile from `from` (permanents the payer controls and/or
+    /// cards in their graveyard) at least `min` and at most `max` objects, chosen as it's paid.
+    Materials {
+        bind: Bind,
+        from: Expr,
+        min: u32,
+        max: u32,
+    },
 }
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default, Canon)]
@@ -1314,6 +1355,10 @@ pub struct Header {
     /// (`Some(true)`: this turn) can't be chosen; with none left, the ability is removed from the stack.
     #[canon(added)]
     pub unchosen: Option<bool>,
+    /// 700.2: "choose one; if COND, choose both / all instead": with `modes_any`, every mode when this holds as
+    /// the modes are chosen (an optional cost it names is announced before them, 601.2b), else one.
+    #[canon(added)]
+    pub modes_all_if: Option<Expr>,
 }
 
 // The derived text without `modes_any_if` when it is unset, so `tcg ir` prints other cards as before
@@ -1357,6 +1402,9 @@ impl core::fmt::Debug for Header {
         }
         if let Some(u) = &self.unchosen {
             d.field("unchosen", u);
+        }
+        if let Some(e) = &self.modes_all_if {
+            d.field("modes_all_if", e);
         }
         d.finish()
     }
@@ -1667,6 +1715,9 @@ pub enum Mod {
         /// down) is allowed when the spell it would become matches (`it` the card judged so).
         #[canon(added)]
         as_spell: Option<Pred>,
+        /// 712.8a: cast "transformed": a double-faced card, back face up from the stack on (disturb, 702.146a).
+        #[canon(added)]
+        transformed: bool,
     },
     /// `MayCast` with a name for its cost (`:as escape`), recorded like a named alternative cost
     /// (118.9: "if it escaped").
@@ -1680,6 +1731,8 @@ pub enum Mod {
         additional: Option<Cost>,
         #[canon(added)]
         each_turn: bool,
+        #[canon(added)]
+        transformed: bool,
     },
     /// 601.2b, 601.2f: an optional additional cost of this spell (buyback, 702.27a), asked as
     /// it is cast; paid, its name is recorded on the spell (`(cast-via NAME)`).
@@ -1859,6 +1912,9 @@ pub enum EventKind {
     CreateTokens,
     /// 115: an object becomes the target of a spell or ability (`source`: the spell or ability).
     BecomesTarget,
+    /// 732.1a: day becomes night or night becomes day (not the first change from neither); `action`
+    /// "day" or "night": only to that one (triggers only).
+    DayNight,
 }
 
 /// A phase an effect adds to a turn (500.8).

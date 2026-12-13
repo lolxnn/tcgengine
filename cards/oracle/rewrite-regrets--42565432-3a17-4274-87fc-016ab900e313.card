@@ -1,0 +1,10 @@
+(card "Rewrite Regrets"
+  (oracle-id "42565432-3a17-4274-87fc-016ab900e313")
+  (cost {3}{B})
+  (types sorcery)
+  ; Return target creature or planeswalker card with mana value 6 or less from your graveyard to the battlefield.
+  ; Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (spell
+    (target t (cards-in you graveyard (and (or creature planeswalker) (mana-value <= 6))))
+    (move t :to battlefield)
+    (empower-jace you 2)))

@@ -1,0 +1,12 @@
+(card "Ruinous Path"
+  (oracle-id "7b4aa101-3c8a-44b3-9d87-91a4fe4fbae4")
+  (cost {1}{B}{B})
+  (types sorcery)
+  ; Destroy target creature or planeswalker.
+  ; Awaken 4—{5}{B}{B} (If you cast this spell for {5}{B}{B}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {5}{B}{B})
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (destroy t)
+    (awaken l 4)))

@@ -1,0 +1,15 @@
+(card "Parasitic Grasp"
+  (oracle-id "d9763c75-75f7-4766-8cca-84c899796e3c")
+  (cost {1}{B})
+  (types instant)
+  ; Cleave {1}{B}{B}
+  (keyword cleave (cost {1}{B}{B}))
+  ; Parasitic Grasp deals 3 damage to target [Human] creature. You gain 3 life.
+  (spell
+    (target t (permanents (and creature (subtype human))))
+    (damage this 3 t)
+    (gain-life you 3))
+  (spell :via cleave
+    (target t (permanents creature))
+    (damage this 3 t)
+    (gain-life you 3)))

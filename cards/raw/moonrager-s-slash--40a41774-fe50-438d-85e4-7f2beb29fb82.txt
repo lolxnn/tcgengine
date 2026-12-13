@@ -1,0 +1,8 @@
+name: Moonrager's Slash
+oracle_id: 40a41774-fe50-438d-85e4-7f2beb29fb82
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if it's night.
+  Moonrager's Slash deals 3 damage to any target.

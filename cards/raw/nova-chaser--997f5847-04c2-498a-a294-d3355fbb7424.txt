@@ -1,0 +1,10 @@
+name: Nova Chaser
+oracle_id: 997f5847-04c2-498a-a294-d3355fbb7424
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental Warrior
+power/toughness: 10/2
+oracle_text:
+  Trample
+  Champion an Elemental (When this enters, sacrifice it unless you exile another Elemental you control. When this leaves the battlefield, that card returns to the battlefield.)
+keywords: Trample, Champion

@@ -1,0 +1,19 @@
+(card "Consign // Oblivion"
+  (oracle-id "8fe7436b-2467-486e-8a2d-7cbf21a65da9")
+  (half "Consign"
+    (cost {1}{U})
+    (types instant)
+    ; Return target nonland permanent to its owner's hand.
+    (spell
+      (target t (permanents (not land)))
+      (move t :to hand)))
+  (half "Oblivion"
+    (cost {4}{B})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Target opponent discards two cards.
+    (spell
+      (target p (opponents))
+      (choose ds (cards-in p hand) :by p :count 2 :hidden)
+      (discard ds))))

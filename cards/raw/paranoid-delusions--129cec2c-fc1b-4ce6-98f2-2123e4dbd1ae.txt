@@ -1,0 +1,9 @@
+name: Paranoid Delusions
+oracle_id: 129cec2c-fc1b-4ce6-98f2-2123e4dbd1ae
+layout: normal
+mana_cost: {U}{B}
+type_line: Sorcery
+oracle_text:
+  Target player mills three cards.
+  Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+keywords: Mill, Cipher

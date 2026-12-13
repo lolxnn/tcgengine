@@ -1,0 +1,16 @@
+name: Mouth // Feed
+oracle_id: 980f6341-3c13-4405-8550-b838b228f788
+layout: split
+faces: 2
+face 1: Mouth
+  mana_cost: {2}{G}
+  type_line: Sorcery
+  oracle_text:
+    Create a 3/3 green Hippo creature token.
+face 2: Feed
+  mana_cost: {3}{G}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Draw a card for each creature you control with power 3 or greater.
+keywords: Aftermath

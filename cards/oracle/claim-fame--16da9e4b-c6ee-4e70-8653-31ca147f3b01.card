@@ -1,0 +1,18 @@
+(card "Claim // Fame"
+  (oracle-id "16da9e4b-c6ee-4e70-8653-31ca147f3b01")
+  (half "Claim"
+    (cost {B})
+    (types sorcery)
+    ; Return target creature card with mana value 2 or less from your graveyard to the battlefield.
+    (spell
+      (target c (cards-in you graveyard (and creature (mana-value <= 2))))
+      (move c :to battlefield)))
+  (half "Fame"
+    (cost {1}{R})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Target creature gets +2/+0 and gains haste until end of turn.
+    (spell
+      (target t creature-permanent)
+      (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword haste)))))))

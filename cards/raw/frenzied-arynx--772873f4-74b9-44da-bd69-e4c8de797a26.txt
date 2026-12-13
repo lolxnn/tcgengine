@@ -1,0 +1,11 @@
+name: Frenzied Arynx
+oracle_id: 772873f4-74b9-44da-bd69-e4c8de797a26
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Cat Beast
+power/toughness: 3/3
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Trample
+  {4}{R}{G}: This creature gets +3/+0 until end of turn.
+keywords: Trample, Riot

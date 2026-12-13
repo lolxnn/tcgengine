@@ -1,0 +1,10 @@
+(card "Wolf Strike"
+  (oracle-id "34237f39-1db3-4b3d-b87b-5fd1fbd5462a")
+  (cost {2}{G})
+  (types instant)
+  ; Target creature you control gets +2/+0 until end of turn if it's night. Then it deals damage equal to its power to target creature you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (if (is-night) (effect :end-of-turn (affect a (modify-pt 2 0))))
+    (damage a (power a) b)))

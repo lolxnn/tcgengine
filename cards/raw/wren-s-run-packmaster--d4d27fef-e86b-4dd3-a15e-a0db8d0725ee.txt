@@ -1,0 +1,11 @@
+name: Wren's Run Packmaster
+oracle_id: d4d27fef-e86b-4dd3-a15e-a0db8d0725ee
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 5/5
+oracle_text:
+  Champion an Elf (When this creature enters, sacrifice it unless you exile another Elf you control. When this creature leaves the battlefield, that card returns to the battlefield.)
+  {2}{G}: Create a 2/2 green Wolf creature token.
+  Wolves you control have deathtouch.
+keywords: Champion

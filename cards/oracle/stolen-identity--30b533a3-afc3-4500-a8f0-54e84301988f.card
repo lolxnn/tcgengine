@@ -1,0 +1,11 @@
+(card "Stolen Identity"
+  (oracle-id "30b533a3-afc3-4500-a8f0-54e84301988f")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target artifact or creature.
+  ; Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+  (spell
+    (target t (permanents (or artifact creature)))
+    (create-token-copy t)
+    (cipher))
+  (keyword cipher))

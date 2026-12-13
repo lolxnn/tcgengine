@@ -1,0 +1,10 @@
+name: Tanuki Transplanter
+oracle_id: 4d1c7f42-19ef-405e-9edc-50a81b78f97c
+layout: normal
+mana_cost: {3}{G}
+type_line: Artifact Creature — Equipment Dog
+power/toughness: 2/4
+oracle_text:
+  Whenever this creature or equipped creature attacks, add an amount of {G} equal to its power. Until end of turn, you don't lose this mana as steps and phases end.
+  Reconfigure {3} ({3}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)
+keywords: Reconfigure

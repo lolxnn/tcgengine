@@ -1,0 +1,10 @@
+name: Theorist's Sanctum
+oracle_id: 37513bd8-7303-4ac6-a7a7-224184faf758
+layout: normal
+mana_cost: 
+type_line: Land — Island
+oracle_text:
+  ({T}: Add {U}.)
+  As this land enters, you may behold a Jace. If you don't, this land enters tapped. (To behold a Jace, choose a Jace you control or reveal a Jace card from your hand.)
+  {2}{U}, {T}: Empower Jace 2.
+keywords: Empower Jace, Behold

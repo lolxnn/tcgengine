@@ -1,0 +1,5 @@
+name: Gutter Skulker // Gutter Shortcut
+oracle_id: d2d753d4-3bb7-4503-8cc0-8f948b7a461e
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If Gutter Skulker or the creature enchanted by Gutter Shortcut is attacking with another creature and becomes blocked, removing the other creature from combat doesn't cause it to become unblocked.

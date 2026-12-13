@@ -1,0 +1,8 @@
+name: Urgent Necropsy
+oracle_id: 378a6203-0d47-4165-bdc2-43dfdfb4d15d
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, collect evidence X, where X is the total mana value of the permanents this spell targets.
+  Destroy up to one target artifact, up to one target creature, up to one target enchantment, and up to one target planeswalker.

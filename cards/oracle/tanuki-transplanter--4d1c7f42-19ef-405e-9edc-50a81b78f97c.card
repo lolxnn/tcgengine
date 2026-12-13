@@ -1,0 +1,13 @@
+(card "Tanuki Transplanter"
+  (oracle-id "4d1c7f42-19ef-405e-9edc-50a81b78f97c")
+  (cost {3}{G})
+  (types artifact creature)
+  (subtypes equipment dog)
+  (pt 2 4)
+  ; Whenever this creature or equipped creature attacks, add an amount of {G} equal to its power. Until end of turn, you don't lose this mana as steps and phases end.
+  ; (The power of the creature that attacked, as the ability resolves, or as it last existed: ruling.)
+  (triggered (attacks x (or (is this) (is (enchanted))))
+    (let n (power x))
+    (for-each _ n (add-mana you {G} :until end-of-turn)))
+  ; Reconfigure {3} ({3}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)
+  (keyword reconfigure (cost {3})))

@@ -366,6 +366,12 @@ impl Session {
                     };
                     Some(("head", text, "701.27", vec![oid(*object)]))
                 }
+                Event::DayNight { to, .. } => Some((
+                    "head",
+                    format!("It becomes {}", if *to == tcg_kernel::DayNight::Night { "night" } else { "day" }),
+                    "732.1",
+                    vec![],
+                )),
                 Event::ShieldUsed { amount, .. } => {
                     Some(("detail", format!("{amount} damage is prevented"), "615.1", vec![]))
                 }

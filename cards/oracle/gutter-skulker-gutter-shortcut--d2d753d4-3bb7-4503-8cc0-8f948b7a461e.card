@@ -1,0 +1,23 @@
+(card "Gutter Skulker"
+  (oracle-id "d2d753d4-3bb7-4503-8cc0-8f948b7a461e")
+  (cost {3}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; This creature can't be blocked as long as it's attacking alone.
+  (static :if (and (holds this attacking) (= (count (permanents (and creature attacking))) 1))
+    (affect this (unblockable)))
+  ; Disturb {3}{U}
+  (keyword disturb (cost {3}{U}))
+  (back-face "Gutter Shortcut"
+    (types enchantment)
+    (subtypes aura)
+    (colors blue)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature can't be blocked as long as it's attacking alone.
+    (static
+      :if (and (holds (enchanted) attacking) (= (count (permanents (and creature attacking))) 1))
+      (affect (enchanted) (unblockable)))
+    ; If Gutter Shortcut would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

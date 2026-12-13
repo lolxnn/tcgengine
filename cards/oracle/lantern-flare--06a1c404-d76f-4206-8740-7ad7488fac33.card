@@ -1,0 +1,16 @@
+(card "Lantern Flare"
+  (oracle-id "06a1c404-d76f-4206-8740-7ad7488fac33")
+  (cost {1}{W})
+  (types instant)
+  ; Cleave {X}{R}{W}
+  (keyword cleave (cost {X}{R}{W}))
+  ; Lantern Flare deals X damage to target creature or planeswalker and you gain X life. [X is the number of creatures you control.]
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (let n (count (permanents (and creature (controlled-by you)))))
+    (damage this n t)
+    (gain-life you n))
+  (spell :via cleave
+    (target t (permanents (or creature planeswalker)))
+    (damage this x t)
+    (gain-life you x)))

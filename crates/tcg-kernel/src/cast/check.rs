@@ -87,6 +87,10 @@ impl Game {
             (!self.permissions(p, o).is_empty() || st.on_adventure(o, p))
                 || self.prepare_caster(o) == Some(p)
                 || self.spell_permission(p, o)
+                // 702.127a: an aftermath half, from its owner's graveyard.
+                || st.object(o).is_some_and(|x| {
+                    x.zone == Zone::Graveyard && x.owner == p && self.aftermath_half(x.card).is_some()
+                })
         });
         // 903.8: a commander its owner may cast from the command zone.
         let from_graveyard =
@@ -637,6 +641,12 @@ impl Game {
             } else if h.entwine && !(ones == 1 || m == all) {
                 return false;
             }
+            // 700.2: "choose one; if COND, choose all instead": all of them when it holds, else one.
+            if let Some(every) = self.modes_all(c, h)
+                && (if every { m != all } else { ones != 1 })
+            {
+                return false;
+            }
             if h.modes_up_to.is_some_and(|n| ones > u32::from(n)) {
                 return false;
             }
@@ -886,6 +896,15 @@ impl Game {
     }
 
     fn mod_permissions(&self, p: PlayerId, o: ObjectId, zone: crate::state::Zone) -> Vec<CastMode> {
+        // 712.8a: a permission to cast it "transformed" casts its back face (not a land's: 305.9); a card
+        // without one isn't cast by it.
+        let back_face = |transformed: bool| -> Option<CastFace> {
+            if !transformed {
+                return Some(CastFace::Front);
+            }
+            let card = self.state.object(o)?.card;
+            self.db.back_of(card).filter(|&b| !self.db.def(b).has_type(CardType::Land)).map(|_| CastFace::Back)
+        };
         self.legal_mods_env(Subject::Object(o))
             .into_iter()
             .filter_map(|(m, ctx, env)| {
@@ -898,7 +917,7 @@ impl Game {
                 };
                 match m {
                     // (`:as-spell`: judged way by way, in `cast_modes`.)
-                    Mod::MayCast { from, cost, exile, additional, as_spell: None, .. }
+                    Mod::MayCast { from, cost, exile, additional, as_spell: None, transformed, .. }
                         if crate::interp::zone_of(from) == zone && ctx.you == p =>
                     {
                         Some(CastMode {
@@ -907,7 +926,7 @@ impl Game {
                             coupled: true,
                             face_down: false,
                             down_as: crate::state::FaceDown::Plain,
-                            face: CastFace::Front,
+                            face: back_face(transformed)?,
                             label: None,
                             extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
                             under: None,
@@ -915,7 +934,7 @@ impl Game {
                             instant: false,
                         })
                     }
-                    Mod::MayCastNamed { from, cost, exile, label, additional, .. }
+                    Mod::MayCastNamed { from, cost, exile, label, additional, transformed, .. }
                         if crate::interp::zone_of(from) == zone && ctx.you == p =>
                     {
                         // The name is the cost's, or, setting none, the permission's own (`cast_modes` then
@@ -927,7 +946,7 @@ impl Game {
                             coupled: true,
                             face_down: false,
                             down_as: crate::state::FaceDown::Plain,
-                            face: CastFace::Front,
+                            face: back_face(transformed)?,
                             label,
                             extra: additional.map(|c| self.fix_cost(ctx, &env, c)),
                             under,
@@ -1029,6 +1048,20 @@ impl Game {
     /// cost is a morph cost (`megamorph` tells which).
     pub(crate) fn morph_cost(&self, card: crate::db::CardId) -> Option<Cost> {
         self.morph(card).map(|m| m.0)
+    }
+
+    /// 702.127a: the half of a split card that has aftermath (0 left, 1 right), its printed keyword: cast only
+    /// from a graveyard, from its owner's under the keyword itself, and exiled as it leaves the stack.
+    pub(crate) fn aftermath_half(&self, card: crate::db::CardId) -> Option<u8> {
+        let (l, r) = self.db.halves_of(card)?;
+        let has = |c| self.db.def(c).abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "aftermath"));
+        if has(l) {
+            Some(0)
+        } else if has(r) {
+            Some(1)
+        } else {
+            None
+        }
     }
 
     /// The morph cost, whether it is a megamorph cost (702.37b), and what the card is face down
@@ -1303,9 +1336,15 @@ impl Game {
             };
             let (cost, extra) = match m {
                 Mod::MayPlayFree if ctx.you == p => (Cost::default(), None),
-                Mod::MayCast { from, cost: Some(c), exile: false, additional, as_spell: None, .. }
-                    if ctx.you == p && obj.zone == Zone::Exile && crate::interp::zone_of(from) == Zone::Exile =>
-                {
+                Mod::MayCast {
+                    from,
+                    cost: Some(c),
+                    exile: false,
+                    additional,
+                    as_spell: None,
+                    transformed: false,
+                    ..
+                } if ctx.you == p && obj.zone == Zone::Exile && crate::interp::zone_of(from) == Zone::Exile => {
                     (self.fix_cost(ctx, &env, c), additional.map(|c| self.fix_cost(ctx, &env, c)))
                 }
                 _ => continue,
@@ -1401,6 +1440,14 @@ impl Game {
         // 709.3: a split card is cast as one of its halves, never whole: each way becomes one way
         // per half (for the half's mana cost, unless the way has a cost of its own).
         if let Some((l, r)) = self.db.halves_of(obj.card) {
+            // 702.127a: an aftermath half may be cast from its owner's graveyard (as any spell from there,
+            // for its mana cost or an alternative cost), and from no other zone.
+            let after = self.aftermath_half(obj.card);
+            let graveyard = obj.zone == Zone::Graveyard;
+            let own_graveyard: Vec<CastMode> = match after {
+                Some(_) if graveyard && obj.owner == p => normal(false).filter(|w| !w.face_down).collect(),
+                _ => Vec::new(),
+            };
             out = out
                 .into_iter()
                 .filter(|m| m.face == CastFace::Front && !m.face_down)
@@ -1413,6 +1460,17 @@ impl Game {
                         CastMode { alt: Some(alt), face: CastFace::Half(h), ..m.clone() }
                     })
                 })
+                .filter(|m| m.face != CastFace::Half(after.unwrap_or(2)) || graveyard)
+                .chain(own_graveyard.into_iter().filter_map(|m| {
+                    let h = after?;
+                    let half = if h == 0 { l } else { r };
+                    let own = self.db.def(half).mana_cost.unwrap_or_default();
+                    let mut alt = m.alt.clone().unwrap_or(Cost { mana: Some(own), parts: Vec::new() });
+                    own_cost(&mut alt, &own);
+                    Some(CastMode { alt: Some(alt), face: CastFace::Half(h), ..m })
+                }))
+                // 702.127a: cast from a graveyard, under whatever permission, it is exiled as it leaves the stack.
+                .map(|m| CastMode { exile: m.exile || (graveyard && Some(m.face) == after.map(CastFace::Half)), ..m })
                 .collect();
         } else if out.iter().any(|m| m.alt.as_ref().is_some_and(|a| a.parts.contains(&HALF_COST))) {
             // The same of an adventurer or a prototype card: cast as any of its faces under the permission

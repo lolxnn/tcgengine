@@ -1,0 +1,22 @@
+name: Graveyard Trespasser // Graveyard Glutton
+oracle_id: 0bbd6cad-9b6f-45a6-9f2e-d7b4853586ae
+layout: transform
+faces: 2
+face 1: Graveyard Trespasser
+  mana_cost: {2}{B}
+  type_line: Creature — Human Werewolf
+  power/toughness: 3/3
+  oracle_text:
+    Ward—Discard a card.
+    Whenever this creature enters or attacks, exile up to one target card from a graveyard. If a creature card was exiled this way, each opponent loses 1 life and you gain 1 life.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Graveyard Glutton
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  color_indicator: B
+  oracle_text:
+    Ward—Discard a card.
+    Whenever this creature enters or attacks, exile up to two target cards from graveyards. For each creature card exiled this way, each opponent loses 1 life and you gain 1 life.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Ward, Nightbound

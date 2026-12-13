@@ -1,0 +1,19 @@
+name: Drogskol Infantry // Drogskol Armaments
+oracle_id: 389bcb9f-4e66-4704-9968-a1c1574ec2c8
+layout: transform
+faces: 2
+face 1: Drogskol Infantry
+  mana_cost: {1}{W}
+  type_line: Creature — Spirit Soldier
+  power/toughness: 2/2
+  oracle_text:
+    Disturb {3}{W} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Drogskol Armaments
+  mana_cost: 
+  type_line: Enchantment — Aura
+  color_indicator: W
+  oracle_text:
+    Enchant creature
+    Enchanted creature gets +2/+2.
+    If Drogskol Armaments would be put into a graveyard from anywhere, exile it instead.
+keywords: Transform, Enchant, Disturb

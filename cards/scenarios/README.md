@@ -70,6 +70,7 @@ two is one):
     (assert library A "Forest" 2)         ; how many of a card in the library
     (assert library-at A 1 "Swamp")       ; the card at a position: 1 the top, -1 the bottom
     (assert monarch B) (assert monarch none)   ; who is the monarch (726)
+    (assert day-night night)              ; day, night or neither (732.1)
     (assert command A "Name" 1)           ; cards A owns in the command zone ("-": any)
     (assert commander-damage B "Name" 21) ; combat damage that commander dealt B this game (903.10a)
 

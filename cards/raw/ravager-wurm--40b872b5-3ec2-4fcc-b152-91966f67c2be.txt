@@ -1,0 +1,12 @@
+name: Ravager Wurm
+oracle_id: 40b872b5-3ec2-4fcc-b152-91966f67c2be
+layout: normal
+mana_cost: {3}{R}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 4/5
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  When this creature enters, choose up to one —
+  • This creature fights target creature you don't control.
+  • Destroy target land with an activated ability that isn't a mana ability.
+keywords: Fight, Riot

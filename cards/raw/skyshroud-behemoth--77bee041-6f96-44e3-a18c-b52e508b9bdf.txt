@@ -1,0 +1,10 @@
+name: Skyshroud Behemoth
+oracle_id: 77bee041-6f96-44e3-a18c-b52e508b9bdf
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Beast
+power/toughness: 10/10
+oracle_text:
+  Fading 2 (This creature enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  This creature enters tapped.
+keywords: Fading

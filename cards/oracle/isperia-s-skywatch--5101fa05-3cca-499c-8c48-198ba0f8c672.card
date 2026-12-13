@@ -1,0 +1,12 @@
+(card "Isperia's Skywatch"
+  (oracle-id "5101fa05-3cca-499c-8c48-198ba0f8c672")
+  (cost {5}{U})
+  (types creature)
+  (subtypes vedalken knight)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (detain t)))

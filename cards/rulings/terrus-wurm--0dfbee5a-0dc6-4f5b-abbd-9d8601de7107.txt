@@ -1,0 +1,5 @@
+name: Terrus Wurm
+oracle_id: 0dfbee5a-0dc6-4f5b-abbd-9d8601de7107
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Exiling the creature card with scavenge is part of the cost of activating the scavenge ability. Once the ability is activated and the cost is paid, it’s too late to stop the ability from being activated by trying to remove the creature card from the graveyard.

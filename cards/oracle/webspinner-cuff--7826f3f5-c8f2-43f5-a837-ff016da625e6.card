@@ -1,0 +1,12 @@
+(card "Webspinner Cuff"
+  (oracle-id "7826f3f5-c8f2-43f5-a837-ff016da625e6")
+  (cost {2}{G})
+  (types artifact creature)
+  (subtypes equipment spider)
+  (pt 1 4)
+  ; Reach
+  (keyword reach)
+  ; Equipped creature gets +1/+4 and has reach.
+  (static (affect (enchanted) (modify-pt 1 4) (add-ability (keyword reach))))
+  ; Reconfigure {4} ({4}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)
+  (keyword reconfigure (cost {4})))

@@ -1,0 +1,16 @@
+name: Struggle // Survive
+oracle_id: 0b1f2522-960c-405f-9622-4cadbc7ba545
+layout: split
+faces: 2
+face 1: Struggle
+  mana_cost: {2}{R}
+  type_line: Instant
+  oracle_text:
+    Struggle deals damage to target creature equal to the number of lands you control.
+face 2: Survive
+  mana_cost: {1}{G}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Each player shuffles their graveyard into their library.
+keywords: Aftermath

@@ -1,0 +1,16 @@
+(card "Dodgy Jalopy"
+  (oracle-id "469d820d-b7a6-414a-af18-71c1b1e42da5")
+  (cost {2}{G})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 0 5)
+  ; Trample
+  (keyword trample)
+  ; Dodgy Jalopy's power is equal to the greatest mana value among creatures you control.
+  (static
+    (affect this
+      (cda-pt (max-over c (permanents (and creature (controlled-by you))) (mana-value c)) 5)))
+  ; Crew 3
+  (keyword crew 3)
+  ; Scavenge {2}{G} ({2}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+  (keyword scavenge {2}{G}))

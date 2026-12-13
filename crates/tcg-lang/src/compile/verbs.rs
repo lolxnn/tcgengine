@@ -556,6 +556,15 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (become-monarch P)
         //: The player becomes the monarch (726.1).
         "become-monarch" => Verb::BecomeMonarch(typed(0, &[Ty::Player], cx)?),
+        //: (become-day)
+        //: It becomes day (732.1): from night, "night becomes day" (732.1a); from neither, the first designation.
+        //: Nothing happens if it is day already. As it becomes day, each nightbound permanent back face up
+        //: transforms (702.145e).
+        "become-day" => Verb::BecomeDayNight(false),
+        //: (become-night)
+        //: It becomes night (732.1), as `become-day`; as it does, each daybound permanent front face up transforms
+        //: (702.145b).
+        "become-night" => Verb::BecomeDayNight(true),
         //: (extra-turn P)
         //: The player takes an extra turn after this one (500.7).
         "extra-turn" => Verb::ExtraTurn(typed(0, &[Ty::Player], cx)?),
@@ -604,7 +613,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: They become unattached and stay on the battlefield (701.3d).
         "unattach" => Verb::Unattach(objs(0, cx)?),
         //: (transform OBJECTS)
-        //: Turn each double-faced permanent's other face up (701.27a).
+        //: Turn each double-faced permanent's other face up (701.27a); a daybound or nightbound one
+        //: transforms only as it becomes night or day, never by this (702.145b, 702.145e).
         "transform" => Verb::Transform(objs(0, cx)?),
         //: (turn-face-down OBJECTS)
         //: Turn them face down (708.2), not double-faced ones (712.13); those who knew the cards still do.
@@ -622,6 +632,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: Attach an Aura, Equipment or Fortification to it (701.3a); nothing happens if it can't be attached to
         //: it, already is, or is something else (701.3b).
         "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object, Ty::Player], cx)? },
+        //: (encode CARD CREATURE)
+        //: Exile the card encoded on the creature (702.99a-b), which `(encoded-on CARD)` then reads. Nothing
+        //: happens if the card is a spell not represented by a card (a copy, 702.99a) or the creature isn't
+        //: a creature on the battlefield; a card already in exile is encoded where it is.
+        "encode" => Verb::Encode { card: typed(0, &[Ty::Object], cx)?, on: typed(1, &[Ty::Object], cx)? },
         //: (exile-linked OBJECTS [:face-down])
         //: Exile them, linked to this object's other abilities, which read them with `(linked)` (607.1);
         //: `:face-down` exiles them face down (406.3).
@@ -650,7 +665,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: Inside `as-enters`: the permanent enters with N counters of that kind (614.1c, 122.6), N computed from
         //: what the statements before it did: "this permanent enters with a +1/+1 counter on it for each creature
         //: sacrificed this way" (702.82a). A number that needs no choice as it enters is `(modify (with-counters
-        //: KIND N))`.
+        //: KIND N))`. `(as r (enter-with-counters …))` binds whether the counters will be put: false on a permanent
+        //: that can't have them (122.1; riot: "if you don't, it gains haste" then gives haste, its rulings).
         "enter-with-counters" if cx.as_enters => {
             let k =
                 pos.first().ok_or_else(|| Error { message: "(enter-with-counters KIND N)".into(), span: x.span() })?;

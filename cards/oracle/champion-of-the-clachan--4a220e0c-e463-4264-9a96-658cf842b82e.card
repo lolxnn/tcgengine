@@ -1,0 +1,14 @@
+(card "Champion of the Clachan"
+  (oracle-id "4a220e0c-e463-4264-9a96-658cf842b82e")
+  (cost {3}{W})
+  (types creature)
+  (subtypes kithkin knight)
+  (pt 4 5)
+  ; Flash
+  (keyword flash)
+  ; As an additional cost to cast this spell, behold a Kithkin and exile it. (Exile a Kithkin you control or a Kithkin card from your hand.)
+  (additional-cost (cost (behold (subtype kithkin) :exile)))
+  ; Other Kithkin you control get +1/+1.
+  (static (affect (permanents (and (subtype kithkin) other (controlled-by you))) (modify-pt 1 1)))
+  ; When this creature leaves the battlefield, return the exiled card to its owner's hand.
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to hand)))

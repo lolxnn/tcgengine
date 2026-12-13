@@ -1,0 +1,11 @@
+(card "Inspired Tethermage"
+  (oracle-id "80c2784b-f27d-4a51-9380-171eb32b961d")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 3 2)
+  ; Whenever you put one or more loyalty counters on a planeswalker, put a +1/+1 counter on this creature.
+  (triggered (one-or-more (counters-put _ planeswalker :by you :kind loyalty))
+    (put-counters this +1/+1 1))
+  ; {6}: Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (activated (cost {6}) (empower-jace you 2)))

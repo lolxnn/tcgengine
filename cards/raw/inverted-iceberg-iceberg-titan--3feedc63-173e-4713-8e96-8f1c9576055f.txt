@@ -1,0 +1,18 @@
+name: Inverted Iceberg // Iceberg Titan
+oracle_id: 3feedc63-173e-4713-8e96-8f1c9576055f
+layout: transform
+faces: 2
+face 1: Inverted Iceberg
+  mana_cost: {1}{U}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, mill a card, then draw a card. (To mill a card, put the top card of your library into your graveyard.)
+    Craft with artifact {4}{U}{U} ({4}{U}{U}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Iceberg Titan
+  mana_cost: 
+  type_line: Artifact Creature — Golem
+  power/toughness: 6/6
+  color_indicator: U
+  oracle_text:
+    Whenever this creature attacks, you may tap or untap target artifact or creature.
+keywords: Craft, Transform, Mill

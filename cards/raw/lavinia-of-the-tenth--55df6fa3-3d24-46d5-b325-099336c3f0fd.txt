@@ -1,0 +1,10 @@
+name: Lavinia of the Tenth
+oracle_id: 55df6fa3-3d24-46d5-b325-099336c3f0fd
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 4/4
+oracle_text:
+  Protection from red
+  When Lavinia enters, detain each nonland permanent your opponents control with mana value 4 or less. (Until your next turn, those permanents can't attack or block and their activated abilities can't be activated.)
+keywords: Protection, Detain

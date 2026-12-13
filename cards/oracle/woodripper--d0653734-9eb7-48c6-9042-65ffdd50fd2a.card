@@ -1,0 +1,12 @@
+(card "Woodripper"
+  (oracle-id "d0653734-9eb7-48c6-9042-65ffdd50fd2a")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 6)
+  ; Fading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  (keyword fading 3)
+  ; {1}, Remove a fade counter from this creature: Destroy target artifact.
+  (activated (cost {1} (remove-counters fade 1))
+    (target t (permanents artifact))
+    (destroy t)))

@@ -1,0 +1,8 @@
+name: Behind the Mask
+oracle_id: 85ac3efc-5e19-4661-b52f-116f57e39581
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Behind the Mask will overwrite any previous effects that set a creature or Vehicle's power and toughness to specific numbers. Effects that otherwise modify its power and toughness will still apply no matter when they took effect. The same is true for +1/+1 counters.
+- 2024-02-02 (wotc): If Behind the Mask causes a Vehicle to become an artifact creature, it doesn't count as "crewing" that Vehicle for any ability that would trigger off of a Vehicle becoming crewed.
+- 2024-02-02 (wotc): If you can't exile enough cards to meet or exceed the required mana value, you can't choose to collect evidence at all.
+- 2024-02-02 (wotc): Once you've announced that you're casting a spell, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to stop you from collecting evidence.

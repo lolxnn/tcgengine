@@ -1,0 +1,9 @@
+name: Inspired Idea
+oracle_id: 5f1386d5-b802-46b2-9803-275621ebda80
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Cleave {3}{U}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Draw three cards. [Your maximum hand size is reduced by three for the rest of the game.]
+keywords: Cleave

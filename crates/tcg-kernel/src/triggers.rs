@@ -182,8 +182,10 @@ fn kernel_only(e: &Event) -> bool {
             | Event::TriggerEventChosen { .. }
             | Event::EndEffect { .. }
             | Event::Link { .. }
+            | Event::Encode { .. }
             | Event::JoinCombat { .. }
             | Event::WillEnterTransformed { .. }
+            | Event::WillBeCrafted { .. }
             | Event::WatchFailed { .. }
             | Event::ExcessDamage { .. }
             | Event::EndTurn
@@ -228,7 +230,8 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::DoorUnlocked
         | EventKind::Plotted
         | EventKind::KeywordAction
-        | EventKind::BecomesTarget => true,
+        | EventKind::BecomesTarget
+        | EventKind::DayNight => true,
         // 104.3: winning ends the game; nothing would resolve. A forbid rule only (Platinum Angel).
         EventKind::WinGame => false,
     }
@@ -1565,6 +1568,11 @@ impl Game {
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
             }
+            // 732.1a: "day becomes night or night becomes day": not the first change from neither.
+            (EventKind::DayNight, Event::DayNight { to, from }) => {
+                from.is_some()
+                    && p.action.as_deref().is_none_or(|a| (a == "night") == (*to == crate::state::DayNight::Night))
+            }
             (EventKind::Plotted, Event::Plot { object }) => {
                 set(env, p.object, Value::Object(*object));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
@@ -1990,6 +1998,7 @@ mod tests {
             EventKind::RemoveCounters,
             EventKind::CreateTokens,
             EventKind::BecomesTarget,
+            EventKind::DayNight,
         ];
         for k in all {
             let sample = match k {
@@ -2032,6 +2041,9 @@ mod tests {
                 EventKind::Untap => Event::Untap { object: o },
                 EventKind::DoorUnlocked => Event::Unlock { object: o, half: 0, door: crate::db::CardId(0) },
                 EventKind::Plotted => Event::Plot { object: o },
+                EventKind::DayNight => {
+                    Event::DayNight { to: crate::state::DayNight::Night, from: Some(crate::state::DayNight::Day) }
+                }
                 EventKind::KeywordAction => {
                     Event::KeywordAction { player: p, action: "scry".into(), object: None, with: None }
                 }

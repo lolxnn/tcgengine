@@ -1,0 +1,19 @@
+(card "Leave // Chance"
+  (oracle-id "dff5d16f-3a41-4873-8188-076e77f18c75")
+  (half "Leave"
+    (cost {1}{W})
+    (types instant)
+    ; Return any number of target permanents you own to your hand.
+    (spell
+      (target ts (permanents (owned-by you)) :any-number)
+      (move ts :to hand)))
+  (half "Chance"
+    (cost {3}{R})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Discard any number of cards, then draw that many cards.
+    (spell
+      (choose cs (cards-in you hand) :by you :up-to (count (cards-in you hand)))
+      (as d (discard cs))
+      (draw you (count d)))))

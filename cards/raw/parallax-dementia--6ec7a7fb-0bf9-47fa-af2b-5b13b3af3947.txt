@@ -1,0 +1,11 @@
+name: Parallax Dementia
+oracle_id: 6ec7a7fb-0bf9-47fa-af2b-5b13b3af3947
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Fading 1 (This enchantment enters with one fade counter on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  Enchanted creature gets +3/+2.
+  When this Aura leaves the battlefield, destroy enchanted creature. That creature can't be regenerated.
+keywords: Fading, Enchant

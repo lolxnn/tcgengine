@@ -1,0 +1,19 @@
+name: The Enigma Jewel // Locus of Enlightenment
+oracle_id: c0d2bdd9-1e68-4d3a-83f8-ec2ba440a494
+layout: transform
+faces: 2
+face 1: The Enigma Jewel
+  mana_cost: {U}
+  type_line: Legendary Artifact
+  oracle_text:
+    The Enigma Jewel enters tapped.
+    {T}: Add {C}{C}. Spend this mana only to activate abilities.
+    Craft with four or more nonlands with activated abilities {8}{U} ({8}{U}, Exile this artifact, Exile the four or more from among other permanents you control and/or cards in your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Locus of Enlightenment
+  mana_cost: 
+  type_line: Legendary Artifact
+  color_indicator: U
+  oracle_text:
+    Locus of Enlightenment has each activated ability of the exiled cards used to craft it. You may activate each of those abilities only once each turn.
+    Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.
+keywords: Craft, Transform

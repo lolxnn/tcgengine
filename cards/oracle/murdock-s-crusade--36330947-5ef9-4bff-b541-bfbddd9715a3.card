@@ -1,0 +1,17 @@
+(card "Murdock's Crusade"
+  (oracle-id "36330947-5ef9-4bff-b541-bfbddd9715a3")
+  (cost {1}{W})
+  (types sorcery)
+  ; Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)
+  (keyword teamwork 4)
+  ; Choose one. If this spell was cast using teamwork, choose both instead.
+  ; • Street Justice — Exile target creature with toughness 4 or greater.
+  ; • Legal Justice — Exile target enchantment with mana value 4 or greater.
+  (spell
+    (choose-one :all-if (holds this (cast-via teamwork))
+      (mode
+        (target t (permanents (and creature (toughness >= 4))))
+        (exile t))
+      (mode
+        (target e (permanents (and enchantment (mana-value >= 4))))
+        (exile e)))))

@@ -1,0 +1,35 @@
+(card "Katilda, Dawnhart Martyr"
+  (oracle-id "493b2820-c250-48bd-9f3c-e1b5639ee101")
+  (cost {1}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit warlock)
+  (pt 0 0)
+  ; Flying, lifelink, protection from Vampires
+  (keyword flying)
+  (keyword lifelink)
+  (static (affect this (protection (subtype vampire))))
+  ; Katilda's power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and (or (subtype spirit) enchantment) (controlled-by you))))
+        (count (permanents (and (or (subtype spirit) enchantment) (controlled-by you)))))))
+  ; Disturb {3}{W}{W}
+  (keyword disturb (cost {3}{W}{W}))
+  (back-face "Katilda's Rising Dawn"
+    (supertypes legendary)
+    (types enchantment)
+    (subtypes aura)
+    (colors white)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments.
+    (static
+      (affect (enchanted)
+        (add-ability (keyword flying))
+        (add-ability (keyword lifelink))
+        (protection (subtype vampire))
+        (modify-pt (count (permanents (and (or (subtype spirit) enchantment) (controlled-by you))))
+          (count (permanents (and (or (subtype spirit) enchantment) (controlled-by you)))))))
+    ; If Katilda's Rising Dawn would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

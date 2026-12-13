@@ -1,0 +1,8 @@
+name: Violent Echoes
+oracle_id: e8ecec61-cc47-4051-a599-0e7470764488
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Instant
+oracle_text:
+  Violent Echoes deals 6 damage to target creature or planeswalker. If excess damage was dealt to that permanent this way, empower Jace X, where X is that excess damage. (Put that many loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

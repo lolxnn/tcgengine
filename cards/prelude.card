@@ -202,6 +202,28 @@
 (defkeyword flashback ((c mana))
   (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost (mana c)) :exile))))
 
+; 702.146a Disturb [cost]: "You may cast this card transformed from your graveyard by paying [cost]
+; rather than its mana cost" (712.8a: back face up on the stack, judged by that face, 712.8c-d, with its
+; front face's mana value, 202.3b); 702.146b: it enters back face up (712.10). "If it was cast with
+; disturb" is `(cast-via disturb)`. The back face's "If it would be put into a graveyard from anywhere,
+; exile it instead" is printed text: `(static :zone any (replace (moves _ (is this) :to graveyard) …))`.
+(defkeyword disturb ((c cost))
+  (static :zone graveyard
+    (affect this (may-cast :from graveyard :cost (cost (given c)) :as disturb :transformed))))
+
+; 702.127a Aftermath, inside a split card's `half`: "You may cast this half of this split card from your
+; graveyard," "This half of this split card can't be cast from any zone other than a graveyard," and "If
+; this spell was cast from a graveyard, exile it instead of putting it anywhere else any time it would
+; leave the stack." The kernel reads the keyword from the half (its casting ways, 709.3; free casts too).
+(defkeyword aftermath ())
+
+; 702.148a Cleave [cost]: "You may cast this spell by paying [cost] rather than paying its mana cost" and
+; "If this spell's cleave cost was paid, change its text by removing all text found within square
+; brackets": the card writes that text as `(spell :via cleave …)` beside its own (702.148b, 612; a copy
+; keeps it, 707.10). An {X} in the cost is announced for it (601.2b).
+(defkeyword cleave ((c cost))
+  (static :zone any (affect (players) (alternative-cost (is this) (cost (given c)) :as cleave))))
+
 ; 702.91a Battle cry: "Whenever this creature attacks, each other attacking creature gets +1/+0
 ; until end of turn." The creatures affected are fixed as it resolves (611.2c).
 (defkeyword battle-cry ()
@@ -216,6 +238,18 @@
 ; 702.126a Improvise: "For each generic mana in this spell's total cost, you may tap an untapped artifact you
 ; control rather than pay that mana." Read by the payment.
 (defkeyword improvise ())
+
+; 702.145b Daybound, on the front face of a double-faced card: "If it is night and this permanent is represented by a
+; double-faced card, it enters transformed," "As it becomes night, if this permanent is front face up, transform it,"
+; and "This permanent can't transform except due to its daybound ability." 702.145c-d: at night one front face up
+; transforms, and with neither day nor night it becomes day, immediately (not state-based actions). Read by the kernel
+; (732: the day/night designation and the untap step's check).
+(defkeyword daybound ())
+
+; 702.145e Nightbound, on the back face: "As it becomes day, if this permanent is back face up, transform it" and "This
+; permanent can't transform except due to its nightbound ability." 702.145f-g: at day one back face up transforms, and
+; with neither day nor night and no daybound permanent it becomes night. Read by the kernel.
+(defkeyword nightbound ())
 
 ; 702.33c Multikicker: "You may pay an additional [cost] any number of times as you cast this spell." Read as it is
 ; cast; `(times-kicked)` is how many times.
@@ -287,9 +321,10 @@
 
 ; 702.6a Equip [cost]: "[Cost]: Attach this permanent to target creature you control. Activate only
 ; as a sorcery." (keyword equip {2}), (keyword equip (cost (pay-life 3))). "Equip abilities" are
-; these (`ability-cost-reduction :kind equip`). Recorded bound: an equip ability the keyword can't
-; take (a choice of two costs, a further "activate only once each turn") is written out as an
-; activated ability, and `:kind equip` doesn't count it.
+; these (`ability-cost-reduction :kind equip`). "Equip—Pay {3} or remove a counter" is
+; `(keyword equip (cost (one-of (cost {3}) (cost …))))` (601.2b: the cost is only an activation's).
+; Recorded bound: an equip ability the keyword can't take (a further "activate only once each turn")
+; is written out as an activated ability, and `:kind equip` doesn't count it.
 (defkeyword equip ((c cost))
   (activated (cost (given c)) :sorcery
     (target t (permanents (and creature (controlled-by you))))
@@ -1199,6 +1234,39 @@
 (defkeyword gift ()
   (static :zone stack (affect this (optional-cost (cost {0}) :as gift :opponent))))
 
+; 702.99a Cipher: two abilities. A spell ability, "If this spell is represented by a card, you may exile this card
+; encoded on a creature you control": write `(cipher)` last in the `(spell …)`, with the keyword; the creature is
+; chosen as the spell resolves, not targeted (rulings), and a copy encodes nothing (`encode`). And a static ability
+; that functions in exile: "For as long as this card is encoded on that creature, that creature has 'Whenever this
+; creature deals combat damage to a player, you may copy the encoded card and you may cast the copy without paying
+; its mana cost.'" It stays encoded while the card stays exiled and the creature on the battlefield, whoever
+; controls it and whatever it is (702.99c); the creature's controller controls the trigger, once for each player it
+; deals combat damage to (rulings). A copy that isn't cast ceases to exist (704.5e). The granted ability is the
+; keyword `encoded-card` with the card as its argument (a keyword's abilities are compiled outside any card, so it
+; can't quote an inline one); no card prints it.
+(defkeyword cipher ()
+  (static :zone exile (affect (encoded-on this) (add-ability (keyword encoded-card this)))))
+(defkeyword encoded-card ((card object))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as k (copy-card card))
+    (may :by you (play-free k :as-spell any))))
+(defverb cipher ()
+  (may :by you
+    (choose host (permanents (and creature (controlled-by you))) :by you)
+    (encode this host)))
+
+; 702.151a Reconfigure [cost]: "[Cost]: Attach this permanent to another target creature you control. Activate only
+; as a sorcery" and "[Cost]: Unattach this permanent. Activate only if this permanent is attached to a creature and
+; only as a sorcery." (keyword reconfigure (cost {2})). It isn't an equip ability (rulings). 702.151b (while
+; attached to another creature, it isn't a creature) is the kernel's, for an attachment by any means, and lasts if it
+; loses its abilities (rulings); an Equipment that is a creature may be attached only if it has reconfigure (301.5c).
+(defkeyword reconfigure ((c cost))
+  (activated (cost (given c)) :sorcery
+    (target t (permanents (and creature other (controlled-by you))))
+    (attach this t))
+  (activated (cost (given c)) :sorcery :if (holds this (attached-to (permanents creature)))
+    (unattach this)))
+
 ; 701.57a Discover N: "Exile cards from the top of your library until you exile a nonland card with mana
 ; value N or less. You may cast that card without paying its mana cost if the resulting spell's mana value
 ; is less than or equal to N. If you don't cast it, put that card into your hand. Put the remaining exiled
@@ -1589,3 +1657,121 @@
       (alternative-cost (is this)
         (cost (mana c) (return-to-hand _ (permanents (and creature tapped (controlled-by you)))))
         :as web-slinging))))
+
+; 702.136a Riot: "You may have this permanent enter with an additional +1/+1 counter on it. If you don't, it gains
+; haste." A permanent that can't have the counter gains haste (its rulings): `grew` is whether the counter will be
+; put. The haste has no end (Rampaging Rendhorn's ruling). 702.136b: each instance works separately.
+(defkeyword riot ()
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (as chose
+          (may :by you
+            (as grew (enter-with-counters +1/+1 1))
+            (if (not grew) (effect :forever (affect h (add-ability (keyword haste)))))))
+        (if (not chose) (effect :forever (affect h (add-ability (keyword haste)))))))))
+
+; 702.98a Unleash: "You may have this permanent enter with an additional +1/+1 counter on it" and "This permanent
+; can't block as long as it has a +1/+1 counter on it" (any +1/+1 counter, whatever put it there).
+(defkeyword unleash ()
+  (static (replace (enters _ (is this)) (as-enters (may :by you (enter-with-counters +1/+1 1)))))
+  (static :if (> (counters this +1/+1) 0) (affect this (cant-block))))
+
+; 702.32a Fading N: "This permanent enters with N fade counters on it" and "At the beginning of your upkeep, remove a
+; fade counter from this permanent. If you can't, sacrifice the permanent."
+(defkeyword fading ((n int))
+  (static (replace (enters _ (is this)) (modify (with-counters fade n))))
+  (triggered (step-begins upkeep :of you)
+    (if (>= (counters this fade) 1) (remove-counters this fade 1) :else (sacrifice this))))
+
+; 702.97a Scavenge [cost]: "[Cost], Exile this card from your graveyard: Put a number of +1/+1 counters equal to
+; the power of the card you exiled on target creature. Activate only as a sorcery." The power is the card's as it
+; last existed in the graveyard (a cost's object is read as it was paid).
+(defkeyword scavenge ((c mana))
+  (activated (cost (mana c) (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+    :sorcery
+    (target t creature-permanent)
+    (put-counters t +1/+1 (power e))))
+
+; 702.72a Champion an [object]: "When this permanent enters, sacrifice it unless you exile another [object] you
+; control" and "When this permanent leaves the battlefield, return the exiled card to the battlefield under its
+; owner's control"; 702.72b: linked (607). 702.72c: "a Faerie is championed with this creature" is
+; (performs _ (is this) :action champion :with (_ (subtype faerie))). "Champion a Goblin or Shaman":
+; (keyword champion (or (subtype goblin) (subtype shaman))).
+(defkeyword champion ((kind pred))
+  (triggered (enters _ (is this))
+    (choose c (permanents (and kind other (controlled-by you))) :by you :up-to 1)
+    (as e (exile-linked c))
+    (if (exists e) (keyword-action you champion this :with c) :else (sacrifice this)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))
+
+; 701.35a Detain: "Until the next turn of the controller of that spell or ability, that permanent can't attack or
+; block and its activated abilities can't be activated" (mana abilities too, its rulings). The permanents are the
+; ones detained as it happens (611.2c).
+(defverb detain (xs)
+  (effect :until-your-next-turn (affect xs (cant-attack) (cant-block) (cant-activate))))
+
+; 702.78a Conspire: "As an additional cost to cast this spell, you may tap two untapped creatures you control that
+; each share a color with it" and "When you cast this spell, if its conspire cost was paid, copy it. If the spell has
+; any targets, you may choose new targets for the copy." (702.78b, several instances paid separately, isn't modeled:
+; one is asked.)
+(defkeyword conspire ()
+  (static :zone stack
+    (affect this
+      (optional-cost (cost (tap-untapped _
+            (permanents (and creature (shares-color-with this) (controlled-by you)))
+            :count 2))
+        :as conspire)))
+  (triggered (casts s (and (is this) (cast-via conspire))) :zone stack
+    (as k (copy-spell s))
+    (choose-new-targets k)))
+
+; 702.194a Teamwork N: "As an additional cost to cast this spell, you may tap any number of creatures you control
+; with total power N or more." 702.194b: "cast using teamwork" is (cast-via teamwork); "choose both instead" is
+; (choose-one :all-if (holds this (cast-via teamwork)) …); 702.194c: a target used only with teamwork is
+; (target … :if (holds this (cast-via teamwork))).
+(defkeyword teamwork ((n int))
+  (static :zone stack
+    (affect this
+      (optional-cost (cost (tap-power _ (permanents (and creature (controlled-by you))) n))
+        :as teamwork))))
+
+; 702.187a-b Mayhem [cost]: "As long as you discarded this card this turn, you may cast it from your graveyard by
+; paying [cost] rather than paying its mana cost" (an alternative cost, 601.2b, 601.2f-h). The card in the graveyard
+; is a new object (400.7): it was discarded this turn if it arrived there this turn by being discarded. "If this
+; spell's mayhem cost was paid": (cast-via mayhem). (702.187c, "Mayhem" with no cost, is written on its card.)
+(defkeyword mayhem ((c mana))
+  (static :zone graveyard :if (holds this (arrived-this-turn :discarded))
+    (affect this (may-cast :from graveyard :cost (cost (mana c)) :as mayhem))))
+
+; 701.71a Empower Jace N: "If you don't control a Jace planeswalker token, create a blue Jace planeswalker token
+; with 0 loyalty, '[−1]: Surveil 1,' and '[−3]: Draw a card.' Choose a Jace planeswalker token you control. Put N
+; loyalty counters on it." (empower-jace you N); the token's name is its subtype (111.4).
+(defverb empower-jace (p n)
+  (if (not (exists (permanents (and planeswalker token (subtype jace) (controlled-by p)))))
+    (create-tokens 1
+      (token "Jace"
+        (types planeswalker)
+        (subtypes jace)
+        (colors blue)
+        (loyalty 0)
+        (loyalty-ability -1 (surveil you 1))
+        (loyalty-ability -3 (draw you 1)))
+      :under p))
+  (choose j (permanents (and planeswalker token (subtype jace) (controlled-by p))) :by p)
+  (put-counters j loyalty n))
+
+; 702.113a Awaken N—[cost]: "You may pay [cost] rather than pay this spell's mana cost as you cast this spell" and
+; "If this spell's awaken cost was paid, put N +1/+1 counters on target land you control. That land becomes a 0/0
+; Elemental creature with haste. It's still a land." The keyword is the cost; the spell writes the rest, its target
+; chosen only if the cost was paid (702.113b): (target l (permanents (and land (controlled-by you))) :if (holds this
+; (cast-via awaken))), then (awaken l N). The land gets no color, and the effect has no end (its rulings).
+(defkeyword awaken ((c mana))
+  (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as awaken))))
+(defverb awaken (l n)
+  (put-counters l +1/+1 n)
+  (effect :forever
+    (affect l (add-types creature)
+      (add-subtypes elemental)
+      (set-base-pt 0 0)
+      (add-ability (keyword haste)))))

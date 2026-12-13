@@ -1,0 +1,8 @@
+(card "Rejuvenation Chamber"
+  (oracle-id "c1ebe189-db71-47cd-a763-8cb8c305383a")
+  (cost {3})
+  (types artifact)
+  ; Fading 2 (This artifact enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  (keyword fading 2)
+  ; {T}: You gain 2 life.
+  (activated (cost (tap)) (gain-life you 2)))

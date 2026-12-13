@@ -1,0 +1,8 @@
+(card "Lyev Decree"
+  (oracle-id "ace64875-ca4b-45c7-8b46-29ef2f2629dd")
+  (cost {1}{W})
+  (types sorcery)
+  ; Detain up to two target creatures your opponents control. (Until your next turn, those creatures can't attack or block and their activated abilities can't be activated.)
+  (spell
+    (target ts (permanents (and creature (controlled-by (opponents)))) :up-to 2)
+    (detain ts)))

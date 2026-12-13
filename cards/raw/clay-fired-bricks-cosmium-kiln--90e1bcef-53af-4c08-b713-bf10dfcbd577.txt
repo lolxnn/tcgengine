@@ -1,0 +1,18 @@
+name: Clay-Fired Bricks // Cosmium Kiln
+oracle_id: 90e1bcef-53af-4c08-b713-bf10dfcbd577
+layout: transform
+faces: 2
+face 1: Clay-Fired Bricks
+  mana_cost: {1}{W}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle. You gain 2 life.
+    Craft with artifact {5}{W}{W} ({5}{W}{W}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Cosmium Kiln
+  mana_cost: 
+  type_line: Artifact
+  color_indicator: W
+  oracle_text:
+    When this artifact enters, create two 1/1 colorless Gnome artifact creature tokens.
+    Creatures you control get +1/+1.
+keywords: Craft, Transform

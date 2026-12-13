@@ -1,0 +1,36 @@
+(card "Arlinn, the Pack's Hope"
+  (oracle-id "f227ce07-7e96-4a36-ab7c-9be6e777d649")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes arlinn)
+  (loyalty 4)
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  ; +1: Until your next turn, you may cast creature spells as though they had flash, and each creature you control enters with an additional +1/+1 counter on it.
+  (loyalty-ability +1
+    (effect :until-your-next-turn (affect you (flash-for creature))
+      (replace (enters _ (and creature (controlled-by you))) (modify (with-counters +1/+1 1)))))
+  ; −3: Create two 2/2 green Wolf creature tokens.
+  (loyalty-ability -3
+    (create-tokens 2 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+  (back-face "Arlinn, the Moon's Fury"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes arlinn)
+    (colors green red)
+    (loyalty 4)
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)
+    ; +2: Add {R}{G}.
+    (loyalty-ability +2 (add-mana you {R}{G}))
+    ; 0: Until end of turn, Arlinn becomes a 5/5 Werewolf creature with trample, indestructible, and haste.
+    ; (It is no longer a planeswalker: the effect sets its card type, 205.1a.)
+    (loyalty-ability 0
+      (effect :end-of-turn
+        (affect this (set-types creature)
+          (set-subtypes werewolf)
+          (set-base-pt 5 5)
+          (add-ability (keyword trample))
+          (add-ability (keyword indestructible))
+          (add-ability (keyword haste)))))))

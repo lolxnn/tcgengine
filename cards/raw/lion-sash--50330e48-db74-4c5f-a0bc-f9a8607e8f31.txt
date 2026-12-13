@@ -1,0 +1,11 @@
+name: Lion Sash
+oracle_id: 50330e48-db74-4c5f-a0bc-f9a8607e8f31
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact Creature — Equipment Cat
+power/toughness: 1/1
+oracle_text:
+  {W}: Exile target card from a graveyard. If it was a permanent card, put a +1/+1 counter on this permanent.
+  Equipped creature gets +1/+1 for each +1/+1 counter on this Equipment.
+  Reconfigure {2} ({2}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)
+keywords: Reconfigure

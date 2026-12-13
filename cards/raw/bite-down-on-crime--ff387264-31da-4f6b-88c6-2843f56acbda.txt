@@ -1,0 +1,9 @@
+name: Bite Down on Crime
+oracle_id: ff387264-31da-4f6b-88c6-2843f56acbda
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, you may collect evidence 6. This spell costs {2} less to cast if evidence was collected. (To collect evidence 6, exile cards with total mana value 6 or greater from your graveyard.)
+  Target creature you control gets +2/+0 until end of turn. It deals damage equal to its power to target creature you don't control.
+keywords: Collect evidence

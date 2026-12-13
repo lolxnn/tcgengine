@@ -1,0 +1,8 @@
+name: Overwrite the Multiverse
+oracle_id: d0372cde-bf30-4a1b-93bb-9ff4ac1c116d
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Exile all creatures. Empower Jace X, where X is the number of creatures exiled this way. (Put that many loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

@@ -1,0 +1,17 @@
+(card "Spider-Punk"
+  (oracle-id "03bf7a90-78c1-4e83-8553-e22d85e49876")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 2 1)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot)
+  ; Other Spiders you control have riot.
+  (static
+    (affect (permanents (and (subtype spider) (controlled-by you) other))
+      (add-ability (keyword riot))))
+  ; Spells and abilities can't be countered.
+  (static (affect (union (spells any) (abilities)) (cant-be-countered)))
+  ; Damage can't be prevented.
+  (static (affect (players) (damage-cant-be-prevented))))

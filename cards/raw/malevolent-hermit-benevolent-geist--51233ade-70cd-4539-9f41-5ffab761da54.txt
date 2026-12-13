@@ -1,0 +1,21 @@
+name: Malevolent Hermit // Benevolent Geist
+oracle_id: 51233ade-70cd-4539-9f41-5ffab761da54
+layout: transform
+faces: 2
+face 1: Malevolent Hermit
+  mana_cost: {1}{U}
+  type_line: Creature — Human Wizard
+  power/toughness: 2/1
+  oracle_text:
+    {U}, Sacrifice this creature: Counter target noncreature spell unless its controller pays {3}.
+    Disturb {2}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Benevolent Geist
+  mana_cost: 
+  type_line: Creature — Spirit Wizard
+  power/toughness: 2/2
+  color_indicator: U
+  oracle_text:
+    Flying
+    Noncreature spells you control can't be countered.
+    If Benevolent Geist would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Transform, Disturb

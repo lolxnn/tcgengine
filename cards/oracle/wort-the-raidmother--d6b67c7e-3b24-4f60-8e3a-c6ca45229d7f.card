@@ -1,0 +1,19 @@
+(card "Wort, the Raidmother"
+  (oracle-id "d6b67c7e-3b24-4f60-8e3a-c6ca45229d7f")
+  (cost {4}{R/G}{R/G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 3 3)
+  ; When Wort enters, create two 1/1 red and green Goblin Warrior creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Goblin Warrior"
+        (types creature)
+        (subtypes goblin warrior)
+        (colors red green)
+        (pt 1 1))))
+  ; Each red or green instant or sorcery spell you cast has conspire. (As you cast the spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose new targets for the copy.)
+  (static
+    (affect (spells (and (or instant sorcery) (or (color red) (color green)) (controlled-by you)))
+      (add-ability (keyword conspire)))))

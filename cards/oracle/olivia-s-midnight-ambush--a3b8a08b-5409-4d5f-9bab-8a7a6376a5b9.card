@@ -1,0 +1,10 @@
+(card "Olivia's Midnight Ambush"
+  (oracle-id "a3b8a08b-5409-4d5f-9bab-8a7a6376a5b9")
+  (cost {1}{B})
+  (types instant)
+  ; Target creature gets -2/-2 until end of turn. If it's night, that creature gets -13/-13 until end of turn instead.
+  (spell
+    (target t creature-permanent)
+    (if (is-night)
+      (effect :end-of-turn (affect t (modify-pt -13 -13)))
+      :else (effect :end-of-turn (affect t (modify-pt -2 -2))))))

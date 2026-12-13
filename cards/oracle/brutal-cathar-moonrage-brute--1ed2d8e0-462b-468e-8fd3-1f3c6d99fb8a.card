@@ -1,0 +1,26 @@
+(card "Brutal Cathar"
+  (oracle-id "1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier werewolf)
+  (pt 2 2)
+  ; Whenever this creature enters or transforms into Brutal Cathar, exile target creature an opponent controls until this creature leaves the battlefield.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (exile-until t))
+  (triggered (performs _ (and (is this) (not transformed)) :action transform)
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (exile-until t))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Moonrage Brute"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 3 3)
+    ; First strike
+    (keyword first-strike)
+    ; Ward—Pay 3 life.
+    (keyword ward (cost (pay-life 3)))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

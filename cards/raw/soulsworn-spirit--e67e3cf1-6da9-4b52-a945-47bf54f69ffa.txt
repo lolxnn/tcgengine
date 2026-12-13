@@ -1,0 +1,10 @@
+name: Soulsworn Spirit
+oracle_id: e67e3cf1-6da9-4b52-a945-47bf54f69ffa
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  This creature can't be blocked.
+  When this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)
+keywords: Detain

@@ -1,0 +1,21 @@
+name: Trait Doctoring
+oracle_id: 3b5b926b-ee8f-4c7a-8737-1de7d18ca60d
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If a creature with an encoded card deals combat damage to more than one player simultaneously (perhaps because some of the combat damage was redirected), the triggered ability will trigger once for each player it deals combat damage to. Each ability will create a copy of the exiled card and allow you to cast it.
+- 2013-04-15 (wotc): If another player gains control of the creature, that player will control the triggered ability. That player will create a copy of the encoded card and may cast it.
+- 2013-04-15 (wotc): If the basic land type of a land is changed, the associated mana ability of that land will also change, but its name will not. For example, if you’ve changed “Plains” to “Island,” a card named Plains will have the basic land type Island and can be tapped for {U}, and it can no longer be tapped for {W}.
+- 2013-04-15 (wotc): If the creature leaves the battlefield, the exiled card will no longer be encoded on any creature. It will stay exiled.
+- 2013-04-15 (wotc): If the spell with cipher doesn’t resolve, none of its effects will happen, including cipher. The card will go to its owner’s graveyard and won’t be encoded on a creature.
+- 2013-04-15 (wotc): If you choose not to cast the copy, or you can’t cast it (perhaps because there are no legal targets available), the copy will cease to exist the next time state-based actions are performed. You won’t get a chance to cast the copy at a later time.
+- 2013-04-15 (wotc): If you want to encode the card with cipher onto a noncreature permanent such as a Keyrune that can turn into a creature, that permanent has to be a creature before the spell with cipher starts resolving. You can choose only a creature to encode the card onto.
+- 2013-04-15 (wotc): The copy of the card with cipher is created in and cast from exile.
+- 2013-04-15 (wotc): The exiled card with cipher grants a triggered ability to the creature it’s encoded on. If that creature loses that ability and subsequently deals combat damage to a player, the triggered ability won’t trigger. However, the exiled card will continue to be encoded on that creature.
+- 2013-04-15 (wotc): The spell with cipher is encoded on the creature as part of that spell’s resolution, just after the spell’s other effects. That card goes directly from the stack to exile. It never goes to the graveyard.
+- 2013-04-15 (wotc): The type-changing effect can change part of a word such as “nonblack” or “swampwalk” if the part of the word is being used to refer to a color or basic land type.
+- 2013-04-15 (wotc): Trait Doctoring changes the color word or basic land type each time it appears in the permanent’s type line and/or rules text. It doesn’t change the name of the card or any instances of the word being used as part of a card’s name.
+- 2013-04-15 (wotc): Trait Doctoring’s effect changes only the text printed on the permanent. It can’t change words found in abilities it’s been granted. For example, if you’ve changed “green” to “blue,” and the permanent gains protection from green (as opposed to having protection from green printed on it), that protection ability is unaffected. The permanent will have protection from green.
+- 2013-04-15 (wotc): You can target any permanent with Trait Doctoring, including one with no color words or basic land types on it.
+- 2013-04-15 (wotc): You cast the copy of the card with cipher during the resolution of the triggered ability. Ignore timing restrictions based on the card’s type.
+- 2013-04-15 (wotc): You choose the creature as the spell resolves. The cipher ability doesn’t target that creature, although the spell with cipher may target that creature (or a different creature) because of its other abilities.
+- 2013-04-15 (wotc): You choose what word you’re changing and what word you’re changing it to as Trait Doctoring resolves.

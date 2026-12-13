@@ -1,0 +1,9 @@
+name: Skyshroud Ridgeback
+oracle_id: 34a160bc-5d7e-483c-b24c-ab30b7d313b0
+layout: normal
+mana_cost: {G}
+type_line: Creature — Beast
+power/toughness: 2/3
+oracle_text:
+  Fading 2 (This creature enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+keywords: Fading

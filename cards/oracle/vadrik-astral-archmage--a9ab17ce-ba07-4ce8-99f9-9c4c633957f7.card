@@ -1,0 +1,14 @@
+(card "Vadrik, Astral Archmage"
+  (oracle-id "a9ab17ce-ba07-4ce8-99f9-9c4c633957f7")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; If it's neither day nor night, it becomes day as Vadrik enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; Instant and sorcery spells you cast cost {X} less to cast, where X is Vadrik's power.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) (power this)))
+  ; Whenever day becomes night or night becomes day, put a +1/+1 counter on Vadrik.
+  (triggered (day-night-changes) (put-counters this +1/+1 1)))

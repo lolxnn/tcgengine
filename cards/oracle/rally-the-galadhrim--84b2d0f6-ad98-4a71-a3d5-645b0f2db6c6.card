@@ -1,0 +1,10 @@
+(card "Rally the Galadhrim"
+  (oracle-id "84b2d0f6-ad98-4a71-a3d5-645b0f2db6c6")
+  (cost {2}{G}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target creature you control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (create-token-copy t))
+  ; Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+  (keyword conspire))

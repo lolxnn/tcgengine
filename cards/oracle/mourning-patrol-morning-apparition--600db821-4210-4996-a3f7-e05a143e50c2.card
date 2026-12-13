@@ -1,0 +1,20 @@
+(card "Mourning Patrol"
+  (oracle-id "600db821-4210-4996-a3f7-e05a143e50c2")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Disturb {3}{W}
+  (keyword disturb (cost {3}{W}))
+  (back-face "Morning Apparition"
+    (types creature)
+    (subtypes spirit soldier)
+    (colors white)
+    (pt 2 1)
+    ; Flying, vigilance
+    (keyword flying)
+    (keyword vigilance)
+    ; If Morning Apparition would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

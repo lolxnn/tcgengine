@@ -1,0 +1,14 @@
+(card "Bite Down on Crime"
+  (oracle-id "ff387264-31da-4f6b-88c6-2843f56acbda")
+  (cost {3}{G})
+  (types sorcery)
+  ; As an additional cost to cast this spell, you may collect evidence 6. This spell costs {2} less to cast if evidence was collected. (To collect evidence 6, exile cards with total mana value 6 or greater from your graveyard.)
+  (static :zone stack
+    (affect this (optional-cost (cost (collect-evidence 6)) :as collect-evidence)))
+  (static :zone stack (cost-reduction (and (is this) (cast-via collect-evidence)) 2))
+  ; Target creature you control gets +2/+0 until end of turn. It deals damage equal to its power to target creature you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (effect :end-of-turn (affect a (modify-pt 2 0)))
+    (damage a (power a) b)))

@@ -64,6 +64,44 @@ impl Game {
                 g.db.def(face).subtypes.iter().any(|s| s == "aura")
             })
         };
+        // 702.167a, c: a craft ability's return is a move onto the battlefield transformed under its owner's
+        // control, marked first with the materials still in exile (the permanent it becomes has them).
+        let craft;
+        let v = match v {
+            Verb::CraftReturn(card, materials) => {
+                let mut used: Vec<ObjectId> = Vec::new();
+                for m in materials.iter().flat_map(|m| ev(self, m).objects()) {
+                    if on(self, m, Zone::Exile) && !used.contains(&m) {
+                        used.push(m);
+                    }
+                }
+                for object in live(self, card) {
+                    let batch = self.state.new_batch();
+                    let mark = Event::WillBeCrafted { object, materials: used.clone() };
+                    let env = self.state.envelope(batch, Cause::Effect, mark);
+                    let _ = self.state.apply(&self.db, env);
+                }
+                craft = Verb::Move {
+                    objs: card.clone(),
+                    to: tcg_ir::ZoneName::Battlefield,
+                    place: Place::Top,
+                    tapped: false,
+                    under: None,
+                    cause: tcg_ir::MoveCause::Effect,
+                    attacking: false,
+                    attacks: None,
+                    transformed: true,
+                    attached_to: None,
+                    with_counters: None,
+                    face_down: false,
+                    order: false,
+                    is: Vec::new(),
+                    down_as: None,
+                };
+                &craft
+            }
+            v => v,
+        };
         // 122.6: tokens that enter with counters: the token verb, with the counters fixed now.
         let (v, enter_counters) = match v {
             Verb::CreateTokensWithCounters { create, kind, amount } => {
@@ -73,7 +111,7 @@ impl Game {
         };
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
             // (Unwrapped above.)
-            Verb::CreateTokensWithCounters { .. } => return None,
+            Verb::CreateTokensWithCounters { .. } | Verb::CraftReturn(..) => return None,
             // 614.12a: the event this program runs for is the innermost one being proposed for it.
             Verb::EnterTapped => {
                 if let Some(o) = f.entering {
@@ -87,13 +125,20 @@ impl Game {
                 }
                 return None;
             }
-            // 614.1c, 614.12a: the same, with counters (122.6).
+            // 614.1c, 614.12a: the same, with counters (122.6). `(as r …)` binds whether the counters will
+            // be put: none can be on a permanent that can't have them (122.1; riot's rulings: "If a creature
+            // entering with riot can't have a +1/+1 counter put onto it, it gains haste").
             Verb::EnterWithCounters(kind, n) => {
                 let n = ev(self, n).int().max(0) as u32;
+                let mut put = false;
                 if let Some(o) = f.entering
                     && n > 0
+                    && let Some(by) = self.enter_with_counters(o, kind, n)
                 {
-                    self.enter_with_counters(o, kind, n);
+                    put = !self.entering_counters_barred(o, by, kind);
+                }
+                if let Some(b) = capture {
+                    f.env[b as usize] = Value::Bool(put);
                 }
                 return None;
             }
@@ -346,6 +391,12 @@ impl Game {
                 player(self, p).map(|player| Event::BecameMonarch { player }).into_iter().collect(),
                 Capture::Moved,
             ),
+            // 732.1: it becomes day or night (702.145b, 702.145e: the bound permanents transform with it).
+            Verb::BecomeDayNight(night) => (
+                Cause::Effect,
+                self.day_night_events(if *night { crate::state::DayNight::Night } else { crate::state::DayNight::Day }),
+                Capture::Moved,
+            ),
             // 500.7: an extra turn, after this one (taken before the turn order resumes).
             Verb::ExtraTurn(p) => (
                 Cause::Effect,
@@ -481,6 +532,8 @@ impl Game {
                             && !d.has_type(tcg_ir::CardType::Instant) // 701.27e
                             && !d.has_type(tcg_ir::CardType::Sorcery)
                             && (o != ctx.this || since.is_none_or(|t| obj.transformed_at < t))
+                            // 702.145b, 702.145e
+                            && !self.transform_barred(o)
                     })
                     .map(|object| Event::Transform { object })
                     .collect();
@@ -593,6 +646,26 @@ impl Game {
                     _ => Vec::new(),
                 };
                 (Cause::Effect, e, Capture::Moved)
+            }
+            // 702.99a-b: exiled encoded on a creature on the battlefield; only a card (not a copy of a spell, nor
+            // an ability).
+            Verb::Encode { card, on: to } => {
+                let c = live(self, card).into_iter().next().filter(|&o| {
+                    self.state
+                        .object(o)
+                        .is_some_and(|x| !x.token && !x.emblem && x.instance != crate::state::NO_INSTANCE)
+                });
+                let t = ev(self, to).objects().first().copied().filter(|&o| {
+                    on(self, o, Zone::Battlefield) && self.chars(o).is_some_and(|x| x.is(tcg_ir::CardType::Creature))
+                });
+                let mut e = Vec::new();
+                if let (Some(c), Some(t)) = (c, t) {
+                    if !on(self, c, Zone::Exile) {
+                        e.push(mv(c, Zone::Exile, Place::Top, false, None));
+                    }
+                    e.push(Event::Encode { card: c, on: t });
+                }
+                (Cause::Exile, e, Capture::Moved)
             }
             // 607: exiled and linked to this object's other abilities.
             Verb::ExileLinked { objs, face_down } => {

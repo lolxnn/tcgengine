@@ -1,0 +1,10 @@
+name: Phyrexian Prowler
+oracle_id: 128ec451-97f6-4f01-8929-689fd4c45f40
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Phyrexian Zombie Mercenary
+power/toughness: 3/3
+oracle_text:
+  Fading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  Remove a fade counter from this creature: This creature gets +1/+1 until end of turn.
+keywords: Fading

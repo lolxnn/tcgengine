@@ -157,12 +157,21 @@ impl Game {
             Expr::PaidWith(o) => {
                 Value::Objects(ev(o).objects().first().map(|o| self.state.paid_with(*o)).unwrap_or_default())
             }
+            // 702.167c
+            Expr::UsedToCraft(o) => {
+                Value::Objects(ev(o).objects().first().map(|o| self.state.used_to_craft(*o)).unwrap_or_default())
+            }
             Expr::HasCityBlessing(p) => Value::Bool(ev(p).players().first().is_some_and(|p| self.state.blessed(*p))),
             Expr::CostOpponent(o, label) => ev(o)
                 .objects()
                 .first()
                 .and_then(|o| self.state.cost_opponent(*o, label))
                 .map_or(Value::None, Value::Player),
+            // 732.1
+            Expr::IsDayNight(night) => Value::Bool(
+                self.state.day_night()
+                    == Some(if *night { crate::state::DayNight::Night } else { crate::state::DayNight::Day }),
+            ),
             Expr::IsMonarch(p) => {
                 Value::Bool(ev(p).players().first().is_some_and(|p| self.state.monarch() == Some(*p)))
             }
@@ -544,6 +553,10 @@ impl Game {
             }
             Expr::PairedWith(o) => {
                 Value::Objects(ev(o).objects().first().and_then(|&x| self.paired_with_by(x, &cv)).into_iter().collect())
+            }
+            // 702.99b-c
+            Expr::EncodedOn(c) => {
+                Value::Objects(ev(c).objects().first().and_then(|&x| self.state.encoded_on(x)).into_iter().collect())
             }
             Expr::EnchantedPlayer => {
                 // 608.2h

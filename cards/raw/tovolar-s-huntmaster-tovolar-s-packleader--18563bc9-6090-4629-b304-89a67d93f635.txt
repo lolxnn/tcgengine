@@ -1,0 +1,21 @@
+name: Tovolar's Huntmaster // Tovolar's Packleader
+oracle_id: 18563bc9-6090-4629-b304-89a67d93f635
+layout: transform
+faces: 2
+face 1: Tovolar's Huntmaster
+  mana_cost: {4}{G}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 6/6
+  oracle_text:
+    When this creature enters, create two 2/2 green Wolf creature tokens.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Tovolar's Packleader
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 7/7
+  color_indicator: G
+  oracle_text:
+    Whenever this creature enters or attacks, create two 2/2 green Wolf creature tokens.
+    {2}{G}{G}: Another target Wolf or Werewolf you control fights target creature you don't control.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Fight, Nightbound

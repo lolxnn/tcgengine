@@ -1,0 +1,12 @@
+(card "Team Tactics"
+  (oracle-id "98b99d7c-d006-471a-8583-0468743c1597")
+  (cost {1}{R})
+  (types instant)
+  ; Teamwork 1 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 1 or more.)
+  (keyword teamwork 1)
+  ; Target creature gains double strike until end of turn. If this spell was cast using teamwork, that creature also gains trample until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))
+    (if (holds this (cast-via teamwork))
+      (effect :end-of-turn (affect t (add-ability (keyword trample)))))))

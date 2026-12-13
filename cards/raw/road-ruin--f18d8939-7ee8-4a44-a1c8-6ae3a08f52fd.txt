@@ -1,0 +1,16 @@
+name: Road // Ruin
+oracle_id: f18d8939-7ee8-4a44-a1c8-6ae3a08f52fd
+layout: split
+faces: 2
+face 1: Road
+  mana_cost: {2}{G}
+  type_line: Instant
+  oracle_text:
+    Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+face 2: Ruin
+  mana_cost: {1}{R}{R}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Ruin deals damage to target creature equal to the number of lands you control.
+keywords: Aftermath

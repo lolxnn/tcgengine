@@ -1,0 +1,5 @@
+name: Wolf Strike
+oracle_id: 34237f39-1db3-4b3d-b87b-5fd1fbd5462a
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): The target creature you control deals damage equal to its power to the target creature you don't control even if it's day.

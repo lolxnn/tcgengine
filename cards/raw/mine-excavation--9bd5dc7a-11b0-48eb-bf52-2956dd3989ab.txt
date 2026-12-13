@@ -1,0 +1,9 @@
+name: Mine Excavation
+oracle_id: 9bd5dc7a-11b0-48eb-bf52-2956dd3989ab
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Return target artifact or enchantment card from a graveyard to its owner's hand.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

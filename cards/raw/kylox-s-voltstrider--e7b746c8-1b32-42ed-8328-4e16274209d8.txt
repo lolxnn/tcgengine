@@ -1,0 +1,11 @@
+name: Kylox's Voltstrider
+oracle_id: e7b746c8-1b32-42ed-8328-4e16274209d8
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  Collect evidence 6: This Vehicle becomes an artifact creature until end of turn.
+  Whenever this Vehicle attacks, you may cast an instant or sorcery spell from among cards exiled with it. If that spell would be put into a graveyard, put it on the bottom of its owner's library instead.
+  Crew 2
+keywords: Collect evidence, Crew

@@ -1,0 +1,20 @@
+(card "Kindly Ancestor"
+  (oracle-id "ee049bf3-b31c-4dcc-996f-bb076848432b")
+  (cost {2}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Disturb {1}{W}
+  (keyword disturb (cost {1}{W}))
+  (back-face "Ancestor's Embrace"
+    (types enchantment)
+    (subtypes aura)
+    (colors white)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature has lifelink.
+    (static (affect (enchanted) (add-ability (keyword lifelink))))
+    ; If Ancestor's Embrace would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

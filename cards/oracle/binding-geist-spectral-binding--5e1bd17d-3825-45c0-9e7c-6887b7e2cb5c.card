@@ -1,0 +1,22 @@
+(card "Binding Geist"
+  (oracle-id "5e1bd17d-3825-45c0-9e7c-6887b7e2cb5c")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 1)
+  ; Whenever this creature attacks, target creature an opponent controls gets -2/-0 until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (modify-pt -2 0))))
+  ; Disturb {1}{U}
+  (keyword disturb (cost {1}{U}))
+  (back-face "Spectral Binding"
+    (types enchantment)
+    (subtypes aura)
+    (colors blue)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature gets -2/-0.
+    (static (affect (enchanted) (modify-pt -2 0)))
+    ; If Spectral Binding would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

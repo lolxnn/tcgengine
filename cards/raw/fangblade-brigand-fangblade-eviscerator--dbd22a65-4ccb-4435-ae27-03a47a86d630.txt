@@ -1,0 +1,21 @@
+name: Fangblade Brigand // Fangblade Eviscerator
+oracle_id: dbd22a65-4ccb-4435-ae27-03a47a86d630
+layout: transform
+faces: 2
+face 1: Fangblade Brigand
+  mana_cost: {3}{R}
+  type_line: Creature — Human Werewolf
+  power/toughness: 3/4
+  oracle_text:
+    {1}{R}: This creature gets +1/+0 and gains first strike until end of turn.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Fangblade Eviscerator
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/5
+  color_indicator: R
+  oracle_text:
+    {1}{R}: This creature gets +1/+0 and gains first strike until end of turn.
+    {4}{R}: Creatures you control get +2/+0 until end of turn.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Nightbound

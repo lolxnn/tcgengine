@@ -1,0 +1,13 @@
+(card "Alchemist's Retrieval"
+  (oracle-id "8651da8e-9b2c-4530-a521-aea490ad88d4")
+  (cost {U})
+  (types instant)
+  ; Cleave {1}{U}
+  (keyword cleave (cost {1}{U}))
+  ; Return target nonland permanent [you control] to its owner's hand.
+  (spell
+    (target t (permanents (and (not land) (controlled-by you))))
+    (move t :to hand))
+  (spell :via cleave
+    (target t (permanents (not land)))
+    (move t :to hand)))

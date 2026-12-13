@@ -1,0 +1,9 @@
+name: Earth's Mightiest Heroes
+oracle_id: 2b87bcac-ec64-4012-9e75-f459d3640eb3
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Teamwork 5 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 5 or more.)
+  Reveal the top eight cards of your library. You may put a creature card from among them onto the battlefield. If this spell was cast using teamwork, put any number of creature cards from among them onto the battlefield instead. Put the rest into your graveyard.
+keywords: Teamwork

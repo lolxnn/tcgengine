@@ -1,0 +1,11 @@
+name: Simian Sling
+oracle_id: e49c4d9a-6413-440f-ba5b-396fea6c03d9
+layout: normal
+mana_cost: {R}
+type_line: Artifact Creature — Equipment Monkey
+power/toughness: 1/1
+oracle_text:
+  Equipped creature gets +1/+1.
+  Whenever this creature or equipped creature becomes blocked, it deals 1 damage to defending player.
+  Reconfigure {2} ({2}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)
+keywords: Reconfigure

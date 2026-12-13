@@ -1,0 +1,13 @@
+(card "Mire's Malice"
+  (oracle-id "1e7b18a3-43eb-4491-bb19-99f261a94719")
+  (cost {3}{B})
+  (types sorcery)
+  ; Target opponent discards two cards.
+  ; Awaken 3—{5}{B} (If you cast this spell for {5}{B}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {5}{B})
+  (spell
+    (target p (opponents))
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (choose ds (cards-in p hand) :by p :count 2 :hidden)
+    (discard ds)
+    (awaken l 3)))

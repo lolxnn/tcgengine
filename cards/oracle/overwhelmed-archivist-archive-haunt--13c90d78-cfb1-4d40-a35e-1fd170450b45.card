@@ -1,0 +1,27 @@
+(card "Overwhelmed Archivist"
+  (oracle-id "13c90d78-cfb1-4d40-a35e-1fd170450b45")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 2)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters _ (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Disturb {3}{U}
+  (keyword disturb (cost {3}{U}))
+  (back-face "Archive Haunt"
+    (types creature)
+    (subtypes spirit wizard)
+    (colors blue)
+    (pt 2 1)
+    ; Flying
+    (keyword flying)
+    ; Whenever this creature attacks, draw a card, then discard a card.
+    (triggered (attacks _ (is this))
+      (draw you 1)
+      (choose c (cards-in you hand) :by you)
+      (discard c))
+    ; If Archive Haunt would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

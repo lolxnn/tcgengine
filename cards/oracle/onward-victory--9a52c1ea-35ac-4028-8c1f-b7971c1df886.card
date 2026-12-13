@@ -1,0 +1,19 @@
+(card "Onward // Victory"
+  (oracle-id "9a52c1ea-35ac-4028-8c1f-b7971c1df886")
+  (half "Onward"
+    (cost {2}{R})
+    (types instant)
+    ; Target creature gets +X/+0 until end of turn, where X is its power.
+    (spell
+      (target t creature-permanent)
+      (let n (power t))
+      (effect :end-of-turn (affect t (modify-pt n 0)))))
+  (half "Victory"
+    (cost {2}{W})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Target creature gains double strike until end of turn.
+    (spell
+      (target t creature-permanent)
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))))

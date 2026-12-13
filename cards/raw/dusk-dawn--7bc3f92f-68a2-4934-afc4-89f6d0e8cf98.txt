@@ -1,0 +1,16 @@
+name: Dusk // Dawn
+oracle_id: 7bc3f92f-68a2-4934-afc4-89f6d0e8cf98
+layout: split
+faces: 2
+face 1: Dusk
+  mana_cost: {2}{W}{W}
+  type_line: Sorcery
+  oracle_text:
+    Destroy all creatures with power 3 or greater.
+face 2: Dawn
+  mana_cost: {3}{W}{W}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Return all creature cards with power 2 or less from your graveyard to your hand.
+keywords: Aftermath

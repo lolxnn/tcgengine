@@ -229,6 +229,8 @@ struct Cx<'p> {
     modes_any: bool,
     /// `(choose-one :one-or-more-if COND …)`: the condition for more than one mode.
     modes_any_if: Option<Expr>,
+    /// `(choose-one :all-if COND …)`: the condition for all the modes.
+    modes_all_if: Option<Expr>,
     modes_count: Option<u8>,
     /// `(choose-one :up-to N …)` (700.2, 700.2b).
     modes_up_to: Option<u8>,
@@ -346,6 +348,7 @@ impl<'p> Cx<'p> {
             modes_any: false,
             as_enters: false,
             modes_any_if: None,
+            modes_all_if: None,
             modes_count: None,
             modes_up_to: None,
             entwine: false,
@@ -790,7 +793,9 @@ fn mentions_x<T: core::fmt::Debug>(t: &T) -> bool {
 
 /// 107.3 (MASTER_PLAN step 1a): an X with nothing that sets it. The kernel reads such an X as 0, so the
 /// card would compile and do nothing where its text says "X". X is set, for:
-/// - a spell, by an {X} or X in its mana cost or its other costs (107.3a), the header's included;
+/// - a spell, by an {X} or X in its mana cost or its other costs (107.3a), the header's included; its text
+///   for a named alternative cost (`spell :via NAME`), also by that cost's {X} (cleave {X}{R}{W});
+/// - an alternative cost, by the {X} in its own mana (it is announced for that cost, 601.2b);
 /// - an activated ability, by its own cost only (107.3k: a permanent's X is 0, 107.3m);
 /// - a trigger on entering the battlefield, an enters replacement, and a trigger on being cast, by the
 ///   spell's X (107.3m; the kernel's `enters_trigger`), when the card has an X in a cost;
@@ -815,25 +820,55 @@ fn x_is_set(card: &CardDef, form: &Sx) -> Result<(), Error> {
             && ((p.kind == EventKind::Move && p.to == Some(ZoneName::Battlefield))
                 || (p.kind == EventKind::Cast && o.zone == Some(ZoneName::Stack)))
     };
+    // The names of the card's own alternative costs with X (cleave {X}{R}{W}): its text for that cost
+    // (`spell :via NAME`) reads the X announced for it (107.3a, 601.2b).
+    let alt_x: Vec<&str> = card
+        .abilities
+        .iter()
+        .filter_map(|a| match a {
+            Ability::Static { rules, .. } => Some(rules),
+            _ => None,
+        })
+        .flatten()
+        .filter_map(|r| match r {
+            Rule::Affect { mods, .. } => Some(mods),
+            _ => None,
+        })
+        .flatten()
+        .filter_map(|m| match m {
+            Mod::AltCostNamed { cost, label, .. } if mentions_x(cost) => Some(label.as_str()),
+            _ => None,
+        })
+        .collect();
     // An enters replacement (107.3m), or the card's own costs to cast it (an alternative or optional
     // cost: 107.3a, it is paid as the spell is cast).
+    // (An alternative cost whose own mana has {X} sets that X itself, whatever the card's mana cost.)
     let enters_replacement = |r: &Rule| match r {
-        Rule::Replace { pattern, .. } => pattern.kind == EventKind::Move && pattern.to == Some(ZoneName::Battlefield),
-        Rule::Affect { mods, .. } => mods
-            .iter()
-            .filter(mentions_x)
-            .all(|m| matches!(m, Mod::AltCost { .. } | Mod::AltCostNamed { .. } | Mod::OptionalCost { .. })),
+        Rule::Replace { pattern, .. } => {
+            card_x && pattern.kind == EventKind::Move && pattern.to == Some(ZoneName::Battlefield)
+        }
+        Rule::Affect { mods, .. } => mods.iter().filter(mentions_x).all(|m| match m {
+            Mod::AltCost { cost, .. } | Mod::AltCostNamed { cost, .. } => {
+                card_x || cost.mana.as_ref().is_some_and(|m| m.x > 0)
+            }
+            Mod::OptionalCost { .. } => card_x,
+            _ => false,
+        }),
         _ => false,
     };
     fn unset(
         a: &Ability,
         card_x: bool,
+        alt_x: &[&str],
         enters_or_cast: &dyn Fn(&EventPattern, &TriggerOpts) -> bool,
         enters_replacement: &dyn Fn(&Rule) -> bool,
     ) -> Option<&'static str> {
         match a {
-            Ability::Spell(p) => (mentions_x(p) && !card_x && !mentions_x(&p.header.additional_cost))
-                .then_some("a spell with no X in its costs"),
+            Ability::Spell(p) => (mentions_x(p)
+                && !card_x
+                && !mentions_x(&p.header.additional_cost)
+                && !p.header.via.as_deref().is_some_and(|v| alt_x.contains(&v)))
+            .then_some("a spell with no X in its costs"),
             Ability::Activated { cost, program, .. } => (mentions_x(program) && !mentions_x(cost))
                 .then_some("an activated ability with no X in its cost (107.3k)"),
             Ability::Triggered { pattern, program, opts } => (mentions_x(program) || mentions_x(pattern))
@@ -842,17 +877,17 @@ fn x_is_set(card: &CardDef, form: &Sx) -> Result<(), Error> {
                 .map(|()| "a triggered ability other than the enters or cast trigger of a card with X (107.3m)"),
             Ability::Static { rules, .. } => rules
                 .iter()
-                .any(|r| mentions_x(r) && !(card_x && enters_replacement(r)))
+                .any(|r| mentions_x(r) && !enters_replacement(r))
                 .then_some("a static ability: a permanent's X is 0 (107.3m)"),
             Ability::OpeningHand(p) => mentions_x(p).then_some("an opening-hand action"),
             Ability::Enchant(p) => mentions_x(p).then_some("what an Aura can enchant"),
             Ability::EnchantPlayer(e) => mentions_x(e).then_some("which players an Aura can enchant"),
             // 107.3j: a gained ability's X is its own.
-            Ability::Hidden(a) => unset(a, false, enters_or_cast, enters_replacement),
+            Ability::Hidden(a) => unset(a, false, &[], enters_or_cast, enters_replacement),
             Ability::AdditionalCost(_) | Ability::Keyword(..) => None,
         }
     }
-    match card.abilities.iter().find_map(|a| unset(a, card_x, &enters_or_cast, &enters_replacement)) {
+    match card.abilities.iter().find_map(|a| unset(a, card_x, &alt_x, &enters_or_cast, &enters_replacement)) {
         None => Ok(()),
         Some(why) => err(
             form,

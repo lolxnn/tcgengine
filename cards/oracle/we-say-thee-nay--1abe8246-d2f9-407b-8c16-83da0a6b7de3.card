@@ -1,0 +1,13 @@
+(card "We Say Thee Nay!"
+  (oracle-id "1abe8246-d2f9-407b-8c16-83da0a6b7de3")
+  (cost {1}{U})
+  (types instant)
+  (subtypes arcane)
+  ; Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  (keyword teamwork 2)
+  ; Counter target spell unless its controller pays {2}. Counter that spell unless its controller pays {4} instead if this spell was cast using teamwork.
+  (spell
+    (target t (spells))
+    (if (holds this (cast-via teamwork))
+      (unless-pays (controller-of t) (cost {4}) (counter t))
+      :else (unless-pays (controller-of t) (cost {2}) (counter t)))))

@@ -1,0 +1,9 @@
+name: Unnatural Moonrise
+oracle_id: df33b298-9e4b-4522-96e5-c8d8d6af2bb4
+layout: normal
+mana_cost: {R}{G}
+type_line: Sorcery
+oracle_text:
+  It becomes night. Until end of turn, target creature gets +1/+0 and gains trample and "Whenever this creature deals combat damage to a player, draw a card."
+  Flashback {2}{R}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

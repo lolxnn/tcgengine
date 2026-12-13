@@ -1,0 +1,12 @@
+(card "Too Evil to Stay Dead"
+  (oracle-id "e50fecff-8872-42f5-8882-41ad13d9d1ae")
+  (cost {2}{B})
+  (types sorcery)
+  ; Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)
+  (keyword teamwork 4)
+  ; Choose target creature card in your graveyard with mana value 4 or less. If this spell was cast using teamwork, instead choose target creature card in your graveyard. Return the chosen card to the battlefield.
+  (spell
+    (target a (cards-in you graveyard (and creature (mana-value <= 4)))
+      :if (not (holds this (cast-via teamwork))))
+    (target b (cards-in you graveyard creature) :if (holds this (cast-via teamwork)))
+    (if (holds this (cast-via teamwork)) (move b :to battlefield) :else (move a :to battlefield))))

@@ -1,0 +1,10 @@
+(card "Mine Excavation"
+  (oracle-id "9bd5dc7a-11b0-48eb-bf52-2956dd3989ab")
+  (cost {1}{W})
+  (types sorcery)
+  ; Return target artifact or enchantment card from a graveyard to its owner's hand.
+  (spell
+    (target t (cards-in (players) graveyard (or artifact enchantment)))
+    (move t :to hand))
+  ; Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+  (keyword conspire))

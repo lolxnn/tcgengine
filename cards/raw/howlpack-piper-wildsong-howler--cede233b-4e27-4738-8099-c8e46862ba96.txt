@@ -1,0 +1,21 @@
+name: Howlpack Piper // Wildsong Howler
+oracle_id: cede233b-4e27-4738-8099-c8e46862ba96
+layout: transform
+faces: 2
+face 1: Howlpack Piper
+  mana_cost: {3}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 2/2
+  oracle_text:
+    This spell can't be countered.
+    {1}{G}, {T}: You may put a creature card from your hand onto the battlefield. If it's a Wolf or Werewolf, untap this creature. Activate only as a sorcery.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Wildsong Howler
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  color_indicator: G
+  oracle_text:
+    Whenever this creature enters or transforms into Wildsong Howler, look at the top six cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Nightbound

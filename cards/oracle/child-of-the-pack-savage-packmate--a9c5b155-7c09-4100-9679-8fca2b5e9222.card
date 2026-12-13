@@ -1,0 +1,22 @@
+(card "Child of the Pack"
+  (oracle-id "a9c5b155-7c09-4100-9679-8fca2b5e9222")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 2 5)
+  ; {2}{R}{G}: Create a 2/2 green Wolf creature token.
+  (activated (cost {2}{R}{G})
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Savage Packmate"
+    (types creature)
+    (subtypes werewolf)
+    (colors green red)
+    (pt 5 5)
+    ; Trample
+    (keyword trample)
+    ; Other creatures you control get +1/+0.
+    (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 0)))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

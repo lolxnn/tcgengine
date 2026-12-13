@@ -1,0 +1,9 @@
+name: Giantbaiting
+oracle_id: 894a220b-1372-4a76-b38f-bf0d7001af41
+layout: normal
+mana_cost: {2}{R/G}
+type_line: Sorcery
+oracle_text:
+  Create a 4/4 red and green Giant Warrior creature token with haste. Exile it at the beginning of the next end step.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it.)
+keywords: Conspire

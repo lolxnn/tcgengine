@@ -1,0 +1,10 @@
+(card "Elven Passage"
+  (oracle-id "97a2cd39-6b54-496b-b3ac-dab9dfed7edc")
+  (types land)
+  ; {T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. You may behold an Elf. If you do, untap that land. (To behold an Elf, choose an Elf you control or reveal an Elf card from your hand.)
+  (activated (cost (tap) (pay-life 1) (sacrifice _ (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (as m (move c :to battlefield :tapped))
+    (shuffle you)
+    (as paid (pay (cost (behold (subtype elf))) :by you :optional))
+    (if paid (untap m))))

@@ -1,0 +1,20 @@
+name: Twinblade Geist // Twinblade Invocation
+oracle_id: 4db96d32-b4c2-44e9-a73f-aca7dad279b6
+layout: transform
+faces: 2
+face 1: Twinblade Geist
+  mana_cost: {1}{W}
+  type_line: Creature — Spirit Warrior
+  power/toughness: 1/1
+  oracle_text:
+    Double strike
+    Disturb {2}{W} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Twinblade Invocation
+  mana_cost: 
+  type_line: Enchantment — Aura
+  color_indicator: W
+  oracle_text:
+    Enchant creature
+    Enchanted creature has double strike.
+    If Twinblade Invocation would be put into a graveyard from anywhere, exile it instead.
+keywords: Transform, Enchant, Double strike, Disturb

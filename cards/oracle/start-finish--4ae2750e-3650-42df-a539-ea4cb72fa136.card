@@ -1,0 +1,25 @@
+(card "Start // Finish"
+  (oracle-id "4ae2750e-3650-42df-a539-ea4cb72fa136")
+  (half "Start"
+    (cost {2}{W})
+    (types instant)
+    ; Create two 1/1 white Warrior creature tokens with vigilance.
+    (spell
+      (create-tokens 2
+        (token "Warrior"
+          (types creature)
+          (subtypes warrior)
+          (colors white)
+          (pt 1 1)
+          (keyword vigilance)))))
+  (half "Finish"
+    (cost {2}{B})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; As an additional cost to cast this spell, sacrifice a creature.
+    ; Destroy target creature.
+    (spell
+      (additional-cost (cost (sacrifice _ (permanents (and creature (controlled-by you))))))
+      (target t creature-permanent)
+      (destroy t))))

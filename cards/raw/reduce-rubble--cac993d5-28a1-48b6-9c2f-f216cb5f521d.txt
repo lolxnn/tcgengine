@@ -1,0 +1,16 @@
+name: Reduce // Rubble
+oracle_id: cac993d5-28a1-48b6-9c2f-f216cb5f521d
+layout: split
+faces: 2
+face 1: Reduce
+  mana_cost: {2}{U}
+  type_line: Instant
+  oracle_text:
+    Counter target spell unless its controller pays {3}.
+face 2: Rubble
+  mana_cost: {2}{R}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Up to three target lands don't untap during their controller's next untap step.
+keywords: Aftermath

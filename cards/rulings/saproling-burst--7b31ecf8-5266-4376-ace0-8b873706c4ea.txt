@@ -1,0 +1,5 @@
+name: Saproling Burst
+oracle_id: 7b31ecf8-5266-4376-ace0-8b873706c4ea
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Each token knows which Saproling Burst it came from.

@@ -1,0 +1,9 @@
+name: Solve for Disappointment
+oracle_id: 3241a3f5-7ae5-4497-9dd2-a55f3370a055
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Target opponent reveals their hand. You choose a nonland permanent card from it. That player discards that card.
+  Empower Jace 1. (Put a loyalty counter on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

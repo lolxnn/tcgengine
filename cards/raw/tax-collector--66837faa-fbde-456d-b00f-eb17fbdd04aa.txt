@@ -1,0 +1,11 @@
+name: Tax Collector
+oracle_id: 66837faa-fbde-456d-b00f-eb17fbdd04aa
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Advisor
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, choose one —
+  • Tax — Until your next turn, spells your opponents cast cost {1} more to cast.
+  • Arrest — Detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)
+keywords: Detain, Tax, Arrest

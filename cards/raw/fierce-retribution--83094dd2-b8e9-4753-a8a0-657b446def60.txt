@@ -1,0 +1,9 @@
+name: Fierce Retribution
+oracle_id: 83094dd2-b8e9-4753-a8a0-657b446def60
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Cleave {5}{W} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Destroy target [attacking] creature.
+keywords: Cleave

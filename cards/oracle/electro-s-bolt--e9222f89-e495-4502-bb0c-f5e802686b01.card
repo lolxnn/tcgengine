@@ -1,0 +1,10 @@
+(card "Electro's Bolt"
+  (oracle-id "e9222f89-e495-4502-bb0c-f5e802686b01")
+  (cost {2}{R})
+  (types sorcery)
+  ; Electro's Bolt deals 4 damage to target creature.
+  (spell
+    (target t creature-permanent)
+    (damage this 4 t))
+  ; Mayhem {1}{R} (You may cast this card from your graveyard for {1}{R} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {1}{R}))

@@ -1,0 +1,17 @@
+(card "Baithook Angler"
+  (oracle-id "c6bb4b41-8dae-429a-b928-ae9d39c74711")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human peasant)
+  (pt 2 1)
+  ; Disturb {1}{U}
+  (keyword disturb (cost {1}{U}))
+  (back-face "Hook-Haunt Drifter"
+    (types creature)
+    (subtypes spirit)
+    (colors blue)
+    (pt 1 2)
+    ; Flying
+    (keyword flying)
+    ; If Hook-Haunt Drifter would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

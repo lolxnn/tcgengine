@@ -1,0 +1,20 @@
+(card "Lodestone Needle"
+  (oracle-id "f429ca15-c578-4c1d-a604-fd5509c92dba")
+  (cost {1}{U})
+  (types artifact)
+  ; Flash
+  (keyword flash)
+  ; When this artifact enters, tap up to one target artifact or creature and put two stun counters on it.
+  (triggered (enters _ (is this))
+    (target t (permanents (or artifact creature)) :up-to 1)
+    (tap t)
+    (put-counters t stun 2))
+  ; Craft with artifact {2}{U} ({2}{U}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {2}{U}))
+  (back-face "Guidestone Compass"
+    (types artifact)
+    (colors blue)
+    ; {1}, {T}: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)
+    (activated (cost {1} (tap)) :sorcery
+      (target t (permanents (and creature (controlled-by you))))
+      (explore t))))

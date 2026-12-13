@@ -1,0 +1,10 @@
+name: Dreg Mangler
+oracle_id: 71358110-4e28-4794-befa-ea6e27e720ef
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Plant Zombie
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Scavenge {3}{B}{G} ({3}{B}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge, Haste

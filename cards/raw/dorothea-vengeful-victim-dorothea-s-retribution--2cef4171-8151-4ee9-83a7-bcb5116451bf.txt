@@ -1,0 +1,21 @@
+name: Dorothea, Vengeful Victim // Dorothea's Retribution
+oracle_id: 2cef4171-8151-4ee9-83a7-bcb5116451bf
+layout: transform
+faces: 2
+face 1: Dorothea, Vengeful Victim
+  mana_cost: {W}{U}
+  type_line: Legendary Creature — Spirit
+  power/toughness: 4/4
+  oracle_text:
+    Flying
+    When Dorothea attacks or blocks, sacrifice it at end of combat.
+    Disturb {1}{W}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Dorothea's Retribution
+  mana_cost: 
+  type_line: Enchantment — Aura
+  color_indicator: UW
+  oracle_text:
+    Enchant creature
+    Enchanted creature has "Whenever this creature attacks, create a 4/4 white Spirit creature token with flying that's tapped and attacking. Sacrifice that token at end of combat."
+    If Dorothea's Retribution would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Transform, Enchant, Disturb

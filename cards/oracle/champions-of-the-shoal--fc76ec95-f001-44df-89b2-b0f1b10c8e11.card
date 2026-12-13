@@ -1,0 +1,19 @@
+(card "Champions of the Shoal"
+  (oracle-id "fc76ec95-f001-44df-89b2-b0f1b10c8e11")
+  (cost {3}{U})
+  (types creature)
+  (subtypes merfolk soldier)
+  (pt 4 6)
+  ; As an additional cost to cast this spell, behold a Merfolk and exile it. (Exile a Merfolk you control or a Merfolk card from your hand.)
+  (additional-cost (cost (behold (subtype merfolk) :exile)))
+  ; Whenever this creature enters or becomes tapped, tap up to one target creature and put a stun counter on it.
+  (triggered (enters _ (is this))
+    (target t (permanents creature) :up-to 1)
+    (tap t)
+    (put-counters t stun 1))
+  (triggered (becomes-tapped _ (is this))
+    (target t (permanents creature) :up-to 1)
+    (tap t)
+    (put-counters t stun 1))
+  ; When this creature leaves the battlefield, return the exiled card to its owner's hand.
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to hand)))

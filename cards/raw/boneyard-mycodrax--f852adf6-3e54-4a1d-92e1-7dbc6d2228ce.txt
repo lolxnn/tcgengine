@@ -1,0 +1,10 @@
+name: Boneyard Mycodrax
+oracle_id: f852adf6-3e54-4a1d-92e1-7dbc6d2228ce
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Fungus
+power/toughness: */*
+oracle_text:
+  Boneyard Mycodrax's power and toughness are each equal to the number of other creature cards in your graveyard.
+  Scavenge {4}{B} ({4}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge

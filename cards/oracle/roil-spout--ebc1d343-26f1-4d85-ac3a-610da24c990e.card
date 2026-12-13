@@ -1,0 +1,12 @@
+(card "Roil Spout"
+  (oracle-id "ebc1d343-26f1-4d85-ac3a-610da24c990e")
+  (cost {1}{W}{U})
+  (types sorcery)
+  ; Put target creature on top of its owner's library.
+  ; Awaken 4—{4}{W}{U} (If you cast this spell for {4}{W}{U}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {4}{W}{U})
+  (spell
+    (target t creature-permanent)
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (move t :to library :position top)
+    (awaken l 4)))

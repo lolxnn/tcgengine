@@ -1,0 +1,12 @@
+(card "Lyev Skyknight"
+  (oracle-id "191ec087-7817-4c56-b2d5-66de5c663536")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, detain target nonland permanent an opponent controls. (Until your next turn, that permanent can't attack or block and its activated abilities can't be activated.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (detain t)))

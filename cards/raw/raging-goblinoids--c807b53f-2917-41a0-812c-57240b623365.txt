@@ -1,0 +1,10 @@
+name: Raging Goblinoids
+oracle_id: c807b53f-2917-41a0-812c-57240b623365
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Goblin Berserker Villain
+power/toughness: 5/4
+oracle_text:
+  Haste
+  Mayhem {2}{R} (You may cast this card from your graveyard for {2}{R} if you discarded it this turn. Timing rules still apply.)
+keywords: Mayhem, Haste

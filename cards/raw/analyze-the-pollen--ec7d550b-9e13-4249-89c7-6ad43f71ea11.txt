@@ -1,0 +1,9 @@
+name: Analyze the Pollen
+oracle_id: ec7d550b-9e13-4249-89c7-6ad43f71ea11
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, you may collect evidence 8. (Exile cards with total mana value 8 or greater from your graveyard.)
+  Search your library for a basic land card. If evidence was collected, instead search your library for a creature or land card. Reveal that card, put it into your hand, then shuffle.
+keywords: Collect evidence

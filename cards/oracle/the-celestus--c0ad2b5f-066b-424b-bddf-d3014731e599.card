@@ -1,0 +1,19 @@
+(card "The Celestus"
+  (oracle-id "c0ad2b5f-066b-424b-bddf-d3014731e599")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  ; If it's neither day nor night, it becomes day as The Celestus enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {3}, {T}: If it's night, it becomes day. Otherwise, it becomes night. Activate only as a sorcery.
+  (activated (cost {3} (tap)) :sorcery (if (is-night) (become-day) :else (become-night)))
+  ; Whenever day becomes night or night becomes day, you gain 1 life. You may draw a card. If you do, discard a card.
+  (triggered (day-night-changes)
+    (gain-life you 1)
+    (as drew (may :by you (draw you 1)))
+    (if drew
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

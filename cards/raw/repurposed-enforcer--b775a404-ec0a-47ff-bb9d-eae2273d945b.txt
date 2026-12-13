@@ -1,0 +1,9 @@
+name: Repurposed Enforcer
+oracle_id: b775a404-ec0a-47ff-bb9d-eae2273d945b
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature attacks, empower Jace X, where X is the number of creatures you control. (Put that many loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

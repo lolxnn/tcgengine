@@ -1,0 +1,19 @@
+name: Oteclan Landmark // Oteclan Levitator
+oracle_id: 2420828e-b886-42d3-81ba-8ee81b6e1eb8
+layout: transform
+faces: 2
+face 1: Oteclan Landmark
+  mana_cost: {W}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, scry 2.
+    Craft with artifact {2}{W} ({2}{W}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Oteclan Levitator
+  mana_cost: 
+  type_line: Artifact Creature — Golem
+  power/toughness: 1/4
+  color_indicator: W
+  oracle_text:
+    Flying
+    Whenever this creature attacks, target attacking creature without flying gains flying until end of turn.
+keywords: Scry, Flying, Craft, Transform

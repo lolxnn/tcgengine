@@ -1,0 +1,10 @@
+name: Ultimate Green Goblin
+oracle_id: b5b43d01-fce6-4a00-9c19-7a7e2a09d833
+layout: normal
+mana_cost: {1}{B/R}{B/R}
+type_line: Legendary Creature — Goblin Villain
+power/toughness: 5/4
+oracle_text:
+  At the beginning of your upkeep, discard a card, then create a Treasure token.
+  Mayhem {2}{B/R} (You may cast this card from your graveyard for {2}{B/R} if you discarded it this turn. Timing rules still apply.)
+keywords: Mayhem, Treasure

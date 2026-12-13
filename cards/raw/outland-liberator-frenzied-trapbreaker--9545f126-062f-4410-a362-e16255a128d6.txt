@@ -1,0 +1,21 @@
+name: Outland Liberator // Frenzied Trapbreaker
+oracle_id: 9545f126-062f-4410-a362-e16255a128d6
+layout: transform
+faces: 2
+face 1: Outland Liberator
+  mana_cost: {1}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 2/2
+  oracle_text:
+    {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Frenzied Trapbreaker
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 3/3
+  color_indicator: G
+  oracle_text:
+    {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+    Whenever this creature attacks, destroy target artifact or enchantment defending player controls.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Nightbound

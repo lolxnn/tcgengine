@@ -1,0 +1,14 @@
+(card "Wash Away"
+  (oracle-id "a4630da0-fe9b-4ead-9621-eac4b7825c35")
+  (cost {U})
+  (types instant)
+  ; Cleave {1}{U}{U}
+  (keyword cleave (cost {1}{U}{U}))
+  ; Counter target spell [that wasn't cast from its owner's hand].
+  ; (A card in a hand is in its owner's, 400.3; a copy wasn't cast, so it matches.)
+  (spell
+    (target s (spells (not (cast-from hand))))
+    (counter s))
+  (spell :via cleave
+    (target s (spells))
+    (counter s)))

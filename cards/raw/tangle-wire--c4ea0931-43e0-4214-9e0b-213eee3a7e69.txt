@@ -1,0 +1,9 @@
+name: Tangle Wire
+oracle_id: c4ea0931-43e0-4214-9e0b-213eee3a7e69
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Fading 4 (This artifact enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  At the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.
+keywords: Fading

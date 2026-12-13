@@ -360,6 +360,20 @@ impl State {
             s.u8(0x4d);
             m.canon(s);
         }
+        // 732.1: written only once it is day or night (earlier encodings unchanged).
+        if let Some(d) = c.day_night {
+            s.u8(0x44);
+            s.bool(d == super::DayNight::Night);
+        }
+        // 702.99b: written only once a card was encoded (earlier encodings unchanged).
+        if !c.encoded.is_empty() {
+            s.u8(0x9c);
+            s.len(c.encoded.len());
+            for (card, on) in &c.encoded {
+                card.canon(s);
+                on.canon(s);
+            }
+        }
         s.len(c.triggers.len());
         for t in &c.triggers {
             t.source.canon(s);
@@ -516,6 +530,23 @@ impl State {
             for (o, p) in &c.paid_with {
                 o.canon(s);
                 p.canon(s);
+            }
+        }
+        // 702.167c: written only when something was crafted (earlier encodings unchanged).
+        if !c.crafted_with.is_empty() {
+            s.u8(0x73);
+            s.len(c.crafted_with.len());
+            for (o, m) in &c.crafted_with {
+                o.canon(s);
+                m.canon(s);
+            }
+        }
+        if !c.crafting.is_empty() {
+            s.u8(0x74);
+            s.len(c.crafting.len());
+            for (o, m) in &c.crafting {
+                o.canon(s);
+                m.canon(s);
             }
         }
         // 709.5c: written only when some Room has an unlocked half (earlier encodings unchanged).

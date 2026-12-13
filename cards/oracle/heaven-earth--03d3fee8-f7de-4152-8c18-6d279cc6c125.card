@@ -1,0 +1,14 @@
+(card "Heaven // Earth"
+  (oracle-id "03d3fee8-f7de-4152-8c18-6d279cc6c125")
+  (half "Heaven"
+    (cost {X}{G})
+    (types instant)
+    ; Heaven deals X damage to each creature with flying.
+    (spell (together (for-each c (permanents (and creature (has flying))) (damage this x c)))))
+  (half "Earth"
+    (cost {X}{R}{R})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Earth deals X damage to each creature without flying.
+    (spell (together (for-each c (permanents (and creature (not (has flying)))) (damage this x c))))))

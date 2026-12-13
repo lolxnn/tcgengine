@@ -1,0 +1,14 @@
+(card "Razorfield Ripper"
+  (oracle-id "ef842299-8a31-4793-9142-2bcd7a8b2fab")
+  (cost {2}{W})
+  (types artifact creature)
+  (subtypes equipment rhino)
+  (pt 3 3)
+  ; Whenever this creature or equipped creature attacks, you get {E} (an energy counter), then it gets +X/+X until end of turn, where X is the amount of {E} you have.
+  ; (X is fixed as the ability resolves: ruling.)
+  (triggered (attacks x (or (is this) (is (enchanted))))
+    (put-counters you energy 1)
+    (let n (counters you energy))
+    (effect :end-of-turn (affect x (modify-pt n n))))
+  ; Reconfigure—Pay {2} or {E}{E}{E}. (Pay {2} or {E}{E}{E}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)
+  (keyword reconfigure (cost (one-of (cost {2}) (cost (pay-energy 3))))))

@@ -1,0 +1,12 @@
+(card "Sample Collector"
+  (oracle-id "566b65bb-fa5d-4da6-a766-b08128ee0049")
+  (cost {2}{G})
+  (types creature)
+  (subtypes troll detective)
+  (pt 2 3)
+  ; Whenever this creature attacks, you may collect evidence 3. When you do, put a +1/+1 counter on target creature you control. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost (collect-evidence 3)) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (and creature (controlled-by you))))
+        (put-counters t +1/+1 1)))))

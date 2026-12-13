@@ -1,0 +1,10 @@
+(card "Raging Goblinoids"
+  (oracle-id "c807b53f-2917-41a0-812c-57240b623365")
+  (cost {4}{R})
+  (types creature)
+  (subtypes goblin berserker villain)
+  (pt 5 4)
+  ; Haste
+  (keyword haste)
+  ; Mayhem {2}{R} (You may cast this card from your graveyard for {2}{R} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {2}{R}))

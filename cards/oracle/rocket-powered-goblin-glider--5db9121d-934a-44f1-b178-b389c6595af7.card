@@ -1,0 +1,19 @@
+(card "Rocket-Powered Goblin Glider"
+  (oracle-id "5db9121d-934a-44f1-b178-b389c6595af7")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, if it was cast from your graveyard, attach it to target creature you control.
+  (triggered (enters _ (is this)) :if (was this (cast-from graveyard))
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t))
+  ; Equipped creature gets +2/+0 and has flying and haste.
+  (static
+    (affect (enchanted)
+      (modify-pt 2 0)
+      (add-ability (keyword flying))
+      (add-ability (keyword haste))))
+  ; Equip {2}
+  (keyword equip {2})
+  ; Mayhem {2}
+  (keyword mayhem {2}))

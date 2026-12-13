@@ -1,0 +1,10 @@
+name: Inspired Tethermage
+oracle_id: 80c2784b-f27d-4a51-9380-171eb32b961d
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 3/2
+oracle_text:
+  Whenever you put one or more loyalty counters on a planeswalker, put a +1/+1 counter on this creature.
+  {6}: Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

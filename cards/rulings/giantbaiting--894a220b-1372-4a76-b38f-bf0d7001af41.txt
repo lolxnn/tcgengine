@@ -1,0 +1,5 @@
+name: Giantbaiting
+oracle_id: 894a220b-1372-4a76-b38f-bf0d7001af41
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): The delayed triggered ability that exiles the token isn’t a characteristic of the token. If an effect such as populate copies the token, the new token won’t be exiled.

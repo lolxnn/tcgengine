@@ -734,6 +734,8 @@ impl Game {
         let mut extra_mana = tcg_ir::ManaCost::default();
         // 701.67a: generic mana the payer may pay by tapping artifacts and creatures instead.
         let mut waterbend = 0u32;
+        // 702.167a: each group of a craft ability's materials, its candidates and how many it takes.
+        let mut materials: Vec<(Vec<ObjectId>, u32)> = Vec::new();
         for part in &cost.parts {
             match part {
                 // 701.68b: a creature to put the counters on (it may still tap for mana: counters take nothing).
@@ -741,6 +743,41 @@ impl Game {
                     if self.cost_candidates(ctx, env, part, from, spell_or_ability).is_empty() {
                         return Afford::Unpayable;
                     }
+                }
+                // 701.59b: cards in the graveyard with total mana value N or greater (an X not yet announced
+                // may be 0).
+                CostPart::CollectEvidence(e) => {
+                    let need = if *e == tcg_ir::Expr::X { 0 } else { self.eval(ctx, env, e).int() };
+                    let have: i64 = self
+                        .state
+                        .player(p)
+                        .graveyard
+                        .iter()
+                        .filter(|&&o| self.casting_probe.get() != Some(o))
+                        .map(|&o| i64::from(self.chars(o).map_or(0, |c| c.mana_value)))
+                        .sum();
+                    if have < need {
+                        return Afford::Unpayable;
+                    }
+                }
+                // 701.4a: a card to reveal or a permanent to choose; one exiled may be a mana source.
+                CostPart::Behold { from, exile } => {
+                    let c = self.cost_candidates(ctx, env, part, from, spell_or_ability);
+                    if c.is_empty() {
+                        return Afford::Unpayable;
+                    }
+                    if *exile {
+                        reserved.extend(c);
+                    }
+                }
+                // 702.167a: enough materials (some may be mana sources).
+                CostPart::Materials { from, min, .. } => {
+                    let c = self.cost_candidates(ctx, env, part, from, spell_or_ability);
+                    if (c.len() as u32) < *min {
+                        return Afford::Unpayable;
+                    }
+                    materials.push((c.clone(), *min));
+                    reserved.extend(c);
                 }
                 // (An X not yet announced may be 0.)
                 CostPart::Waterbend(e) => {
@@ -886,6 +923,18 @@ impl Game {
                     reserved.extend(c);
                 }
             }
+        }
+        // 702.167a: groups of materials ("a Dinosaur, a Merfolk, …") take different objects: too few
+        // between them can't pay; one object that could go to two groups makes it a matter of choice.
+        if materials.len() > 1 {
+            let mut all: Vec<ObjectId> = materials.iter().flat_map(|(c, _)| c.iter().copied()).collect();
+            let listed = all.len();
+            all.sort_unstable();
+            all.dedup();
+            if (all.len() as u32) < materials.iter().map(|(_, n)| n).sum::<u32>() {
+                return Afford::Unpayable;
+            }
+            unknown |= all.len() < listed;
         }
         let mut m = cost.mana.unwrap_or_default();
         m.add(&extra_mana);

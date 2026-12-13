@@ -1,0 +1,10 @@
+(card "Rusting Golem"
+  (oracle-id "688c232f-385b-4bd5-aed0-e55059111fb3")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 0 0)
+  ; Fading 5 (This creature enters with five fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  (keyword fading 5)
+  ; Rusting Golem's power and toughness are each equal to the number of fade counters on it.
+  (static (affect this (cda-pt (counters this fade) (counters this fade)))))

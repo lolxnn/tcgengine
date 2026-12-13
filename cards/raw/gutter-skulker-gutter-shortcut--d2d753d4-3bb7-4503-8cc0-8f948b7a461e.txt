@@ -1,0 +1,20 @@
+name: Gutter Skulker // Gutter Shortcut
+oracle_id: d2d753d4-3bb7-4503-8cc0-8f948b7a461e
+layout: transform
+faces: 2
+face 1: Gutter Skulker
+  mana_cost: {3}{U}
+  type_line: Creature — Spirit
+  power/toughness: 3/3
+  oracle_text:
+    This creature can't be blocked as long as it's attacking alone.
+    Disturb {3}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Gutter Shortcut
+  mana_cost: 
+  type_line: Enchantment — Aura
+  color_indicator: U
+  oracle_text:
+    Enchant creature
+    Enchanted creature can't be blocked as long as it's attacking alone.
+    If Gutter Shortcut would be put into a graveyard from anywhere, exile it instead.
+keywords: Transform, Enchant, Disturb

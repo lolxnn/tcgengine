@@ -1,0 +1,25 @@
+(card "Devoted Grafkeeper"
+  (oracle-id "0a154fb2-9f23-4c22-baee-728492385d6d")
+  (cost {W}{U})
+  (types creature)
+  (subtypes human peasant)
+  (pt 2 1)
+  ; When this creature enters, mill two cards.
+  (triggered (enters _ (is this)) (mill you 2))
+  ; Whenever you cast a spell from your graveyard, tap target creature you don't control.
+  (triggered (casts _ any :by you :from graveyard)
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (tap t))
+  ; Disturb {1}{W}{U}
+  (keyword disturb (cost {1}{W}{U}))
+  (back-face "Departed Soulkeeper"
+    (types creature)
+    (subtypes spirit)
+    (colors white blue)
+    (pt 3 1)
+    ; Flying
+    (keyword flying)
+    ; This creature can block only creatures with flying.
+    (static (affect this (can-block-only (has flying))))
+    ; If Departed Soulkeeper would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

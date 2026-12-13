@@ -1,0 +1,9 @@
+name: Prison Break
+oracle_id: 9c6a6332-37f0-4d7d-a86f-478cf0eeec91
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to the battlefield with an additional +1/+1 counter on it.
+  Mayhem {3}{B} (You may cast this card from your graveyard for {3}{B} if you discarded it this turn. Timing rules still apply.)
+keywords: Mayhem

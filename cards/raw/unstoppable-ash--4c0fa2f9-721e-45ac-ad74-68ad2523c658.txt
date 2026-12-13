@@ -1,0 +1,11 @@
+name: Unstoppable Ash
+oracle_id: 4c0fa2f9-721e-45ac-ad74-68ad2523c658
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Treefolk Warrior
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Champion a Treefolk or Warrior (When this enters, sacrifice it unless you exile another Treefolk or Warrior you control. When this leaves the battlefield, that card returns to the battlefield.)
+  Whenever a creature you control becomes blocked, it gets +0/+5 until end of turn.
+keywords: Trample, Champion

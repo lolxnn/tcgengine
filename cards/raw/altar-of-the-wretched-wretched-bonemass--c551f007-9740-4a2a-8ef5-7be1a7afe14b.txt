@@ -1,0 +1,20 @@
+name: Altar of the Wretched // Wretched Bonemass
+oracle_id: c551f007-9740-4a2a-8ef5-7be1a7afe14b
+layout: transform
+faces: 2
+face 1: Altar of the Wretched
+  mana_cost: {2}{B}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, you may sacrifice a nontoken creature. If you do, draw X cards, then mill X cards, where X is that creature's power.
+    Craft with one or more creatures {2}{B}{B}
+    {2}{B}: Return this card from your graveyard to your hand.
+face 2: Wretched Bonemass
+  mana_cost: 
+  type_line: Creature — Skeleton Horror
+  power/toughness: */*
+  color_indicator: B
+  oracle_text:
+    Wretched Bonemass's power and toughness are each equal to the total power of the exiled cards used to craft it.
+    This creature has flying as long as an exiled card used to craft it has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance.
+keywords: Craft, Transform, Mill

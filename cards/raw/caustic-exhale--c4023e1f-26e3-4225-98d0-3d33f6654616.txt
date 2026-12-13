@@ -1,0 +1,9 @@
+name: Caustic Exhale
+oracle_id: c4023e1f-26e3-4225-98d0-3d33f6654616
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, behold a Dragon or pay {1}. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)
+  Target creature gets -3/-3 until end of turn.
+keywords: Behold

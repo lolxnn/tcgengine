@@ -1,0 +1,14 @@
+(card "Obsessive Astronomer"
+  (oracle-id "fde06097-1cf1-4774-b6ca-7cf15dfe4837")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; If it's neither day nor night, it becomes day as this creature enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; Whenever day becomes night or night becomes day, discard up to two cards, then draw that many cards.
+  (triggered (day-night-changes)
+    (choose cs (cards-in you hand) :by you :up-to 2)
+    (as d (discard cs))
+    (draw you (count d))))

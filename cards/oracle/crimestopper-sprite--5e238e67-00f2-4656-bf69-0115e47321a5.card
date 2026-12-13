@@ -1,0 +1,16 @@
+(card "Crimestopper Sprite"
+  (oracle-id "5e238e67-00f2-4656-bf69-0115e47321a5")
+  (cost {2}{U})
+  (types creature)
+  (subtypes faerie detective)
+  (pt 2 2)
+  ; As an additional cost to cast this spell, you may collect evidence 6. (Exile cards with total mana value 6 or greater from your graveyard.)
+  (static :zone stack
+    (affect this (optional-cost (cost (collect-evidence 6)) :as collect-evidence)))
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, tap target creature. If evidence was collected, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters _ (is this))
+    (target t (permanents creature))
+    (tap t)
+    (if (was this (cast-via collect-evidence)) (put-counters t stun 1))))

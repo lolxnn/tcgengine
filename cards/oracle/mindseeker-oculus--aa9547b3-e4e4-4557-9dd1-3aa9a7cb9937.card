@@ -1,0 +1,8 @@
+(card "Mindseeker Oculus"
+  (oracle-id "aa9547b3-e4e4-4557-9dd1-3aa9a7cb9937")
+  (cost {2}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 2 1)
+  ; When this creature enters, empower Jace 4. (Put four loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 4)))

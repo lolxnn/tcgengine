@@ -1,0 +1,23 @@
+(card "Malevolent Hermit"
+  (oracle-id "51233ade-70cd-4539-9f41-5ffab761da54")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; {U}, Sacrifice this creature: Counter target noncreature spell unless its controller pays {3}.
+  (activated (cost {U} (sacrifice _ (permanents (is this))))
+    (target s (spells (not creature)))
+    (unless-pays (controller-of s) (cost {3}) (counter s)))
+  ; Disturb {2}{U}
+  (keyword disturb (cost {2}{U}))
+  (back-face "Benevolent Geist"
+    (types creature)
+    (subtypes spirit wizard)
+    (colors blue)
+    (pt 2 2)
+    ; Flying
+    (keyword flying)
+    ; Noncreature spells you control can't be countered.
+    (static (affect (spells (and (not creature) (controlled-by you))) (cant-be-countered)))
+    ; If Benevolent Geist would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

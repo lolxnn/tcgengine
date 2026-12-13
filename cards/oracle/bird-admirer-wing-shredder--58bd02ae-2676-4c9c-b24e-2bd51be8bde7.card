@@ -1,0 +1,19 @@
+(card "Bird Admirer"
+  (oracle-id "58bd02ae-2676-4c9c-b24e-2bd51be8bde7")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human archer werewolf)
+  (pt 1 4)
+  ; Reach
+  (keyword reach)
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Wing Shredder"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 3 5)
+    ; Reach
+    (keyword reach)
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

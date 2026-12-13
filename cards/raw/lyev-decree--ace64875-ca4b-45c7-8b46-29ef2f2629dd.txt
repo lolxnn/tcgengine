@@ -1,0 +1,8 @@
+name: Lyev Decree
+oracle_id: ace64875-ca4b-45c7-8b46-29ef2f2629dd
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Detain up to two target creatures your opponents control. (Until your next turn, those creatures can't attack or block and their activated abilities can't be activated.)
+keywords: Detain

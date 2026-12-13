@@ -18,6 +18,7 @@ extern crate alloc;
 mod cast;
 mod chars;
 mod combat;
+mod daynight;
 mod db;
 mod event;
 mod frames;
@@ -47,6 +48,6 @@ pub use protocol::{
     TriggerOrigin,
 };
 pub use setup::{AttackOption, CommanderOptions, Limit, Limits, Options, PlayerSetup, Setup, SetupError};
-pub use state::{Step, Zone};
+pub use state::{DayNight, Step, Zone};
 pub use value::Value;
 pub use view::{ObjectView, PlayerView, View};

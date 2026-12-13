@@ -1,0 +1,10 @@
+name: Jolting Merfolk
+oracle_id: 3b71aeee-a4a8-46d3-9973-06db14d8bf6c
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Merfolk
+power/toughness: 2/2
+oracle_text:
+  Fading 4 (This creature enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  Remove a fade counter from this creature: Tap target creature.
+keywords: Fading

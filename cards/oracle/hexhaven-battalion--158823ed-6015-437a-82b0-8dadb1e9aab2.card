@@ -1,0 +1,10 @@
+(card "Hexhaven Battalion"
+  (oracle-id "158823ed-6015-437a-82b0-8dadb1e9aab2")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Create three 2/2 colorless Wizard Soldier creature tokens named Cadet. Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (spell
+    (create-tokens 3 (token "Cadet" (types creature) (subtypes wizard soldier) (pt 2 2)))
+    (empower-jace you 2))
+  ; Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land (supertype basic)) {2}))

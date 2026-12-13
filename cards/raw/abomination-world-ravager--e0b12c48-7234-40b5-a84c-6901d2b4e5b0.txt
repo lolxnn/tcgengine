@@ -1,0 +1,10 @@
+name: Abomination, World Ravager
+oracle_id: e0b12c48-7234-40b5-a84c-6901d2b4e5b0
+layout: normal
+mana_cost: {7}{R}
+type_line: Legendary Creature — Gamma Berserker Villain
+power/toughness: 10/10
+oracle_text:
+  Menace, trample
+  Mayhem {4}{R} (You may cast this card from your graveyard for {4}{R} if you discarded it this turn. Timing rules still apply.)
+keywords: Mayhem, Trample, Menace

@@ -1,0 +1,12 @@
+(card "Piercing Exhale"
+  (oracle-id "ea96fe35-88ed-432b-a495-08e787d23d0b")
+  (cost {1}{G})
+  (types instant)
+  ; As an additional cost to cast this spell, you may behold a Dragon. (You may choose a Dragon you control or reveal a Dragon card from your hand.)
+  (static :zone stack (affect this (optional-cost (cost (behold (subtype dragon))) :as behold)))
+  ; Target creature you control deals damage equal to its power to target creature or planeswalker. If a Dragon was beheld, surveil 2.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (or creature planeswalker)))
+    (damage a (power a) b)
+    (if (holds this (cast-via behold)) (surveil you 2))))

@@ -1,0 +1,15 @@
+(card "Tavern Ruffian"
+  (oracle-id "73a3b9a1-37a0-469a-9557-8c118a1ee78f")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human warrior werewolf)
+  (pt 2 5)
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Tavern Smasher"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 6 5)
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

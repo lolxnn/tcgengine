@@ -1,0 +1,13 @@
+(card "Uncivil Unrest"
+  (oracle-id "bd655e8b-f192-4635-9e23-357b6f89ef8f")
+  (cost {4}{R})
+  (types enchantment)
+  ; Nontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)
+  (static
+    (affect (permanents (and creature (not token) (controlled-by you)))
+      (add-ability (keyword riot))))
+  ; If a creature you control with a +1/+1 counter on it would deal damage to a permanent or player, it deals double that damage instead.
+  (static
+    (replace (dealt-damage :source (_ (and creature (controlled-by you) (counters +1/+1 >= 1)))
+        :amount n)
+      (modify (amount (* 2 n))))))

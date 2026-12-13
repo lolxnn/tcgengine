@@ -1,0 +1,20 @@
+name: Harvesttide Infiltrator // Harvesttide Assailant
+oracle_id: 8669f2e1-3e98-4fa5-ba4f-a0860b92c609
+layout: transform
+faces: 2
+face 1: Harvesttide Infiltrator
+  mana_cost: {2}{R}
+  type_line: Creature — Human Werewolf
+  power/toughness: 3/2
+  oracle_text:
+    Trample
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Harvesttide Assailant
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  color_indicator: R
+  oracle_text:
+    Trample
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Trample, Nightbound

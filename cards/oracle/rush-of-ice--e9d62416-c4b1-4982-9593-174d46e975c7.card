@@ -1,0 +1,13 @@
+(card "Rush of Ice"
+  (oracle-id "e9d62416-c4b1-4982-9593-174d46e975c7")
+  (cost {U})
+  (types sorcery)
+  ; Tap target creature. It doesn't untap during its controller's next untap step.
+  ; Awaken 3—{4}{U} (If you cast this spell for {4}{U}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {4}{U})
+  (spell
+    (target t creature-permanent)
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (tap t)
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step)))
+    (awaken l 3)))

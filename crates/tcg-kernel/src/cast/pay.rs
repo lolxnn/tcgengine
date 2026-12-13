@@ -348,14 +348,79 @@ impl Game {
         (left, total >= self.eval(f.ctx, f.env_of(i), power).int())
     }
 
-    /// Tap what a tap-power part chose: the part is paid.
-    fn finish_tap_power(&mut self, mut f: Box<PayFrame>, i: u32, bind: tcg_ir::Bind, chosen: Vec<ObjectId>) -> Next {
-        f.parts.retain(|(j, _)| *j != i);
-        let mut events: Vec<Event> = Vec::new();
-        if bind != tcg_ir::Bind::NONE {
-            events.extend(Self::bind_paid(&mut f, bind.0, Value::Objects(chosen.clone())));
+    /// The parts paid by choosing objects one at a time until they are enough, and then any number more
+    /// (702.122a crew, 701.59a collect evidence; 702.167a craft materials, up to their most): the candidates
+    /// left, and whether the chosen ones are enough. None for another part.
+    fn gather(&self, f: &PayFrame, i: u32, part: &CostPart, chosen: &[ObjectId]) -> Option<(Vec<ObjectId>, bool)> {
+        match part {
+            CostPart::TapPower { from, power, .. } => Some(self.tap_power(f, i, from, power, chosen)),
+            // 701.59a: cards from the payer's graveyard, until their total mana value is N or greater.
+            CostPart::CollectEvidence(n) => {
+                let left =
+                    self.state.player(f.player).graveyard.iter().copied().filter(|o| !chosen.contains(o)).collect();
+                let total: i64 = chosen.iter().map(|&o| i64::from(self.chars(o).map_or(0, |c| c.mana_value))).sum();
+                Some((left, total >= self.eval(f.ctx, f.env_of(i), n).int()))
+            }
+            // 702.167a: at least `min`, at most `max` of the materials.
+            CostPart::Materials { from, min, max, .. } => {
+                let left = if chosen.len() as u32 >= *max {
+                    Vec::new()
+                } else {
+                    self.eval(f.ctx, f.env_of(i), from).objects().into_iter().filter(|o| !chosen.contains(o)).collect()
+                };
+                Some((left, chosen.len() as u32 >= *min))
+            }
+            _ => None,
         }
-        events.extend(chosen.iter().map(|&object| Event::Tap { object }));
+    }
+
+    /// Pay what a gathering part chose: the part is paid.
+    fn finish_gather(&mut self, mut f: Box<PayFrame>, i: u32, chosen: Vec<ObjectId>) -> Next {
+        let Some((_, part)) = f.parts.iter().find(|(j, _)| *j == i).cloned() else { return Next::Keep(Frame::Pay(f)) };
+        f.parts.retain(|(j, _)| *j != i);
+        let exile = |o: ObjectId| Event::Move {
+            object: o,
+            card: None,
+            from: Zone::Exile,
+            to: Zone::Exile,
+            position: Position::Top,
+            tapped: false,
+            controller: None,
+            new: None,
+        };
+        let mut events: Vec<Event> = Vec::new();
+        match part {
+            CostPart::TapPower { bind, .. } => {
+                if bind != tcg_ir::Bind::NONE {
+                    events.extend(Self::bind_paid(&mut f, bind.0, Value::Objects(chosen.clone())));
+                }
+                events.extend(chosen.iter().map(|&object| Event::Tap { object }));
+            }
+            // 701.59a: exiled; paying it is collecting evidence.
+            CostPart::CollectEvidence(_) => {
+                f.linking.extend(chosen.iter().copied());
+                events.extend(chosen.iter().map(|&o| exile(o)));
+                let player = f.player;
+                events.push(Event::KeywordAction {
+                    player,
+                    action: "collect-evidence".into(),
+                    object: None,
+                    with: None,
+                });
+            }
+            // 702.167a: exiled; the binding follows them into exile (400.7j).
+            CostPart::Materials { bind, .. } => {
+                if bind != tcg_ir::Bind::NONE {
+                    events.extend(Self::bind_paid(&mut f, bind.0, Value::Objects(chosen.clone())));
+                    if bind != tcg_ir::Bind::ALT {
+                        f.rebind = Some((bind.0, chosen.clone(), true));
+                    }
+                }
+                f.linking.extend(chosen.iter().copied());
+                events.extend(chosen.iter().map(|&o| exile(o)));
+            }
+            _ => {}
+        }
         Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
     }
 
@@ -427,6 +492,20 @@ impl Game {
         // 800.4f: a cost a player who left would pay (or choose whether to pay) isn't paid.
         if self.state.player(player).lost.is_some() {
             return self.finish_pay(&f, false);
+        }
+        // 607.2a, 607.2q: the cards a part just exiled, as the cards they became in exile, are linked to
+        // the object the cost is paid for (a spell's links pass to the permanent it becomes).
+        if !f.linking.is_empty() {
+            let source = f.ctx.this;
+            let links: Vec<_> = core::mem::take(&mut f.linking)
+                .into_iter()
+                .filter_map(|o| self.state.follow(o, crate::invariants::Why::CostMoved))
+                .filter(|n| self.state.object(*n).is_some_and(|x| x.zone == Zone::Exile))
+                .map(|object| (Cause::Procedure, Event::Link { source, object, auto: false }, None))
+                .collect();
+            if !links.is_empty() {
+                self.apply_events(links);
+            }
         }
         // 400.7j: the cards a cost moved to a public zone, as the objects they became.
         if let Some((slot, old, many)) = f.rebind.take() {
@@ -541,13 +620,12 @@ impl Game {
                     },
                 );
             }
-            // 702.122a: one creature at a time; once their power is enough, the player may stop.
-            if let CostPart::TapPower { from, power, bind } = &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
-                let (left, enough) = self.tap_power(&f, i, from, power, &chosen);
+            // 702.122a, 701.59a, 702.167a: one object at a time; once they are enough, the player may stop.
+            let part = &f.parts.iter().find(|(j, _)| *j == i).expect("part").1;
+            if let Some((left, enough)) = self.gather(&f, i, part, &chosen) {
                 if enough && left.is_empty() {
-                    let bind = *bind;
                     f.choosing = None;
-                    return self.finish_tap_power(f, i, bind, chosen);
+                    return self.finish_gather(f, i, chosen);
                 }
                 return Next::Ask(
                     Frame::Pay(f),
@@ -573,6 +651,8 @@ impl Game {
                 CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. }
                 | CostPart::ReturnToHand { from, count, .. } => (self.eval(f.ctx, f.env_of(i), from).objects(), *count),
+                // 701.4a: the one card revealed or permanent chosen.
+                CostPart::Behold { from, .. } => (self.eval(f.ctx, f.env_of(i), from).objects(), 1),
                 // 701.68a: the one creature that gets the counters.
                 // 701.68b: not one that can't have them.
                 CostPart::Blight { from, .. } => (
@@ -634,14 +714,18 @@ impl Game {
             // mana cost read from what that choice took.)
             Response::Done if f.choosing.is_some() && !f.abilities_phase => {
                 let (i, chosen) = f.choosing.clone().expect("choosing");
-                match f.parts.iter().find(|(j, _)| *j == i).map(|p| p.1.clone()) {
-                    Some(CostPart::TapPower { bind, .. }) => {
-                        f.choosing = None;
-                        self.finish_tap_power(f, i, bind, chosen)
-                    }
-                    // (Not offered: the choice goes on.)
-                    _ => Next::Keep(Frame::Pay(f)),
+                let enough = f
+                    .parts
+                    .iter()
+                    .find(|(j, _)| *j == i)
+                    .and_then(|(_, p)| self.gather(&f, i, p, &chosen))
+                    .is_some_and(|(_, enough)| enough);
+                if enough {
+                    f.choosing = None;
+                    return self.finish_gather(f, i, chosen);
                 }
+                // (Not offered: the choice goes on.)
+                Next::Keep(Frame::Pay(f))
             }
             Response::Done => {
                 f.abilities_phase = false;
@@ -651,6 +735,8 @@ impl Game {
             // 702.66a: exile a card from the graveyard instead of paying one generic mana.
             Response::Delve(card) => {
                 f.generic -= 1;
+                // 607.2q: exiled while paying the spell's cost.
+                f.linking.push(card);
                 Next::Call(
                     Frame::Pay(f),
                     propose(
@@ -894,6 +980,9 @@ impl Game {
                     | CostPart::ReturnToHand { .. }
                     | CostPart::TapUntapped { .. }
                     | CostPart::TapPower { .. }
+                    | CostPart::CollectEvidence(_)
+                    | CostPart::Materials { .. }
+                    | CostPart::Behold { .. }
                     | CostPart::Blight { .. }
                     | CostPart::RemoveFrom { .. } => {
                         f.choosing = Some((i, Vec::new()));
@@ -936,10 +1025,36 @@ impl Game {
                     }
                     return self.remove_for_cost(f, o, 0);
                 }
-                // 702.122a: keep choosing (step_pay asks again, or ends it when none is left).
-                if let CostPart::TapPower { .. } = part {
+                // 702.122a, 701.59a, 702.167a: keep choosing (step_pay asks again, or ends it when none is left).
+                if let CostPart::TapPower { .. } | CostPart::CollectEvidence(_) | CostPart::Materials { .. } = part {
                     f.choosing = Some((i, chosen));
                     return Next::Keep(Frame::Pay(f));
+                }
+                // 701.4a: a card from the hand is revealed (a permanent is only chosen); "and exile it": exiled.
+                if let CostPart::Behold { exile, .. } = part {
+                    f.parts.retain(|(j, _)| *j != i);
+                    let mut events: Vec<Event> = Vec::new();
+                    if self.state.object(o).is_some_and(|x| x.zone == Zone::Hand) {
+                        let to = crate::ids::PlayerSet::all(self.state.players());
+                        events.push(Event::Reveal { objects: vec![o], to });
+                    }
+                    if exile {
+                        f.linking.push(o);
+                        events.push(Event::Move {
+                            object: o,
+                            card: None,
+                            from: Zone::Exile,
+                            to: Zone::Exile,
+                            position: Position::Top,
+                            tapped: false,
+                            controller: None,
+                            new: None,
+                        });
+                    }
+                    if events.is_empty() {
+                        return Next::Keep(Frame::Pay(f));
+                    }
+                    return Next::Call(Frame::Pay(f), propose(Cause::Cost, events));
                 }
                 // 701.68a, c, d: N -1/-1 counters on the creature chosen, then the player has blighted.
                 if let CostPart::Blight { bind, n, .. } = part {
@@ -987,6 +1102,10 @@ impl Game {
                     return Next::Keep(Frame::Pay(f));
                 }
                 f.parts.retain(|(j, _)| *j != i);
+                // 607.2a, 607.2q: exiled to pay the cost.
+                if to == Zone::Exile {
+                    f.linking.extend(chosen.iter().copied());
+                }
                 let mut events: Vec<Event> = Vec::new();
                 // The binding is Live: the objects as they were (608.2h reads their LKI).
                 if bind != tcg_ir::Bind::NONE {
@@ -1045,9 +1164,9 @@ impl Game {
             );
             out.push(Response::Done);
         } else if let Some((i, chosen)) = &f.choosing
-            && let CostPart::TapPower { from, power, .. } = &f.parts.iter().find(|(j, _)| j == i).expect("part").1
+            && let Some((left, enough)) =
+                self.gather(f, *i, &f.parts.iter().find(|(j, _)| j == i).expect("part").1, chosen)
         {
-            let (left, enough) = self.tap_power(f, *i, from, power, chosen);
             out.extend(left.into_iter().map(Response::Object));
             if enough {
                 out.push(Response::Done);
@@ -1070,6 +1189,7 @@ impl Game {
                 CostPart::Discard { from, .. }
                 | CostPart::ExileFrom { from, .. }
                 | CostPart::Blight { from, .. }
+                | CostPart::Behold { from, .. }
                 | CostPart::ReturnToHand { from, .. } => self.eval(f.ctx, env, from).objects(),
                 CostPart::TapUntapped { from, .. } => self
                     .eval(f.ctx, env, from)

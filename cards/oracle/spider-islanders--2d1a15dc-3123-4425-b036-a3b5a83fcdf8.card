@@ -1,0 +1,8 @@
+(card "Spider-Islanders"
+  (oracle-id "2d1a15dc-3123-4425-b036-a3b5a83fcdf8")
+  (cost {3}{R})
+  (types creature)
+  (subtypes spider horror citizen)
+  (pt 4 3)
+  ; Mayhem {1}{R} (You may cast this card from your graveyard for {1}{R} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {1}{R}))

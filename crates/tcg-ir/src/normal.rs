@@ -499,6 +499,7 @@ impl Walk for Header {
         self.extra_generic.walk(p);
         self.mode.walk(p);
         self.modes_any_if.walk(p);
+        self.modes_all_if.walk(p);
         self.cond.walk(p);
         for c in self.mode_costs.iter_mut().flatten() {
             c.walk(p);
@@ -549,10 +550,12 @@ impl Walk for CostPart {
             | CostPart::ReturnToHand { bind, from, .. }
             | CostPart::ExileX { bind, from }
             | CostPart::Blight { bind, from, .. }
+            | CostPart::Materials { bind, from, .. }
             | CostPart::TapUntapped { bind, from, .. } => {
                 bind.walk(p);
                 from.walk(p);
             }
+            CostPart::Behold { from, .. } => from.walk(p),
             CostPart::TapPower { bind, from, power } => {
                 bind.walk(p);
                 from.walk(p);
@@ -563,6 +566,7 @@ impl Walk for CostPart {
             | CostPart::GenericMana(e)
             | CostPart::Mana(e)
             | CostPart::Waterbend(e)
+            | CostPart::CollectEvidence(e)
             | CostPart::Given(e) => e.walk(p),
             CostPart::RemoveFrom { from, n, .. } => {
                 from.walk(p);
@@ -989,6 +993,10 @@ impl Walk for Verb {
             | Verb::Warp(e)
             | Verb::Foretell(e)
             | Verb::UnlockDoor(e, _) => e.walk(p),
+            Verb::CraftReturn(card, materials) => {
+                card.walk(p);
+                materials.walk(p);
+            }
             Verb::CreateTokens { def, count, under, attacks, pt, .. } => {
                 p.card(def);
                 count.walk(p);
@@ -1072,7 +1080,7 @@ impl Walk for Verb {
                 amount.walk(p);
                 to.walk(p);
             }
-            Verb::Attach { what, to } => {
+            Verb::Attach { what, to } | Verb::Encode { card: what, on: to } => {
                 what.walk(p);
                 to.walk(p);
             }
@@ -1106,7 +1114,7 @@ impl Walk for Verb {
                 with.walk(p);
             }
             Verb::EnterWithCounters(_, n) => n.walk(p),
-            Verb::EndTurn | Verb::AddPhases(_) | Verb::EnterTapped => {}
+            Verb::EndTurn | Verb::AddPhases(_) | Verb::EnterTapped | Verb::BecomeDayNight(_) => {}
         }
     }
 }
@@ -1208,6 +1216,7 @@ impl Walk for Expr {
             | Expr::ActionTimes(e, _)
             | Expr::AttackedThisCombat(e)
             | Expr::PaidWith(e)
+            | Expr::UsedToCraft(e)
             | Expr::VotesCast(e, _)
             | Expr::MostVoted(e)
             | Expr::CostOpponent(e, _)
@@ -1231,6 +1240,7 @@ impl Walk for Expr {
             | Expr::ColorsAmong(e)
             | Expr::Counters(e, _)
             | Expr::PairedWith(e)
+            | Expr::EncodedOn(e)
             | Expr::Saddlers(e)
             | Expr::UnlockedDoors(e)
             | Expr::CastBefore(e)
@@ -1309,6 +1319,7 @@ impl Walk for Expr {
             | Expr::TimesKicked
             | Expr::TimesResolvedThisTurn
             | Expr::Kicked
+            | Expr::IsDayNight(_)
             | Expr::Mana(_)
             | Expr::During(_)
             | Expr::DefendingPlayer

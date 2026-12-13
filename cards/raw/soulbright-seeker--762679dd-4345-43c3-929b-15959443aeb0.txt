@@ -1,0 +1,10 @@
+name: Soulbright Seeker
+oracle_id: 762679dd-4345-43c3-929b-15959443aeb0
+layout: normal
+mana_cost: {R}
+type_line: Creature — Elemental Sorcerer
+power/toughness: 2/1
+oracle_text:
+  As an additional cost to cast this spell, behold an Elemental or pay {2}. (To behold an Elemental, choose an Elemental you control or reveal an Elemental card from your hand.)
+  {R}: Target creature you control gains trample until end of turn. If this is the third time this ability has resolved this turn, add {R}{R}{R}{R}.
+keywords: Behold

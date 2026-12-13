@@ -1,0 +1,14 @@
+(card "Avatar of Burgeoning Echoes"
+  (oracle-id "08e8a63c-9fcc-48cf-a9af-15cbaeec943f")
+  (cost {G}{U})
+  (types creature)
+  (subtypes avatar)
+  (pt 2 3)
+  ; Landfall — Whenever a land you control enters, empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (and land (controlled-by you))) (empower-jace you 2))
+  ; Planeswalkers you control have "[−10]: Put a +1/+1 counter on target creature for each land you control."
+  (static
+    (affect (permanents (and planeswalker (controlled-by you)))
+      (add-ability (loyalty-ability -10
+          (target t (permanents creature))
+          (put-counters t +1/+1 (count (permanents (and land (controlled-by you))))))))))

@@ -1,0 +1,11 @@
+(card "Crossover Collaboration"
+  (oracle-id "150cefd2-061d-43b2-8470-c17be0144021")
+  (cost {2}{R})
+  (types instant)
+  ; Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  (keyword teamwork 2)
+  ; Exile the top two cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast using teamwork, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (as e (exile (top-of-library you 2)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))
+    (if (holds this (cast-via teamwork)) (create-treasures 1))))

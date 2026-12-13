@@ -1,0 +1,10 @@
+(card "Rhythm of the Wild"
+  (oracle-id "acfa77fd-3610-4f12-9c3c-bd860ce91700")
+  (cost {1}{R}{G})
+  (types enchantment)
+  ; Creature spells you control can't be countered.
+  (static (affect (spells (and creature (controlled-by you))) (cant-be-countered)))
+  ; Nontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)
+  (static
+    (affect (permanents (and creature (not token) (controlled-by you)))
+      (add-ability (keyword riot)))))

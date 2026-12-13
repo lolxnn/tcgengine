@@ -1,0 +1,11 @@
+name: Jace, Reality Sculptor
+oracle_id: bf0e9e00-fba5-448a-9052-ae730aea4bf8
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Planeswalker — Jace
+loyalty: 5
+oracle_text:
+  +1: Empower Jace X, where X is the number of Islands you control.
+  −3: Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -5/-0 until end of turn.
+  0: Exile all but the bottom card of each opponent's library. Activate only if there are twenty-five or more loyalty counters among Jaces you control.
+keywords: Empower Jace

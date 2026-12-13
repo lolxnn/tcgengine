@@ -1,0 +1,9 @@
+name: Azorius Justiciar
+oracle_id: cba0eae3-73ea-4ea9-87bf-1015e490da90
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, detain up to two target creatures your opponents control. (Until your next turn, those creatures can't attack or block and their activated abilities can't be activated.)
+keywords: Detain

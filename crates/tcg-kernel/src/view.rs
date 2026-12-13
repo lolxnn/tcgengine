@@ -69,6 +69,8 @@ pub struct View {
     /// 114: emblems.
     pub command: Vec<ObjectView>,
     pub outcome: Option<Outcome>,
+    /// 732.1: day or night (`None`: neither); public.
+    pub day_night: Option<crate::state::DayNight>,
 }
 
 impl Game {
@@ -163,6 +165,7 @@ impl Game {
             exile: self.state.exile().iter().map(|&id| object(id)).collect(),
             command: self.state.command().iter().map(|&id| object(id)).collect(),
             outcome: self.state.outcome(),
+            day_night: self.state.day_night(),
         }
     }
 }

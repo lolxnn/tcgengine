@@ -1,0 +1,16 @@
+name: Commit // Memory
+oracle_id: 56fd8895-3be2-4591-86fa-87567d9cdc14
+layout: split
+faces: 2
+face 1: Commit
+  mana_cost: {3}{U}
+  type_line: Instant
+  oracle_text:
+    Put target spell or nonland permanent into its owner's library second from the top.
+face 2: Memory
+  mana_cost: {4}{U}{U}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Each player shuffles their hand and graveyard into their library, then draws seven cards.
+keywords: Aftermath

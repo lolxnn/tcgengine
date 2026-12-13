@@ -1,0 +1,10 @@
+(card "Academic Ascent"
+  (oracle-id "406e853b-713f-4c89-9efb-aca74a11183f")
+  (cost {1}{W})
+  (types instant)
+  ; Target creature gets +2/+2 and gains flying until end of turn.
+  ; Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword flying))))
+    (empower-jace you 2)))

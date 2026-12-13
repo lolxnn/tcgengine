@@ -1,0 +1,13 @@
+(card "Parallax Dementia"
+  (oracle-id "6ec7a7fb-0bf9-47fa-af2b-5b13b3af3947")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Fading 1 (This enchantment enters with one fade counter on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  (keyword fading 1)
+  ; Enchanted creature gets +3/+2.
+  (static (affect (enchanted) (modify-pt 3 2)))
+  ; When this Aura leaves the battlefield, destroy enchanted creature. That creature can't be regenerated.
+  (triggered (moves _ (is this) :from battlefield) (destroy (enchanted) :no-regenerate)))

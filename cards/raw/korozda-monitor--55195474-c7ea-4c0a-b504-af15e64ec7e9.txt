@@ -1,0 +1,10 @@
+name: Korozda Monitor
+oracle_id: 55195474-c7ea-4c0a-b504-af15e64ec7e9
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Lizard
+power/toughness: 3/3
+oracle_text:
+  Trample
+  Scavenge {5}{G}{G} ({5}{G}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge, Trample

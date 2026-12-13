@@ -1,0 +1,24 @@
+(card "Fangblade Brigand"
+  (oracle-id "dbd22a65-4ccb-4435-ae27-03a47a86d630")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 3 4)
+  ; {1}{R}: This creature gets +1/+0 and gains first strike until end of turn.
+  (activated (cost {1}{R})
+    (effect :end-of-turn (affect this (modify-pt 1 0) (add-ability (keyword first-strike)))))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Fangblade Eviscerator"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 4 5)
+    ; {1}{R}: This creature gets +1/+0 and gains first strike until end of turn.
+    (activated (cost {1}{R})
+      (effect :end-of-turn (affect this (modify-pt 1 0) (add-ability (keyword first-strike)))))
+    ; {4}{R}: Creatures you control get +2/+0 until end of turn.
+    (activated (cost {4}{R})
+      (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 0))))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

@@ -1,0 +1,32 @@
+(card "Throne of the Grim Captain"
+  (oracle-id "a7c96442-706b-4fd8-9b38-052872dafe58")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  ; {T}: Mill two cards.
+  (activated (cost (tap)) (mill you 2))
+  ; Craft with a Dinosaur, a Merfolk, a Pirate, and a Vampire {4} ({4}, Exile this artifact, Exile the four from among permanents you control and/or cards in your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials (subtype dinosaur))
+    (materials (subtype merfolk))
+    (materials (subtype pirate))
+    (materials (subtype vampire))
+    (cost {4}))
+  (back-face "The Grim Captain"
+    (supertypes legendary)
+    (types creature)
+    (subtypes skeleton spirit pirate)
+    (colors black)
+    (pt 7 7)
+    ; Menace, trample, lifelink, hexproof
+    (keyword menace)
+    (keyword trample)
+    (keyword lifelink)
+    (keyword hexproof)
+    ; Whenever The Grim Captain attacks, each opponent sacrifices a nonland permanent of their choice. Then you may put an exiled creature card used to craft The Grim Captain onto the battlefield under your control tapped and attacking.
+    (triggered (attacks _ (is this))
+      (together
+        (for-each p (opponents)
+          (choose c (permanents (and (not land) (controlled-by p))) :by p)
+          (sacrifice c)))
+      (choose e (objects exile (and creature (is (used-to-craft this)))) :by you :up-to 1)
+      (move e :to battlefield :tapped :attacking))))

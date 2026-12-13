@@ -1,0 +1,12 @@
+(card "Scatter to the Winds"
+  (oracle-id "13d600e6-86b4-4813-8f34-75f23717f433")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell.
+  ; Awaken 3—{4}{U}{U} (If you cast this spell for {4}{U}{U}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {4}{U}{U})
+  (spell
+    (target s (spells))
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (counter s)
+    (awaken l 3)))

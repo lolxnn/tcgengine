@@ -1,0 +1,10 @@
+(card "Thrashing Mossdog"
+  (oracle-id "8778ddbe-9aba-4a45-a22a-5453fefef952")
+  (cost {3}{G})
+  (types creature)
+  (subtypes plant dog)
+  (pt 3 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Scavenge {4}{G}{G} ({4}{G}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+  (keyword scavenge {4}{G}{G}))

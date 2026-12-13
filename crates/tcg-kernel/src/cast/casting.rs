@@ -13,6 +13,15 @@ impl Game {
         })
     }
 
+    /// 700.2: "choose one; if COND, choose both / all instead": whether COND holds as the modes are chosen
+    /// (`None` without the option). An optional cost it names is announced before the modes (601.2b).
+    pub(crate) fn modes_all(&self, c: &CastFrame, h: &tcg_ir::Header) -> Option<bool> {
+        h.modes_all_if.as_ref().map(|e| {
+            let this = c.object.unwrap_or(c.from);
+            self.eval(Ctx { this, you: c.player, it: None }, &[], e).truthy()
+        })
+    }
+
     pub(crate) fn step_cast(&mut self, mut c: Box<CastFrame>) -> Next {
         match c.stage {
             // 603.3: it leaves the pending list first (outside the scope: an ability that can't
@@ -71,6 +80,16 @@ impl Game {
                     let batch = self.state.new_batch();
                     let env = self.state.envelope(batch, Cause::Procedure, Event::EndEffect { id });
                     let _ = self.state.apply(&self.db, env);
+                }
+                // 702.127a: an aftermath half cast from a graveyard, by any permission or effect, is exiled
+                // instead of going anywhere else as it leaves the stack (the rider of flashback's way).
+                if c.ability.is_none()
+                    && c.trigger.is_none()
+                    && self.state.object(c.from).is_some_and(|x| x.zone == Zone::Graveyard)
+                    && let Some(h) = self.aftermath_half(c.key.card)
+                    && let Some(m) = c.mode.as_mut().filter(|m| m.face == CastFace::Half(h))
+                {
+                    m.exile = true;
                 }
                 let face_down = c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face_down);
                 // 716.3b: an Adventure's spell is the Adventure's own; 712.8a: a back face's, its own.
@@ -182,11 +201,24 @@ impl Game {
                     && c.one_of.is_none()
                     && let Some(Ability::Activated { cost, .. }) =
                         self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden)
+                    // A keyword's whole cost ("Reconfigure—Pay {2} or {E}{E}{E}"): its alternatives are the given
+                    // cost's, with the instance's arguments (its first bindings).
+                    && let cost = match cost.parts.as_slice() {
+                        [CostPart::Given(_)] => {
+                            let env = c
+                                .object
+                                .and_then(|o| self.state.stack_data(o))
+                                .map(|d| d.env.clone())
+                                .unwrap_or_default();
+                            self.fix_cost(Ctx { this: c.from, you: c.player, it: None }, &env, cost.clone())
+                        }
+                        _ => cost.clone(),
+                    }
                     && let Some(at) = cost.parts.iter().position(|p| matches!(p, CostPart::OneOf(_)))
                 {
                     let ctx = Ctx { this: c.from, you: c.player, it: None };
                     let CostPart::OneOf(costs) = &cost.parts[at] else { unreachable!() };
-                    let ways: Vec<u8> = super::mana::one_of_ways(cost, at)
+                    let ways: Vec<u8> = super::mana::one_of_ways(&cost, at)
                         .iter()
                         .enumerate()
                         .filter(|(_, w)| {
@@ -260,6 +292,18 @@ impl Game {
                             .get(usize::from(c.opt_asked))
                             .is_some_and(|(label, _, _)| label == "entwine")
                     {
+                        c.opt_asked += 1;
+                    }
+                    // 701.59b, 701.68b: a player who can't collect evidence N or blight N can't choose to,
+                    // so an optional cost with such a part that can't be paid isn't offered. Any other
+                    // optional cost may be announced and the casting is rewound if it can't be paid
+                    // (601.2b, 601.2h); its mana is judged with the rest of the total cost (601.2f).
+                    let ctx = Ctx { this: object, you: c.player, it: None };
+                    while self.optional_costs(object).get(usize::from(c.opt_asked)).is_some_and(|(_, cost, _)| {
+                        let parts = Cost { mana: None, ..cost.clone() };
+                        parts.parts.iter().any(|p| matches!(p, CostPart::CollectEvidence(_) | CostPart::Blight { .. }))
+                            && self.afford(c.player, ctx, &parts, Some(object), true) == Afford::Unpayable
+                    }) {
                         c.opt_asked += 1;
                     }
                     if let Some((label, _, _)) = self.optional_costs(object).into_iter().nth(usize::from(c.opt_asked)) {

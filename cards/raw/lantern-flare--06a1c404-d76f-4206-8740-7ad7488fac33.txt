@@ -1,0 +1,9 @@
+name: Lantern Flare
+oracle_id: 06a1c404-d76f-4206-8740-7ad7488fac33
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Cleave {X}{R}{W} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Lantern Flare deals X damage to target creature or planeswalker and you gain X life. [X is the number of creatures you control.]
+keywords: Cleave

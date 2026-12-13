@@ -1,0 +1,14 @@
+(card "Ultimate Green Goblin"
+  (oracle-id "b5b43d01-fce6-4a00-9c19-7a7e2a09d833")
+  (cost {1}{B/R}{B/R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin villain)
+  (pt 5 4)
+  ; At the beginning of your upkeep, discard a card, then create a Treasure token.
+  (triggered (step-begins upkeep :of you)
+    (choose c (cards-in you hand) :by you)
+    (discard c)
+    (create-treasures 1))
+  ; Mayhem {2}{B/R} (You may cast this card from your graveyard for {2}{B/R} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {2}{B/R}))

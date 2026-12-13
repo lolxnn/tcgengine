@@ -1,0 +1,16 @@
+(card "Call of the Nightwing"
+  (oracle-id "919d21ad-3d1e-4f80-8005-64e3f8bf64d1")
+  (cost {2}{U}{B})
+  (types sorcery)
+  ; Create a 1/1 blue and black Horror creature token with flying.
+  ; Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+  (spell
+    (create-tokens 1
+      (token "Horror"
+        (types creature)
+        (subtypes horror)
+        (colors blue black)
+        (pt 1 1)
+        (keyword flying)))
+    (cipher))
+  (keyword cipher))

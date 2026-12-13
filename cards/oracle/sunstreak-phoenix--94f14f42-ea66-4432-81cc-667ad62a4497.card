@@ -1,0 +1,15 @@
+(card "Sunstreak Phoenix"
+  (oracle-id "94f14f42-ea66-4432-81cc-667ad62a4497")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 4 2)
+  ; Flying
+  (keyword flying)
+  ; If it's neither day nor night, it becomes day as this creature enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; Whenever day becomes night or night becomes day, you may pay {1}{R}. If you do, return this card from your graveyard to the battlefield tapped.
+  (triggered (day-night-changes) :zone graveyard
+    (as paid (pay (cost {1}{R}) :by you :optional))
+    (if (and paid (holds this (in-zone graveyard))) (move this :to battlefield :tapped))))

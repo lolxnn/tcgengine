@@ -1,0 +1,30 @@
+(card "Brine Comber"
+  (oracle-id "8845ba0d-c2f4-49e4-b06e-54a06a8297e0")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Whenever this creature enters or becomes the target of an Aura spell, create a 1/1 white Spirit creature token with flying.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
+  (triggered (becomes-target _ (is this) :by (_ (and spell (subtype aura))))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
+  ; Disturb {W}{U}
+  (keyword disturb (cost {W}{U}))
+  (back-face "Brinebound Gift"
+    (types enchantment)
+    (subtypes aura)
+    (colors white blue)
+    ; Enchant creature
+    (enchant creature)
+    ; Whenever this Aura enters or enchanted creature becomes the target of an Aura spell, create a 1/1 white Spirit creature token with flying.
+    (triggered (enters _ (is this))
+      (create-tokens 1
+        (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
+    (triggered (becomes-target _ (is (enchanted)) :by (_ (and spell (subtype aura))))
+      (create-tokens 1
+        (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
+    ; If this Aura would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

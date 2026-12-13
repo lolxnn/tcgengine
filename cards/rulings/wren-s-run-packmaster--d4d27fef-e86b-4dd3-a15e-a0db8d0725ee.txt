@@ -1,0 +1,6 @@
+name: Wren's Run Packmaster
+oracle_id: d4d27fef-e86b-4dd3-a15e-a0db8d0725ee
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): Wren's Run Packmaster gives deathtouch to all Wolf permanents you control, not just the tokens it creates.
+- 2009-10-01 (wotc): A Wolf's deathtouch ability will apply if both Wren's Run Packmaster and that Wolf are on the battlefield at the time the Wolf deals damage. The creature dealt damage by the Wolf will be destroyed the next time state-based actions are checked, even if the Wolf or Wren's Run Packmaster leaves the battlefield.

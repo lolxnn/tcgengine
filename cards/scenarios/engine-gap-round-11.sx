@@ -1,0 +1,495 @@
+; Gap round 11 (2026-12-13): the prelude keywords, :all-if and target :if, from the review of the converters' doubts.
+; Gap round 11 review: engine questions behind the converters' doubts.
+
+; 702.136b: two instances of riot (its own + Rhythm's) work separately: two counters.
+(test "riot x2: Gruul Spellbreaker under Rhythm of the Wild takes two counters"
+  (player A (hand "Gruul Spellbreaker")
+    (battlefield "Rhythm of the Wild" "Mountain" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Gruul Spellbreaker" ())
+  (choice A yes yes)
+  (action 1 precombat-main A wait)
+  (assert pt A "Gruul Spellbreaker" 5 5)
+  (stop 1 beginning-of-combat))
+
+; 614.12 granted riot (Uncivil Unrest), then the damage doubling for a creature with a +1/+1 counter.
+(test "Uncivil Unrest: granted riot counter, then double combat damage"
+  (player A (hand "Raging Goblin") (battlefield "Uncivil Unrest" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Raging Goblin" ())
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (check 1 beginning-of-combat A (assert pt A "Raging Goblin" 2 2))
+  (action 1 declare-attackers A attack "Raging Goblin")
+  (assert life B 16)
+  (stop 1 end))
+
+; Spider-Punk grants riot to other Spiders: declining the counter gives haste.
+(test "Spider-Punk: granted riot, haste chosen"
+  (player A (hand "Giant Spider") (battlefield "Spider-Punk" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Giant Spider" ())
+  (choice A no)
+  (action 1 precombat-main A wait)
+  (assert pt A "Giant Spider" 2 4)
+  (assert has A "Giant Spider" "haste" yes)
+  (stop 1 beginning-of-combat))
+
+; Way of the Wildspeaker: empower Jace 7 makes the token; the granted -4 on it makes a Beast.
+(test "Way of the Wildspeaker: Jace token with 7, granted -4 makes a Beast"
+  (player A (hand "Way of the Wildspeaker")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Way of the Wildspeaker" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Jace" loyalty 7))
+  (action 1 precombat-main A activate "-4" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Beast" 1)
+  (assert counters "Jace" loyalty 3)
+  (stop 1 beginning-of-combat))
+
+; Hexhaven Battalion: three Cadets, then a Jace token with 2; its own -1 surveils.
+(test "Hexhaven Battalion: three Cadets and a Jace token with 2 loyalty"
+  (player A (hand "Hexhaven Battalion")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (library "Island" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Hexhaven Battalion" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Cadet" 3)
+  (assert counters "Jace" loyalty 2)
+  (stop 1 beginning-of-combat))
+
+; Violent Echoes: 6 to a 2/2: excess 4 -> Jace with 4.
+(test "Violent Echoes: excess 4 empowers Jace 4"
+  (player A (hand "Violent Echoes") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Raging Goblin"))
+  (action 1 precombat-main A cast "Violent Echoes" ("Raging Goblin"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Raging Goblin" 1)
+  (assert counters "Jace" loyalty 5)
+  (stop 1 beginning-of-combat))
+
+; Boneyard Mycodrax: "other creature cards": in the graveyard, its own power excludes itself (two others: 2).
+(test
+  "Boneyard Mycodrax: scavenged from the graveyard with two other creature cards gives two counters"
+  (player A (graveyard "Boneyard Mycodrax" "Raging Goblin" "Giant Spider")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Ornithopter"))
+  (player B)
+  (action 1 precombat-main A activate "Scavenge" ("Ornithopter"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Ornithopter" 2 4)
+  (stop 1 beginning-of-combat))
+
+; Tangle Wire: four fade counters, B controls two untapped permanents: both tapped.
+(test "Tangle Wire: fewer permanents than fade counters taps them all"
+  (player A (hand "Tangle Wire") (battlefield "Island" "Island" "Island"))
+  (player B (battlefield "Forest" "Raging Goblin"))
+  (action 1 precombat-main A cast "Tangle Wire" ())
+  (action 1 precombat-main A wait)
+  (assert tapped - "Forest" yes)
+  (assert tapped - "Raging Goblin" yes)
+  (stop 2 draw))
+
+; Plan for All Outcomes: the first noncreature spell after a creature spell still triggers.
+(test "Plan for All Outcomes: first noncreature spell after a creature spell triggers"
+  (player A (hand "Raging Goblin" "Lightning Bolt")
+    (battlefield "Plan for All Outcomes" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Raging Goblin" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert counters "Jace" loyalty 1)
+  (stop 1 beginning-of-combat))
+
+; Tax Collector, Tax: until A's next turn B's spells cost {1} more.
+(test "Tax Collector: Tax makes B's Lightning Bolt cost {1} more on B's turn"
+  (player A (hand "Tax Collector") (battlefield "Plains" "Plains"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Tax Collector" ())
+  (choice A 1)
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B check "Cast Lightning Bolt" no)
+  (action 3 precombat-main B check "Cast Lightning Bolt" yes)
+  (stop 3 end))
+
+; Carnage: the returned creature attacks, deals combat damage to a player and is sacrificed.
+(test "Carnage: returned creature is sacrificed after combat damage to a player"
+  (player A (hand "Carnage, Crimson Chaos")
+    (graveyard "Raging Goblin")
+    (battlefield "Swamp" "Swamp" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Carnage, Crimson Chaos" ())
+  (action 1 precombat-main A wait)
+  (target A "Raging Goblin")
+  (action 1 declare-attackers A attack "Raging Goblin")
+  (assert life B 19)
+  (assert graveyard A "Raging Goblin" 1)
+  (stop 1 end))
+
+; Parallax Dementia: when it leaves, the creature it enchanted is destroyed.
+(test "Parallax Dementia: destroyed aura destroys the creature it enchanted"
+  (player A (hand "Parallax Dementia" "Disenchant") (battlefield "Swamp" "Swamp" "Plains" "Plains"))
+  (player B (battlefield "Giant Spider"))
+  (action 1 precombat-main A cast "Parallax Dementia" ("Giant Spider"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Disenchant" ("Parallax Dementia"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Giant Spider" 1)
+  (stop 1 beginning-of-combat))
+; Gap round 11 review, part 2: :if targets, awaken, mayhem, unleash granted.
+
+; 702.194c: without teamwork only the MV<=3 target; with it any creature and 3 life.
+(test "Cruel Alliance: without teamwork, exiles the MV<=3 creature"
+  (player A (hand "Cruel Alliance") (battlefield "Swamp" "Swamp" "Swamp" "Hill Giant"))
+  (player B (battlefield "Raging Goblin"))
+  (action 1 precombat-main A cast "Cruel Alliance" ("Raging Goblin"))
+  (choice A 0)
+  (action 1 precombat-main A wait)
+  (assert exile B "Raging Goblin" 1)
+  (assert life A 20)
+  (stop 1 beginning-of-combat))
+; (A `check "Cast Cruel Alliance" no` fails here: the cast is offered, then abandoned at the target.)
+(test "Cruel Alliance: without teamwork, Hill Giant (MV 4) isn't a target: the cast is abandoned"
+  (player A (hand "Cruel Alliance") (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Cruel Alliance" ())
+  (choice A 0)
+  (action 1 precombat-main A wait)
+  (assert hand A "Cruel Alliance" 1)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 beginning-of-combat))
+(test "Cruel Alliance: with teamwork, exiles any creature and gains 3"
+  (player A (hand "Cruel Alliance")
+    (battlefield "Swamp" "Swamp" "Swamp" "Raging Goblin" "Raging Goblin"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Cruel Alliance" ("Hill Giant"))
+  (choice A 1)
+  (choice A "Raging Goblin" "Raging Goblin")
+  (action 1 precombat-main A wait)
+  (assert exile B "Hill Giant" 1)
+  (assert life A 23)
+  (stop 1 beginning-of-combat))
+
+; Too Evil to Stay Dead: with teamwork, a creature card of MV 6.
+(test "Too Evil to Stay Dead: with teamwork returns a MV 6 creature card"
+  (player A (hand "Too Evil to Stay Dead")
+    (graveyard "Chaos Imps")
+    (battlefield "Swamp" "Swamp" "Swamp" "Hill Giant" "Raging Goblin"))
+  (player B)
+  (action 1 precombat-main A cast "Too Evil to Stay Dead" ("Chaos Imps"))
+  (choice A 1)
+  (choice A "Hill Giant" "Raging Goblin")
+  (choice A no)
+  (action 1 precombat-main A wait)
+  (assert permanents A "Chaos Imps" 1)
+  (stop 1 beginning-of-combat))
+(test "Too Evil to Stay Dead: without teamwork a MV 6 card can't be chosen"
+  (player A (hand "Too Evil to Stay Dead")
+    (graveyard "Chaos Imps")
+    (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Too Evil to Stay Dead" ())
+  (choice A 0)
+  (action 1 precombat-main A wait)
+  (assert hand A "Too Evil to Stay Dead" 1)
+  (assert graveyard A "Chaos Imps" 1)
+  (stop 1 beginning-of-combat))
+
+; Awaken: Earthen Arms for its awaken cost, both targets the same Forest: 6 counters, a 6/6 haste land.
+(test "Earthen Arms: awakened, same land for both targets"
+  (player A (hand "Earthen Arms")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Earthen Arms" ("Plains" "Plains"))
+  (choice A 1)
+  (action 1 precombat-main A wait)
+  (assert pt A "Plains" 6 6)
+  (assert has A "Plains" "haste" yes)
+  (assert type "Plains" "Creature" yes)
+  (assert type "Plains" "Land" yes)
+  (stop 1 beginning-of-combat))
+(test "Earthen Arms: not awakened: no land target, only the counters"
+  (player A (hand "Earthen Arms") (battlefield "Forest" "Forest" "Raging Goblin"))
+  (player B)
+  (action 1 precombat-main A cast "Earthen Arms" ("Raging Goblin"))
+  (choice A 0)
+  (action 1 precombat-main A wait)
+  (assert pt A "Raging Goblin" 3 3)
+  (stop 1 beginning-of-combat))
+
+; Ondu Rising awakened: the land attacks the same turn and gains lifelink.
+(test "Ondu Rising: awakened land attacks with lifelink"
+  (player A (hand "Ondu Rising")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Ondu Rising" ("Island"))
+  (choice A 1)
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Island")
+  (assert life B 16)
+  (assert life A 24)
+  (stop 1 end))
+
+; Mayhem: Rocket-Powered Goblin Glider discarded, cast from the graveyard, attaches.
+(test "Rocket-Powered Goblin Glider: cast with mayhem attaches"
+  (player A (hand "Faithless Looting" "Rocket-Powered Goblin Glider")
+    (battlefield "Mountain" "Mountain" "Mountain" "Raging Goblin")
+    (library "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Faithless Looting" ())
+  (action 1 precombat-main A wait)
+  (choice A "Rocket-Powered Goblin Glider" "Island")
+  (action 1 precombat-main A cast "Rocket-Powered Goblin Glider" ())
+  (action 1 precombat-main A wait)
+  (target A "Raging Goblin")
+  (action 1 precombat-main A wait)
+  (assert pt A "Raging Goblin" 3 1)
+  (stop 1 beginning-of-combat))
+
+; Green Goblin (Norman Osborn's back): a discarded nonland card has mayhem for its mana cost, {2} less.
+(test "Green Goblin: discarded Hill Giant cast from the graveyard for {1}{R}"
+  (player A (hand "Faithless Looting" "Hill Giant")
+    (battlefield "Norman Osborn" "Island" "Swamp" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain")
+    (library "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A activate "{1}{U}{B}{R}")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Faithless Looting" ())
+  (action 1 precombat-main A wait)
+  (choice A "Hill Giant" "Island")
+  (action 1 precombat-main A cast "Hill Giant" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hill Giant" 1)
+  (stop 1 beginning-of-combat))
+
+; Tesak grants unleash to another Dog; it enters with the counter and has haste.
+(test "Tesak: granted unleash on Generous Pup"
+  (player A (hand "Generous Pup") (battlefield "Tesak, Judith's Hellhound" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Generous Pup" ())
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (assert pt A "Generous Pup" 3 3)
+  (assert has A "Generous Pup" "haste" yes)
+  (stop 1 beginning-of-combat))
+
+; Spider-Punk: abilities can't be countered (Stifle-like counter of a triggered ability isn't possible).
+; Way of the Deathbringer: the -2 with no sacrifice makes nothing.
+(test "Way of the Deathbringer: granted -2, sacrifice declined, no Beast"
+  (player A (hand "Way of the Deathbringer") (battlefield "Swamp" "Swamp" "Swamp" "Raging Goblin"))
+  (player B)
+  (action 1 precombat-main A cast "Way of the Deathbringer" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "-2" ())
+  (choice A no)
+  (action 1 precombat-main A wait)
+  (assert permanents A "Beast" 0)
+  (assert permanents A "Raging Goblin" 1)
+  (assert counters "Jace" loyalty 3)
+  (stop 1 beginning-of-combat))
+(test "Way of the Deathbringer: granted -2, sacrifice paid, a Beast"
+  (player A (hand "Way of the Deathbringer") (battlefield "Swamp" "Swamp" "Swamp" "Raging Goblin"))
+  (player B)
+  (action 1 precombat-main A cast "Way of the Deathbringer" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "-2" ())
+  (choice A yes)
+  (choice A "Raging Goblin")
+  (action 1 precombat-main A wait)
+  (assert permanents A "Beast" 1)
+  (assert graveyard A "Raging Goblin" 1)
+  (stop 1 beginning-of-combat))
+
+; Hellhole Flailer: unleashed 4/3, sacrificed: 4 damage to the player.
+(test "Hellhole Flailer: damage equal to its last power"
+  (player A (hand "Hellhole Flailer")
+    (battlefield "Swamp" "Swamp" "Swamp" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Hellhole Flailer" ())
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{2}{B}{R}" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 16)
+  (stop 1 beginning-of-combat))
+
+; Defender en-Vec: prevent the next 2 damage to a player.
+(test "Defender en-Vec: shield of 2 on a player"
+  (player A (battlefield "Defender en-Vec"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A activate "Remove" ((player A)))
+  (action 1 precombat-main A wait)
+  (action 1 end B cast "Lightning Bolt" ((player A)))
+  (action 1 end B wait)
+  (assert life A 19)
+  (stop 2 upkeep))
+
+; Timeline Inquiry with teamwork: no discard.
+(test "Timeline Inquiry: with teamwork no discard"
+  (player A (hand "Timeline Inquiry")
+    (battlefield "Island" "Island" "Island" "Island" "Raging Goblin" "Raging Goblin")
+    (library "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Timeline Inquiry" ())
+  (choice A 1)
+  (choice A "Raging Goblin" "Raging Goblin")
+  (action 1 precombat-main A wait)
+  (assert hand A - 3)
+  (stop 1 beginning-of-combat))
+
+; Pyrrhic Strike with blight 2: both modes.
+(test "Pyrrhic Strike: blighted, both modes"
+  (player A (hand "Pyrrhic Strike") (battlefield "Plains" "Plains" "Plains" "Hill Giant"))
+  (player B (battlefield "Ornithopter" "Chaos Imps"))
+  (action 1 precombat-main A cast "Pyrrhic Strike" ("Ornithopter" "Chaos Imps"))
+  (choice A 1)
+  (choice A 3)
+  (choice A "Hill Giant")
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Ornithopter" 1)
+  (assert graveyard B "Chaos Imps" 1)
+  (assert pt A "Hill Giant" 1 1)
+  (stop 1 beginning-of-combat))
+; Gap round 11 review, part 3.
+
+(test "Way of the Warlord: granted -4, the planeswalker deals 2 to a creature and 2 to a player"
+  (player A (hand "Way of the Warlord") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Raging Goblin"))
+  (action 1 precombat-main A cast "Way of the Warlord" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "-4" ("Raging Goblin" (player B)))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Raging Goblin" 1)
+  (assert life B 18)
+  (assert counters "Jace" loyalty 1)
+  (stop 1 beginning-of-combat))
+
+; (On the Jace token the runner can't tell the granted -3 from the token's own -3: Liliana has none.)
+(test "Way of the Cryomancer: granted -3 on Liliana copies the next instant"
+  (player A (hand "Lightning Bolt")
+    (battlefield "Way of the Cryomancer" "Liliana of the Veil" "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "-3" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (choice A no)
+  (action 1 precombat-main A wait)
+  (assert life B 14)
+  (stop 1 beginning-of-combat))
+
+(test "Atlantis Attacks: teamwork, B creates the Leviathan, a permanent bounced"
+  (player A (hand "Atlantis Attacks")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Hill Giant"
+      "Raging Goblin"))
+  (player B (battlefield "Giant Spider"))
+  (action 1 precombat-main A cast "Atlantis Attacks" ((player B) "Giant Spider"))
+  (choice A 1)
+  (choice A 3)
+  (choice A done)
+  (choice A "Hill Giant" "Raging Goblin")
+  (action 1 precombat-main A wait)
+  (assert permanents B "Leviathan" 1)
+  (assert hand B "Giant Spider" 1)
+  (stop 1 beginning-of-combat))
+
+(test "HULK SMASH!: teamwork, both modes"
+  (player A (hand "HULK SMASH!") (battlefield "Mountain" "Mountain" "Hill Giant" "Raging Goblin"))
+  (player B (battlefield "Ornithopter" "Raging Goblin" "Bonesplitter"))
+  (action 1 precombat-main A cast "HULK SMASH!" ("Bonesplitter" "Hill Giant" "Raging Goblin"))
+  (choice A 1)
+  (choice A 3)
+  (choice A "Hill Giant" "Raging Goblin")
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Bonesplitter" 1)
+  (assert graveyard B "Raging Goblin" 1)
+  (assert permanents B "Ornithopter" 1)
+  (stop 1 beginning-of-combat))
+
+(test "Parallax Nexus: B exiles a card; it returns to B's hand when the Nexus leaves"
+  (player A (hand "Parallax Nexus" "Disenchant")
+    (battlefield "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
+  (player B (hand "Hill Giant"))
+  (action 1 precombat-main A cast "Parallax Nexus" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "Remove" ((player B)))
+  (choice B "Hill Giant")
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile B "Hill Giant" 1))
+  (action 1 postcombat-main A cast "Disenchant" ("Parallax Nexus"))
+  (action 1 postcombat-main A wait)
+  (assert hand B "Hill Giant" 1)
+  (stop 1 end))
+
+(test "Plan for All Outcomes: the second noncreature spell doesn't trigger"
+  (player A (hand "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Plan for All Outcomes" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert counters "Jace" loyalty 1)
+  (stop 1 beginning-of-combat))
+; Gap round 11 review, part 4.
+
+(test "Earth's Mightiest Heroes: without teamwork one creature, the rest to the graveyard"
+  (player A (hand "Earth's Mightiest Heroes")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Island" "Island" "Raging Goblin" "Hill Giant"))
+  (player B)
+  (action 1 precombat-main A cast "Earth's Mightiest Heroes" ())
+  (action 1 precombat-main A wait)
+  (choice A "Hill Giant")
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hill Giant" 1)
+  (assert graveyard A "Raging Goblin" 1)
+  (assert graveyard A "Island" 2)
+  (stop 1 beginning-of-combat))
+(test "Earth's Mightiest Heroes: with teamwork both creatures"
+  (player A (hand "Earth's Mightiest Heroes")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Chaos Imps")
+    (library "Island" "Island" "Raging Goblin" "Hill Giant"))
+  (player B)
+  (action 1 precombat-main A cast "Earth's Mightiest Heroes" ())
+  (choice A 1)
+  (action 1 precombat-main A wait)
+  (choice A "Hill Giant" "Raging Goblin" done)
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hill Giant" 1)
+  (assert permanents A "Raging Goblin" 1)
+  (assert graveyard A "Island" 2)
+  (stop 1 beginning-of-combat))
+
+(test "Oscorp Industries: discarded, played from the graveyard tapped, lose 2"
+  (player A (hand "Faithless Looting" "Oscorp Industries")
+    (battlefield "Mountain")
+    (library "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Faithless Looting" ())
+  (action 1 precombat-main A wait)
+  (choice A "Oscorp Industries" "Island")
+  (action 1 precombat-main A land "Oscorp Industries")
+  (action 1 precombat-main A wait)
+  (assert permanents A "Oscorp Industries" 1)
+  (assert tapped - "Oscorp Industries" yes)
+  (assert life A 18)
+  (stop 1 beginning-of-combat))
+
+(test "Gruul Spellbreaker: on its controller's turn, B's Bolt can't target A"
+  (player A (battlefield "Gruul Spellbreaker"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Lightning Bolt" ((player A)))
+  (action 1 precombat-main B wait)
+  (assert life A 20)
+  (stop 1 end))
+(test "Gruul Spellbreaker: on B's turn, B's Bolt can target A"
+  (player A (battlefield "Gruul Spellbreaker"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Lightning Bolt" ((player A)))
+  (action 2 precombat-main B wait)
+  (assert life A 17)
+  (stop 2 end))

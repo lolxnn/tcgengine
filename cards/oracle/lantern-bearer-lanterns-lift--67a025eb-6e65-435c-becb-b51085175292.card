@@ -1,0 +1,20 @@
+(card "Lantern Bearer"
+  (oracle-id "67a025eb-6e65-435c-becb-b51085175292")
+  (cost {U})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Disturb {2}{U}
+  (keyword disturb (cost {2}{U}))
+  (back-face "Lanterns' Lift"
+    (types enchantment)
+    (subtypes aura)
+    (colors blue)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature gets +1/+1 and has flying.
+    (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword flying))))
+    ; If Lanterns' Lift would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

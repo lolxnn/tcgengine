@@ -1,0 +1,9 @@
+name: Way of the Wildspeaker
+oracle_id: 501580b9-692c-4804-be34-012a25ba8adf
+layout: normal
+mana_cost: {4}{G}
+type_line: Legendary Enchantment
+oracle_text:
+  When Way of the Wildspeaker enters, empower Jace 7. (Put seven loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  Planeswalkers you control have "[−4]: Create a 4/4 green Beast creature token with trample."
+keywords: Surveil, Empower Jace

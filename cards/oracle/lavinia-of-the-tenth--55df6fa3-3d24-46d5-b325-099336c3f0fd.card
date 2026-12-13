@@ -1,0 +1,12 @@
+(card "Lavinia of the Tenth"
+  (oracle-id "55df6fa3-3d24-46d5-b325-099336c3f0fd")
+  (cost {3}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 4)
+  ; Protection from red
+  (static (affect this (protection (color red))))
+  ; When Lavinia enters, detain each nonland permanent your opponents control with mana value 4 or less. (Until your next turn, those permanents can't attack or block and their activated abilities can't be activated.)
+  (triggered (enters _ (is this))
+    (detain (permanents (and (not land) (controlled-by (opponents)) (mana-value <= 4))))))

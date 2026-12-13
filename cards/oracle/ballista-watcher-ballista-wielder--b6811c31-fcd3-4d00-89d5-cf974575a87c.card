@@ -1,0 +1,24 @@
+(card "Ballista Watcher"
+  (oracle-id "b6811c31-fcd3-4d00-89d5-cf974575a87c")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes human soldier werewolf)
+  (pt 4 3)
+  ; {2}{R}, {T}: This creature deals 1 damage to any target.
+  (activated (cost {2}{R} (tap))
+    (target t any-target)
+    (damage this 1 t))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Ballista Wielder"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 5 5)
+    ; {2}{R}: This creature deals 1 damage to any target. A creature dealt damage this way can't block this turn.
+    (activated (cost {2}{R})
+      (target t any-target)
+      (as d (damage this 1 t))
+      (if (> d 0) (effect :end-of-turn (affect (permanents (and creature (is t))) (cant-block)))))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

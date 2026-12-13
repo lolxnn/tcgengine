@@ -1,0 +1,9 @@
+name: Spawn of Rix Maadi
+oracle_id: 39d4373b-35b4-4ceb-b4d5-9ca474365eb0
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Creature — Horror
+power/toughness: 5/3
+oracle_text:
+  Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)
+keywords: Unleash

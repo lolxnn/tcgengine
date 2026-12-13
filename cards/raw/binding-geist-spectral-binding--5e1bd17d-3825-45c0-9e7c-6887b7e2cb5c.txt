@@ -1,0 +1,20 @@
+name: Binding Geist // Spectral Binding
+oracle_id: 5e1bd17d-3825-45c0-9e7c-6887b7e2cb5c
+layout: transform
+faces: 2
+face 1: Binding Geist
+  mana_cost: {2}{U}
+  type_line: Creature — Spirit
+  power/toughness: 3/1
+  oracle_text:
+    Whenever this creature attacks, target creature an opponent controls gets -2/-0 until end of turn.
+    Disturb {1}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Spectral Binding
+  mana_cost: 
+  type_line: Enchantment — Aura
+  color_indicator: U
+  oracle_text:
+    Enchant creature
+    Enchanted creature gets -2/-0.
+    If Spectral Binding would be put into a graveyard from anywhere, exile it instead.
+keywords: Transform, Enchant, Disturb

@@ -1,0 +1,11 @@
+name: Changeling Hero
+oracle_id: fc893d4a-debd-4df0-ae83-d3ebd2f0fefe
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Shapeshifter
+power/toughness: 4/4
+oracle_text:
+  Changeling (This card is every creature type.)
+  Champion a creature (When this enters, sacrifice it unless you exile another creature you control. When this leaves the battlefield, that card returns to the battlefield.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink, Champion, Changeling

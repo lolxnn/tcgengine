@@ -1,0 +1,10 @@
+name: Golgari Decoy
+oracle_id: 9fb2eb66-d33b-40e8-9d0d-06d73650a9ac
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Rogue
+power/toughness: 2/2
+oracle_text:
+  All creatures able to block this creature do so.
+  Scavenge {3}{G}{G} ({3}{G}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge

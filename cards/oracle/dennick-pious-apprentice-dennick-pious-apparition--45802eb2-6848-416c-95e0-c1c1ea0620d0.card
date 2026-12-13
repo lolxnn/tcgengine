@@ -1,0 +1,26 @@
+(card "Dennick, Pious Apprentice"
+  (oracle-id "45802eb2-6848-416c-95e0-c1c1ea0620d0")
+  (cost {W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Cards in graveyards can't be the targets of spells or abilities.
+  (static (affect (objects graveyard) (cant-be-targeted-by any)))
+  ; Disturb {2}{W}{U}
+  (keyword disturb (cost {2}{W}{U}))
+  (back-face "Dennick, Pious Apparition"
+    (supertypes legendary)
+    (types creature)
+    (subtypes spirit soldier)
+    (colors white blue)
+    (pt 3 2)
+    ; Flying
+    (keyword flying)
+    ; Whenever one or more creature cards are put into graveyards from anywhere, investigate. This ability triggers only once each turn.
+    (triggered (one-or-more (moves _ (and creature (not token)) :to graveyard)) :once-each-turn
+      (investigate))
+    ; If Dennick would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

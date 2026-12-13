@@ -1,0 +1,13 @@
+(card "Hidden Strings"
+  (oracle-id "a50737d7-dd2d-40da-817c-f913f76b5011")
+  (cost {1}{U})
+  (types sorcery)
+  ; You may tap or untap target permanent, then you may tap or untap another target permanent.
+  ; Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+  (spell
+    (target a (permanents any))
+    (target b (permanents any) :other-than a)
+    (if (holds a tapped) (may :by you (untap a)) :else (may :by you (tap a)))
+    (if (holds b tapped) (may :by you (untap b)) :else (may :by you (tap b)))
+    (cipher))
+  (keyword cipher))

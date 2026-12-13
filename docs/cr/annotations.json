@@ -1265,6 +1265,18 @@
       "text_hash": "00bca79f4ec624bf"
     },
     {
+      "rule": "202.3b",
+      "status": "partial",
+      "reasoning": "chars (permanents) and chars_as_cast (a nonmodal back face cast transformed, disturb) use the front face's mana value. Not done: a copy of a nonmodal back face has mana value 0.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "8f5708ced2e8ebb9"
+    },
+    {
       "rule": "202.3f",
       "status": "implemented",
       "reasoning": "ManaCost::mana_value: a hybrid symbol counts 1, {2/c} counts 2.",
@@ -1341,6 +1353,14 @@
         "k6"
       ],
       "text_hash": "ea99e1513b2f7ec5"
+    },
+    {
+      "rule": "301.5c",
+      "reasoning": "attachment_legal refuses an Equipment that is a creature unless it has reconfigure; the SBA unattaches by the same test. Scenario: Bonesplitter under March of the Machines can't equip.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "b3f3e7c0f3c03bd2"
     },
     {
       "rule": "301.7b",
@@ -1682,6 +1702,27 @@
         "k4"
       ],
       "text_hash": "c62917aa9880e753"
+    },
+    {
+      "rule": "502.2",
+      "status": "implemented",
+      "reasoning": "Untap stage 1, after phasing: day_night_check, then the DayNight event and its transforms as one batch without the stack.",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "4ba194fa765bea0f"
+    },
+    {
+      "rule": "502.2a",
+      "status": "out-of-scope",
+      "reasoning": "No shared team turns option (805) in the engine.",
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "3e75913764fc6f20"
     },
     {
       "rule": "502.3",
@@ -2708,6 +2749,19 @@
       "text_hash": "6829c99ddb72bfcb"
     },
     {
+      "rule": "607.2q",
+      "status": "implemented",
+      "reasoning": "Every card a cost part exiles (exile-from, collect-evidence, behold :exile, materials, delve) is linked (Event::Link, auto false) to the object the cost was paid for (the spell, or an ability's source) after the payment step (PayFrame.linking); a spell's links pass to the permanent it becomes (apply.rs re-keys links on the move). (linked) reads them. Broader than 607.2q (any exile cost, 607.2a); no committed card read (linked) and had an exile cost when this was built.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "a3b2f837b80b6e8d"
+    },
+    {
       "rule": "608.2b",
       "status": "implemented",
       "reasoning": "A spell or ability whose chosen targets are all illegal doesn't resolve, also when every slot is 'up to' (it resolved until 2026-11-24); with no target chosen it resolves (115.6). One target for each player (:one-each, Target::whose keeps each target's player as targeted): illegal if no longer that player's; 'controlled by different players' (:one-each different-controllers): illegal if its controller changed and it now shares one with another target (the owner's decision 2026-11-30; the CR doesn't say). Test k9_pieces_2::one_target_for_each_player_is_rechecked.",
@@ -3529,6 +3583,31 @@
       "text_hash": "0a45d4c05102a3ea"
     },
     {
+      "rule": "701.4a",
+      "status": "implemented",
+      "reasoning": "Cost part (behold PRED [:exile]): one object from the union of the payer's hand cards and permanents matching PRED; a hand card is revealed to all players (Event::Reveal); :exile exiles it, linked to the object paid for (607.2q).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-lang/src/compile/programs.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "ae6fc63b4ca72100"
+    },
+    {
+      "rule": "701.4b",
+      "status": "implemented",
+      "reasoning": "PRED is judged as the cost is paid (the candidates are evaluated then); 'if a Dragon was beheld' is (cast-via NAME) of the optional cost, a record of the payment, not of the object's later qualities.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "45db6f8fb5bc591b"
+    },
+    {
       "rule": "701.6a",
       "status": "implemented",
       "reasoning": "Countered spells go to their owner's graveyard. Gap round 2 R4: Verb::Counter also raises KeywordAction counter (the countered object; the player is the controller of the spell or ability that countered it), (performs _ spell :action counter :by you). Scenario gap2-r4-actions (Baral).",
@@ -4069,6 +4148,44 @@
         "face-down"
       ],
       "text_hash": "5f17935ae78152ad"
+    },
+    {
+      "rule": "701.59a",
+      "status": "implemented",
+      "reasoning": "Cost part (collect-evidence N): the payer chooses cards from their graveyard one by one (PayFrame gather/finish_gather) until their total mana value is N or more, then may stop; they are exiled as the cost (Cause::Cost). Usable as an additional, optional (cast-via collect-evidence), ward or resolution cost ((pay … :optional)).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-lang/src/compile/programs.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "bdd549a91c2f1940"
+    },
+    {
+      "rule": "701.59b",
+      "status": "implemented",
+      "reasoning": "afford_env: Unpayable when the payer's graveyard (less the card being cast) totals less than N, so a spell or ability needing it can't be cast or activated and an optional payment isn't offered; an optional additional cost whose non-mana parts are Unpayable isn't offered either (casting.rs, shared with 701.68b).",
+      "code": [
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "7cf680c33703328e"
+    },
+    {
+      "rule": "701.59c",
+      "status": "implemented",
+      "reasoning": "Paying the part raises KeywordAction collect-evidence: (acts p you :action collect-evidence) triggers. 'If evidence was collected' on a spell is (cast-via NAME) of its optional cost.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "ea8f57d277504c0c"
     },
     {
       "rule": "701.66a",
@@ -5081,6 +5198,44 @@
       "text_hash": "8736d2cb45dffd67"
     },
     {
+      "rule": "702.99a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword cipher: a static functioning in exile grants the encoded creature the keyword encoded-card (its argument the card; a keyword's abilities compile outside any card, so it can't quote an inline one), whose trigger copies the card (copy-card) and may cast the copy free (play-free :as-spell any). The spell ability is the verb (cipher), written last in the spell: may choose a creature you control (chosen on resolution, not targeted: rulings) and (encode this host). A copy is not represented by a card: encode does nothing. Scenarios engine-gap-round-11-encode.sx.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "tags": [
+        "zones"
+      ],
+      "text_hash": "faae6c7975df5e40"
+    },
+    {
+      "rule": "702.99b",
+      "status": "implemented",
+      "reasoning": "Encoded is a relation of its own (Core::encoded, Event::Encode), not the link table: a creature's own (linked) never returns a cipher card. Read by (encoded-on CARD).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/access.rs"
+      ],
+      "tags": [
+        "zones"
+      ],
+      "text_hash": "b943b536f784f358"
+    },
+    {
+      "rule": "702.99c",
+      "status": "implemented",
+      "reasoning": "The pair ends as either object leaves its zone (Event::Move, LeftGame); control changes and type changes don't touch it. encoded_on also checks card in exile and creature on the battlefield. Scenarios: Unsummon/Murder (card stays exiled, encodes nothing), Act of Treason three players (new controller controls the trigger and casts the copy).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "zones"
+      ],
+      "text_hash": "588440164bb009c4"
+    },
+    {
       "rule": "702.103",
       "status": "partial",
       "reasoning": "Card field (bestow COST): a second definition with the bestowed characteristics (CardDb.bestow_of), an Object.bestowed flag (cast face Bestow, event Bestowed), 702.103e in resolve.rs, 702.103f on Unattach and in sba.rs; not copiable (chars.rs unbestowed). Not read: permissions to cast some kind of spells from a zone (only 'you may play that card', the top of the library, hand, command zone); 702.103g phasing.",
@@ -5259,6 +5414,21 @@
       "text_hash": "cdec9df76f08f2dc"
     },
     {
+      "rule": "702.127a",
+      "status": "implemented",
+      "reasoning": "Prelude marker keyword aftermath in a split card's half. cast_modes: that half only from its owner's graveyard (also not by permissions from other zones), and the half's own graveyard way; the other half gets no aftermath way; free_faces drops the half outside a graveyard; casting.rs sets the exile rider when the aftermath half is cast from a graveyard (also via another permission, e.g. flashback).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "layouts",
+        "casting"
+      ],
+      "text_hash": "73d2f5a21e6a37c7"
+    },
+    {
       "rule": "702.133",
       "status": "implemented",
       "reasoning": "A prelude definition: (may-cast :from graveyard :additional (cost (discard a card)) :exile). Only the front face or a split card's halves are offered, which for every printed card with it are instants and sorceries ('if the resulting spell is an instant or sorcery spell').",
@@ -5333,6 +5503,123 @@
       "text_hash": "1bde833aff92bbb8"
     },
     {
+      "rule": "702.146a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword disturb: a graveyard permission (may-cast :from graveyard :cost … :as disturb :transformed) on the card; mod_permissions offers the Back face of a nonmodal DFC; casting.rs transforms it as it moves to the stack. Only the owner (cards-in-graveyard permission is on this, castable checks the owner's graveyard).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "layouts",
+        "casting"
+      ],
+      "text_hash": "67ef73628f24283c"
+    },
+    {
+      "rule": "702.146b",
+      "status": "implemented",
+      "reasoning": "relocate keeps transformed from the stack to the battlefield for any DFC cast back face up (712.10), not only modal ones.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "8e77fbc2c613c9bd"
+    },
+    {
+      "rule": "702.145a",
+      "status": "implemented",
+      "reasoning": "(keyword daybound) and (keyword nightbound) are prelude keywords; the kernel acts only on double-faced permanents that aren't face down.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "6be59e2f583b8cc2"
+    },
+    {
+      "rule": "702.145b",
+      "status": "implemented",
+      "reasoning": "Enters transformed: step_propose wraps the battlefield move of a daybound DFC in WillEnterTransformed when it's night (enters_at_night). As it becomes night: day_night_events transforms the front-face daybound permanents in the same batch as the change. Can't transform otherwise: the Transform verb skips daybound and nightbound permanents (transform_barred).",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs",
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "8bc6954c39eca076"
+    },
+    {
+      "rule": "702.145c",
+      "status": "implemented",
+      "reasoning": "after_batch (immediate follow-up events, not a state-based action) appends day_night_now: the transforms owed to the current designation.",
+      "code": [
+        "crates/tcg-kernel/src/frames/events.rs",
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "f6ea0a871ae6a0bc"
+    },
+    {
+      "rule": "702.145d",
+      "status": "implemented",
+      "reasoning": "day_night_now: with neither designation, a daybound permanent on the battlefield makes it day (also when a nightbound one appears with it: the arlinn ruling).",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "204d026b40287c68"
+    },
+    {
+      "rule": "702.145e",
+      "status": "implemented",
+      "reasoning": "As it becomes day, day_night_events transforms the back-face-up nightbound permanents; the Transform verb never transforms them (transform_barred).",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "26e3ca3ffa0c46be"
+    },
+    {
+      "rule": "702.145f",
+      "status": "implemented",
+      "reasoning": "after_batch appends day_night_now, which transforms a back-face-up nightbound permanent while it's day, immediately and not as a state-based action.",
+      "code": [
+        "crates/tcg-kernel/src/frames/events.rs",
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "ee6b576755272ee0"
+    },
+    {
+      "rule": "702.145g",
+      "status": "implemented",
+      "reasoning": "day_night_now: with neither designation and no daybound permanent, a nightbound one makes it night.",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "8f746d1331d952eb"
+    },
+    {
       "rule": "702.147a",
       "status": "implemented",
       "reasoning": "Prelude keyword (static can't block, and an attack trigger that makes a delayed sacrifice at end of combat); decayed counters give it too (122.1b). Scenarios: engine-batch-10.sx.",
@@ -5340,6 +5627,57 @@
         "cards/prelude.card"
       ],
       "text_hash": "082a9908fc504396"
+    },
+    {
+      "rule": "702.148a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword cleave: an alternative cost named cleave on the card in any zone; the card writes its cleaved text as (spell :via cleave …). A copy keeps the way it was cast (707.10). X in the cleave cost is that spell's X (x_is_set).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-lang/src/compile/mod.rs"
+      ],
+      "tags": [
+        "casting"
+      ],
+      "text_hash": "17416d2e3ef7d518"
+    },
+    {
+      "rule": "702.148b",
+      "status": "implemented",
+      "reasoning": "The text change is written out by the card: (spell :via cleave …) is the bracket-free text, chosen by how the spell was cast.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "casting"
+      ],
+      "text_hash": "fb808d3a510019e6"
+    },
+    {
+      "rule": "702.151a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword reconfigure: two sorcery-speed activated abilities with the given cost: attach to another target creature you control; unattach, only while attached to a creature. A cost of two alternatives (Reconfigure—Pay {2} or {E}{E}{E}) is a one-of argument: allowed for a keyword whose cost parameter is only its activations' whole cost (Prelude::keyword_cost_activated_only), the alternative chosen with the instance's arguments (casting.rs).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-lang/src/compile/prelude.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "ddd780df187b6491"
+    },
+    {
+      "rule": "702.151b",
+      "status": "implemented",
+      "reasoning": "Not an ability of the keyword: after each batch, an Equipment with reconfigure that the batch attached to another creature (by any means: its ability, Brass Squire) gets a recorded effect (layer 4, RemoveTypes creature) while it stays attached to that creature and that creature exists (Duration::While; Holds(Var0, Any) because AttachedTo answers from last known information). Recorded, it keeps working if the Equipment loses its abilities (ruling). Scenarios: attach, unattach, Brass Squire, Azure Beastbinder, March of the Machines, the creature dies.",
+      "code": [
+        "crates/tcg-kernel/src/frames/events.rs"
+      ],
+      "tags": [
+        "layers"
+      ],
+      "text_hash": "834fb359d8b06462"
     },
     {
       "rule": "702.152a",
@@ -5391,6 +5729,45 @@
         "cards/prelude.card"
       ],
       "text_hash": "bac2939ed7bd443a"
+    },
+    {
+      "rule": "702.167a",
+      "status": "implemented",
+      "reasoning": "(keyword craft (materials …)… (cost …)) compiles to an activated ability, sorcery speed: the cost, then ExileFrom this permanent, then one CostPart::Materials per group; the body Verb::CraftReturn moves the exiled card to the battlefield transformed under its owner's control (a card that isn't double-faced stays in exile, 712.11a).",
+      "code": [
+        "crates/tcg-lang/src/compile/abilities.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "799a5b33f40393a4"
+    },
+    {
+      "rule": "702.167b",
+      "status": "implemented",
+      "reasoning": "Each materials group's candidates are the union of the other permanents the payer controls matching PRED and the cards in their graveyard matching PRED; :cards restricts to the graveyard ('cards').",
+      "code": [
+        "crates/tcg-lang/src/compile/abilities.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "851b7d1b588a5cf6"
+    },
+    {
+      "rule": "702.167c",
+      "status": "implemented",
+      "reasoning": "CraftReturn marks the card (Event::WillBeCrafted, core.crafting) with the materials in exile; as it enters the battlefield (apply.rs Move) they are recorded in core.crafted_with for the new object. (used-to-craft X) reads them while still in exile (a token used is gone, 111.7).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/access.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "6d41066261b011f8"
     },
     {
       "rule": "702.168a",
@@ -6226,6 +6603,18 @@
       "text_hash": "abd88a9d3c05ed63"
     },
     {
+      "rule": "712.10",
+      "status": "implemented",
+      "reasoning": "relocate: a back-face-up spell enters back face up (modal or transformed nonmodal).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "260eafc6013d36d4"
+    },
+    {
       "rule": "712.11",
       "status": "implemented",
       "reasoning": "relocate: front face up anywhere but onto the stack or battlefield from a back-face cast or play.",
@@ -6590,6 +6979,81 @@
         "gap-round-5"
       ],
       "text_hash": "344d2dcab1e482e3"
+    },
+    {
+      "rule": "732.1",
+      "status": "implemented",
+      "reasoning": "The game-wide designation is State::day_night (None, Day or Night), set only by Event::DayNight; it is in the state encoding and the views (JSON key daynight). Cards read it with (is-day)/(is-night) and set it with (become-day)/(become-night).",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs",
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-play/src/view.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "3a3e58b0c0cff20e"
+    },
+    {
+      "rule": "732.1a",
+      "status": "implemented",
+      "reasoning": "Event::DayNight carries the previous designation; the trigger pattern (day-night-changes) matches only when there was one, so the game's first designation doesn't trigger it.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "7d16f967d1ce5e5e"
+    },
+    {
+      "rule": "732.2",
+      "status": "implemented",
+      "reasoning": "The untap step's stage 1 runs the check after phasing (502.1) and before untapping (502.3): day_night_check reads the turn history between the last two TurnBegan entries.",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs",
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "11022c6bfaffb344"
+    },
+    {
+      "rule": "732.2a",
+      "status": "partial",
+      "reasoning": "Counts the Cast events of the previous turn's active player (n-player: never 'the opponent'). The shared team turns variant (805) isn't modelled: the engine has no team turns.",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "feda947022c62252"
+    },
+    {
+      "rule": "732.2b",
+      "status": "partial",
+      "reasoning": "Two or more spells cast by the previous turn's active player make night day. The shared team turns variant (805) isn't modelled.",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "d329f93ed0041ec3"
+    },
+    {
+      "rule": "732.2c",
+      "status": "implemented",
+      "reasoning": "day_night_check returns nothing when the game has neither designation.",
+      "code": [
+        "crates/tcg-kernel/src/daynight.rs"
+      ],
+      "tags": [
+        "daynight"
+      ],
+      "text_hash": "942942aee40d864f"
     },
     {
       "rule": "733.4",

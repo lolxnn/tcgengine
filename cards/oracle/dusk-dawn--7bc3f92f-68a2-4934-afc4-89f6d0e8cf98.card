@@ -1,0 +1,14 @@
+(card "Dusk // Dawn"
+  (oracle-id "7bc3f92f-68a2-4934-afc4-89f6d0e8cf98")
+  (half "Dusk"
+    (cost {2}{W}{W})
+    (types sorcery)
+    ; Destroy all creatures with power 3 or greater.
+    (spell (destroy (permanents (and creature (power >= 3))))))
+  (half "Dawn"
+    (cost {3}{W}{W})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Return all creature cards with power 2 or less from your graveyard to your hand.
+    (spell (move (cards-in you graveyard (and creature (power <= 2))) :to hand))))

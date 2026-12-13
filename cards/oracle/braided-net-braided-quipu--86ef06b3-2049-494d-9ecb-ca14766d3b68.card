@@ -1,0 +1,20 @@
+(card "Braided Net"
+  (oracle-id "86ef06b3-2049-494d-9ecb-ca14766d3b68")
+  (cost {2}{U})
+  (types artifact)
+  ; This artifact enters with three net counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters net 3))))
+  ; {T}, Remove a net counter from this artifact: Tap another target nonland permanent. Its activated abilities can't be activated for as long as it remains tapped.
+  (activated (cost (tap) (remove-counters net 1))
+    (target t (permanents (and (not land) other)))
+    (tap t)
+    (effect (:while (holds t tapped)) (affect t (cant-activate))))
+  ; Craft with artifact {1}{U}
+  (keyword craft (materials artifact) (cost {1}{U}))
+  (back-face "Braided Quipu"
+    (types artifact)
+    (colors blue)
+    ; {3}{U}, {T}: Draw a card for each artifact you control, then put this artifact into its owner's library third from the top.
+    (activated (cost {3}{U} (tap))
+      (draw you (count (permanents (and artifact (controlled-by you)))))
+      (move this :to library :position 3))))

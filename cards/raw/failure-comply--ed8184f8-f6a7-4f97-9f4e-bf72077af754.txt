@@ -1,0 +1,16 @@
+name: Failure // Comply
+oracle_id: ed8184f8-f6a7-4f97-9f4e-bf72077af754
+layout: split
+faces: 2
+face 1: Failure
+  mana_cost: {1}{U}
+  type_line: Instant
+  oracle_text:
+    Return target spell to its owner's hand.
+face 2: Comply
+  mana_cost: {W}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Choose a card name. Until your next turn, your opponents can't cast spells with the chosen name.
+keywords: Aftermath

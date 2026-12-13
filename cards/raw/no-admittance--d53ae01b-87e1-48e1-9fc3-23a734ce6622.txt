@@ -1,0 +1,9 @@
+name: No Admittance
+oracle_id: d53ae01b-87e1-48e1-9fc3-23a734ce6622
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  No Admittance deals 3 damage to any target.
+  Empower Jace 1. (Put a loyalty counter on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

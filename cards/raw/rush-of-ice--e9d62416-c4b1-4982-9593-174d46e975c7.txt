@@ -1,0 +1,9 @@
+name: Rush of Ice
+oracle_id: e9d62416-c4b1-4982-9593-174d46e975c7
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Tap target creature. It doesn't untap during its controller's next untap step.
+  Awaken 3—{4}{U} (If you cast this spell for {4}{U}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

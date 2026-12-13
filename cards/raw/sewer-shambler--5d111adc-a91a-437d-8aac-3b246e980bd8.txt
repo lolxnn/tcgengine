@@ -1,0 +1,10 @@
+name: Sewer Shambler
+oracle_id: 5d111adc-a91a-437d-8aac-3b246e980bd8
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 2/1
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  Scavenge {2}{B} ({2}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge, Landwalk, Swampwalk

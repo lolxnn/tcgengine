@@ -1,0 +1,13 @@
+(card "Behind the Mask"
+  (oracle-id "85ac3efc-5e19-4661-b52f-116f57e39581")
+  (cost {U})
+  (types instant)
+  ; As an additional cost to cast this spell, you may collect evidence 6. (Exile cards with total mana value 6 or greater from your graveyard.)
+  (static :zone stack
+    (affect this (optional-cost (cost (collect-evidence 6)) :as collect-evidence)))
+  ; Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness 4/3. If evidence was collected, it has base power and toughness 1/1 until end of turn instead.
+  (spell
+    (target t (permanents (or artifact creature)))
+    (if (holds this (cast-via collect-evidence))
+      (effect :end-of-turn (affect t (add-types artifact creature) (set-base-pt 1 1)))
+      :else (effect :end-of-turn (affect t (add-types artifact creature) (set-base-pt 4 3))))))

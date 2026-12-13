@@ -1,0 +1,11 @@
+name: Champions of the Shoal
+oracle_id: fc76ec95-f001-44df-89b2-b0f1b10c8e11
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Merfolk Soldier
+power/toughness: 4/6
+oracle_text:
+  As an additional cost to cast this spell, behold a Merfolk and exile it. (Exile a Merfolk you control or a Merfolk card from your hand.)
+  Whenever this creature enters or becomes tapped, tap up to one target creature and put a stun counter on it.
+  When this creature leaves the battlefield, return the exiled card to its owner's hand.
+keywords: Behold

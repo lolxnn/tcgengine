@@ -1,0 +1,20 @@
+name: Idol of the Deep King // Sovereign's Macuahuitl
+oracle_id: e7ba349e-b9c1-4373-b79f-755688138b7c
+layout: transform
+faces: 2
+face 1: Idol of the Deep King
+  mana_cost: {2}{R}
+  type_line: Artifact
+  oracle_text:
+    Flash
+    When this artifact enters, it deals 2 damage to any target.
+    Craft with artifact {2}{R} ({2}{R}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Sovereign's Macuahuitl
+  mana_cost: 
+  type_line: Artifact — Equipment
+  color_indicator: R
+  oracle_text:
+    When this Equipment enters, attach it to target creature you control.
+    Equipped creature gets +2/+0.
+    Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Craft, Transform, Equip, Flash

@@ -1,0 +1,15 @@
+(card "Wren's Run Packmaster"
+  (oracle-id "d4d27fef-e86b-4dd3-a15e-a0db8d0725ee")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 5 5)
+  ; Champion an Elf (When this creature enters, sacrifice it unless you exile another Elf you control. When this creature leaves the battlefield, that card returns to the battlefield.)
+  (keyword champion (subtype elf))
+  ; {2}{G}: Create a 2/2 green Wolf creature token.
+  (activated (cost {2}{G})
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+  ; Wolves you control have deathtouch.
+  (static
+    (affect (permanents (and (subtype wolf) (controlled-by you)))
+      (add-ability (keyword deathtouch)))))

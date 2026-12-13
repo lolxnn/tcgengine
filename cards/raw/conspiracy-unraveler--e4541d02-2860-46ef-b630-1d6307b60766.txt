@@ -1,0 +1,10 @@
+name: Conspiracy Unraveler
+oracle_id: e4541d02-2860-46ef-b630-1d6307b60766
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Sphinx Detective
+power/toughness: 6/6
+oracle_text:
+  Flying
+  You may collect evidence 10 rather than pay the mana cost for spells you cast. (To collect evidence 10, exile cards with total mana value 10 or greater from your graveyard.)
+keywords: Flying, Collect evidence

@@ -246,6 +246,11 @@ pub(crate) struct PayFrame {
     /// objects they became, which the effects can find. (A sacrifice keeps the permanent as it
     /// was: its last known information, 608.2h.)
     rebind: Option<(u16, Vec<ObjectId>, bool)>,
+    /// 607.2a, 607.2q: cards a part of the cost just exiled (an exile cost, delve, collect evidence, behold
+    /// and exile, craft materials): linked, as the cards they became in exile, to the object the cost is
+    /// paid for (the spell, which the permanent it becomes inherits, or the ability's source), whose
+    /// other abilities read them with `(linked)`: "the exiled card", "cards exiled with it".
+    linking: Vec<ObjectId>,
     /// What the parts paid so far bound, when no object on the stack holds the bindings (a
     /// payment during resolution, a mana ability's cost).
     bound: Vec<(u16, Value)>,
@@ -360,6 +365,7 @@ impl PayFrame {
             env: Vec::new(),
             part_env: Vec::new(),
             rebind: None,
+            linking: Vec::new(),
             bound: Vec::new(),
             convoke: false,
             improvise: false,

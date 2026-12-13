@@ -1,0 +1,10 @@
+name: Hedge Whisperer
+oracle_id: 923b2a1b-d7b6-439d-9681-c7ba88165c31
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Druid Detective
+power/toughness: 0/3
+oracle_text:
+  You may choose not to untap this creature during your untap step.
+  {3}{G}, {T}, Collect evidence 4: Target land you control becomes a 5/5 green Plant Boar creature with haste for as long as this creature remains tapped. It's still a land. Activate only as a sorcery. (To collect evidence 4, exile cards with total mana value 4 or greater from your graveyard.)
+keywords: Collect evidence

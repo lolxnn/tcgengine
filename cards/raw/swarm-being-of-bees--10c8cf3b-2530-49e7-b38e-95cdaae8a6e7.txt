@@ -1,0 +1,11 @@
+name: Swarm, Being of Bees
+oracle_id: 10c8cf3b-2530-49e7-b38e-95cdaae8a6e7
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Insect Villain
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Flying
+  Mayhem {B} (You may cast this card from your graveyard for {B} if you discarded it this turn. Timing rules still apply.)
+keywords: Flying, Mayhem, Flash

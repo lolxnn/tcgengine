@@ -1,0 +1,12 @@
+(card "Boiling Earth"
+  (oracle-id "fb34b671-b61a-47e2-90fa-dbe5cf6d3743")
+  (cost {1}{R})
+  (types sorcery)
+  ; Boiling Earth deals 1 damage to each creature your opponents control.
+  ; Awaken 4—{6}{R} (If you cast this spell for {6}{R}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {6}{R})
+  (spell
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (together
+      (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 1 c)))
+    (awaken l 4)))

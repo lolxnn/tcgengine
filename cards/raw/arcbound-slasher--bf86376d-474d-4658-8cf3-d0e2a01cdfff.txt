@@ -1,0 +1,10 @@
+name: Arcbound Slasher
+oracle_id: bf86376d-474d-4658-8cf3-d0e2a01cdfff
+layout: normal
+mana_cost: {4}{R}
+type_line: Artifact Creature — Cat
+power/toughness: 0/0
+oracle_text:
+  Modular 4 (This creature enters with four +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  Riot (This creature enters with your choice of an additional +1/+1 counter or haste.)
+keywords: Modular, Riot

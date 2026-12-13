@@ -1,0 +1,9 @@
+name: Mire's Malice
+oracle_id: 1e7b18a3-43eb-4491-bb19-99f261a94719
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Target opponent discards two cards.
+  Awaken 3—{5}{B} (If you cast this spell for {5}{B}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

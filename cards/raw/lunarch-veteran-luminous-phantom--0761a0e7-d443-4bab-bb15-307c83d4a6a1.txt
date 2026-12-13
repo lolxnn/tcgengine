@@ -1,0 +1,21 @@
+name: Lunarch Veteran // Luminous Phantom
+oracle_id: 0761a0e7-d443-4bab-bb15-307c83d4a6a1
+layout: transform
+faces: 2
+face 1: Lunarch Veteran
+  mana_cost: {W}
+  type_line: Creature — Human Cleric
+  power/toughness: 1/1
+  oracle_text:
+    Whenever another creature you control enters, you gain 1 life.
+    Disturb {1}{W} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Luminous Phantom
+  mana_cost: 
+  type_line: Creature — Spirit Cleric
+  power/toughness: 1/1
+  color_indicator: W
+  oracle_text:
+    Flying
+    Whenever another creature you control leaves the battlefield, you gain 1 life.
+    If Luminous Phantom would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Transform, Disturb

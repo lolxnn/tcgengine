@@ -1,0 +1,16 @@
+name: Cut // Ribbons
+oracle_id: 98a5bf1a-1088-4339-9a9b-6ee5e4956cf1
+layout: split
+faces: 2
+face 1: Cut
+  mana_cost: {1}{R}
+  type_line: Sorcery
+  oracle_text:
+    Cut deals 4 damage to target creature.
+face 2: Ribbons
+  mana_cost: {X}{B}{B}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Each opponent loses X life.
+keywords: Aftermath

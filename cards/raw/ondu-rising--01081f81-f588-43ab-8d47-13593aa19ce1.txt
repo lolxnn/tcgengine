@@ -1,0 +1,9 @@
+name: Ondu Rising
+oracle_id: 01081f81-f588-43ab-8d47-13593aa19ce1
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Whenever a creature attacks this turn, it gains lifelink until end of turn.
+  Awaken 4—{4}{W} (If you cast this spell for {4}{W}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

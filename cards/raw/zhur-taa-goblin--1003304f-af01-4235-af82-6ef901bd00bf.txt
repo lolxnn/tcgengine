@@ -1,0 +1,9 @@
+name: Zhur-Taa Goblin
+oracle_id: 1003304f-af01-4235-af82-6ef901bd00bf
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Goblin Berserker
+power/toughness: 2/2
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+keywords: Riot

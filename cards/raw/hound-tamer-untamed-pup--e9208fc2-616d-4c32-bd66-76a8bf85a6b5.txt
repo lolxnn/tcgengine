@@ -1,0 +1,23 @@
+name: Hound Tamer // Untamed Pup
+oracle_id: e9208fc2-616d-4c32-bd66-76a8bf85a6b5
+layout: transform
+faces: 2
+face 1: Hound Tamer
+  mana_cost: {2}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 3/3
+  oracle_text:
+    Trample
+    {3}{G}: Put a +1/+1 counter on target creature.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Untamed Pup
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  color_indicator: G
+  oracle_text:
+    Trample
+    Other Wolves and Werewolves you control have trample.
+    {3}{G}: Put a +1/+1 counter on target creature.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Trample, Nightbound

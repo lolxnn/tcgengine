@@ -1,0 +1,11 @@
+(card "Axebane Ferox"
+  (oracle-id "35b3ae1c-4116-49b0-89a9-7332fe9bbff0")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Deathtouch, haste
+  (keyword deathtouch)
+  (keyword haste)
+  ; Ward—Collect evidence 4. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player exiles cards with total mana value 4 or greater from their graveyard.)
+  (keyword ward (cost (collect-evidence 4))))

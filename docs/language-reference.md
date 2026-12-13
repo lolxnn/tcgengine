@@ -14,15 +14,15 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 12 | 0 |
 | Statements: targets, choices, control flow | 26 | 0 |
-| Verbs: statements that change the game | 63 | 0 |
-| Cost parts | 18 | 0 |
-| Expressions | 94 | 0 |
+| Verbs: statements that change the game | 66 | 0 |
+| Cost parts | 20 | 0 |
+| Expressions | 98 | 0 |
 | Predicates | 75 | 0 |
 | Modifications: what an `affect` or an effect changes | 89 | 0 |
-| Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 52 | 0 |
+| Event patterns: what triggers and replacements match | 40 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 56 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 5 | 0 |
-| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 134 | 0 |
+| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 151 | 0 |
 
 ## Card fields
 
@@ -204,7 +204,7 @@ What an Aura spell can target and what the Aura can be attached to (702.5a, 303.
 
 `(keyword KEYWORD ARG…)`
 
-A keyword ability (702.1): KEYWORD is a `defkeyword` of cards/prelude.card, which gives its abilities, or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`. Each is a constant: a computed one ("firebending X, where X is …") is refused, so write the ability out.
+A keyword ability (702.1): KEYWORD is a `defkeyword` of cards/prelude.card, which gives its abilities, or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`. Each is a constant: a computed one ("firebending X, where X is …") is refused, so write the ability out.  `(keyword craft (materials PRED [:count N] [:min N] [:cards]) … (cost …))`: "Craft with [materials] [cost]" (702.167a), the activated ability "[Cost], Exile this permanent, Exile [materials] from among permanents you control and/or cards in your graveyard: Return this card to the battlefield transformed under its owner's control. Activate only as a sorcery." Each `materials` is a group of the materials: N objects matching PRED (`:count`, default 1: "a Dinosaur", "two creatures"), or N or more (`:min`: "one or more creatures" is `:min 1`), among the other permanents its controller controls and the cards in their graveyard: a type or subtype written without "card" means either (702.167b). `:cards`: "cards", from the graveyard only ("four or more red instant and/or sorcery cards"). "A Dinosaur, a Merfolk, a Pirate, and a Vampire" is four groups, each object in one. A card that isn't double-faced stays in exile (712.11a). The cards the cost exiled are the permanent's `(used-to-craft this)` (702.167c).
 
 ### `loyalty-ability`
 
@@ -354,9 +354,9 @@ The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a 
 
 ### `choose-one`
 
-`(choose-one [:one-or-more | :one-or-more-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)`
+`(choose-one [:one-or-more | :one-or-more-if COND | :all-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)`
 
-A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:up-to N`: "choose up to N" (N the number of modes: "choose any number"), at most N different modes; a triggered ability may choose none and is then removed from the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body. `:repeat`, "you may choose the same mode more than once" (700.2d), with `:count`, `:up-to` or `:pawprints`: a mode chosen twice runs twice in sequence, each time with its own targets. `:pawprints N`, "choose up to N {P} worth of modes" (700.2i): each mode says its pawprints, `(mode :pawprints 2 …)`, and the chosen ones total at most N (at least one mode). `:spree` (702.172a, with `(keyword spree)`): one or more modes, each with its additional cost `(mode :cost (cost {2}) …)`, paid for each chosen (700.2h); a mode's `:cost` is also allowed without it. `:unchosen`, "choose one that hasn't been chosen": a mode this object's ability chose before can't be chosen again (a new object starts over, 400.7; a mode chosen for an ability that was countered still counts); `:unchosen-this-turn`: chosen this turn. With no mode left, a triggered ability is removed from the stack.
+A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:all-if COND`, "choose one; if COND, choose both instead": every mode if COND holds as the modes are chosen, else one; an optional cost it reads, `(cast-via NAME)`, is announced before the modes (601.2b). `:up-to N`: "choose up to N" (N the number of modes: "choose any number"), at most N different modes; a triggered ability may choose none and is then removed from the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body. `:repeat`, "you may choose the same mode more than once" (700.2d), with `:count`, `:up-to` or `:pawprints`: a mode chosen twice runs twice in sequence, each time with its own targets. `:pawprints N`, "choose up to N {P} worth of modes" (700.2i): each mode says its pawprints, `(mode :pawprints 2 …)`, and the chosen ones total at most N (at least one mode). `:spree` (702.172a, with `(keyword spree)`): one or more modes, each with its additional cost `(mode :cost (cost {2}) …)`, paid for each chosen (700.2h); a mode's `:cost` is also allowed without it. `:unchosen`, "choose one that hasn't been chosen": a mode this object's ability chose before can't be chosen again (a new object starts over, 400.7; a mode chosen for an ability that was countered still counts); `:unchosen-this-turn`: chosen this turn. With no mode left, a triggered ability is removed from the stack.
 
 ### `choose-permanent-type`
 
@@ -488,11 +488,23 @@ After this phase, there are these additional phases, in this order ("an addition
 
 Attach an Aura, Equipment or Fortification to it (701.3a); nothing happens if it can't be attached to it, already is, or is something else (701.3b).
 
+### `become-day`
+
+`(become-day)`
+
+It becomes day (732.1): from night, "night becomes day" (732.1a); from neither, the first designation. Nothing happens if it is day already. As it becomes day, each nightbound permanent back face up transforms (702.145e).
+
 ### `become-monarch`
 
 `(become-monarch P)`
 
 The player becomes the monarch (726.1).
+
+### `become-night`
+
+`(become-night)`
+
+It becomes night (732.1), as `become-day`; as it does, each daybound permanent front face up transforms (702.145b).
 
 ### `become-saddled`
 
@@ -590,6 +602,12 @@ Double the number of counters of that kind on each (701.10e); KIND `any`: of eac
 
 The player draws N cards (121.1).
 
+### `encode`
+
+`(encode CARD CREATURE)`
+
+Exile the card encoded on the creature (702.99a-b), which `(encoded-on CARD)` then reads. Nothing happens if the card is a spell not represented by a card (a copy, 702.99a) or the creature isn't a creature on the battlefield; a card already in exile is encoded where it is.
+
 ### `end-turn`
 
 `(end-turn)`
@@ -606,7 +624,7 @@ Inside `as-enters`: the permanent enters tapped ("As this land enters, you may p
 
 `(enter-with-counters KIND N)`
 
-Inside `as-enters`: the permanent enters with N counters of that kind (614.1c, 122.6), N computed from what the statements before it did: "this permanent enters with a +1/+1 counter on it for each creature sacrificed this way" (702.82a). A number that needs no choice as it enters is `(modify (with-counters KIND N))`.
+Inside `as-enters`: the permanent enters with N counters of that kind (614.1c, 122.6), N computed from what the statements before it did: "this permanent enters with a +1/+1 counter on it for each creature sacrificed this way" (702.82a). A number that needs no choice as it enters is `(modify (with-counters KIND N))`. `(as r (enter-with-counters …))` binds whether the counters will be put: false on a permanent that can't have them (122.1; riot: "if you don't, it gains haste" then gives haste, its rulings).
 
 ### `exile-linked`
 
@@ -792,7 +810,7 @@ Tap them (701.26a).
 
 `(transform OBJECTS)`
 
-Turn each double-faced permanent's other face up (701.27a).
+Turn each double-faced permanent's other face up (701.27a); a daybound or nightbound one transforms only as it becomes night or day, never by this (702.145b, 702.145e).
 
 ### `turn-face-down`
 
@@ -846,11 +864,23 @@ The player wins the game (104.2b), also if an opponent can't lose.
 
 Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn cost`).
 
+### `behold`
+
+`(behold PRED [:exile])`
+
+"Behold a [quality]" (701.4a): the payer reveals a card matching PRED from their hand or chooses a permanent matching PRED they control; with neither, it can't be paid (nor chosen as an optional cost). The quality is judged as the player beholds (701.4b): "if a Dragon was beheld" is the optional cost's `(cast-via NAME)` (`(optional-cost (cost (behold (subtype dragon))) :as behold)`), whatever the object is later. `:exile`: "behold a [quality] and exile it": the card or permanent is exiled, linked to the object the cost was paid for: a spell's link passes to the permanent it becomes, which reads it with `(linked)` ("return the exiled card to its owner's hand", 607.2q). "Behold a Kithkin or pay {2}" is `(one-of (cost (behold (subtype kithkin))) (cost {2}))`.
+
 ### `blight`
 
 `(blight NAME N)`
 
 "Blight N" as a cost (701.68a): the payer puts N -1/-1 counters (N a literal number) on a creature they control, chosen as it's paid; NAME is that creature, the blighted creature (701.68c; `_` when nothing reads it). With no creature it can't be paid, nor chosen as an optional cost (701.68b). Paying it is blighting: `(acts p you :action blight)` triggers, `:with` the creature (701.68d). Ward—Blight 2 is `(keyword ward (cost (blight _ 2)))`. As an effect: the prelude verb `(blight P N)`.
+
+### `collect-evidence`
+
+`(collect-evidence N)`
+
+"Collect evidence N" (701.59a): the payer exiles any number of cards from their graveyard with total mana value N or greater, chosen one at a time as it's paid (once they are enough, they may stop or go on). N is a number or an expression read as the cost is paid (a spell's targets are chosen by then: "where X is the total mana value of the permanents this spell targets"). A player who can't can't choose to (701.59b): neither an optional cost (`(optional-cost … :as collect-evidence)`, "As an additional cost …, you may collect evidence 6", read by `(cast-via collect-evidence)`: "if evidence was collected", 701.59c) nor `(pay … :optional)` ("you may collect evidence 4. If you do") is offered then. Paying it is collecting evidence: `(acts p you :action collect-evidence)` triggers. The exiled cards are linked to the object the cost was paid for (`(linked)`, 607.2a, 607.2q). Ward—Collect evidence 4 is `(keyword ward (cost (collect-evidence 4)))`.
 
 ### `discard`
 
@@ -892,7 +922,7 @@ Mill N cards, a literal number (701.17a); payable only with N cards in the libra
 
 `(one-of COST COST…)`
 
-One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an activated ability's cost or a spell's additional cost ("As an additional cost to cast this spell, sacrifice a creature or discard a card"), chosen as the spell is cast among those that can be paid.
+One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an activated ability's cost or a spell's additional cost ("As an additional cost to cast this spell, sacrifice a creature or discard a card"), chosen as the spell is cast among those that can be paid. Also the cost argument of a keyword that uses it only as its activated abilities' whole cost ("Reconfigure—Pay {2} or {E}{E}{E}": `(keyword reconfigure (cost (one-of (cost {2}) (cost (pay-energy 3)))))`).
 
 ### `pay-energy`
 
@@ -1144,6 +1174,12 @@ The object this Aura or Equipment is attached to: "enchanted creature", "equippe
 
 The player this Aura is attached to (303.4b); none if there is none. Yields a player.
 
+### `encoded-on`
+
+`(encoded-on CARD)`
+
+The creature the card is encoded on by `encode` (702.99b): none once the card has left exile or the creature the battlefield, and the same creature after it changes controller or stops being a creature (702.99c). Yields objects.
+
 ### `except`
 
 `(except PLAYERS PLAYERS)`
@@ -1180,11 +1216,23 @@ Whether the player has the city's blessing (702.131c). Yields yes/no.
 
 Whether the object still exists as that object (400.7) and matches the predicate now. Yields yes/no.
 
+### `is-day`
+
+`(is-day)`
+
+Whether it is day (732.1): false while it is neither day nor night, as the game starts. "If it's neither day nor night" is `(not (or (is-day) (is-night)))`. Yields yes/no.
+
 ### `is-monarch`
 
 `(is-monarch PLAYER)`
 
 Whether the player is the monarch (726.1). Yields yes/no.
+
+### `is-night`
+
+`(is-night)`
+
+Whether it is night (732.1); false while it is neither. Yields yes/no.
 
 ### `it`
 
@@ -1485,6 +1533,12 @@ The objects of every set, in the order given, each once (an object in several se
 `(unlocked-doors OBJECTS)`
 
 The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a number.
+
+### `used-to-craft`
+
+`(used-to-craft PERMANENT)`
+
+"The exiled cards used to craft it" (702.167c): the cards in exile that were exiled to pay the cost of the craft ability that put the permanent onto the battlefield (`(keyword craft …)`), the same objects while they stay in exile; an exiled token, gone from exile (111.7), is none of them. None for a permanent that wasn't crafted, or once it leaves the battlefield (400.7). Yields objects.
 
 ### `votes`
 
@@ -2312,9 +2366,9 @@ Players: their maximum hand size is N, which they discard down to in their clean
 
 ### `may-cast`
 
-`(may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED])`
+`(may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED] [:transformed])`
 
-Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid. `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card") covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3). `:once-each-turn`: one spell each turn, for the permission's source ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`, 601.3): used up by a spell cast with it when no other permission would allow that spell. `:as-spell PRED`: "you may cast [PRED] spells from …" (an Aura or Equipment spell, a creature spell): each way the card could be cast (a face, face down, an alternative cost) is allowed when the spell it would become matches PRED (601.3e: the back face of a modal double-faced card, an Adventure, a face-down creature spell); the set is then the cards it may cover, `(cards-in you graveyard)`. Not with `:as`.
+Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid. `:additional`: a cost paid as well as the mana cost, or whatever is paid instead of it ("by discarding a card as an additional cost to cast it", 118.8, 601.2f: retrace, jump-start). From a graveyard, a permission without `:cost`, `:exile` or `:as` that a card gives itself ("you may cast this card") covers every face it could be cast as; otherwise its front face or its halves only. `:once` is used up only by a spell cast the way it allows, when no permission without `:once` would allow it too (601.3). `:once-each-turn`: one spell each turn, for the permission's source ("once each turn, you may cast …"; "once during each of your turns" adds the static's `:if (your-turn)`, 601.3): used up by a spell cast with it when no other permission would allow that spell. `:as-spell PRED`: "you may cast [PRED] spells from …" (an Aura or Equipment spell, a creature spell): each way the card could be cast (a face, face down, an alternative cost) is allowed when the spell it would become matches PRED (601.3e: the back face of a modal double-faced card, an Adventure, a face-down creature spell); the set is then the cards it may cover, `(cards-in you graveyard)`. Not with `:as`. `:transformed`: "cast it transformed" (712.8a): a double-faced card is put on the stack back face up, judged by that face alone (712.8c) with its front face's mana value (202.3b), and the permanent it becomes enters back face up (712.10: disturb, 702.146a-b). Only with `:cost`: a nonmodal back face has no mana cost to pay (118.6).
 
 ### `may-exert-as-attacks`
 
@@ -2532,7 +2586,7 @@ An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i
 
 `(acts [[NAME] PLAYERS] :action ACTION [:with (Y PRED)] [:amount N] [:when COND])`
 
-A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only. `(or ACTION…)`: any of them ("whenever you scry or surveil"). `:with` and `:amount` as on `performs`. Besides those `performs` lists (their player), the kernel raises for players: - `roll-die`: a die is rolled (706.1, one event per die), `:amount` its result (706.2); - `win-flip`, `lose-flip`: the player who flipped a coin wins or loses the flip (705.2); - `become-monarch`: the player becomes the monarch (726.3); - `commit-crime`: the player casts a spell, activates an ability or puts a triggered ability on the stack that targets an opponent, a permanent, spell or ability an opponent controls, or a card in an opponent's graveyard (700.13: once for each spell or ability); - `waterbend`: the player pays a cost with a `(waterbend N)` part, however they paid it (701.67c); - `blight`: the player pays a `(blight NAME N)` cost part, `:with` the blighted creature (701.68d; the prelude verb raises it too).
+A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only. `(or ACTION…)`: any of them ("whenever you scry or surveil"). `:with` and `:amount` as on `performs`. Besides those `performs` lists (their player), the kernel raises for players: - `roll-die`: a die is rolled (706.1, one event per die), `:amount` its result (706.2); - `win-flip`, `lose-flip`: the player who flipped a coin wins or loses the flip (705.2); - `become-monarch`: the player becomes the monarch (726.3); - `commit-crime`: the player casts a spell, activates an ability or puts a triggered ability on the stack that targets an opponent, a permanent, spell or ability an opponent controls, or a card in an opponent's graveyard (700.13: once for each spell or ability); - `waterbend`: the player pays a cost with a `(waterbend N)` part, however they paid it (701.67c); - `blight`: the player pays a `(blight NAME N)` cost part, `:with` the blighted creature (701.68d; the prelude verb raises it too); - `collect-evidence`: the player pays a `(collect-evidence N)` cost part (701.59c).
 
 ### `adds-mana`
 
@@ -2611,6 +2665,12 @@ Counters are removed from an object matching PRED, in any zone (122.1): NAME is 
 `(cycles NAME [PRED] [:when COND])`
 
 A card matching PRED is cycled: discarded from a hand to pay a cycling cost (702.29c); NAME is the card where it ended up. "Cycles or discards" is `discarded` alone, which matches a cycled card once (702.29d).
+
+### `day-night-changes`
+
+`(day-night-changes [:to day|night] [:when COND])`
+
+Day becomes night or night becomes day (732.1a): "whenever day becomes night or night becomes day". The game's first designation, from neither, isn't a change and doesn't match. `:to`: only to that one ("whenever day becomes night" is `:to night`). Binds nothing. Triggers only.
 
 ### `dealt-damage`
 
@@ -2790,6 +2850,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 701.72b To assimilate a permanent card that's in a zone other than the battlefield, put it onto the battlefield under your control with a +1/+1 counter on it. It's a Borg artifact creature: from the moment it enters (611.2e), keeping its supertypes, card types and subtypes but its creature types (205.1b). Not for a permanent (701.72a: gain control of it, put the counter, it becomes one).
 
+### `awaken`
+
+`(awaken L N)`
+
+702.113a Awaken N—[cost]: "You may pay [cost] rather than pay this spell's mana cost as you cast this spell" and "If this spell's awaken cost was paid, put N +1/+1 counters on target land you control. That land becomes a 0/0 Elemental creature with haste. It's still a land." The keyword is the cost; the spell writes the rest, its target chosen only if the cost was paid (702.113b): (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken))), then (awaken l N). The land gets no color, and the effect has no end (its rulings).
+
 ### `blight`
 
 `(blight P N)`
@@ -2801,6 +2867,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(bolster N)`
 
 701.39a Bolster N: "Choose a creature with the least toughness among creatures you control and put N +1/+1 counters on it." (The least toughness as the negated greatest negated toughness.)
+
+### `cipher`
+
+`(cipher)`
+
+702.99a Cipher: two abilities. A spell ability, "If this spell is represented by a card, you may exile this card encoded on a creature you control": write `(cipher)` last in the `(spell …)`, with the keyword; the creature is chosen as the spell resolves, not targeted (rulings), and a copy encodes nothing (`encode`). And a static ability that functions in exile: "For as long as this card is encoded on that creature, that creature has 'Whenever this creature deals combat damage to a player, you may copy the encoded card and you may cast the copy without paying its mana cost.'" It stays encoded while the card stays exiled and the creature on the battlefield, whoever controls it and whatever it is (702.99c); the creature's controller controls the trigger, once for each player it deals combat damage to (rulings). A copy that isn't cast ceases to exist (704.5e). The granted ability is the keyword `encoded-card` with the card as its argument (a keyword's abilities are compiled outside any card, so it can't quote an inline one); no card prints it.
 
 ### `clash`
 
@@ -2856,6 +2928,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 ; Predefined tokens (111.10), created N at a time. 111.10a Treasure: a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one mana of any color."
 
+### `detain`
+
+`(detain XS)`
+
+701.35a Detain: "Until the next turn of the controller of that spell or ability, that permanent can't attack or block and its activated abilities can't be activated" (mana abilities too, its rulings). The permanents are the ones detained as it happens (611.2c).
+
 ### `discover`
 
 `(discover N)`
@@ -2873,6 +2951,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(earthbend LAND N)`
 
 701.66a Earthbend N: "Target land you control becomes a 0/0 land creature with haste in addition to its other types. Put N +1/+1 counters on it. When that land dies or is put into exile, return it to the battlefield tapped under your control." The target is the card's: (target t (permanents (and land (controlled-by you)))) then (earthbend t N). The effect has no duration (it lasts while the land is that object). "Dies or is put into exile" is two delayed triggers: one event can't be both, and the land returned is a new object (400.7) neither one sees. 701.66b: "whenever you earthbend" is (acts p you :action earthbend), when the delayed triggers are created.
+
+### `empower-jace`
+
+`(empower-jace P N)`
+
+701.71a Empower Jace N: "If you don't control a Jace planeswalker token, create a blue Jace planeswalker token with 0 loyalty, '[−1]: Surveil 1,' and '[−3]: Draw a card.' Choose a Jace planeswalker token you control. Put N loyalty counters on it." (empower-jace you N); the token's name is its subtype (111.4).
 
 ### `endure`
 
@@ -3128,6 +3212,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 702.135a Afterlife N: "When this permanent is put into a graveyard from the battlefield, create N 1/1 white and black Spirit creature tokens with flying." Each instance triggers separately (702.135b).
 
+### `aftermath`
+
+`(keyword aftermath)`
+
+702.127a Aftermath, inside a split card's `half`: "You may cast this half of this split card from your graveyard," "This half of this split card can't be cast from any zone other than a graveyard," and "If this spell was cast from a graveyard, exile it instead of putting it anywhere else any time it would leave the stack." The kernel reads the keyword from the half (its casting ways, 709.3; free casts too).
+
 ### `annihilator`
 
 `(keyword annihilator INT)`
@@ -3139,6 +3229,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(keyword ascend)`
 
 702.131b Ascend on a permanent: "Any time you control ten or more permanents and you don't have the city's blessing, you get the city's blessing for the rest of the game." On an instant or sorcery (702.131a) write `(ascend)` first in its `(spell …)` instead of the keyword: a spell ability, done as it resolves.
+
+### `awaken`
+
+`(keyword awaken MANA)`
+
+702.113a Awaken N—[cost]: "You may pay [cost] rather than pay this spell's mana cost as you cast this spell" and "If this spell's awaken cost was paid, put N +1/+1 counters on target land you control. That land becomes a 0/0 Elemental creature with haste. It's still a land." The keyword is the cost; the spell writes the rest, its target chosen only if the cost was paid (702.113b): (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken))), then (awaken l N). The land gets no color, and the effect has no end (its rulings).
 
 ### `bargain`
 
@@ -3194,6 +3290,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 702.153a Casualty N: "As an additional cost to cast this spell, you may sacrifice a creature with power N or greater," and "When you cast this spell, if a casualty cost was paid for it, copy it. If the spell has any targets, you may choose new targets for the copy." (702.153b, several instances paid separately, isn't modeled: one is asked.)
 
+### `champion`
+
+`(keyword champion PRED)`
+
+702.72a Champion an [object]: "When this permanent enters, sacrifice it unless you exile another [object] you control" and "When this permanent leaves the battlefield, return the exiled card to the battlefield under its owner's control"; 702.72b: linked (607). 702.72c: "a Faerie is championed with this creature" is (performs _ (is this) :action champion :with (_ (subtype faerie))). "Champion a Goblin or Shaman": (keyword champion (or (subtype goblin) (subtype shaman))).
+
 ### `changeling`
 
 `(keyword changeling)`
@@ -3205,6 +3307,24 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(keyword choose-a-background)`
 
 Commander deck construction (903.5, 702.124): abilities that function before the game begins (113.6n). They have no abilities in the game; the setup's deck checks read them. 702.124h Partner; 702.124k Choose a Background; 702.124m Doctor's companion.
+
+### `cipher`
+
+`(keyword cipher)`
+
+702.99a Cipher: two abilities. A spell ability, "If this spell is represented by a card, you may exile this card encoded on a creature you control": write `(cipher)` last in the `(spell …)`, with the keyword; the creature is chosen as the spell resolves, not targeted (rulings), and a copy encodes nothing (`encode`). And a static ability that functions in exile: "For as long as this card is encoded on that creature, that creature has 'Whenever this creature deals combat damage to a player, you may copy the encoded card and you may cast the copy without paying its mana cost.'" It stays encoded while the card stays exiled and the creature on the battlefield, whoever controls it and whatever it is (702.99c); the creature's controller controls the trigger, once for each player it deals combat damage to (rulings). A copy that isn't cast ceases to exist (704.5e). The granted ability is the keyword `encoded-card` with the card as its argument (a keyword's abilities are compiled outside any card, so it can't quote an inline one); no card prints it.
+
+### `cleave`
+
+`(keyword cleave COST)`
+
+702.148a Cleave [cost]: "You may cast this spell by paying [cost] rather than paying its mana cost" and "If this spell's cleave cost was paid, change its text by removing all text found within square brackets": the card writes that text as `(spell :via cleave …)` beside its own (702.148b, 612; a copy keeps it, 707.10). An {X} in the cost is announced for it (601.2b).
+
+### `conspire`
+
+`(keyword conspire)`
+
+702.78a Conspire: "As an additional cost to cast this spell, you may tap two untapped creatures you control that each share a color with it" and "When you cast this spell, if its conspire cost was paid, copy it. If the spell has any targets, you may choose new targets for the copy." (702.78b, several instances paid separately, isn't modeled: one is asked.)
 
 ### `convoke`
 
@@ -3235,6 +3355,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword dash MANA)`
 
 702.109a Dash [cost]: "You may cast this card by paying [cost] rather than its mana cost," "If this spell's dash cost was paid, return the permanent this spell becomes to its owner's hand at the beginning of the next end step," and "As long as this permanent's dash cost was paid, it has haste." (The delayed trigger is created as the spell resolves, by an ability of the spell: what the permanent's abilities will be doesn't matter.)
+
+### `daybound`
+
+`(keyword daybound)`
+
+702.145b Daybound, on the front face of a double-faced card: "If it is night and this permanent is represented by a double-faced card, it enters transformed," "As it becomes night, if this permanent is front face up, transform it," and "This permanent can't transform except due to its daybound ability." 702.145c-d: at night one front face up transforms, and with neither day nor night it becomes day, immediately (not state-based actions). Read by the kernel (732: the day/night designation and the untap step's check).
 
 ### `decayed`
 
@@ -3296,6 +3422,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.168a Disguise [cost]: like morph, face down a 2/2 with ward {2} (708.2), turned face up for [cost] (702.168d).
 
+### `disturb`
+
+`(keyword disturb COST)`
+
+702.146a Disturb [cost]: "You may cast this card transformed from your graveyard by paying [cost] rather than its mana cost" (712.8a: back face up on the stack, judged by that face, 712.8c-d, with its front face's mana value, 202.3b); 702.146b: it enters back face up (712.10). "If it was cast with disturb" is `(cast-via disturb)`. The back face's "If it would be put into a graveyard from anywhere, exile it instead" is printed text: `(static :zone any (replace (moves _ (is this) :to graveyard) …))`.
+
 ### `doctors-companion`
 
 `(keyword doctors-companion)`
@@ -3320,6 +3452,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.128a Embalm [cost]: "[Cost], Exile this card from your graveyard: Create a token that's a copy of this card, except it's white, it has no mana cost, and it's a Zombie in addition to its other types. Activate only as a sorcery." (The card is copied as it last existed in the graveyard, 707.2.)
 
+### `encoded-card`
+
+`(keyword encoded-card OBJECT)`
+
+702.99a Cipher: two abilities. A spell ability, "If this spell is represented by a card, you may exile this card encoded on a creature you control": write `(cipher)` last in the `(spell …)`, with the keyword; the creature is chosen as the spell resolves, not targeted (rulings), and a copy encodes nothing (`encode`). And a static ability that functions in exile: "For as long as this card is encoded on that creature, that creature has 'Whenever this creature deals combat damage to a player, you may copy the encoded card and you may cast the copy without paying its mana cost.'" It stays encoded while the card stays exiled and the creature on the battlefield, whoever controls it and whatever it is (702.99c); the creature's controller controls the trigger, once for each player it deals combat damage to (rulings). A copy that isn't cast ceases to exist (704.5e). The granted ability is the keyword `encoded-card` with the card as its argument (a keyword's abilities are compiled outside any card, so it can't quote an inline one); no card prints it.
+
 ### `encore`
 
 `(keyword encore MANA)`
@@ -3336,7 +3474,7 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 `(keyword equip COST)`
 
-702.6a Equip [cost]: "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery." (keyword equip {2}), (keyword equip (cost (pay-life 3))). "Equip abilities" are these (`ability-cost-reduction :kind equip`). Recorded bound: an equip ability the keyword can't take (a choice of two costs, a further "activate only once each turn") is written out as an activated ability, and `:kind equip` doesn't count it.
+702.6a Equip [cost]: "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery." (keyword equip {2}), (keyword equip (cost (pay-life 3))). "Equip abilities" are these (`ability-cost-reduction :kind equip`). "Equip—Pay {3} or remove a counter" is `(keyword equip (cost (one-of (cost {3}) (cost …))))` (601.2b: the cost is only an activation's). Recorded bound: an equip ability the keyword can't take (a further "activate only once each turn") is written out as an activated ability, and `:kind equip` doesn't count it.
 
 ### `equip-quality`
 
@@ -3391,6 +3529,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword fabricate INT)`
 
 702.123a Fabricate N: "When this permanent enters, you may put N +1/+1 counters on it. If you don't, create N 1/1 colorless Servo artifact creature tokens." Gone from the battlefield, it can't get the counters: the Servos (rulings, Kaladesh). 702.123b: each instance triggers separately.
+
+### `fading`
+
+`(keyword fading INT)`
+
+702.32a Fading N: "This permanent enters with N fade counters on it" and "At the beginning of your upkeep, remove a fade counter from this permanent. If you can't, sacrifice the permanent."
 
 ### `fear`
 
@@ -3542,6 +3686,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.35a Madness [cost]: "If a player would discard this card, that player discards it, but exiles it instead of putting it into their graveyard" and "When this card is exiled this way, its owner may cast it by paying [cost] rather than paying its mana cost. If that player doesn't, they put this card into their graveyard." (Still a discard: 701.9a. "Exiled this way": the trigger is created by the replacement, so a card another effect exiled doesn't have it.) Any cost: (keyword madness {1}{R}), (keyword madness (cost {2}{B} (pay-life 8))).
 
+### `mayhem`
+
+`(keyword mayhem MANA)`
+
+702.187a-b Mayhem [cost]: "As long as you discarded this card this turn, you may cast it from your graveyard by paying [cost] rather than paying its mana cost" (an alternative cost, 601.2b, 601.2f-h). The card in the graveyard is a new object (400.7): it was discarded this turn if it arrived there this turn by being discarded. "If this spell's mayhem cost was paid": (cast-via mayhem). (702.187c, "Mayhem" with no cost, is written on its card.)
+
 ### `megamorph`
 
 `(keyword megamorph COST)`
@@ -3607,6 +3757,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword myriad)`
 
 702.116a Myriad: "Whenever this creature attacks, for each opponent other than defending player, you may create a token that's a copy of this creature that's tapped and attacking that player or a planeswalker they control. If one or more tokens are created this way, exile the tokens at end of combat." Each instance triggers separately (702.116b).
+
+### `nightbound`
+
+`(keyword nightbound)`
+
+702.145e Nightbound, on the back face: "As it becomes day, if this permanent is back face up, transform it" and "This permanent can't transform except due to its nightbound ability." 702.145f-g: at day one back face up transforms, and with neither day nor night and no daybound permanent it becomes night. Read by the kernel.
 
 ### `ninjutsu`
 
@@ -3722,6 +3878,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.88a Rebound: "If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost." A copy wasn't cast (no rebound); countered, it isn't exiled (only as it resolves, 608.2n).
 
+### `reconfigure`
+
+`(keyword reconfigure COST)`
+
+702.151a Reconfigure [cost]: "[Cost]: Attach this permanent to another target creature you control. Activate only as a sorcery" and "[Cost]: Unattach this permanent. Activate only if this permanent is attached to a creature and only as a sorcery." (keyword reconfigure (cost {2})). It isn't an equip ability (rulings). 702.151b (while attached to another creature, it isn't a creature) is the kernel's, for an attachment by any means, and lasts if it loses its abilities (rulings); an Equipment that is a creature may be attached only if it has reconfigure (301.5c).
+
 ### `renown`
 
 `(keyword renown INT)`
@@ -3740,6 +3902,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.81a Retrace: "You may cast this card from your graveyard by discarding a land card as an additional cost to cast it": for its mana cost or any other cost it could be cast for, and the land card discarded.
 
+### `riot`
+
+`(keyword riot)`
+
+702.136a Riot: "You may have this permanent enter with an additional +1/+1 counter on it. If you don't, it gains haste." A permanent that can't have the counter gains haste (its rulings): `grew` is whether the counter will be put. The haste has no end (Rampaging Rendhorn's ruling). 702.136b: each instance works separately.
+
 ### `ripple`
 
 `(keyword ripple INT)`
@@ -3751,6 +3919,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword saddle INT)`
 
 702.171a Saddle N: "Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery." (702.171b: saddled is a designation, not an ability: the predicate `saddled`; 702.171c: the creatures tapped for the cost saddled it, read by `(saddlers X)` for the rest of the turn.)
+
+### `scavenge`
+
+`(keyword scavenge MANA)`
+
+702.97a Scavenge [cost]: "[Cost], Exile this card from your graveyard: Put a number of +1/+1 counters equal to the power of the card you exiled on target creature. Activate only as a sorcery." The power is the card's as it last existed in the graveyard (a cost's object is read as it was paid).
 
 ### `shadow`
 
@@ -3842,6 +4016,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.14c: landwalk for the other basic land types.
 
+### `teamwork`
+
+`(keyword teamwork INT)`
+
+702.194a Teamwork N: "As an additional cost to cast this spell, you may tap any number of creatures you control with total power N or more." 702.194b: "cast using teamwork" is (cast-via teamwork); "choose both instead" is (choose-one :all-if (holds this (cast-via teamwork)) …); 702.194c: a target used only with teamwork is (target … :if (holds this (cast-via teamwork))).
+
 ### `toxic`
 
 `(keyword toxic INT)`
@@ -3889,6 +4069,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword unearth MANA)`
 
 702.84a Unearth [cost]: "[Cost]: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. Activate only as a sorcery."
+
+### `unleash`
+
+`(keyword unleash)`
+
+702.98a Unleash: "You may have this permanent enter with an additional +1/+1 counter on it" and "This permanent can't block as long as it has a +1/+1 counter on it" (any +1/+1 counter, whatever put it there).
 
 ### `vanishing`
 

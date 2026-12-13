@@ -786,7 +786,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             let each_turn = named.contains_key("once-each-turn");
             Mod::CastFromTop(pred_opt(pos.first().copied(), cx)?, additional, each_turn)
         }
-        //: (may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED])
+        //: (may-cast :from ZONE [:cost (cost …)] [:additional (cost …)] [:exile] [:as NAME] [:once] [:once-each-turn] [:as-spell PRED] [:transformed])
         //: Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile
         //: (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by
         //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
@@ -806,13 +806,23 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: …" (an Aura or Equipment spell, a creature spell): each way the card could be cast (a face, face down, an
         //: alternative cost) is allowed when the spell it would become matches PRED (601.3e: the back face of a modal
         //: double-faced card, an Adventure, a face-down creature spell); the set is then the cards it may cover,
-        //: `(cards-in you graveyard)`. Not with `:as`.
+        //: `(cards-in you graveyard)`. Not with `:as`. `:transformed`: "cast it transformed" (712.8a): a double-faced
+        //: card is put on the stack back face up, judged by that face alone (712.8c) with its front face's mana
+        //: value (202.3b), and the permanent it becomes enters back face up (712.10: disturb, 702.146a-b). Only
+        //: with `:cost`: a nonmodal back face has no mana cost to pay (118.6).
         "may-cast" => {
-            let (_, named) = args(&l[1..], &["exile", "once", "once-each-turn"]);
+            let (_, named) = args(&l[1..], &["exile", "once", "once-each-turn", "transformed"]);
             let once = named.contains_key("once");
             let each_turn = named.contains_key("once-each-turn");
+            let transformed = named.contains_key("transformed");
             if once && each_turn {
                 return err(x, ":once with :once-each-turn: write one");
+            }
+            if transformed && !named.contains_key("cost") {
+                return err(x, ":transformed needs :cost: a back face has no mana cost to pay (118.6)");
+            }
+            if transformed && (once || named.contains_key("as-spell")) {
+                return err(x, ":transformed with :once or :as-spell isn't supported");
             }
             let label =
                 named.get("as").copied().flatten().map(|a| atom(a, "a cost name").map(str::to_string)).transpose()?;
@@ -839,8 +849,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             match label {
                 Some(_) if once => return err(x, ":once with :as isn't supported"),
                 Some(_) if as_spell.is_some() => return err(x, ":as-spell with :as isn't supported"),
-                Some(label) => Mod::MayCastNamed { from, cost, exile, label, additional, each_turn },
-                None => Mod::MayCast { from, cost, exile, once, additional, each_turn, as_spell },
+                Some(label) => Mod::MayCastNamed { from, cost, exile, label, additional, each_turn, transformed },
+                None => Mod::MayCast { from, cost, exile, once, additional, each_turn, as_spell, transformed },
             }
         }
         //: (optional-cost (cost …) :as NAME [:opponent] [:repeatable])

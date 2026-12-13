@@ -1,0 +1,5 @@
+name: Oakshade Stalker // Moonlit Ambusher
+oracle_id: 1b639537-a8fe-4615-b937-afa478fdec0f
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): You may cast Oakshade Stalker as though it had flash by paying {2} more even if it's night.

@@ -47,6 +47,13 @@ impl Zone {
     }
 }
 
+/// 732.1: the game's day/night designation, once it has one.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DayNight {
+    Day,
+    Night,
+}
+
 /// Steps of a turn (500.1), in order.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Step {
@@ -492,6 +499,10 @@ pub(crate) struct Core {
     phased_with: Vec<(ObjectId, ObjectId)>,
     /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
     links: Vec<(ObjectId, ObjectId, bool)>,
+    /// 702.99b-c: (card in exile, creature it is encoded on). A relation of its own, not a link (607):
+    /// a creature's `(linked)` never returns a card encoded on it. It ends as either object leaves its
+    /// zone.
+    encoded: Vec<(ObjectId, ObjectId)>,
     /// Kept for the current turn, and longer for what a lasting effect or delayed trigger refers to.
     lki: Vec<(ObjectId, Lki)>,
     /// 608.2h, turn history: each permanent that entered this turn, as it was once that event's
@@ -511,6 +522,8 @@ pub(crate) struct Core {
     blessed: Vec<PlayerId>,
     /// 726: the monarch, once a player has become it.
     monarch: Option<PlayerId>,
+    /// 732.1: day or night, once the game has become either (neither before).
+    day_night: Option<DayNight>,
     /// Tokens just created, waiting for the move that puts them onto the battlefield.
     staging: Vec<ObjectId>,
     /// 712.11a: objects whose move onto the battlefield (proposed with them) is transformed.
@@ -565,6 +578,10 @@ pub(crate) struct Core {
     /// 118.9: (permanent, object) for what the alternative cost of the spell it was was paid with
     /// (`StackData::paid_with`).
     paid_with: Vec<(ObjectId, ObjectId)>,
+    /// 702.167c: (card about to be returned by a craft ability, its materials in exile), until its move.
+    crafting: Vec<(ObjectId, Vec<ObjectId>)>,
+    /// 702.167c: (permanent, card in exile) for the exiled cards used to craft the permanent.
+    crafted_with: Vec<(ObjectId, ObjectId)>,
     /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).
     unlocked: Vec<(ObjectId, u8)>,
     /// 702.95: paired creatures (soulbond) and the player who controlled both when paired.

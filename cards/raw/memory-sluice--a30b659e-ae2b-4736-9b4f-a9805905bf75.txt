@@ -1,0 +1,9 @@
+name: Memory Sluice
+oracle_id: a30b659e-ae2b-4736-9b4f-a9805905bf75
+layout: normal
+mana_cost: {U/B}
+type_line: Sorcery
+oracle_text:
+  Target player mills four cards.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire, Mill

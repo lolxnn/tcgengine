@@ -1,0 +1,20 @@
+(card "Prepare // Fight"
+  (oracle-id "fed7a6ad-68d8-4923-9ef0-619f73bfd6c2")
+  (half "Prepare"
+    (cost {1}{W})
+    (types instant)
+    ; Untap target creature. It gets +2/+2 and gains lifelink until end of turn.
+    (spell
+      (target t creature-permanent)
+      (untap t)
+      (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword lifelink))))))
+  (half "Fight"
+    (cost {3}{G})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Target creature you control fights target creature an opponent controls.
+    (spell
+      (target a (permanents (and creature (controlled-by you))))
+      (target b (permanents (and creature (controlled-by (opponents)))))
+      (fight a b))))

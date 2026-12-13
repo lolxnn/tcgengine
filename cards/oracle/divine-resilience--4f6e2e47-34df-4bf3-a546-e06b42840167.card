@@ -8,8 +8,7 @@
   ; (Kicked or not is announced before the targets are chosen, 601.2b-c: exactly one creature if it
   ; isn't kicked, any number if it is; the other slot takes none.)
   (spell
-    (target t (permanents (and creature (controlled-by you)))
-      :count (count (when (not (kicked)) you)))
+    (target t (permanents (and creature (controlled-by you))) :if (not (kicked)))
     (target ts (permanents (and creature (controlled-by you)))
       :up-to (count (when (kicked) (permanents (and creature (controlled-by you))))))
     (effect :end-of-turn (affect t (add-ability (keyword indestructible))))

@@ -1,0 +1,9 @@
+name: Planar Outburst
+oracle_id: ff0d05b9-0c9c-4217-abd2-7e7757a0c4c9
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all nonland creatures.
+  Awaken 4—{5}{W}{W}{W} (If you cast this spell for {5}{W}{W}{W}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

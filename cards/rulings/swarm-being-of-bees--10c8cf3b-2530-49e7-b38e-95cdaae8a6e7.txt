@@ -1,0 +1,6 @@
+name: Swarm, Being of Bees
+oracle_id: 10c8cf3b-2530-49e7-b38e-95cdaae8a6e7
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): Mayhem represents an alternative cost that can be paid to cast a spell from your graveyard if you discarded the card with mayhem that turn. You must pay any additional costs the spell has.
+- 2025-09-19 (wotc): You must follow all normal timing rules when casting a spell with mayhem. For example, you can't cast a creature card with mayhem you couldn't normally cast during an opponent's turn, even if you discard that card during an opponent's turn.

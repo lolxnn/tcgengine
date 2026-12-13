@@ -1,0 +1,9 @@
+name: Keeper of the Quiet Hour
+oracle_id: ecdfee75-15fd-41ea-89d4-4bfc1fa4d032
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Chimera
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

@@ -1,0 +1,13 @@
+(card "Plan for All Outcomes"
+  (oracle-id "7fd2cac5-cd29-4a47-9e89-9c6be39a0b67")
+  (cost {3}{U})
+  (types enchantment)
+  ; When this enchantment enters, the owner of up to one other target nonland permanent puts it on their choice of the top or bottom of their library.
+  (triggered (enters _ (is this))
+    (target ts (permanents (and (not land) other)) :up-to 1)
+    (for-each t ts
+      (choose-number k :by (owner-of t)
+        :options ("on top of their library" "on the bottom of their library"))
+      (if (= k 0) (move t :to library) :else (move t :to library :position bottom))))
+  ; Whenever you cast your first noncreature spell each turn, empower Jace 1. (Put a loyalty counter on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (casts _ (not creature) :by you) :nth 1 (empower-jace you 1)))

@@ -1,0 +1,23 @@
+(card "Deadly Cover-Up"
+  (oracle-id "04e2afbe-0c08-42bc-93e6-662066a958bf")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, you may collect evidence 6.
+  (static :zone stack
+    (affect this (optional-cost (cost (collect-evidence 6)) :as collect-evidence)))
+  ; Destroy all creatures. If evidence was collected, exile a card from an opponent's graveyard. Then search its owner's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
+  (spell
+    (destroy (permanents creature))
+    (if (holds this (cast-via collect-evidence))
+      (choose t (cards-in (opponents) graveyard) :by you)
+      (let o (owner-of t))
+      (exile t)
+      (choose cs
+        (union (cards-in o graveyard (same-name-as t))
+          (cards-in o hand (same-name-as t))
+          (cards-in (when (some-player _ (can-search you) true) o) library (same-name-as t)))
+        :by you :up-to 250 :hidden)
+      (let n (count (cards-in o hand (is cs))))
+      (exile cs)
+      (shuffle o)
+      (draw o n))))

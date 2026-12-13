@@ -1,0 +1,9 @@
+name: Helicarrier Strike
+oracle_id: ca3cda24-0ecd-4edf-b1b3-54311ad58a51
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  Helicarrier Strike deals 2 damage to target attacking or blocking creature. If this spell was cast using teamwork, it deals 4 damage to that creature instead.
+keywords: Teamwork

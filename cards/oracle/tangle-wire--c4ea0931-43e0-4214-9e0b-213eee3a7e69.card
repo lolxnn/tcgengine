@@ -1,0 +1,13 @@
+(card "Tangle Wire"
+  (oracle-id "c4ea0931-43e0-4214-9e0b-213eee3a7e69")
+  (cost {3})
+  (types artifact)
+  ; Fading 4 (This artifact enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  (keyword fading 4)
+  ; At the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.
+  (triggered (step-begins upkeep)
+    (let p (active-player))
+    (let n (counters this fade))
+    (choose ts (permanents (and (or artifact creature land) untapped (controlled-by p)))
+      :by p :count n)
+    (tap ts)))

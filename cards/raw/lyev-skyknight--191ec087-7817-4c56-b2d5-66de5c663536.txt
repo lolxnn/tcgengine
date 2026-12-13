@@ -1,0 +1,10 @@
+name: Lyev Skyknight
+oracle_id: 191ec087-7817-4c56-b2d5-66de5c663536
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Human Knight
+power/toughness: 3/1
+oracle_text:
+  Flying
+  When this creature enters, detain target nonland permanent an opponent controls. (Until your next turn, that permanent can't attack or block and its activated abilities can't be activated.)
+keywords: Flying, Detain

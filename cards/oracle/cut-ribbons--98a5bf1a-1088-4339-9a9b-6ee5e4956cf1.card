@@ -1,0 +1,16 @@
+(card "Cut // Ribbons"
+  (oracle-id "98a5bf1a-1088-4339-9a9b-6ee5e4956cf1")
+  (half "Cut"
+    (cost {1}{R})
+    (types sorcery)
+    ; Cut deals 4 damage to target creature.
+    (spell
+      (target t creature-permanent)
+      (damage this 4 t)))
+  (half "Ribbons"
+    (cost {X}{B}{B})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Each opponent loses X life.
+    (spell (together (for-each p (opponents) (lose-life p x))))))

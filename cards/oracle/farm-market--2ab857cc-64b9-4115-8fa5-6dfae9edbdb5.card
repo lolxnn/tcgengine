@@ -1,0 +1,19 @@
+(card "Farm // Market"
+  (oracle-id "2ab857cc-64b9-4115-8fa5-6dfae9edbdb5")
+  (half "Farm"
+    (cost {2}{W})
+    (types instant)
+    ; Destroy target attacking or blocking creature.
+    (spell
+      (target t (permanents (and creature (or attacking blocking))))
+      (destroy t)))
+  (half "Market"
+    (cost {2}{U})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Draw two cards, then discard two cards.
+    (spell
+      (draw you 2)
+      (choose ds (cards-in you hand) :by you :count 2 :hidden)
+      (discard ds))))

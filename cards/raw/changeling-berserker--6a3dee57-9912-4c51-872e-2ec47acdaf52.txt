@@ -1,0 +1,11 @@
+name: Changeling Berserker
+oracle_id: 6a3dee57-9912-4c51-872e-2ec47acdaf52
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Shapeshifter
+power/toughness: 5/3
+oracle_text:
+  Changeling (This card is every creature type.)
+  Haste
+  Champion a creature (When this enters, sacrifice it unless you exile another creature you control. When this leaves the battlefield, that card returns to the battlefield.)
+keywords: Haste, Champion, Changeling

@@ -1,0 +1,9 @@
+name: Component Collector
+oracle_id: 6950ab0f-f448-4ed1-9dd4-868cc79a5982
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Homunculus
+power/toughness: 1/4
+oracle_text:
+  If it's neither day nor night, it becomes day as this creature enters.
+  Whenever day becomes night or night becomes day, you may tap or untap target nonland permanent.

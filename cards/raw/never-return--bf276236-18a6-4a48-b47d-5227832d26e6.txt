@@ -1,0 +1,16 @@
+name: Never // Return
+oracle_id: bf276236-18a6-4a48-b47d-5227832d26e6
+layout: split
+faces: 2
+face 1: Never
+  mana_cost: {1}{B}{B}
+  type_line: Sorcery
+  oracle_text:
+    Destroy target creature or planeswalker.
+face 2: Return
+  mana_cost: {3}{B}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Exile target card from a graveyard. Create a 2/2 black Zombie creature token.
+keywords: Aftermath

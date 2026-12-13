@@ -1,0 +1,8 @@
+(card "Keeper of the Quiet Hour"
+  (oracle-id "ecdfee75-15fd-41ea-89d4-4bfc1fa4d032")
+  (cost {3})
+  (types artifact creature)
+  (subtypes chimera)
+  (pt 3 2)
+  ; When this creature enters, empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 2)))

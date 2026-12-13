@@ -1,0 +1,17 @@
+(card "Hookhand Mariner"
+  (oracle-id "52def237-0374-4ab0-8c01-d0d00aaa324f")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 4 4)
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Riphook Raider"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 6 4)
+    ; This creature can't be blocked by creatures with power 2 or less.
+    (static (affect this (block-restriction (not (power <= 2)))))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

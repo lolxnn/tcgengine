@@ -1,0 +1,13 @@
+(card "Thoughtweft Trio"
+  (oracle-id "15fca8d6-8a86-4c24-9178-f0b6496518ab")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes kithkin soldier)
+  (pt 5 5)
+  ; First strike, vigilance
+  (keyword first-strike)
+  (keyword vigilance)
+  ; Champion a Kithkin (When this enters, sacrifice it unless you exile another Kithkin you control. When this leaves the battlefield, that card returns to the battlefield.)
+  (keyword champion (subtype kithkin))
+  ; This creature can block any number of creatures.
+  (static (affect this (block-additional (count (permanents creature))))))

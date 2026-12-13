@@ -1,0 +1,9 @@
+name: Aethertow
+oracle_id: dd0cac88-0a78-408f-8eb0-080f79150180
+layout: normal
+mana_cost: {3}{W/U}
+type_line: Instant
+oracle_text:
+  Put target attacking or blocking creature on top of its owner's library.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

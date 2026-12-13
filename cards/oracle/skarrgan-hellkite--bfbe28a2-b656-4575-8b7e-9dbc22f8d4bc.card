@@ -1,0 +1,14 @@
+(card "Skarrgan Hellkite"
+  (oracle-id "bfbe28a2-b656-4575-8b7e-9dbc22f8d4bc")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot)
+  ; Flying
+  (keyword flying)
+  ; {3}{R}: This creature deals 2 damage divided as you choose among one or two targets. Activate only if this creature has a +1/+1 counter on it.
+  (activated (cost {3}{R}) :if (>= (counters this +1/+1) 1)
+    (target ts any-target :up-to 2 :min 1 :divide 2)
+    (together (for-each t ts (damage this (share ts t) t)))))

@@ -1,0 +1,16 @@
+name: Refuse // Cooperate
+oracle_id: 7db22241-fe43-4071-9af9-de1cf394f7f5
+layout: split
+faces: 2
+face 1: Refuse
+  mana_cost: {3}{R}
+  type_line: Instant
+  oracle_text:
+    Refuse deals damage to target spell's controller equal to that spell's mana value.
+face 2: Cooperate
+  mana_cost: {2}{U}
+  type_line: Instant
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Copy target instant or sorcery spell. You may choose new targets for the copy.
+keywords: Aftermath

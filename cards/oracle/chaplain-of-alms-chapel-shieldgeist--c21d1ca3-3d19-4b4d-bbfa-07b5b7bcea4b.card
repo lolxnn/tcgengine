@@ -1,0 +1,25 @@
+(card "Chaplain of Alms"
+  (oracle-id "c21d1ca3-3d19-4b4d-bbfa-07b5b7bcea4b")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; First strike
+  (keyword first-strike)
+  ; Ward {1}
+  (keyword ward {1})
+  ; Disturb {3}{W}
+  (keyword disturb (cost {3}{W}))
+  (back-face "Chapel Shieldgeist"
+    (types creature)
+    (subtypes spirit cleric)
+    (colors white)
+    (pt 2 1)
+    ; Flying, first strike
+    (keyword flying)
+    (keyword first-strike)
+    ; Each creature you control has ward {1}.
+    (static
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword ward {1}))))
+    ; If Chapel Shieldgeist would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

@@ -1,0 +1,13 @@
+(card "Component Collector"
+  (oracle-id "6950ab0f-f448-4ed1-9dd4-868cc79a5982")
+  (cost {2}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 1 4)
+  ; If it's neither day nor night, it becomes day as this creature enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; Whenever day becomes night or night becomes day, you may tap or untap target nonland permanent.
+  (triggered (day-night-changes)
+    (target t (permanents (not land)))
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t)))))

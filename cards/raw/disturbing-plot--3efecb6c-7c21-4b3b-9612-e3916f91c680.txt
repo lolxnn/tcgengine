@@ -1,0 +1,9 @@
+name: Disturbing Plot
+oracle_id: 3efecb6c-7c21-4b3b-9612-e3916f91c680
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from a graveyard to its owner's hand.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

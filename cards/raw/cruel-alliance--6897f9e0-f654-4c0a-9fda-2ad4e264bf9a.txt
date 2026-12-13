@@ -1,0 +1,9 @@
+name: Cruel Alliance
+oracle_id: 6897f9e0-f654-4c0a-9fda-2ad4e264bf9a
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  Exile target creature with mana value 3 or less. If this spell was cast using teamwork, instead exile target creature and you gain 3 life.
+keywords: Teamwork

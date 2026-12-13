@@ -1,0 +1,13 @@
+(card "Encircling Fissure"
+  (oracle-id "39d7569e-62b0-4f37-813a-0985632c66c9")
+  (cost {2}{W})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn by creatures target opponent controls.
+  ; Awaken 2—{4}{W} (If you cast this spell for {4}{W}, also put two +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {4}{W})
+  (spell
+    (target o (opponents))
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (_ (and creature (controlled-by o))) :combat)))
+    (awaken l 2)))

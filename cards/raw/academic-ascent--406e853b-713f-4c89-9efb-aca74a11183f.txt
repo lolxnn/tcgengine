@@ -1,0 +1,9 @@
+name: Academic Ascent
+oracle_id: 406e853b-713f-4c89-9efb-aca74a11183f
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 and gains flying until end of turn.
+  Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

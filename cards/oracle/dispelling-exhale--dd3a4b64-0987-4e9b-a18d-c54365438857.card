@@ -1,0 +1,12 @@
+(card "Dispelling Exhale"
+  (oracle-id "dd3a4b64-0987-4e9b-a18d-c54365438857")
+  (cost {1}{U})
+  (types instant)
+  ; As an additional cost to cast this spell, you may behold a Dragon. (You may choose a Dragon you control or reveal a Dragon card from your hand.)
+  (static :zone stack (affect this (optional-cost (cost (behold (subtype dragon))) :as behold)))
+  ; Counter target spell unless its controller pays {2}. If a Dragon was beheld, counter that spell unless its controller pays {4} instead.
+  (spell
+    (target t (spells))
+    (if (holds this (cast-via behold))
+      (unless-pays (controller-of t) (cost {4}) (counter t))
+      :else (unless-pays (controller-of t) (cost {2}) (counter t)))))

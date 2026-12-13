@@ -1,0 +1,10 @@
+(card "Zanikev Locust"
+  (oracle-id "e29012bb-4a1d-409e-8db9-50920fdf68a2")
+  (cost {5}{B})
+  (types creature)
+  (subtypes insect)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Scavenge {2}{B}{B} ({2}{B}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+  (keyword scavenge {2}{B}{B}))

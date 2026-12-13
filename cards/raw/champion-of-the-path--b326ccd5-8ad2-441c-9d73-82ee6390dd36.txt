@@ -1,0 +1,11 @@
+name: Champion of the Path
+oracle_id: b326ccd5-8ad2-441c-9d73-82ee6390dd36
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental Sorcerer
+power/toughness: 7/3
+oracle_text:
+  As an additional cost to cast this spell, behold an Elemental and exile it. (Exile an Elemental you control or an Elemental card from your hand.)
+  Whenever another Elemental you control enters, it deals damage equal to its power to each opponent.
+  When this creature leaves the battlefield, return the exiled card to its owner's hand.
+keywords: Behold

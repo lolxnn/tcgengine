@@ -1,0 +1,16 @@
+(card "Hulk's Thunderclap"
+  (oracle-id "e377059d-a918-462f-920a-6b062bd5fcfd")
+  (cost {1}{G})
+  (types sorcery)
+  ; As an additional cost to cast this spell, you may behold a Gamma creature. (You may choose a Gamma creature you control or reveal a Gamma creature card from your hand.)
+  (static :zone stack
+    (affect this (optional-cost (cost (behold (and creature (subtype gamma)))) :as behold)))
+  ; Target creature you control deals damage equal to its power to another target creature. If this spell's additional cost was paid, destroy target noncreature artifact or noncreature enchantment.
+  ; (Paid or not is announced before the targets are chosen, 601.2b-c.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents creature) :other-than a)
+    (target c (permanents (and (or artifact enchantment) (not creature)))
+      :count (count (when (holds this (cast-via behold)) you)))
+    (damage a (power a) b)
+    (if (holds this (cast-via behold)) (destroy c))))

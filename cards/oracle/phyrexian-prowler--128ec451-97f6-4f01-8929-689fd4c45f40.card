@@ -1,0 +1,10 @@
+(card "Phyrexian Prowler"
+  (oracle-id "128ec451-97f6-4f01-8929-689fd4c45f40")
+  (cost {3}{B})
+  (types creature)
+  (subtypes phyrexian zombie mercenary)
+  (pt 3 3)
+  ; Fading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  (keyword fading 3)
+  ; Remove a fade counter from this creature: This creature gets +1/+1 until end of turn.
+  (activated (cost (remove-counters fade 1)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

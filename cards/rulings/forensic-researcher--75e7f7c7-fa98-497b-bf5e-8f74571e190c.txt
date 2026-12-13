@@ -1,0 +1,6 @@
+name: Forensic Researcher
+oracle_id: 75e7f7c7-fa98-497b-bf5e-8f74571e190c
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you can't exile enough cards to meet or exceed the required mana value, you can't choose to collect evidence at all.
+- 2024-02-02 (wotc): Once you've announced that you're casting a spell, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to stop you from collecting evidence.

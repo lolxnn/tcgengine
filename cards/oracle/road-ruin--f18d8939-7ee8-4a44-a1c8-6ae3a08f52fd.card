@@ -1,0 +1,19 @@
+(card "Road // Ruin"
+  (oracle-id "f18d8939-7ee8-4a44-a1c8-6ae3a08f52fd")
+  (half "Road"
+    (cost {2}{G})
+    (types instant)
+    ; Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+    (spell
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  (half "Ruin"
+    (cost {1}{R}{R})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Ruin deals damage to target creature equal to the number of lands you control.
+    (spell
+      (target t creature-permanent)
+      (damage this (count (permanents (and land (controlled-by you)))) t))))

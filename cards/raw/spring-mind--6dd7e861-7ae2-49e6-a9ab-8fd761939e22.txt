@@ -1,0 +1,16 @@
+name: Spring // Mind
+oracle_id: 6dd7e861-7ae2-49e6-a9ab-8fd761939e22
+layout: split
+faces: 2
+face 1: Spring
+  mana_cost: {2}{G}
+  type_line: Sorcery
+  oracle_text:
+    Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+face 2: Mind
+  mana_cost: {4}{U}{U}
+  type_line: Instant
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Draw two cards.
+keywords: Aftermath

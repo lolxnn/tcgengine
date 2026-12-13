@@ -1,0 +1,23 @@
+(card "Mischievous Catgeist"
+  (oracle-id "4d0a0027-53b3-45a1-8736-f0ac86b19342")
+  (cost {1}{U})
+  (types creature)
+  (subtypes cat spirit)
+  (pt 1 1)
+  ; Whenever this creature deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) (draw you 1))
+  ; Disturb {2}{U}
+  (keyword disturb (cost {2}{U}))
+  (back-face "Catlike Curiosity"
+    (types enchantment)
+    (subtypes aura)
+    (colors blue)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature has "Whenever this creature deals combat damage to a player, draw a card."
+    (static
+      (affect (enchanted)
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+            (draw you 1)))))
+    ; If Catlike Curiosity would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

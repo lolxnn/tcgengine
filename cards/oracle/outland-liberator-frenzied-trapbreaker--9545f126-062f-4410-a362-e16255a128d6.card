@@ -1,0 +1,27 @@
+(card "Outland Liberator"
+  (oracle-id "9545f126-062f-4410-a362-e16255a128d6")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 2 2)
+  ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+  (activated (cost {1} (sacrifice _ (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Frenzied Trapbreaker"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 3 3)
+    ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+    (activated (cost {1} (sacrifice _ (permanents (is this))))
+      (target t (permanents (or artifact enchantment)))
+      (destroy t))
+    ; Whenever this creature attacks, destroy target artifact or enchantment defending player controls.
+    (triggered (attacks _ (is this))
+      (target t (permanents (and (or artifact enchantment) (controlled-by (defending-player)))))
+      (destroy t))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

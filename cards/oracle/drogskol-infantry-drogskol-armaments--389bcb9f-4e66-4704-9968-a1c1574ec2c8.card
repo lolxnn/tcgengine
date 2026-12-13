@@ -1,0 +1,18 @@
+(card "Drogskol Infantry"
+  (oracle-id "389bcb9f-4e66-4704-9968-a1c1574ec2c8")
+  (cost {1}{W})
+  (types creature)
+  (subtypes spirit soldier)
+  (pt 2 2)
+  ; Disturb {3}{W}
+  (keyword disturb (cost {3}{W}))
+  (back-face "Drogskol Armaments"
+    (types enchantment)
+    (subtypes aura)
+    (colors white)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature gets +2/+2.
+    (static (affect (enchanted) (modify-pt 2 2)))
+    ; If Drogskol Armaments would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

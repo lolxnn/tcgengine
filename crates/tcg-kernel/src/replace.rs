@@ -334,6 +334,16 @@ impl Game {
                 .forbidden(&Event::PutCounters { object: o, kind: kind.into(), amount: 1, by: Some(by) }, Cause::Cost)
     }
 
+    /// 122.1, 122.6: whether `o`, entering the battlefield under `controller`, can't have counters of `kind`:
+    /// judged on the permanent it will be (a creature you control: Melira).
+    pub(crate) fn entering_counters_barred(&self, o: ObjectId, controller: PlayerId, kind: &str) -> bool {
+        let p = self.project_hypothetical(o, controller);
+        p.legal
+            .iter()
+            .filter(|l| l.subject == crate::chars::Subject::Object(o))
+            .any(|l| matches!(&l.rule, tcg_ir::Mod::CantHaveCounters(k) if k.as_deref().is_none_or(|k| k == kind)))
+    }
+
     /// A predicate of a damage source: one that has left is read as it last existed (113.7a, 608.2h).
     fn source_matches(&self, ctx: crate::interp::Ctx, env: &[Value], source: ObjectId, q: &tcg_ir::Pred) -> bool {
         self.matches_in(&|o| self.chars_or_lki(o), ctx, env, source, q)
@@ -358,8 +368,8 @@ impl Game {
     }
 
     /// 614.12a, 122.6: the permanent whose entering is being replaced enters with these counters too,
-    /// put on it by the player it enters under (122.6a).
-    pub(crate) fn enter_with_counters(&mut self, entering: ObjectId, kind: &str, amount: u32) {
+    /// put on it by the player it enters under (122.6a). That player, if the permanent is entering.
+    pub(crate) fn enter_with_counters(&mut self, entering: ObjectId, kind: &str, amount: u32) -> Option<PlayerId> {
         let owner = self.state.object(entering).map(|o| o.owner);
         for frame in self.frames.iter_mut().rev() {
             let Frame::Propose(p) = frame else { continue };
@@ -373,8 +383,9 @@ impl Game {
             let companion = Event::PutCounters { object: entering, kind: kind.into(), amount, by };
             let cause = *cause;
             p.queue.insert(1, Pend::new(cause, companion));
-            return;
+            return by;
         }
+        None
     }
 
     /// 611.2e, 614.12a: an effect that was to begin as an object entered ends when that object didn't
@@ -465,6 +476,18 @@ impl Game {
             if self.impossible(&f.queue[0].event, f.queue[0].cause) {
                 f.drop_first(self);
                 continue;
+            }
+            // 702.145b: a daybound double-faced card enters transformed at night; marked before the
+            // replacements of how it enters are applied, so they see its back face (614.12).
+            if let Event::Move { object, to: Zone::Battlefield, .. } = f.queue[0].event
+                && self.enters_at_night(object)
+            {
+                let batch = self.state.new_batch();
+                let env = self.state.envelope(batch, Cause::Procedure, Event::WillEnterTransformed { object });
+                if let Err(limit) = self.state.apply(&self.db, env) {
+                    self.state.end_on_limit(limit);
+                    return Next::Pop;
+                }
             }
             // 303.4f: an Aura entering the battlefield other than by resolving as an Aura spell: the
             // player putting it there chooses what it will enchant (not targeted); 303.4g: with

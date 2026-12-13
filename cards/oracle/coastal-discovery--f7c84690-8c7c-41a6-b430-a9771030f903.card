@@ -1,0 +1,11 @@
+(card "Coastal Discovery"
+  (oracle-id "f7c84690-8c7c-41a6-b430-a9771030f903")
+  (cost {3}{U})
+  (types sorcery)
+  ; Draw two cards.
+  ; Awaken 4—{5}{U} (If you cast this spell for {5}{U}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {5}{U})
+  (spell
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (draw you 2)
+    (awaken l 4)))

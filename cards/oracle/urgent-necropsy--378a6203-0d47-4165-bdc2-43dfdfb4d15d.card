@@ -1,0 +1,14 @@
+(card "Urgent Necropsy"
+  (oracle-id "378a6203-0d47-4165-bdc2-43dfdfb4d15d")
+  (cost {2}{B}{G})
+  (types instant)
+  ; As an additional cost to cast this spell, collect evidence X, where X is the total mana value of the permanents this spell targets.
+  ; Destroy up to one target artifact, up to one target creature, up to one target enchantment, and up to one target planeswalker.
+  ; (The targets are chosen before the total cost is determined, 601.2c, 601.2f.)
+  (spell
+    (target a (permanents artifact) :up-to 1)
+    (target c (permanents creature) :up-to 1)
+    (target e (permanents enchantment) :up-to 1)
+    (target w (permanents planeswalker) :up-to 1)
+    (additional-cost (cost (collect-evidence (sum-over t (union a c e w) (mana-value t)))))
+    (destroy (union a c e w))))

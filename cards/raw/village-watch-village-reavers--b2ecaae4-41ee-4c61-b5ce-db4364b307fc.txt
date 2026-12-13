@@ -1,0 +1,20 @@
+name: Village Watch // Village Reavers
+oracle_id: b2ecaae4-41ee-4c61-b5ce-db4364b307fc
+layout: transform
+faces: 2
+face 1: Village Watch
+  mana_cost: {4}{R}
+  type_line: Creature — Human Werewolf
+  power/toughness: 4/3
+  oracle_text:
+    Haste
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Village Reavers
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 5/4
+  color_indicator: R
+  oracle_text:
+    Wolves and Werewolves you control have haste.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Haste, Nightbound

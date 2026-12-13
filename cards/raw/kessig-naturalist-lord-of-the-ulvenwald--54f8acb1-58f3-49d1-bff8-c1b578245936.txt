@@ -1,0 +1,21 @@
+name: Kessig Naturalist // Lord of the Ulvenwald
+oracle_id: 54f8acb1-58f3-49d1-bff8-c1b578245936
+layout: transform
+faces: 2
+face 1: Kessig Naturalist
+  mana_cost: {R}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 2/2
+  oracle_text:
+    Whenever this creature attacks, add {R} or {G}. Until end of turn, you don't lose this mana as steps and phases end.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Lord of the Ulvenwald
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 3/3
+  color_indicator: GR
+  oracle_text:
+    Other Wolves and Werewolves you control get +1/+1.
+    Whenever this creature attacks, add {R} or {G}. Until end of turn, you don't lose this mana as steps and phases end.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Nightbound

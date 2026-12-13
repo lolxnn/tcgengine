@@ -1,0 +1,12 @@
+(card "Clamor Shaman"
+  (oracle-id "7fd2dcb2-760d-461d-8e5b-693aacf548cf")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 1 1)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot)
+  ; Whenever this creature attacks, target creature an opponent controls can't block this turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (cant-block)))))

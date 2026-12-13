@@ -1,0 +1,22 @@
+(card "Insult // Injury"
+  (oracle-id "47543892-4d60-4c6b-a6a4-69b9172af01e")
+  (half "Insult"
+    (cost {2}{R})
+    (types sorcery)
+    ; Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage instead.
+    (spell
+      (effect :end-of-turn (affect (players) (damage-cant-be-prevented)))
+      (effect :end-of-turn
+        (replace (dealt-damage :source (_ (controlled-by you)) :amount n) (modify (amount (* 2 n)))))))
+  (half "Injury"
+    (cost {2}{R})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Injury deals 2 damage to target creature and 2 damage to target player or planeswalker.
+    (spell
+      (target c creature-permanent)
+      (target p (players-or (permanents planeswalker)))
+      (together
+        (damage this 2 c)
+        (damage this 2 p)))))

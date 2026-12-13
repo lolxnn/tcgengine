@@ -1,0 +1,11 @@
+(card "Inspired Idea"
+  (oracle-id "5f1386d5-b802-46b2-9803-275621ebda80")
+  (cost {2}{U})
+  (types sorcery)
+  ; Cleave {3}{U}{U}
+  (keyword cleave (cost {3}{U}{U}))
+  ; Draw three cards. [Your maximum hand size is reduced by three for the rest of the game.]
+  (spell
+    (draw you 3)
+    (effect :forever (affect you (max-hand-size -3 :change))))
+  (spell :via cleave (draw you 3)))

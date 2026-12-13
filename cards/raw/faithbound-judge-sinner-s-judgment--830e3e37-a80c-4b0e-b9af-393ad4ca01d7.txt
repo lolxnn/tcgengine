@@ -1,0 +1,22 @@
+name: Faithbound Judge // Sinner's Judgment
+oracle_id: 830e3e37-a80c-4b0e-b9af-393ad4ca01d7
+layout: transform
+faces: 2
+face 1: Faithbound Judge
+  mana_cost: {1}{W}{W}
+  type_line: Creature — Spirit Soldier
+  power/toughness: 4/4
+  oracle_text:
+    Defender, flying, vigilance
+    At the beginning of your upkeep, if this creature has two or fewer judgment counters on it, put a judgment counter on it.
+    As long as this creature has three or more judgment counters on it, it can attack as though it didn't have defender.
+    Disturb {5}{W}{W}
+face 2: Sinner's Judgment
+  mana_cost: 
+  type_line: Enchantment — Aura Curse
+  color_indicator: W
+  oracle_text:
+    Enchant player
+    At the beginning of your upkeep, put a judgment counter on this Aura. Then if there are three or more judgment counters on it, enchanted player loses the game.
+    If Sinner's Judgment would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Vigilance, Transform, Enchant, Defender, Disturb

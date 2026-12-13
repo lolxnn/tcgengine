@@ -1,0 +1,12 @@
+(card "Silvergill Mentor"
+  (oracle-id "dcf07f38-422f-46c3-aee9-50540b9c9115")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 1)
+  ; As an additional cost to cast this spell, behold a Merfolk or pay {2}. (To behold a Merfolk, choose a Merfolk you control or reveal a Merfolk card from your hand.)
+  (additional-cost (cost (one-of (cost (behold (subtype merfolk))) (cost {2}))))
+  ; When this creature enters, create a 1/1 white and blue Merfolk creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Merfolk" (types creature) (subtypes merfolk) (colors white blue) (pt 1 1)))))

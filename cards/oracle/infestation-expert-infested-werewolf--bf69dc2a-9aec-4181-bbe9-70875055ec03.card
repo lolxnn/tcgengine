@@ -1,0 +1,25 @@
+(card "Infestation Expert"
+  (oracle-id "bf69dc2a-9aec-4181-bbe9-70875055ec03")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 3 4)
+  ; Whenever this creature enters or attacks, create a 1/1 green Insect creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
+  (triggered (attacks _ (is this))
+    (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Infested Werewolf"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 4 5)
+    ; Whenever this creature enters or attacks, create two 1/1 green Insect creature tokens.
+    (triggered (enters _ (is this))
+      (create-tokens 2 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
+    (triggered (attacks _ (is this))
+      (create-tokens 2 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

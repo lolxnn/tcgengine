@@ -155,6 +155,35 @@ impl Prelude {
             .map_or(Vec::new(), |(_, p, _)| p.iter().map(|x| x.1).collect())
     }
 
+    /// Whether a keyword's `i`th parameter is a cost used only as the whole cost of its activated abilities
+    /// (`(activated (cost (given c)) …)`, reconfigure): there "pay A or B" may be its argument (`one-of`,
+    /// 601.2b), which `(given c)` spells into the activation cost; anywhere else (ward's "unless pays") not.
+    pub(super) fn keyword_cost_activated_only(&self, name: &str, i: usize) -> bool {
+        fn mentions(x: &Sx, p: &str) -> usize {
+            match x {
+                Sx::Atom(a, _) => usize::from(a == p),
+                Sx::Str(..) => 0,
+                Sx::List(items, _) => items.iter().map(|i| mentions(i, p)).sum(),
+            }
+        }
+        fn activated_given(x: &Sx, p: &str) -> usize {
+            let Sx::List(items, _) = x else { return 0 };
+            let whole = x.head() == Some("activated")
+                && items.get(1).and_then(|c| c.list()).is_some_and(|c| {
+                    c.len() == 2
+                        && c[0].atom() == Some("cost")
+                        && c[1]
+                            .list()
+                            .is_some_and(|g| g.len() == 2 && g[0].atom() == Some("given") && g[1].atom() == Some(p))
+                });
+            usize::from(whole) + items.iter().map(|i| activated_given(i, p)).sum::<usize>()
+        }
+        let Some((_, params, body)) = self.keyword_forms.iter().find(|(n, ..)| n == name) else { return false };
+        let Some((p, Ty::Cost)) = params.get(i) else { return false };
+        let uses: usize = body.iter().map(|b| mentions(b, p)).sum();
+        uses > 0 && uses == body.iter().map(|b| activated_given(b, p)).sum::<usize>()
+    }
+
     /// R5: the prelude's call graph is acyclic.
     pub(super) fn check_acyclic(&self) -> Result<(), Error> {
         /// Names a body may call: verbs only as list heads, selectors anywhere.

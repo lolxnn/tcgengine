@@ -1,0 +1,39 @@
+(card "Dorothea, Vengeful Victim"
+  (oracle-id "2cef4171-8151-4ee9-83a7-bcb5116451bf")
+  (cost {W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; When Dorothea attacks or blocks, sacrifice it at end of combat.
+  (triggered (attacks _ (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this)))
+  (triggered (blocks _ (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this)))
+  ; Disturb {1}{W}{U}
+  (keyword disturb (cost {1}{W}{U}))
+  (back-face "Dorothea's Retribution"
+    (supertypes legendary)
+    (types enchantment)
+    (subtypes aura)
+    (colors white blue)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature has "Whenever this creature attacks, create a 4/4 white Spirit creature token with flying that's tapped and attacking. Sacrifice that token at end of combat."
+    (static
+      (affect (enchanted)
+        (add-ability (triggered (attacks _ (is this))
+            (as a
+              (create-tokens 1
+                (token "Spirit"
+                  (types creature)
+                  (subtypes spirit)
+                  (colors white)
+                  (pt 4 4)
+                  (keyword flying))
+                :tapped :attacking))
+            (delayed (step-begins end-of-combat)
+              :once
+              (sacrifice (permanents (and (is a) (controlled-by you)))))))))
+    ; If Dorothea's Retribution would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

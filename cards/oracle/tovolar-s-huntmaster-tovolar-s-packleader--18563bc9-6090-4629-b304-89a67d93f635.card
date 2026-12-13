@@ -1,0 +1,28 @@
+(card "Tovolar's Huntmaster"
+  (oracle-id "18563bc9-6090-4629-b304-89a67d93f635")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 6 6)
+  ; When this creature enters, create two 2/2 green Wolf creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Tovolar's Packleader"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 7 7)
+    ; Whenever this creature enters or attacks, create two 2/2 green Wolf creature tokens.
+    (triggered (enters _ (is this))
+      (create-tokens 2 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+    (triggered (attacks _ (is this))
+      (create-tokens 2 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+    ; {2}{G}{G}: Another target Wolf or Werewolf you control fights target creature you don't control.
+    (activated (cost {2}{G}{G})
+      (target a (permanents (and (or (subtype wolf) (subtype werewolf)) other (controlled-by you))))
+      (target b (permanents (and creature (not (controlled-by you)))))
+      (fight a b))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

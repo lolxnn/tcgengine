@@ -1,0 +1,13 @@
+(card "Soulbright Seeker"
+  (oracle-id "762679dd-4345-43c3-929b-15959443aeb0")
+  (cost {R})
+  (types creature)
+  (subtypes elemental sorcerer)
+  (pt 2 1)
+  ; As an additional cost to cast this spell, behold an Elemental or pay {2}. (To behold an Elemental, choose an Elemental you control or reveal an Elemental card from your hand.)
+  (additional-cost (cost (one-of (cost (behold (subtype elemental))) (cost {2}))))
+  ; {R}: Target creature you control gains trample until end of turn. If this is the third time this ability has resolved this turn, add {R}{R}{R}{R}.
+  (activated (cost {R})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword trample))))
+    (if (= (times-resolved-this-turn) 3) (add-mana you {R}{R}{R}{R}))))

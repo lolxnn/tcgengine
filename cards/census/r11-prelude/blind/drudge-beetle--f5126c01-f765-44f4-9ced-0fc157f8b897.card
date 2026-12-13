@@ -1,0 +1,8 @@
+(card "Drudge Beetle"
+  (oracle-id "f5126c01-f765-44f4-9ced-0fc157f8b897")
+  (cost {1}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 2 2)
+  ; Scavenge {5}{G} ({5}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+  (keyword scavenge {5}{G}))

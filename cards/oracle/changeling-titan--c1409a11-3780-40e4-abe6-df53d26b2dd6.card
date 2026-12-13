@@ -1,0 +1,10 @@
+(card "Changeling Titan"
+  (oracle-id "c1409a11-3780-40e4-abe6-df53d26b2dd6")
+  (cost {4}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 7 7)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Champion a creature (When this enters, sacrifice it unless you exile another creature you control. When this leaves the battlefield, that card returns to the battlefield.)
+  (keyword champion creature))

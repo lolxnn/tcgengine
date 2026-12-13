@@ -1,0 +1,12 @@
+(card "Soulsworn Spirit"
+  (oracle-id "e67e3cf1-6da9-4b52-a945-47bf54f69ffa")
+  (cost {3}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; When this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (detain t)))

@@ -1,0 +1,7 @@
+name: Into the Night
+oracle_id: 58c131f3-c623-4324-b061-9535018676b6
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  It becomes night. Discard any number of cards, then draw that many cards plus one.

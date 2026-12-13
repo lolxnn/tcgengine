@@ -1,0 +1,11 @@
+name: The Reality Chip
+oracle_id: 751f22bc-bcea-4213-a37b-b5f72448a4c4
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Artifact Creature — Equipment Jellyfish
+power/toughness: 0/4
+oracle_text:
+  You may look at the top card of your library any time.
+  As long as The Reality Chip is attached to a creature, you may play lands and cast spells from the top of your library.
+  Reconfigure {2}{U} ({2}{U}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)
+keywords: Reconfigure

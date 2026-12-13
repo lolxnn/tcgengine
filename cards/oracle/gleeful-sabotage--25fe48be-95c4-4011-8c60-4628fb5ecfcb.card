@@ -1,0 +1,10 @@
+(card "Gleeful Sabotage"
+  (oracle-id "25fe48be-95c4-4011-8c60-4628fb5ecfcb")
+  (cost {1}{G})
+  (types sorcery)
+  ; Destroy target artifact or enchantment.
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t))
+  ; Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+  (keyword conspire))

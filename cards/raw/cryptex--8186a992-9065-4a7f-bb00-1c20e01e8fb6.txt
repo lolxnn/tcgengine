@@ -1,0 +1,9 @@
+name: Cryptex
+oracle_id: 8186a992-9065-4a7f-bb00-1c20e01e8fb6
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}, Collect evidence 3: Add one mana of any color. Put an unlock counter on this artifact. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)
+  Sacrifice this artifact: Surveil 3, then draw three cards. Activate only if this artifact has five or more unlock counters on it.
+keywords: Collect evidence, Surveil

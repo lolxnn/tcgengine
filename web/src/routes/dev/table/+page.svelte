@@ -117,6 +117,7 @@
     active: 0,
     step: 'PrecombatMain',
     outcome: null,
+    daynight: 'night' as const,
     players,
     battlefield,
     stack,

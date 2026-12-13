@@ -1,6 +1,7 @@
 # XMage tests that pass (scripts/xmage-ratchet.py keeps this; it only grows)
 abilities/activated/NemesisOfMortalsTests.java::testNoCostReduction
 abilities/activated/NemesisOfMortalsTests.java::testWithCostReduction
+abilities/activated/ReconfigureTest.java::testAttachDetach
 abilities/curses/CurseOfShallowGravesTest.java::test_AttackPlayer
 abilities/curses/CursesTest.java::testCurseOfBloodletting
 abilities/curses/CursesTest.java::testCurseOfDeathsHold
@@ -40,6 +41,7 @@ abilities/keywords/AffinityForArtifactsTest.java::testCorrectCostReduction
 abilities/keywords/AfflictTest.java::testBecomesBlocked
 abilities/keywords/AfflictTest.java::testNotBlocked
 abilities/keywords/AnnihilatorTest.java::testCardsSacrificedToAnnihilatorTrigger
+abilities/keywords/AwakenTest.java::test_CastNormalSpell
 abilities/keywords/BackupTest.java::ConclaveSledgeCaptainSelfTest
 abilities/keywords/BackupTest.java::ConclaveSledgeCaptainSplitTest
 abilities/keywords/BackupTest.java::ConclaveSledgeCaptainTest
@@ -80,6 +82,9 @@ abilities/keywords/CasualtyTest.java::testCasualtySorceryInstant
 abilities/keywords/CelebrationTest.java::testBasic1
 abilities/keywords/CelebrationTest.java::testBasic2
 abilities/keywords/CelebrationTest.java::testContinuousModifier1
+abilities/keywords/ChampionTest.java::testChampionCreature
+abilities/keywords/ChampionTest.java::testExiledCreatureReturns
+abilities/keywords/ChampionTest.java::testMistbindClique
 abilities/keywords/ChangelingTest.java::testLoseAbilities
 abilities/keywords/ClashEffectTest.java::testHoardersGreed
 abilities/keywords/ConniveTest.java::test_LKI_PsychicPickpocket
@@ -87,8 +92,16 @@ abilities/keywords/ConniveTest.java::test_LKI_Source_Normal
 abilities/keywords/ConniveTest.java::test_OnCreatureDiscard
 abilities/keywords/ConniveTest.java::test_OnLandDiscard
 abilities/keywords/ConniveTest.java::test_OpponentCreature
+abilities/keywords/ConspireTest.java::testConspire
+abilities/keywords/ConspireTest.java::testConspireNotUsed
+abilities/keywords/ConspireTest.java::testConspire_AI_cannot
+abilities/keywords/ConspireTest.java::testConspire_User
+abilities/keywords/ConspireTest.java::testWortTheRaidmother
+abilities/keywords/ConspireTest.java::testWortTheRaidmotherTwoSpells
 abilities/keywords/ConstellationTest.java::test_DaxosGotBoostWithLoseFly
 abilities/keywords/ConvergeTest.java::testWithArtifactManaSources
+abilities/keywords/CraftTest.java::testExileCard
+abilities/keywords/CraftTest.java::testExilePermanent
 abilities/keywords/CrewTest.java::crewBasicTest
 abilities/keywords/CrewTest.java::testGrantedAbility
 abilities/keywords/CumulativeUpkeepTest.java::basicTest
@@ -103,6 +116,11 @@ abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
 abilities/keywords/DecayedTest.java::decayedPermanent
 abilities/keywords/DethroneTest.java::testAddingOnceACounterForEqualLife
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
+abilities/keywords/DisturbTest.java::test_ConditionalCostModifications
+abilities/keywords/DisturbTest.java::test_Counter
+abilities/keywords/DisturbTest.java::test_DisturbAuraWithoutTarget_TwinbladeGeist
+abilities/keywords/DisturbTest.java::test_SpellAttributesIndirectTrigger
+abilities/keywords/DisturbTest.java::test_SpellAttributesTrigger
 abilities/keywords/DredgeTest.java::testDredgeWithSidisiBroodTyrant
 abilities/keywords/EarthbendTest.java::testEarthbendTDFC
 abilities/keywords/EarthbendTest.java::testMultipleEarthbend
@@ -155,6 +173,7 @@ abilities/keywords/LandfallTest.java::testGroundswellWithoutLandfall
 abilities/keywords/LandfallTest.java::testNormalUse
 abilities/keywords/MadnessTest.java::testMadness
 abilities/keywords/MadnessTest.java::testNoMadness
+abilities/keywords/MayhemTest.java::testCastRegular
 abilities/keywords/MetalcraftTest.java::testMetalcraftFromBlinkmoth
 abilities/keywords/MiracleTest.java::testMiracleCost
 abilities/keywords/MiracleTest.java::testMiracleOnExtraTurn
@@ -229,9 +248,18 @@ abilities/keywords/ReplicateTest.java::testReplicate_User
 abilities/keywords/RetraceTest.java::RetraceCostIncreaseCantPay
 abilities/keywords/RevoltTest.java::testFalseCondition
 abilities/keywords/RevoltTest.java::testTrueCondition
+abilities/keywords/RiotTest.java::RiotBoost
+abilities/keywords/RiotTest.java::RiotHaste
+abilities/keywords/RiotTest.java::RiotRhythmOfTheWildBoost
+abilities/keywords/RiotTest.java::RiotRhythmOfTheWildDoubleBoost
+abilities/keywords/RiotTest.java::RiotRhythmOfTheWildHaste
+abilities/keywords/RiotTest.java::RiotRhythmOfTheWildNotCastBoost
+abilities/keywords/RiotTest.java::RiotRhythmOfTheWildNotCastHaste
 abilities/keywords/RippleTest.java::testRippleWhenSameCardFoundMoreThanOnce
 abilities/keywords/RippleTest.java::testRippleWhenSameCardFoundOnce
 abilities/keywords/RippleTest.java::testRippleWhenSameCardNotFound
+abilities/keywords/ScavengeTest.java::ScavengeWithVaroz
+abilities/keywords/ScavengeTest.java::SimpleScavenge
 abilities/keywords/SneakTest.java::test_SneakAndEntersTrigger_TurncoatKunoichi
 abilities/keywords/SneakTest.java::test_SneakAndTokensAttackChosenDefenders_TheLastRoninsTechnique
 abilities/keywords/SneakTest.java::test_Sneak_AttackSamePlayer
@@ -276,10 +304,12 @@ abilities/keywords/TransformTest.java::LilianaHereticalHealer
 abilities/keywords/TransformTest.java::LilianaHereticalHealer2
 abilities/keywords/TransformTest.java::NissaVastwoodSeerTest
 abilities/keywords/TransformTest.java::testCopyTransformedThingInTheIce
+abilities/keywords/TransformTest.java::testDisturbExile
 abilities/keywords/TransformTest.java::testHuntmasterTransformed
 abilities/keywords/TransformTest.java::testMoonmistHuntmasterDressdown
 abilities/keywords/TransformTest.java::testTransformArchangelAvacyn
 abilities/keywords/TransformTest.java::testTransformCopy
+abilities/keywords/TransformTest.java::testWildsongHowlerTrigger
 abilities/keywords/TransmuteTest.java::searchSimpleOneManaCmcSpell
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndying
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyingWrath
@@ -335,6 +365,7 @@ abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromAttackWontTrigg
 abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromInstantToPlayer
 abilities/oneshot/damage/SatyrFiredancerTest.java::testMultipleInstanceOfDamage
 abilities/oneshot/damage/TinderWallTest.java::testDamageFromInstantToPlayer
+abilities/oneshot/destroy/BaneOfProgessTest.java::testDestroy
 abilities/oneshot/destroy/DestroyTheEvidanceTest.java::testLandIsDestroyed
 abilities/oneshot/destroy/DestroyTheEvidanceTest.java::testLandIsExiled
 abilities/oneshot/destroy/DestroyTheEvidanceTest.java::testLandIsIndestructible
@@ -368,6 +399,7 @@ abilities/other/PaupersCageTest.java::test_OpponentHaveFewCardsMultipleTurns
 abilities/other/PaupersCageTest.java::test_TooManyCards
 abilities/other/PaupersCageTest.java::test_YouHaveFewCards
 abilities/other/StormTheVaultTest.java::testAttackOnePlayer
+abilities/other/VarolzTheScarStripedTest.java::testUseScavenge
 asthough/AlchemistsRefugeTest.java::testCastAsThoughHasFlash
 asthough/AlchemistsRefugeTest.java::testEffectOnlyForOneTurn
 asthough/AlchemistsRefugeTest.java::testNoCastPossibleOnOpponentsTurn
@@ -510,6 +542,7 @@ copy/CopyEnchantmentTest.java::copySagaLandTest
 copy/CopyOfDoubleFacedCardTest.java::test_BecomesCopyOfCardInGraveyard_LikenessLooter
 copy/CopyOfDoubleFacedCardTest.java::test_CreaturesBecomeCopiesOfRevealedCard_DeceiverOfForm
 copy/CopyOfDoubleFacedCardTest.java::test_EntersAsCopyOfCardPutIntoGraveyard_ActivatedSleeper
+copy/CopySpellTest.java::BonecrusherGiantChangeTargets_BoneTargetSecond
 copy/CopySpellTest.java::copyChainOfVapor
 copy/CopySpellTest.java::testCopyOnStack
 copy/CopySpellTest.java::testSevinnesReclamation
@@ -547,6 +580,18 @@ copy/ReflectionOfKikiJikiTest.java::testTokenNotSacrificedIfNotControlled
 copy/SpelltwineTest.java::testCopyCards
 copy/UltronArtificialMalevolenceTest.java::testCopyArtifactCreature
 copy/VesuvaTest.java::testGlimmerpost
+cost/additional/CollectEvidenceTest.java::testConspiracyUnraveler
+cost/additional/CollectEvidenceTest.java::testMonitorTrigger
+cost/additional/CollectEvidenceTest.java::testNoPay
+cost/additional/CollectEvidenceTest.java::testPayWith1111
+cost/additional/CollectEvidenceTest.java::testPayWith211
+cost/additional/CollectEvidenceTest.java::testPayWith22
+cost/additional/CollectEvidenceTest.java::testPayWith31
+cost/additional/CollectEvidenceTest.java::testPayWith4
+cost/additional/CollectEvidenceTest.java::testPayWith411
+cost/additional/CollectEvidenceTest.java::testPayWith5
+cost/additional/CollectEvidenceTest.java::testSpriteNoPay
+cost/additional/CollectEvidenceTest.java::testSpritePay
 cost/additional/PayXLifeTest.java::testToxicDeluge
 cost/adventure/AdventureCardsTest.java::testCantCastCuriousPairWithMelek
 cost/adventure/AdventureCardsTest.java::testCantCastTreatsToShareTwice
@@ -596,6 +641,7 @@ cost/modification/CostModificationTest.java::ReduceCostToCastZoeticCavern
 cost/modification/CostModificationTest.java::testCard
 cost/modification/CostModificationTest.java::testCostReductionWithManaSourceRestrictionWorking
 cost/modification/CostReductionConditionPlayableTest.java::test_AnotherInstantOrSorceryThisTurn_MageDuel
+cost/modification/CostReductionConditionPlayableTest.java::test_ControlWolfOrWerewolf_WolfkinOutcast
 cost/modification/CostReductionConditionPlayableTest.java::test_CreatureAttackingYou_SwatAway
 cost/modification/CostReductionConditionPlayableTest.java::test_GainedLifeThisTurn_MortalitySpear
 cost/modification/CostReductionConditionPlayableTest.java::test_InstantsAndSorceriesInGraveyard_OctaviaLivingThesis
@@ -1144,6 +1190,7 @@ single/lci/OjerAxonilDeepestMightTest.java::testReplacement_GiantGrowth_LavaAxeF
 single/lci/OjerAxonilDeepestMightTest.java::testReplacement_Hellrider
 single/lci/OjerAxonilDeepestMightTest.java::testReplacement_LavaAxeFace
 single/lci/OjerAxonilDeepestMightTest.java::testReplacement_NotControlled
+single/lci/SaheelisLatticeTest.java::testSaheelisLattice
 single/lci/StarvingRevenantTest.java::surveil_both_graveyard
 single/lci/StarvingRevenantTest.java::surveil_both_on_top
 single/lci/StarvingRevenantTest.java::surveil_one_on_top
@@ -1572,9 +1619,14 @@ single/sos/SlumberingTrudgeTest.java::test_X_2
 single/sos/SlumberingTrudgeTest.java::test_X_3
 single/spm/BlackCatCunningThiefTest.java::testBlackCatCunningThief
 single/spm/MultiversalPassageTest.java::testMultiversalPassage
+single/spm/OscorpIndustriesTest.java::testCantPlayWithoutDiscard
+single/spm/OscorpIndustriesTest.java::testOscorpIndustries
+single/spm/OscorpIndustriesTest.java::testOscorpIndustriesNextTurn
+single/spm/OscorpIndustriesTest.java::testOscorpIndustriesNoMayhem
 single/spm/RhinosRampageTest.java::testRhinosRampageExcess
 single/spm/RhinosRampageTest.java::testRhinosRampageNoExcess
 single/spm/SPDrPilotedByPeniTest.java::testBasic
+single/spm/SandmansQuicksandTest.java::testSandmansQuicksand
 single/spm/ShadowOfTheGoblinTest.java::testShadowOfTheGoblinFromExile
 single/spm/ShadowOfTheGoblinTest.java::testShadowOfTheGoblinFromHand
 single/sth/WallOfEssenceTest.java::test_NonCombat_NoTrigger
@@ -1654,6 +1706,8 @@ single/uds/UrzasIncubatorTest.java::testEldraziCostReductionWastesRequirement
 single/ulg/NoMercyTest.java::testDamageTrigger
 single/usg/PlanarVoidTest.java::doesntTriggerForItself
 single/usg/PlanarVoidTest.java::triggersForOthers
+single/vow/BrineComberTest.java::test_Aura
+single/vow/BrineComberTest.java::test_DisturbAura
 single/vow/CemeteryIlluminatorTest.java::testCreature
 single/vow/CemeteryIlluminatorTest.java::testSorcery
 single/vow/SaviorOfOllenbockTest.java::test_ExileCard

@@ -1,0 +1,16 @@
+(card "Earth's Mightiest Heroes"
+  (oracle-id "2b87bcac-ec64-4012-9e75-f459d3640eb3")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; Teamwork 5 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 5 or more.)
+  (keyword teamwork 5)
+  ; Reveal the top eight cards of your library. You may put a creature card from among them onto the battlefield. If this spell was cast using teamwork, put any number of creature cards from among them onto the battlefield instead. Put the rest into your graveyard.
+  (spell
+    (let cs (top-of-library you 8))
+    (reveal cs)
+    (if (holds this (cast-via teamwork))
+      (choose ps (objects library (and (is cs) creature)) :by you :up-to (count cs))
+      (move ps :to battlefield)
+      :else (choose qs (objects library (and (is cs) creature)) :by you :up-to 1)
+      (move qs :to battlefield))
+    (move (objects library (is cs)) :to graveyard)))

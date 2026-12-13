@@ -500,6 +500,12 @@ pub enum Event {
     WillEnterTransformed {
         object: ObjectId,
     },
+    /// 702.167c: the next move of `object` onto the battlefield is a craft ability's: the permanent it
+    /// becomes was crafted with `materials` (cards in exile). Kernel-only, proposed just before the move.
+    WillBeCrafted {
+        object: ObjectId,
+        materials: alloc::vec::Vec<ObjectId>,
+    },
     /// 508.4: a card just put onto the battlefield (`object`, the id it had before the move) is
     /// attacking `player` (and the planeswalker `walker`); it was never declared as an attacker.
     JoinCombat {
@@ -518,6 +524,11 @@ pub enum Event {
     /// 726.3: `player` becomes the monarch.
     BecameMonarch {
         player: PlayerId,
+    },
+    /// 732.1: it becomes day or night; `from`, what it was (`None`: neither, 732.1a).
+    DayNight {
+        to: crate::state::DayNight,
+        from: Option<crate::state::DayNight>,
     },
     /// 702.33d: the spell's controller declared paying its kicker cost (it is kicked).
     Kicked {
@@ -756,6 +767,11 @@ pub enum Event {
         object: ObjectId,
         /// 610.3 (`exile-until`): returned when the source leaves; else 607 (`(linked)` only).
         auto: bool,
+    },
+    /// 702.99b: `card` (in exile, or a spell moved there in the same batch) is encoded on `on` (kernel-only).
+    Encode {
+        card: ObjectId,
+        on: ObjectId,
     },
     /// 613.1b, v0.5 §5.3.5: the projected controller changed (from the projection diff; not
     /// replaceable).

@@ -1,0 +1,10 @@
+(card "Memory Sluice"
+  (oracle-id "a30b659e-ae2b-4736-9b4f-a9805905bf75")
+  (cost {U/B})
+  (types sorcery)
+  ; Target player mills four cards.
+  (spell
+    (target p (players))
+    (mill p 4))
+  ; Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+  (keyword conspire))

@@ -578,11 +578,13 @@ impl Session {
         let mut o = String::new();
         let _ = write!(
             o,
-            "{{\"turn\":{},\"active\":{},\"step\":{},\"outcome\":{},\"players\":[",
+            "{{\"turn\":{},\"active\":{},\"step\":{},\"outcome\":{},\"daynight\":{},\"players\":[",
             v.turn,
             v.active.0,
             esc(&v.step.map_or(String::new(), |s| format!("{s:?}"))),
-            v.outcome.map_or("null".into(), |x| esc(&format!("{x:?}")))
+            v.outcome.map_or("null".into(), |x| esc(&format!("{x:?}"))),
+            // 732.1: "day", "night", or null (neither).
+            v.day_night.map_or("null".into(), |d| esc(if d == tcg_kernel::DayNight::Night { "night" } else { "day" }))
         );
         for (i, p) in v.players.iter().enumerate() {
             if i > 0 {

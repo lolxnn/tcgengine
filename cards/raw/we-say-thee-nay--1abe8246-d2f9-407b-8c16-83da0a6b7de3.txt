@@ -1,0 +1,9 @@
+name: We Say Thee Nay!
+oracle_id: 1abe8246-d2f9-407b-8c16-83da0a6b7de3
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant — Arcane
+oracle_text:
+  Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  Counter target spell unless its controller pays {2}. Counter that spell unless its controller pays {4} instead if this spell was cast using teamwork.
+keywords: Teamwork

@@ -1,0 +1,10 @@
+(card "Ghor-Clan Wrecker"
+  (oracle-id "b113285c-80b2-46dd-874e-201d26979518")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

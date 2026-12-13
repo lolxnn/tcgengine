@@ -1,0 +1,16 @@
+(card "Way of the Warlord"
+  (oracle-id "10721d62-dc68-43b4-bfa2-dcb8cf8ea980")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Way of the Warlord enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 5))
+  ; Planeswalkers you control have "[−4]: This planeswalker deals 2 damage to up to one target creature or planeswalker and 2 damage to target player."
+  (static
+    (affect (permanents (and planeswalker (controlled-by you)))
+      (add-ability (loyalty-ability -4
+          (target c (permanents (or creature planeswalker)) :up-to 1)
+          (target p (players))
+          (together
+            (for-each x c (damage this 2 x))
+            (damage this 2 p)))))))

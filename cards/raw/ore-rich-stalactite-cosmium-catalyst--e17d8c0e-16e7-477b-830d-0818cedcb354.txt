@@ -1,0 +1,17 @@
+name: Ore-Rich Stalactite // Cosmium Catalyst
+oracle_id: e17d8c0e-16e7-477b-830d-0818cedcb354
+layout: transform
+faces: 2
+face 1: Ore-Rich Stalactite
+  mana_cost: {1}{R}
+  type_line: Artifact
+  oracle_text:
+    {T}: Add {R}. Spend this mana only to cast an instant or sorcery spell.
+    Craft with four or more red instant and/or sorcery cards {3}{R}{R} ({3}{R}{R}, Exile this artifact, Exile the four or more from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Cosmium Catalyst
+  mana_cost: 
+  type_line: Artifact
+  color_indicator: R
+  oracle_text:
+    {1}{R}, {T}: Choose an exiled card used to craft this artifact at random. You may cast that card without paying its mana cost.
+keywords: Craft, Transform

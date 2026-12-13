@@ -1,0 +1,28 @@
+(card "Avabruck Caretaker"
+  (oracle-id "730be0d6-2612-44d6-9d36-e1fc6510c6bd")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 4 4)
+  ; Hexproof
+  (keyword hexproof)
+  ; At the beginning of combat on your turn, put two +1/+1 counters on another target creature you control.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature other (controlled-by you))))
+    (put-counters t +1/+1 2))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Hollowhenge Huntmaster"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 6 6)
+    ; Hexproof
+    (keyword hexproof)
+    ; Other permanents you control have hexproof.
+    (static (affect (permanents (and other (controlled-by you))) (add-ability (keyword hexproof))))
+    ; At the beginning of combat on your turn, put two +1/+1 counters on each creature you control.
+    (triggered (step-begins beginning-of-combat :of you)
+      (put-counters (permanents (and creature (controlled-by you))) +1/+1 2))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

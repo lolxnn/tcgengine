@@ -1,0 +1,10 @@
+name: Lamplight Phoenix
+oracle_id: c6f7efad-381c-45ba-9976-159b7e78f7ed
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Phoenix
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature dies, you may exile it and collect evidence 4. If you do, return this card to the battlefield tapped. (To collect evidence 4, exile cards with total mana value 4 or greater from your graveyard.)
+keywords: Flying, Collect evidence

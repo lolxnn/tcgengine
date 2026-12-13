@@ -1,0 +1,10 @@
+name: Saproling Burst
+oracle_id: 7b31ecf8-5266-4376-ace0-8b873706c4ea
+layout: normal
+mana_cost: {4}{G}
+type_line: Enchantment
+oracle_text:
+  Fading 7 (This enchantment enters with seven fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  Remove a fade counter from this enchantment: Create a green Saproling creature token. It has "This token's power and toughness are each equal to the number of fade counters on Saproling Burst."
+  When this enchantment leaves the battlefield, destroy all tokens created with this enchantment. They can't be regenerated.
+keywords: Fading

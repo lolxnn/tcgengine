@@ -1,0 +1,9 @@
+name: Alchemist's Retrieval
+oracle_id: 8651da8e-9b2c-4530-a521-aea490ad88d4
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Cleave {1}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Return target nonland permanent [you control] to its owner's hand.
+keywords: Cleave

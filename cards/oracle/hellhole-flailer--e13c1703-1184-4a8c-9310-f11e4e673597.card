@@ -1,0 +1,12 @@
+(card "Hellhole Flailer"
+  (oracle-id "e13c1703-1184-4a8c-9310-f11e4e673597")
+  (cost {1}{B}{R})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 3 2)
+  ; Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)
+  (keyword unleash)
+  ; {2}{B}{R}, Sacrifice this creature: It deals damage equal to its power to target player or planeswalker.
+  (activated (cost {2}{B}{R} (sacrifice s (permanents (is this))))
+    (target p (players-or (permanents planeswalker)))
+    (damage s (power s) p)))

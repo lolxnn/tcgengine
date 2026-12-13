@@ -1,0 +1,9 @@
+name: Dig Up
+oracle_id: ae96fe7e-8d89-4f44-9cc4-3c9b124fdc4b
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Cleave {1}{B}{B}{G} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Search your library for a [basic land] card, [reveal it,] put it into your hand, then shuffle.
+keywords: Cleave

@@ -1,0 +1,5 @@
+name: Faithbound Judge // Sinner's Judgment
+oracle_id: 830e3e37-a80c-4b0e-b9af-393ad4ca01d7
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Removing judgment counters from Faithbound Judge after it has attacked won't remove it from combat.

@@ -1,0 +1,21 @@
+name: Katilda, Dawnhart Martyr // Katilda's Rising Dawn
+oracle_id: 493b2820-c250-48bd-9f3c-e1b5639ee101
+layout: transform
+faces: 2
+face 1: Katilda, Dawnhart Martyr
+  mana_cost: {1}{W}{W}
+  type_line: Legendary Creature — Spirit Warlock
+  power/toughness: */*
+  oracle_text:
+    Flying, lifelink, protection from Vampires
+    Katilda's power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.
+    Disturb {3}{W}{W} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Katilda's Rising Dawn
+  mana_cost: 
+  type_line: Legendary Enchantment — Aura
+  color_indicator: W
+  oracle_text:
+    Enchant creature
+    Enchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments.
+    If Katilda's Rising Dawn would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Lifelink, Transform, Protection, Enchant, Disturb

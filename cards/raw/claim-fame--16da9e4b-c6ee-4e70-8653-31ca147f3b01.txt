@@ -1,0 +1,16 @@
+name: Claim // Fame
+oracle_id: 16da9e4b-c6ee-4e70-8653-31ca147f3b01
+layout: split
+faces: 2
+face 1: Claim
+  mana_cost: {B}
+  type_line: Sorcery
+  oracle_text:
+    Return target creature card with mana value 2 or less from your graveyard to the battlefield.
+face 2: Fame
+  mana_cost: {1}{R}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Target creature gets +2/+0 and gains haste until end of turn.
+keywords: Aftermath

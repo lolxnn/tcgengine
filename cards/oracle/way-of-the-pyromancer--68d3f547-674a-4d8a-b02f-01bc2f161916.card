@@ -1,0 +1,11 @@
+(card "Way of the Pyromancer"
+  (oracle-id "68d3f547-674a-4d8a-b02f-01bc2f161916")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Way of the Pyromancer enters, empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 2))
+  ; Planeswalkers you control have "[+1]: Add {R}."
+  (static
+    (affect (permanents (and planeswalker (controlled-by you)))
+      (add-ability (loyalty-ability +1 (add-mana you {R}))))))

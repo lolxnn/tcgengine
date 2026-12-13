@@ -1,0 +1,10 @@
+name: Thrashing Mossdog
+oracle_id: 8778ddbe-9aba-4a45-a22a-5453fefef952
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Plant Dog
+power/toughness: 3/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Scavenge {4}{G}{G} ({4}{G}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge, Reach

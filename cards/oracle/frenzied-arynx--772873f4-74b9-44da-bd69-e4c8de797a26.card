@@ -1,0 +1,12 @@
+(card "Frenzied Arynx"
+  (oracle-id "772873f4-74b9-44da-bd69-e4c8de797a26")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes cat beast)
+  (pt 3 3)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot)
+  ; Trample
+  (keyword trample)
+  ; {4}{R}{G}: This creature gets +3/+0 until end of turn.
+  (activated (cost {4}{R}{G}) (effect :end-of-turn (affect this (modify-pt 3 0)))))

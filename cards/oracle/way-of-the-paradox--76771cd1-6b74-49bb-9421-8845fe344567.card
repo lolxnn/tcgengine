@@ -1,0 +1,11 @@
+(card "Way of the Paradox"
+  (oracle-id "76771cd1-6b74-49bb-9421-8845fe344567")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Way of the Paradox enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 5))
+  ; Whenever you activate a loyalty ability, you gain 1 life. You may play an additional land this turn.
+  (triggered (activates _ :by you :loyalty)
+    (gain-life you 1)
+    (effect :end-of-turn (affect you (extra-land-drops 1)))))

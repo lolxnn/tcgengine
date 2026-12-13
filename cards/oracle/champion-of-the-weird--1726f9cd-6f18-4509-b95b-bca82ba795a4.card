@@ -1,0 +1,14 @@
+(card "Champion of the Weird"
+  (oracle-id "1726f9cd-6f18-4509-b95b-bca82ba795a4")
+  (cost {3}{B})
+  (types creature)
+  (subtypes goblin berserker)
+  (pt 5 5)
+  ; As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control or a Goblin card from your hand.)
+  (additional-cost (cost (behold (subtype goblin) :exile)))
+  ; Pay 1 life, Blight 2: Target opponent blights 2. Activate only as a sorcery.
+  (activated (cost (pay-life 1) (blight _ 2)) :sorcery
+    (target p (opponents))
+    (blight p 2))
+  ; When this creature leaves the battlefield, return the exiled card to its owner's hand.
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to hand)))

@@ -1,0 +1,17 @@
+(card "Dread Fugue"
+  (oracle-id "efe4194a-b3c5-4308-abfe-553e035f5e64")
+  (cost {B})
+  (types sorcery)
+  ; Cleave {2}{B}
+  (keyword cleave (cost {2}{B}))
+  ; Target player reveals their hand. You choose a nonland card from it [with mana value 2 or less]. That player discards that card.
+  (spell
+    (target p (players))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (and (not land) (mana-value <= 2))) :by you)
+    (discard c))
+  (spell :via cleave
+    (target p (players))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (not land)) :by you)
+    (discard c)))

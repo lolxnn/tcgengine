@@ -1,0 +1,17 @@
+(card "Incinerator of the Guilty"
+  (oracle-id "9b7d037f-3269-4e3b-9744-a977acb69c67")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, you may collect evidence X. When you do, this creature deals X damage to each creature and planeswalker that player controls. (To collect evidence X, exile cards with total mana value X or greater from your graveyard.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (choose-number n :by you :max (sum-over c (cards-in you graveyard) (mana-value c)))
+    (as paid (pay (cost (collect-evidence n)) :by you :optional))
+    (if paid
+      (reflexive (together
+          (for-each t (permanents (and (or creature planeswalker) (controlled-by p)))
+            (damage this n t)))))))

@@ -1,0 +1,17 @@
+name: Master's Guide-Mural // Master's Manufactory
+oracle_id: 2dfdd358-e3cd-4bf5-871b-37689b7951e9
+layout: transform
+faces: 2
+face 1: Master's Guide-Mural
+  mana_cost: {3}{W}{U}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, create a 4/4 white and blue Golem artifact creature token.
+    Craft with artifact {4}{W}{W}{U} ({4}{W}{W}{U}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Master's Manufactory
+  mana_cost: 
+  type_line: Artifact
+  color_indicator: UW
+  oracle_text:
+    {T}: Create a 4/4 white and blue Golem artifact creature token. Activate only if this artifact or another artifact entered the battlefield under your control this turn.
+keywords: Craft, Transform

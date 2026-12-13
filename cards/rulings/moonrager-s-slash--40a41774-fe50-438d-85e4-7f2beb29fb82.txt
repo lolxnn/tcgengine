@@ -1,0 +1,5 @@
+name: Moonrager's Slash
+oracle_id: 40a41774-fe50-438d-85e4-7f2beb29fb82
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): The phrase "if it's night" refers to the day or night designation the game can have. It does not refer to whether or not it's dark outside as you play the game.

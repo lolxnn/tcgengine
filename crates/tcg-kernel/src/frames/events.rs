@@ -38,14 +38,7 @@ impl Game {
             Event::PutCounters { object, kind, .. }
                 if let Some(&(_, c)) = entering.iter().find(|(o, _)| o == object) =>
             {
-                let p = self.project_hypothetical(*object, c);
-                let mods: Vec<(Mod, crate::interp::Ctx)> = p
-                    .legal
-                    .iter()
-                    .filter(|l| l.subject == Subject::Object(*object))
-                    .map(|l| (l.rule.clone(), l.ctx))
-                    .collect();
-                !blocked(mods, kind)
+                !self.entering_counters_barred(*object, c, kind)
             }
             Event::PutCounters { object, kind, .. } => !blocked(self.legal_mods(Subject::Object(*object)), kind),
             Event::PutPlayerCounters { player, kind, .. } => !blocked(self.legal_mods(Subject::Player(*player)), kind),
@@ -357,6 +350,10 @@ impl Game {
                 out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
             }
         }
+        // 702.151b: an Equipment with reconfigure attached to another creature, by any means, stops being a creature
+        // until it becomes unattached from that creature: an effect of the rule, not of the ability, so it lasts
+        // if the Equipment loses reconfigure (rulings).
+        out.extend(self.reconfigured(log_from).into_iter().map(|e| (Cause::Procedure, e, None)));
         // One-way durations (611.2b, S4): end the first time the condition fails.
         for e in self.state.effects().to_vec() {
             if let tcg_ir::Duration::While(c) = &e.duration
@@ -410,9 +407,73 @@ impl Game {
                 out.push((Cause::Procedure, Event::WatchFailed { object: o }, None));
             }
         }
+        // 702.145c-d, 702.145f-g: day/night and the daybound and nightbound permanents, immediately.
+        out.extend(self.day_night_now().into_iter().map(|e| (Cause::Procedure, e, None)));
         if !out.is_empty() {
             let earlier = back.then(|| self.before_control_change(projection, before.into_iter().map(|(o, _)| o)));
             self.apply_events_after(out, earlier);
         }
+    }
+
+    /// 702.151b: for each Equipment with reconfigure that this batch attached to another creature, the effect by
+    /// which it isn't a creature: a recorded type-changing effect (layer 4, 613.1d; its creature types go with
+    /// the type, 205.1a) with its own timestamp (613.7a), lasting while the Equipment stays attached to that
+    /// creature (binding 0) and both stay on the battlefield.
+    fn reconfigured(&self, log_from: usize) -> Vec<Event> {
+        use crate::value::Value;
+        use tcg_ir::{Bind, Expr, Pred};
+        let mut out = Vec::new();
+        for entry in &self.state.log()[log_from..] {
+            let Event::Attach { object, to, .. } = entry.env.event else { continue };
+            // (An Equipment put onto the battlefield attached: the permanent its move made.)
+            let id = if self.state.object(object).is_some() {
+                object
+            } else {
+                match self.state.log()[log_from..].iter().find_map(|e| match e.env.event {
+                    Event::Move { object: o, new: Some(n), .. } if o == object => Some(n),
+                    _ => None,
+                }) {
+                    Some(n) => n,
+                    None => continue,
+                }
+            };
+            if self.state.object(id).is_none_or(|o| o.zone != Zone::Battlefield || o.attached != Some(to)) {
+                continue;
+            }
+            let (Some(w), Some(t)) = (self.chars(id), self.chars(to)) else { continue };
+            if !(w.has("reconfigure") && w.subtypes.iter().any(|s| s == "equipment") && t.is(CardType::Creature)) {
+                continue;
+            }
+            let env = alloc::vec![Value::Object(to)];
+            if self.state.effects().iter().any(|e| e.ctx.this == id && e.env == env && e.follows.is_none()) {
+                continue;
+            }
+            let attached = Expr::And(alloc::vec![
+                Expr::Holds(alloc::boxed::Box::new(Expr::Var(Bind(0))), Pred::Any),
+                Expr::Holds(
+                    alloc::boxed::Box::new(Expr::This),
+                    Pred::AttachedTo(alloc::boxed::Box::new(Expr::Var(Bind(0))))
+                ),
+            ]);
+            out.push(Event::CreateEffect {
+                source: id,
+                card: None,
+                controller: w.controller,
+                duration: tcg_ir::Duration::While(attached),
+                rules: alloc::vec![tcg_ir::Rule::Affect {
+                    set: Expr::This,
+                    mods: alloc::vec![Mod::RemoveTypes(alloc::vec![CardType::Creature])],
+                }],
+                sets: alloc::vec![alloc::vec![id]],
+                players: alloc::vec![Vec::new()],
+                env,
+                x: 0,
+                grant_args: Vec::new(),
+                follows: None,
+                id: None,
+                copied: None,
+            });
+        }
+        out
     }
 }

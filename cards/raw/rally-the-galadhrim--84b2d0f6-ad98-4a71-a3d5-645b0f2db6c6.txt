@@ -1,0 +1,9 @@
+name: Rally the Galadhrim
+oracle_id: 84b2d0f6-ad98-4a71-a3d5-645b0f2db6c6
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target creature you control.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

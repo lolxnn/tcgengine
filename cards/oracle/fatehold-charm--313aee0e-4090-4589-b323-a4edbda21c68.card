@@ -1,0 +1,16 @@
+(card "Fatehold Charm"
+  (oracle-id "313aee0e-4090-4589-b323-a4edbda21c68")
+  (cost {W}{U})
+  (types instant)
+  ; Choose one —
+  ; • Draw a card. Empower Jace 2.
+  ; • Return target spell or creature to its owner's hand.
+  ; • Creatures you control get +1/+2 until end of turn.
+  (spell
+    (choose-one (mode (draw you 1) (empower-jace you 2))
+      (mode
+        (target t (union (spells) (permanents creature)))
+        (move t :to hand))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you))) (modify-pt 1 2)))))))

@@ -1,0 +1,24 @@
+(card "Atlantis Attacks"
+  (oracle-id "b5c8e24a-f4d7-42dc-8117-905ad0bad888")
+  (cost {5}{U}{U})
+  (types sorcery)
+  ; Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)
+  (keyword teamwork 4)
+  ; Choose one. If this spell was cast using teamwork, choose both instead.
+  ; • Target player creates a 6/5 blue Leviathan creature token with hexproof.
+  ; • Return one or two target nonland permanents to their owners' hands.
+  (spell
+    (choose-one :all-if (holds this (cast-via teamwork))
+      (mode
+        (target p (players))
+        (create-tokens 1
+          (token "Leviathan"
+            (types creature)
+            (subtypes leviathan)
+            (colors blue)
+            (pt 6 5)
+            (keyword hexproof))
+          :under p))
+      (mode
+        (target ts (permanents (not land)) :up-to 2 :min 1)
+        (move ts :to hand)))))

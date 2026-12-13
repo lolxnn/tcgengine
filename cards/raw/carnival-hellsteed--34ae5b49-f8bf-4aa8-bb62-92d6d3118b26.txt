@@ -1,0 +1,10 @@
+name: Carnival Hellsteed
+oracle_id: 34ae5b49-f8bf-4aa8-bb62-92d6d3118b26
+layout: normal
+mana_cost: {4}{B}{R}
+type_line: Creature — Nightmare Horse
+power/toughness: 5/4
+oracle_text:
+  First strike, haste
+  Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)
+keywords: First strike, Haste, Unleash

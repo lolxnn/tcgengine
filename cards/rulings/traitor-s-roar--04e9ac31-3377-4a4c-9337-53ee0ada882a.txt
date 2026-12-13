@@ -1,0 +1,5 @@
+name: Traitor's Roar
+oracle_id: 04e9ac31-3377-4a4c-9337-53ee0ada882a
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If you use conspire to copy Traitor’s Roar, but you don’t change its target, the copy will resolve just fine but the original doesn’t resolve. That’s because the copy will resolve first, and as part of its resolution, it will tap the targeted creature. Then, when the original Traitor’s Roar tries to resolve, it will have an illegal target (since it must target an untapped creature).

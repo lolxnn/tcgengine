@@ -405,6 +405,10 @@ impl Game {
     pub fn monarch(&self) -> Option<PlayerId> {
         self.state.monarch()
     }
+    /// 732.1: day or night (`None`: neither).
+    pub fn day_night(&self) -> Option<crate::state::DayNight> {
+        self.state.day_night()
+    }
 
     pub fn turn_number(&self) -> u32 {
         self.state.turn_number()

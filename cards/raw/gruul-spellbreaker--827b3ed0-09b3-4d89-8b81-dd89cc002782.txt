@@ -1,0 +1,11 @@
+name: Gruul Spellbreaker
+oracle_id: 827b3ed0-09b3-4d89-8b81-dd89cc002782
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Creature — Ogre Warrior
+power/toughness: 3/3
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Trample
+  During your turn, you and this creature have hexproof.
+keywords: Trample, Riot

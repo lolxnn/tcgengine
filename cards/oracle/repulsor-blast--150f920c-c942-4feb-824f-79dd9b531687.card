@@ -1,0 +1,12 @@
+(card "Repulsor Blast"
+  (oracle-id "150f920c-c942-4feb-824f-79dd9b531687")
+  (cost {3}{R})
+  (types sorcery)
+  ; Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  (keyword teamwork 2)
+  ; Repulsor Blast deals 5 damage to target creature. If this spell was cast using teamwork, it also deals 2 damage to that creature's controller.
+  (spell
+    (target t creature-permanent)
+    (let c (controller-of t))
+    (damage this 5 t)
+    (if (holds this (cast-via teamwork)) (damage this 2 c))))

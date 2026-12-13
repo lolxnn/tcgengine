@@ -1,0 +1,10 @@
+(card "Lys Alana Dignitary"
+  (oracle-id "ce7582a2-e014-41fb-8753-00d29cffc81a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf advisor)
+  (pt 2 3)
+  ; As an additional cost to cast this spell, behold an Elf or pay {2}. (To behold an Elf, choose an Elf you control or reveal an Elf card from your hand.)
+  (additional-cost (cost (one-of (cost (behold (subtype elf))) (cost {2}))))
+  ; {T}: Add {G}{G}. Activate only if there is an Elf card in your graveyard.
+  (activated (cost (tap)) :if (exists (cards-in you graveyard (subtype elf))) (add-mana you {G}{G})))

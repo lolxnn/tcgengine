@@ -1,0 +1,11 @@
+name: Theorist's Proxy
+oracle_id: 0089acfe-da66-4dd7-b1e5-4d7407f58257
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Illusion
+power/toughness: 0/3
+oracle_text:
+  Flash
+  When this creature enters, empower Jace 3. (Put three loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  {U}, Sacrifice this creature: The next spell you cast this turn can't be countered.
+keywords: Surveil, Empower Jace, Flash

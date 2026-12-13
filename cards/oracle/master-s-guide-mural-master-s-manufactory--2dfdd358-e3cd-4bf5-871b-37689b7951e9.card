@@ -1,0 +1,17 @@
+(card "Master's Guide-Mural"
+  (oracle-id "2dfdd358-e3cd-4bf5-871b-37689b7951e9")
+  (cost {3}{W}{U})
+  (types artifact)
+  ; When this artifact enters, create a 4/4 white and blue Golem artifact creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Golem" (types artifact creature) (subtypes golem) (colors white blue) (pt 4 4))))
+  ; Craft with artifact {4}{W}{W}{U} ({4}{W}{W}{U}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {4}{W}{W}{U}))
+  (back-face "Master's Manufactory"
+    (types artifact)
+    (colors white blue)
+    ; {T}: Create a 4/4 white and blue Golem artifact creature token. Activate only if this artifact or another artifact entered the battlefield under your control this turn.
+    (activated (cost (tap)) :if (>= (this-turn (enters _ (and artifact (controlled-by you)))) 1)
+      (create-tokens 1
+        (token "Golem" (types artifact creature) (subtypes golem) (colors white blue) (pt 4 4))))))

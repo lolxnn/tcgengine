@@ -1,0 +1,21 @@
+(card "Clay-Fired Bricks"
+  (oracle-id "90e1bcef-53af-4c08-b713-bf10dfcbd577")
+  (cost {1}{W})
+  (types artifact)
+  ; When this artifact enters, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle. You gain 2 life.
+  (triggered (enters _ (is this))
+    (search c you library (and (subtype plains) (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)
+    (gain-life you 2))
+  ; Craft with artifact {5}{W}{W} ({5}{W}{W}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {5}{W}{W}))
+  (back-face "Cosmium Kiln"
+    (types artifact)
+    (colors white)
+    ; When this artifact enters, create two 1/1 colorless Gnome artifact creature tokens.
+    (triggered (enters _ (is this))
+      (create-tokens 2 (token "Gnome" (types artifact creature) (subtypes gnome) (pt 1 1))))
+    ; Creatures you control get +1/+1.
+    (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

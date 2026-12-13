@@ -1,0 +1,10 @@
+name: New Prahv Guildmage
+oracle_id: 5912d4b7-d18d-4619-a96b-d2615200971f
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  {W}{U}: Target creature gains flying until end of turn.
+  {3}{W}{U}: Detain target nonland permanent an opponent controls. (Until your next turn, that permanent can't attack or block and its activated abilities can't be activated.)
+keywords: Detain

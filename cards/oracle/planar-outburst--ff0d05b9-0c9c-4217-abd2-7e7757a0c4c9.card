@@ -1,0 +1,11 @@
+(card "Planar Outburst"
+  (oracle-id "ff0d05b9-0c9c-4217-abd2-7e7757a0c4c9")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Destroy all nonland creatures.
+  ; Awaken 4—{5}{W}{W}{W} (If you cast this spell for {5}{W}{W}{W}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {5}{W}{W}{W})
+  (spell
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (destroy (permanents (and creature (not land))))
+    (awaken l 4)))

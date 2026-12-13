@@ -1,0 +1,20 @@
+(card "Twinblade Geist"
+  (oracle-id "4db96d32-b4c2-44e9-a73f-aca7dad279b6")
+  (cost {1}{W})
+  (types creature)
+  (subtypes spirit warrior)
+  (pt 1 1)
+  ; Double strike
+  (keyword double-strike)
+  ; Disturb {2}{W}
+  (keyword disturb (cost {2}{W}))
+  (back-face "Twinblade Invocation"
+    (types enchantment)
+    (subtypes aura)
+    (colors white)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature has double strike.
+    (static (affect (enchanted) (add-ability (keyword double-strike))))
+    ; If Twinblade Invocation would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

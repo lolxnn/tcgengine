@@ -1,0 +1,9 @@
+name: Slitherhead
+oracle_id: 4b6966f6-052f-4d1d-a3bf-1d3cc91c71d4
+layout: normal
+mana_cost: {B/G}
+type_line: Creature — Plant Zombie
+power/toughness: 1/1
+oracle_text:
+  Scavenge {0} ({0}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge

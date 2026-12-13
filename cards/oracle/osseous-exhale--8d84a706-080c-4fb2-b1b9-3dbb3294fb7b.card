@@ -1,0 +1,11 @@
+(card "Osseous Exhale"
+  (oracle-id "8d84a706-080c-4fb2-b1b9-3dbb3294fb7b")
+  (cost {1}{W})
+  (types instant)
+  ; As an additional cost to cast this spell, you may behold a Dragon. (You may choose a Dragon you control or reveal a Dragon card from your hand.)
+  (static :zone stack (affect this (optional-cost (cost (behold (subtype dragon))) :as behold)))
+  ; Osseous Exhale deals 5 damage to target attacking or blocking creature. If a Dragon was beheld, you gain 2 life.
+  (spell
+    (target t (permanents (and creature (or attacking blocking))))
+    (damage this 5 t)
+    (if (holds this (cast-via behold)) (gain-life you 2))))

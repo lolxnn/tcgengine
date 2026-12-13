@@ -1,0 +1,8 @@
+name: Memory Vampire
+oracle_id: 6031d854-10a8-43da-b5c4-b561194bcd4e
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you can't exile enough cards to meet or exceed the required mana value, you can't choose to collect evidence at all.
+- 2024-02-02 (wotc): Once you've announced that you're casting a spell, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to stop you from collecting evidence.
+- 2024-02-02 (wotc): You don't choose a target nonland card at the time Memory Vampire's last ability triggers. Rather, a second "reflexive" ability triggers when you collect evidence 9 this way. You choose a target for that ability as it goes on the stack. Each player may respond to this triggered ability as normal.
+- 2024-02-02 (wotc): You don't have to choose any target players for Memory Vampire's last ability if you don't want to. In that case, the ability will still resolve and you'll have the opportunity to collect evidence 9.

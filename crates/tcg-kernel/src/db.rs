@@ -1213,6 +1213,18 @@ fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collecti
     if text.contains("TimesResolvedThisTurn") {
         out.insert(String::from("ResolveAbility"));
     }
+    // 732.2: once a card can make it day or night, the untap step looks back at the spells cast during
+    // the previous turn.
+    if ["Keyword(\"daybound\"", "Keyword(\"nightbound\"", "IsDayNight(", "BecomeDayNight("]
+        .iter()
+        .any(|k| text.contains(k))
+    {
+        out.insert(String::from("Cast"));
+    }
+    // 702.145: a game with daybound or nightbound watches its permanents after each batch (`day_night_now`).
+    if text.contains("Keyword(\"daybound\"") || text.contains("Keyword(\"nightbound\"") {
+        out.insert(String::from("DayNightBound"));
+    }
     for head in [
         "ThisTurn(EventPattern { kind: ",
         "ThisTurnTotal(EventPattern { kind: ",

@@ -1,0 +1,9 @@
+name: Campus Crier
+oracle_id: c1a9d60f-a469-48f9-8f1c-3ca5ae86bd64
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Advisor
+power/toughness: 3/1
+oracle_text:
+  {1}, Exile this card from your graveyard: Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

@@ -590,6 +590,17 @@ pub(super) fn part_text(p: &tcg_ir::CostPart) -> String {
         },
         Mill(k) => format!("Mill {}", n(*k, "card")),
         TapUntapped { count, .. } => format!("Tap {} untapped permanent{}", count, plural(*count)),
+        // 701.59a
+        CollectEvidence(e) => match e {
+            tcg_ir::Expr::Int(k) => format!("Collect evidence {k}"),
+            _ => "Collect evidence".into(),
+        },
+        // 701.4a
+        Behold { exile: false, .. } => "Behold".into(),
+        Behold { exile: true, .. } => "Behold and exile".into(),
+        // 702.167a
+        Materials { min, max, .. } if min == max => format!("Exile {}", n(*min, "material")),
+        Materials { min, .. } => format!("Exile {min} or more materials"),
         other => {
             let d = format!("{other:?}");
             d.split([' ', '{', '(']).next().unwrap_or("Pay").to_string()

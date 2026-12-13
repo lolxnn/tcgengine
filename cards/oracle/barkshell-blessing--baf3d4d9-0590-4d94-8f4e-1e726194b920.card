@@ -1,0 +1,10 @@
+(card "Barkshell Blessing"
+  (oracle-id "baf3d4d9-0590-4d94-8f4e-1e726194b920")
+  (cost {G/W})
+  (types instant)
+  ; Target creature gets +2/+2 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2))))
+  ; Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+  (keyword conspire))

@@ -1,0 +1,9 @@
+name: Wash Away
+oracle_id: a4630da0-fe9b-4ead-9621-eac4b7825c35
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Cleave {1}{U}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Counter target spell [that wasn't cast from its owner's hand].
+keywords: Cleave

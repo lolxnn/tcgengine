@@ -1,0 +1,9 @@
+name: Protege's Awakening
+oracle_id: 07617648-6490-4719-acec-7705671f7e01
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Empower Jace 6. (Put six loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  Draw a card.
+keywords: Surveil, Empower Jace

@@ -1,0 +1,9 @@
+name: Boiling Earth
+oracle_id: fb34b671-b61a-47e2-90fa-dbe5cf6d3743
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Boiling Earth deals 1 damage to each creature your opponents control.
+  Awaken 4—{6}{R} (If you cast this spell for {6}{R}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

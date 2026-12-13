@@ -1,0 +1,10 @@
+(card "Moonrager's Slash"
+  (oracle-id "40a41774-fe50-438d-85e4-7f2beb29fb82")
+  (cost {2}{R})
+  (types instant)
+  ; This spell costs {2} less to cast if it's night.
+  (static :zone stack :if (is-night) (cost-reduction (is this) 2))
+  ; Moonrager's Slash deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

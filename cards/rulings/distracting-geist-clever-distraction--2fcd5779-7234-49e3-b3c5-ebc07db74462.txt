@@ -1,0 +1,5 @@
+name: Distracting Geist // Clever Distraction
+oracle_id: 2fcd5779-7234-49e3-b3c5-ebc07db74462
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Distracting Geist's triggered ability can only target a creature controlled by the player you are attacking with Distracting Geist, even if other creatures you control are also attacking other players. This is also true for the ability of the creature enchanted by Clever Distraction.

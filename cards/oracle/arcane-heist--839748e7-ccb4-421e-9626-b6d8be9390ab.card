@@ -1,0 +1,14 @@
+(card "Arcane Heist"
+  (oracle-id "839748e7-ccb4-421e-9626-b6d8be9390ab")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; You may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost. If that spell would be put into their graveyard, exile it instead.
+  ; Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+  ; (The card is cast during the resolution, ruling.)
+  (spell
+    (target c (cards-in (opponents) graveyard (or instant sorcery)))
+    (may :by you
+      (as s (play-free c :as-spell any))
+      (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h)))))
+    (cipher))
+  (keyword cipher))

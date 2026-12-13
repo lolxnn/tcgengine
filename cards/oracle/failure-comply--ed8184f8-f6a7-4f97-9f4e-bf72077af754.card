@@ -1,0 +1,18 @@
+(card "Failure // Comply"
+  (oracle-id "ed8184f8-f6a7-4f97-9f4e-bf72077af754")
+  (half "Failure"
+    (cost {1}{U})
+    (types instant)
+    ; Return target spell to its owner's hand.
+    (spell
+      (target s (spells))
+      (move s :to hand)))
+  (half "Comply"
+    (cost {W})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Choose a card name. Until your next turn, your opponents can't cast spells with the chosen name.
+    (spell
+      (choose-card-name n :by you)
+      (effect :until-your-next-turn (affect (opponents) (cant-cast (named n)))))))

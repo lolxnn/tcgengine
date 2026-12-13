@@ -1,0 +1,22 @@
+(card "Covert Cutpurse"
+  (oracle-id "5d0b8dc6-f4b6-4650-805d-4240d4a4ab82")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 1)
+  ; When this creature enters, destroy target creature you don't control that was dealt damage this turn.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (not (controlled-by you)) damaged-this-turn)))
+    (destroy t))
+  ; Disturb {4}{B}
+  (keyword disturb (cost {4}{B}))
+  (back-face "Covetous Geist"
+    (types creature)
+    (subtypes spirit rogue)
+    (colors black)
+    (pt 2 2)
+    ; Flying, deathtouch
+    (keyword flying)
+    (keyword deathtouch)
+    ; If Covetous Geist would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

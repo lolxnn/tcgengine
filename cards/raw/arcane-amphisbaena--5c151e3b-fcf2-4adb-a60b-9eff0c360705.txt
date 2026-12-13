@@ -1,0 +1,10 @@
+name: Arcane Amphisbaena
+oracle_id: 5c151e3b-fcf2-4adb-a60b-9eff0c360705
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  When this creature enters, empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace, Deathtouch

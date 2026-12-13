@@ -287,8 +287,11 @@
 (test "Crypt Sliver: a non-Sliver gets no ability"
   (player A (hand "Lightning Bolt") (battlefield "Crypt Sliver" "Grizzly Bears" "Mountain"))
   (player B)
-  (action 1 precombat-main A check "Activate {T}" no)
-  (stop 1 precombat-main))
+  ; Crypt Sliver's own {T} ability is used first: then a {T} ability left could only be the Bears'.
+  (action 1 precombat-main A activate "{T}" ("Crypt Sliver"))
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A check "Activate {T}" no)
+  (stop 1 end))
 
 (test
   "Delete: X damage to each nonartifact creature and each player, the artifact creature survives"

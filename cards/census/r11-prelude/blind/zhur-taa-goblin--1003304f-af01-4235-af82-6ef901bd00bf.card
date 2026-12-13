@@ -1,0 +1,8 @@
+(card "Zhur-Taa Goblin"
+  (oracle-id "1003304f-af01-4235-af82-6ef901bd00bf")
+  (cost {R}{G})
+  (types creature)
+  (subtypes goblin berserker)
+  (pt 2 2)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot))

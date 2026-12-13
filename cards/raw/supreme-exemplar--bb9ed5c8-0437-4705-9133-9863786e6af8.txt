@@ -1,0 +1,10 @@
+name: Supreme Exemplar
+oracle_id: bb9ed5c8-0437-4705-9133-9863786e6af8
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Elemental
+power/toughness: 10/10
+oracle_text:
+  Flying
+  Champion an Elemental (When this enters, sacrifice it unless you exile another Elemental you control. When this leaves the battlefield, that card returns to the battlefield.)
+keywords: Flying, Champion

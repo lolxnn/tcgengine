@@ -1,0 +1,20 @@
+name: Unstable Glyphbridge // Sandswirl Wanderglyph
+oracle_id: fcd54631-ea47-49a7-ad5f-9a9a51a815ba
+layout: transform
+faces: 2
+face 1: Unstable Glyphbridge
+  mana_cost: {3}{W}{W}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, if you cast it, for each player, choose a creature with power 2 or less that player controls. Then destroy all creatures except creatures chosen this way.
+    Craft with artifact {3}{W}{W} ({3}{W}{W}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Sandswirl Wanderglyph
+  mana_cost: 
+  type_line: Artifact Creature — Golem
+  power/toughness: 5/3
+  color_indicator: W
+  oracle_text:
+    Flying
+    Whenever an opponent casts a spell during their turn, they can't attack you or planeswalkers you control this turn.
+    Each opponent who attacked you or a planeswalker you control this turn can't cast spells.
+keywords: Flying, Craft, Transform

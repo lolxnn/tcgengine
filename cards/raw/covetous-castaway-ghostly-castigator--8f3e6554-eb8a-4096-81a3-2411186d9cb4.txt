@@ -1,0 +1,21 @@
+name: Covetous Castaway // Ghostly Castigator
+oracle_id: 8f3e6554-eb8a-4096-81a3-2411186d9cb4
+layout: transform
+faces: 2
+face 1: Covetous Castaway
+  mana_cost: {1}{U}
+  type_line: Creature — Human
+  power/toughness: 1/3
+  oracle_text:
+    When this creature dies, mill three cards. (Put the top three cards of your library into your graveyard.)
+    Disturb {3}{U}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Ghostly Castigator
+  mana_cost: 
+  type_line: Creature — Spirit
+  power/toughness: 3/4
+  color_indicator: U
+  oracle_text:
+    Flying
+    When this creature enters, you may shuffle up to three target cards from your graveyard into your library.
+    If Ghostly Castigator would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Transform, Mill, Disturb

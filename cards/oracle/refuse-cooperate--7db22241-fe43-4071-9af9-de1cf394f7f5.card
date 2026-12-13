@@ -1,0 +1,19 @@
+(card "Refuse // Cooperate"
+  (oracle-id "7db22241-fe43-4071-9af9-de1cf394f7f5")
+  (half "Refuse"
+    (cost {3}{R})
+    (types instant)
+    ; Refuse deals damage to target spell's controller equal to that spell's mana value.
+    (spell
+      (target s (spells))
+      (damage this (mana-value s) (controller-of s))))
+  (half "Cooperate"
+    (cost {2}{U})
+    (types instant)
+    ; Aftermath
+    (keyword aftermath)
+    ; Copy target instant or sorcery spell. You may choose new targets for the copy.
+    (spell
+      (target s (spells (or instant sorcery)))
+      (as c (copy-spell s))
+      (choose-new-targets c))))

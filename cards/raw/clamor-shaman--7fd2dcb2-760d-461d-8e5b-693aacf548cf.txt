@@ -1,0 +1,10 @@
+name: Clamor Shaman
+oracle_id: 7fd2dcb2-760d-461d-8e5b-693aacf548cf
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Shaman
+power/toughness: 1/1
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Whenever this creature attacks, target creature an opponent controls can't block this turn.
+keywords: Riot

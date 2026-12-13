@@ -1,0 +1,37 @@
+(card "Izoni, Center of the Web"
+  (oracle-id "8074afbf-190b-4a24-b939-cc559bdffe38")
+  (cost {4}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf detective)
+  (pt 5 4)
+  ; Menace
+  (keyword menace)
+  ; Whenever Izoni enters or attacks, you may collect evidence 4. If you do, create two 2/1 black and green Spider creature tokens with reach and menace.
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (collect-evidence 4)) :by you :optional))
+    (if paid
+      (create-tokens 2
+        (token "Spider"
+          (types creature)
+          (subtypes spider)
+          (colors black green)
+          (pt 2 1)
+          (keyword reach)
+          (keyword menace)))))
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost (collect-evidence 4)) :by you :optional))
+    (if paid
+      (create-tokens 2
+        (token "Spider"
+          (types creature)
+          (subtypes spider)
+          (colors black green)
+          (pt 2 1)
+          (keyword reach)
+          (keyword menace)))))
+  ; Sacrifice four tokens: Surveil 2, then draw two cards. You gain 2 life.
+  (activated (cost (sacrifice _ (permanents (and token (controlled-by you))) :count 4))
+    (surveil you 2)
+    (draw you 2)
+    (gain-life you 2)))

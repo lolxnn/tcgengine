@@ -1,0 +1,10 @@
+(card "Arcbound Slasher"
+  (oracle-id "bf86376d-474d-4658-8cf3-d0e2a01cdfff")
+  (cost {4}{R})
+  (types artifact creature)
+  (subtypes cat)
+  (pt 0 0)
+  ; Modular 4 (This creature enters with four +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 4)
+  ; Riot (This creature enters with your choice of an additional +1/+1 counter or haste.)
+  (keyword riot))

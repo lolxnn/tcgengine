@@ -1,0 +1,9 @@
+name: Dead Reveler
+oracle_id: 5cee3505-0291-4f1b-9e5f-2909a31acd8e
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 2/3
+oracle_text:
+  Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)
+keywords: Unleash

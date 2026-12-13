@@ -1,0 +1,18 @@
+name: Saheeli's Lattice // Mastercraft Raptor
+oracle_id: ef8df503-6160-4e40-a689-49e97fd56cd0
+layout: transform
+faces: 2
+face 1: Saheeli's Lattice
+  mana_cost: {1}{R}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, you may discard a card. If you do, draw two cards.
+    Craft with one or more Dinosaurs {4}{R} ({4}{R}, Exile this artifact, Exile one or more Dinosaurs you control and/or Dinosaur cards from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Mastercraft Raptor
+  mana_cost: 
+  type_line: Artifact Creature — Dinosaur
+  power/toughness: */4
+  color_indicator: R
+  oracle_text:
+    Mastercraft Raptor's power is equal to the total power of the exiled cards used to craft it.
+keywords: Craft, Transform

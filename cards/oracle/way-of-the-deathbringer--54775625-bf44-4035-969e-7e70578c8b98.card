@@ -1,0 +1,22 @@
+(card "Way of the Deathbringer"
+  (oracle-id "54775625-bf44-4035-969e-7e70578c8b98")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Way of the Deathbringer enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 5))
+  ; Planeswalkers you control have "[−2]: You may sacrifice a creature. If you do, create a 4/4 green Beast creature token with trample."
+  (static
+    (affect (permanents (and planeswalker (controlled-by you)))
+      (add-ability (loyalty-ability -2
+          (as paid
+            (pay (cost (sacrifice _ (permanents (and creature (controlled-by you)))))
+              :by you :optional))
+          (if paid
+            (create-tokens 1
+              (token "Beast"
+                (types creature)
+                (subtypes beast)
+                (colors green)
+                (pt 4 4)
+                (keyword trample)))))))))

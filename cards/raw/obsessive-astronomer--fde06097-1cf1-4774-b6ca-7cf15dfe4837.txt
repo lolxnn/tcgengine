@@ -1,0 +1,9 @@
+name: Obsessive Astronomer
+oracle_id: fde06097-1cf1-4774-b6ca-7cf15dfe4837
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  If it's neither day nor night, it becomes day as this creature enters.
+  Whenever day becomes night or night becomes day, discard up to two cards, then draw that many cards.

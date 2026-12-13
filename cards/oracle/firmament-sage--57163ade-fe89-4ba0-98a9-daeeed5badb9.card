@@ -1,0 +1,11 @@
+(card "Firmament Sage"
+  (oracle-id "57163ade-fe89-4ba0-98a9-daeeed5badb9")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; If it's neither day nor night, it becomes day as this creature enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; Whenever day becomes night or night becomes day, draw a card.
+  (triggered (day-night-changes) (draw you 1)))

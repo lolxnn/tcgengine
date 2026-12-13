@@ -1,0 +1,14 @@
+(card "Wanderwine Prophets"
+  (oracle-id "9ab36915-b600-4970-961a-403f5da0dba1")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 4 4)
+  ; Champion a Merfolk (When this enters, sacrifice it unless you exile another Merfolk you control. When this leaves the battlefield, that card returns to the battlefield.)
+  (keyword champion (subtype merfolk))
+  ; Whenever this creature deals combat damage to a player, you may sacrifice a Merfolk. If you do, take an extra turn after this one.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as paid
+      (pay (cost (sacrifice _ (permanents (and (subtype merfolk) (controlled-by you)))))
+        :by you :optional))
+    (if paid (extra-turn you))))

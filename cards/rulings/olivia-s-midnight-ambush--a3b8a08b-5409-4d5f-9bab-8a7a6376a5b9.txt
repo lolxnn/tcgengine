@@ -1,0 +1,5 @@
+name: Olivia's Midnight Ambush
+oracle_id: a3b8a08b-5409-4d5f-9bab-8a7a6376a5b9
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): The phrase "if it's night" refers to the day or night designation the game can have. It does not refer to whether or not it's dark outside as you play the game.

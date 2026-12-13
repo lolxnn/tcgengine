@@ -1,0 +1,12 @@
+(card "Burning-Tree Vandal"
+  (oracle-id "5bed3702-984d-436f-bb71-e16eaeffe902")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 1)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot)
+  ; Whenever this creature attacks, you may discard a card. If you do, draw a card.
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

@@ -1,0 +1,10 @@
+name: Incinerator of the Guilty
+oracle_id: 9b7d037f-3269-4e3b-9744-a977acb69c67
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  Whenever this creature deals combat damage to a player, you may collect evidence X. When you do, this creature deals X damage to each creature and planeswalker that player controls. (To collect evidence X, exile cards with total mana value X or greater from your graveyard.)
+keywords: Flying, Trample

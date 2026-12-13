@@ -1,0 +1,19 @@
+(card "Inverted Iceberg"
+  (oracle-id "3feedc63-173e-4713-8e96-8f1c9576055f")
+  (cost {1}{U})
+  (types artifact)
+  ; When this artifact enters, mill a card, then draw a card. (To mill a card, put the top card of your library into your graveyard.)
+  (triggered (enters _ (is this))
+    (mill you 1)
+    (draw you 1))
+  ; Craft with artifact {4}{U}{U} ({4}{U}{U}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {4}{U}{U}))
+  (back-face "Iceberg Titan"
+    (types artifact creature)
+    (subtypes golem)
+    (colors blue)
+    (pt 6 6)
+    ; Whenever this creature attacks, you may tap or untap target artifact or creature.
+    (triggered (attacks _ (is this))
+      (target t (permanents (or artifact creature)))
+      (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))))

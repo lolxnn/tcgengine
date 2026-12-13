@@ -1,0 +1,10 @@
+(card "Azorius Arrester"
+  (oracle-id "3f2a27a1-f9cf-4dac-a248-5c6af4de3722")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 1)
+  ; When this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (detain t)))

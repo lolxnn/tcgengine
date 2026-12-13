@@ -163,6 +163,8 @@ export interface State {
   active: Seat;
   step: string | null;
   outcome: string | null;
+  /** 732.1: the game's day/night designation (null: neither). */
+  daynight: 'day' | 'night' | null;
   players: Player[];
   battlefield: Obj[];
   stack: Obj[];

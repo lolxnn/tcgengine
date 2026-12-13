@@ -1,0 +1,12 @@
+(card "Clutch of Currents"
+  (oracle-id "2c6658c3-8c0e-46c9-8127-bc5b77eb0dab")
+  (cost {U})
+  (types sorcery)
+  ; Return target creature to its owner's hand.
+  ; Awaken 3—{4}{U} (If you cast this spell for {4}{U}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {4}{U})
+  (spell
+    (target t creature-permanent)
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (move t :to hand)
+    (awaken l 3)))

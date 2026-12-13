@@ -1,0 +1,19 @@
+(card "Carnage, Crimson Chaos"
+  (oracle-id "c0efafc6-8ffb-4908-ae64-3f391722370a")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes symbiote villain)
+  (pt 4 3)
+  ; Trample
+  (keyword trample)
+  ; When Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains "This creature attacks each combat if able" and "When this creature deals combat damage to a player, sacrifice it."
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard (and creature (mana-value <= 3))))
+    (as r (move t :to battlefield))
+    (effect :forever
+      (affect r (add-ability (static (affect this (must-attack))))
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+            (sacrifice this))))))
+  ; Mayhem {B}{R}
+  (keyword mayhem {B}{R}))

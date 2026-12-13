@@ -1,0 +1,10 @@
+name: Rusting Golem
+oracle_id: 688c232f-385b-4bd5-aed0-e55059111fb3
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: */*
+oracle_text:
+  Fading 5 (This creature enters with five fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  Rusting Golem's power and toughness are each equal to the number of fade counters on it.
+keywords: Fading

@@ -281,7 +281,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //:   card in an opponent's graveyard (700.13: once for each spell or ability);
         //: - `waterbend`: the player pays a cost with a `(waterbend N)` part, however they paid it (701.67c);
         //: - `blight`: the player pays a `(blight NAME N)` cost part, `:with` the blighted creature (701.68d; the
-        //:   prelude verb raises it too).
+        //:   prelude verb raises it too);
+        //: - `collect-evidence`: the player pays a `(collect-evidence N)` cost part (701.59c).
         "acts" => {
             let mut p = players_kind(EventKind::KeywordAction, cx, false)?;
             action_names(&mut p, named.get("action").copied().flatten(), x, "(acts NAME PLAYERS :action ACTION)")?;
@@ -581,6 +582,20 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: is the Room and PRED must match it ("when you unlock this door" is `(door-unlocked x (is this))`).
         //: Triggers only.
         "door-unlocked" => object_kind(EventPattern::new(EventKind::DoorUnlocked), cx)?,
+        //: (day-night-changes [:to day|night])
+        //: Day becomes night or night becomes day (732.1a): "whenever day becomes night or night becomes day". The
+        //: game's first designation, from neither, isn't a change and doesn't match. `:to`: only to that one
+        //: ("whenever day becomes night" is `:to night`). Binds nothing. Triggers only.
+        "day-night-changes" => {
+            let mut p = EventPattern::new(EventKind::DayNight);
+            if let Some(t) = named.get("to").copied().flatten() {
+                match t.atom() {
+                    Some(a @ ("day" | "night")) => p.action = Some(a.to_string()),
+                    _ => return err(t, "(day-night-changes :to day|night)"),
+                }
+            }
+            p
+        }
         //: (becomes-plotted NAME [PRED])
         //: A card matching PRED becomes plotted, by the plot action or by an effect (702.170a, 702.170c); NAME
         //: is the card in exile. Triggers only.

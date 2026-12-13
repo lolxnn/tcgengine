@@ -1,0 +1,21 @@
+name: Baneblade Scoundrel // Baneclaw Marauder
+oracle_id: 4f5da665-e880-4325-a9e2-6fc4ca1d807a
+layout: transform
+faces: 2
+face 1: Baneblade Scoundrel
+  mana_cost: {3}{B}
+  type_line: Creature — Human Rogue Werewolf
+  power/toughness: 4/3
+  oracle_text:
+    Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Baneclaw Marauder
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 5/4
+  color_indicator: B
+  oracle_text:
+    Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.
+    Whenever a creature blocking this creature dies, that creature's controller loses 1 life.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Nightbound

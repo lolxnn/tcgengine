@@ -1,0 +1,18 @@
+name: Lodestone Needle // Guidestone Compass
+oracle_id: f429ca15-c578-4c1d-a604-fd5509c92dba
+layout: transform
+faces: 2
+face 1: Lodestone Needle
+  mana_cost: {1}{U}
+  type_line: Artifact
+  oracle_text:
+    Flash
+    When this artifact enters, tap up to one target artifact or creature and put two stun counters on it.
+    Craft with artifact {2}{U} ({2}{U}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Guidestone Compass
+  mana_cost: 
+  type_line: Artifact
+  color_indicator: U
+  oracle_text:
+    {1}, {T}: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)
+keywords: Craft, Transform, Explore, Flash

@@ -1,0 +1,5 @@
+name: Parallax Nexus
+oracle_id: 40fbcf4b-d79e-4e6b-bcec-1d1544b3c4a2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The target opponent chooses which card to exile.

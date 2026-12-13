@@ -1,0 +1,13 @@
+(card "Swarm, Being of Bees"
+  (oracle-id "10c8cf3b-2530-49e7-b38e-95cdaae8a6e7")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes insect villain)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Mayhem {B} (You may cast this card from your graveyard for {B} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {B}))

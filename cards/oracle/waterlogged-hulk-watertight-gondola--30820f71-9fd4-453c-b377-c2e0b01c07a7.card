@@ -1,0 +1,23 @@
+(card "Waterlogged Hulk"
+  (oracle-id "30820f71-9fd4-453c-b377-c2e0b01c07a7")
+  (cost {U})
+  (types artifact)
+  ; {T}: Mill a card. (Put the top card of your library into your graveyard.)
+  (activated (cost (tap)) (mill you 1))
+  ; Craft with Island {3}{U} ({3}{U}, Exile this artifact, Exile an Island you control or an Island card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials (subtype island)) (cost {3}{U}))
+  (back-face "Watertight Gondola"
+    (types artifact)
+    (subtypes vehicle)
+    (colors blue)
+    (pt 4 4)
+    ; Vigilance
+    (keyword vigilance)
+    ; Descend 8 — This Vehicle can't be blocked as long as there are eight or more permanent cards in your graveyard.
+    (static
+      :if (>= (count (cards-in you graveyard
+            (or artifact battle creature enchantment land planeswalker)))
+        8)
+      (affect this (unblockable)))
+    ; Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+    (keyword crew 1)))

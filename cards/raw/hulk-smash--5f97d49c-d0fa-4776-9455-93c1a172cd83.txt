@@ -1,0 +1,11 @@
+name: HULK SMASH!
+oracle_id: 5f97d49c-d0fa-4776-9455-93c1a172cd83
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.)
+  Choose one. If this spell was cast using teamwork, choose both instead.
+  • Destroy target noncreature artifact.
+  • Target creature you control deals damage equal to its power to target creature an opponent controls.
+keywords: Teamwork

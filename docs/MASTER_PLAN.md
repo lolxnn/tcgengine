@@ -113,7 +113,12 @@ alternative costs, modes not chosen (this turn), spree, `:repeat`, pawprints, `:
 waterbend, blight, `each-may`, `plus-tokens`, `one-of-colors`, `:kind` ability-cost reductions (power-up and exhaust
 too), `:until-your-next-end-step`; 9 rows built, 11 new. 122 cards written, 22 blocked; blind 19: 0 wrong; Opus review
 fixed 3 and blocked 2; five engine fixes. **The top 5,000 is 90.3% playable** (4,506 of 4,989); cards playable
-12,987. Next: the owner's call on the next gap round or batch |
+12,987. **Gap round 11 done 2026-12-13** (`docs/reports/2026-12-13-gap-round-11.md`, syntax approved by the owner):
+riot, unleash, fading, scavenge, champion, detain, conspire, teamwork, mayhem, empower Jace, awaken, `:all-if`, target
+`:if`; day and night; disturb, aftermath, cleave; collect evidence, behold, craft (exile costs linked); cipher,
+reconfigure; 21 rows built. 361 cards written, 30 blocked; blind 26: 0 wrong; 168 blind scenarios; engine fixes (riot
+instances, printed keywords' rules distinct, riot under cant-have-counters). **The top 5,000 is 90.7% playable** (4,527
+of 4,989); cards playable 13,348. Next: the owner's call on the next gap round (splice and fuse are deferred to it) |
 
 ## Starting a session on this plan
 

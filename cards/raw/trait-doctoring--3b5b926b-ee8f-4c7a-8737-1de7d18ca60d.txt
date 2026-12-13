@@ -1,0 +1,9 @@
+name: Trait Doctoring
+oracle_id: 3b5b926b-ee8f-4c7a-8737-1de7d18ca60d
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Change the text of target permanent by replacing all instances of one color word with another or one basic land type with another until end of turn.
+  Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+keywords: Cipher

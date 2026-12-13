@@ -1,0 +1,18 @@
+(card "Go Nuts!"
+  (oracle-id "0efe1357-bfbb-42c0-9cc9-6a919d686c66")
+  (cost {G})
+  (types sorcery)
+  ; Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.)
+  (keyword teamwork 3)
+  ; Choose one. If this spell was cast using teamwork, choose both instead.
+  ; • Put a +1/+1 counter on target creature.
+  ; • Target creature you control fights target creature an opponent controls.
+  (spell
+    (choose-one :all-if (holds this (cast-via teamwork))
+      (mode
+        (target t creature-permanent)
+        (put-counters t +1/+1 1))
+      (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (controlled-by (opponents)))))
+        (fight a b)))))

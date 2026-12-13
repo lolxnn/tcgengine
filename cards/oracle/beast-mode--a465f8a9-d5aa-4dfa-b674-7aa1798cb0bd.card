@@ -1,0 +1,11 @@
+(card "Beast Mode"
+  (oracle-id "a465f8a9-d5aa-4dfa-b674-7aa1798cb0bd")
+  (cost {1}{G})
+  (types instant)
+  ; Teamwork 1 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 1 or more.)
+  (keyword teamwork 1)
+  ; Target creature gets +2/+2 and gains trample until end of turn. Also put a +1/+1 counter on that creature if this spell was cast using teamwork.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword trample))))
+    (if (holds this (cast-via teamwork)) (put-counters t +1/+1 1))))

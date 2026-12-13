@@ -1,0 +1,16 @@
+name: Consign // Oblivion
+oracle_id: 8fe7436b-2467-486e-8a2d-7cbf21a65da9
+layout: split
+faces: 2
+face 1: Consign
+  mana_cost: {1}{U}
+  type_line: Instant
+  oracle_text:
+    Return target nonland permanent to its owner's hand.
+face 2: Oblivion
+  mana_cost: {4}{B}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Target opponent discards two cards.
+keywords: Aftermath

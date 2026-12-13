@@ -1,0 +1,10 @@
+(card "Way of the Mentor"
+  (oracle-id "ce924285-f4c5-44e6-909b-f5f7d302ebaf")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Way of the Mentor enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 5))
+  ; Whenever you gain life, put a loyalty counter on each planeswalker you control.
+  (triggered (gains-life you)
+    (put-counters (permanents (and planeswalker (controlled-by you))) loyalty 1)))

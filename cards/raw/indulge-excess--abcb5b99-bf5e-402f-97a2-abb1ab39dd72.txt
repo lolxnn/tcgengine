@@ -1,0 +1,16 @@
+name: Indulge // Excess
+oracle_id: abcb5b99-bf5e-402f-97a2-abb1ab39dd72
+layout: split
+faces: 2
+face 1: Indulge
+  mana_cost: {2}{R}
+  type_line: Sorcery
+  oracle_text:
+    Whenever a creature you control attacks this turn, create a 1/1 green and white Citizen creature token that's tapped and attacking.
+face 2: Excess
+  mana_cost: {1}{R}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Create a Treasure token for each creature you controlled that dealt combat damage to a player this turn.
+keywords: Treasure, Aftermath

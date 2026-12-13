@@ -1,0 +1,16 @@
+name: Prepare // Fight
+oracle_id: fed7a6ad-68d8-4923-9ef0-619f73bfd6c2
+layout: split
+faces: 2
+face 1: Prepare
+  mana_cost: {1}{W}
+  type_line: Instant
+  oracle_text:
+    Untap target creature. It gets +2/+2 and gains lifelink until end of turn.
+face 2: Fight
+  mana_cost: {3}{G}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Target creature you control fights target creature an opponent controls.
+keywords: Fight, Aftermath

@@ -1,0 +1,11 @@
+name: Fatehold Charm
+oracle_id: 313aee0e-4090-4589-b323-a4edbda21c68
+layout: normal
+mana_cost: {W}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Draw a card. Empower Jace 2.
+  • Return target spell or creature to its owner's hand.
+  • Creatures you control get +1/+2 until end of turn.
+keywords: Empower Jace

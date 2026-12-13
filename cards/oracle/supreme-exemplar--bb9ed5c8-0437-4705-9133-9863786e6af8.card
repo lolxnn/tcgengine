@@ -1,0 +1,10 @@
+(card "Supreme Exemplar"
+  (oracle-id "bb9ed5c8-0437-4705-9133-9863786e6af8")
+  (cost {6}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 10 10)
+  ; Flying
+  (keyword flying)
+  ; Champion an Elemental (When this enters, sacrifice it unless you exile another Elemental you control. When this leaves the battlefield, that card returns to the battlefield.)
+  (keyword champion (subtype elemental)))

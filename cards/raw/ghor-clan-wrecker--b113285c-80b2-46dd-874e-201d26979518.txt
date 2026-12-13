@@ -1,0 +1,10 @@
+name: Ghor-Clan Wrecker
+oracle_id: b113285c-80b2-46dd-874e-201d26979518
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Riot, Menace

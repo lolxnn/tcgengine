@@ -1,0 +1,22 @@
+(card "Lunarch Veteran"
+  (oracle-id "0761a0e7-d443-4bab-bb15-307c83d4a6a1")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1))
+  ; Disturb {1}{W}
+  (keyword disturb (cost {1}{W}))
+  (back-face "Luminous Phantom"
+    (types creature)
+    (subtypes spirit cleric)
+    (colors white)
+    (pt 1 1)
+    ; Flying
+    (keyword flying)
+    ; Whenever another creature you control leaves the battlefield, you gain 1 life.
+    (triggered (moves _ (and creature other (controlled-by you)) :from battlefield)
+      (gain-life you 1))
+    ; If Luminous Phantom would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

@@ -1,0 +1,10 @@
+name: Memory Vampire
+oracle_id: 6031d854-10a8-43da-b5c4-b561194bcd4e
+layout: normal
+mana_cost: {4}{U}{B}
+type_line: Creature — Vampire Detective
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, any number of target players each mill that many cards. Then you may collect evidence 9. When you do, you may cast target nonland card from defending player's graveyard without paying its mana cost.
+keywords: Flying, Collect evidence, Mill

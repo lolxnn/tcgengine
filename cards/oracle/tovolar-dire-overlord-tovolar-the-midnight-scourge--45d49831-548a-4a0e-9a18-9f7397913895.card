@@ -1,0 +1,41 @@
+(card "Tovolar, Dire Overlord"
+  (oracle-id "45d49831-548a-4a0e-9a18-9f7397913895")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human werewolf)
+  (pt 3 3)
+  ; Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card.
+  (triggered (dealt-damage
+      :source (_ (and (or (subtype wolf) (subtype werewolf)) (controlled-by you)))
+      :to-player (_ (players))
+      :combat)
+    (draw you 1))
+  ; At the beginning of your upkeep, if you control three or more Wolves and/or Werewolves, it becomes night. Then transform any number of Human Werewolves you control.
+  ; (A daybound or nightbound one doesn't transform this way, 702.145b.)
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (permanents (and (or (subtype wolf) (subtype werewolf)) (controlled-by you)))) 3)
+    (become-night)
+    (let hw (permanents (and (subtype human) (subtype werewolf) (controlled-by you))))
+    (choose cs hw :by you :up-to (count hw))
+    (transform cs))
+  ; Daybound
+  (keyword daybound)
+  (back-face "Tovolar, the Midnight Scourge"
+    (supertypes legendary)
+    (types creature)
+    (subtypes werewolf)
+    (colors green red)
+    (pt 4 4)
+    ; Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card.
+    (triggered (dealt-damage
+        :source (_ (and (or (subtype wolf) (subtype werewolf)) (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      (draw you 1))
+    ; {X}{R}{G}: Target Wolf or Werewolf you control gets +X/+0 and gains trample until end of turn.
+    (activated (cost {X}{R}{G})
+      (target t (permanents (and (or (subtype wolf) (subtype werewolf)) (controlled-by you))))
+      (effect :end-of-turn (affect t (modify-pt x 0) (add-ability (keyword trample)))))
+    ; Nightbound
+    (keyword nightbound)))

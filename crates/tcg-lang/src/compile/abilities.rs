@@ -451,11 +451,25 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's
         //: parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`.
         //: Each is a constant: a computed one ("firebending X, where X is …") is refused, so write the ability out.
+        //:
+        //: `(keyword craft (materials PRED [:count N] [:min N] [:cards]) … (cost …))`: "Craft with [materials]
+        //: [cost]" (702.167a), the activated ability "[Cost], Exile this permanent, Exile [materials] from among
+        //: permanents you control and/or cards in your graveyard: Return this card to the battlefield transformed
+        //: under its owner's control. Activate only as a sorcery." Each `materials` is a group of the materials:
+        //: N objects matching PRED (`:count`, default 1: "a Dinosaur", "two creatures"), or N or more (`:min`:
+        //: "one or more creatures" is `:min 1`), among the other permanents its controller controls and the cards
+        //: in their graveyard: a type or subtype written without "card" means either (702.167b). `:cards`: "cards",
+        //: from the graveyard only ("four or more red instant and/or sorcery cards"). "A Dinosaur, a Merfolk, a
+        //: Pirate, and a Vampire" is four groups, each object in one. A card that isn't double-faced stays in exile
+        //: (712.11a). The cards the cost exiled are the permanent's `(used-to-craft this)` (702.167c).
         "keyword" => {
             let k = atom(
                 rest.first().ok_or_else(|| Error { message: "(keyword NAME)".into(), span: f.span() })?,
                 "keyword",
             )?;
+            if k == "craft" {
+                return craft(f, &rest[1..], cx).map(Some);
+            }
             if !prelude.is_keyword(k) {
                 return err(f, format!("unknown keyword `{k}`"));
             }
@@ -464,8 +478,12 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                 return err(f, format!("keyword `{k}` takes {} argument(s)", want.len()));
             }
             let mut args = Vec::new();
-            for (a, t) in rest[1..].iter().zip(want) {
-                let e = keyword_arg(a, t, cx)?;
+            for (i, (a, t)) in rest[1..].iter().zip(want).enumerate() {
+                // "Reconfigure—Pay {2} or {E}{E}{E}": `one-of` where the cost is an activation's (601.2b).
+                cx.one_of = prelude.keyword_cost_activated_only(k, i);
+                let e = keyword_arg(a, t, cx);
+                cx.one_of = false;
+                let e = e?;
                 // The kernel reads a printed keyword's arguments as constants: a computed one would be
                 // nothing (a firebending that adds no mana).
                 if !matches!(e, Expr::Int(_) | Expr::Mana(_) | Expr::PredLit(_) | Expr::CostLit(_)) {
@@ -482,6 +500,72 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         }
         _ => return Ok(None),
     }))
+}
+
+/// 702.167a: `(keyword craft (materials PRED [:count N] [:min N] [:cards]) … (cost …))`, the activated ability it
+/// represents (documented with `keyword`).
+fn craft(f: &Sx, rest: &[Sx], cx: &mut Cx) -> Result<Ability, Error> {
+    let shape = "(keyword craft (materials PRED [:count N] [:min N] [:cards]) … (cost …))";
+    let (costs, groups): (Vec<&Sx>, Vec<&Sx>) = rest.iter().partition(|x| x.head() == Some("cost"));
+    let [cost_form] = costs[..] else { return err(f, shape) };
+    if groups.is_empty() || groups.iter().any(|g| g.head() != Some("materials")) {
+        return err(f, shape);
+    }
+    cx.one_of = true;
+    let mut c = cost(cost_form, cx)?;
+    cx.one_of = false;
+    let span = f.span();
+    let a = |s: &str| Sx::Atom(s.into(), span);
+    let l = |items: Vec<Sx>| Sx::List(items, span);
+    // "Exile this permanent": the card it becomes in exile is what returns (400.7j).
+    let card = cx.bind("craft-card", Ty::Object, BindKind::Live);
+    let (this, _) = expr(&l(vec![a("permanents"), l(vec![a("is"), a("this")])]), cx)?;
+    c.parts.push(CostPart::ExileFrom { bind: card, from: this, count: 1 });
+    let mut materials = Vec::new();
+    for g in groups {
+        let items = list(g, shape)?;
+        let (pos, named) = args(&items[1..], &["cards"]);
+        let [p] = pos[..] else { return err(g, "(materials PRED [:count N] [:min N] [:cards])") };
+        let number = |k: &str| -> Result<Option<u32>, Error> {
+            match named.get(k).copied() {
+                None => Ok(None),
+                Some(v) => v
+                    .and_then(Sx::atom)
+                    .and_then(|n| n.parse().ok())
+                    .filter(|n| *n > 0)
+                    .map(Some)
+                    .ok_or_else(|| Error { message: format!(":{k} N, a number of 1 or more"), span: g.span() }),
+            }
+        };
+        let (min, max) = match (number("count")?, number("min")?) {
+            (Some(_), Some(_)) => return err(g, ":count N (exactly N) or :min N (N or more), not both"),
+            (Some(n), None) => (n, n),
+            (None, Some(n)) => (n, u32::MAX),
+            (None, None) => (1, 1),
+        };
+        // 702.167b: a type without "card" is a permanent you control or a card in your graveyard.
+        let graveyard = l(vec![a("cards-in"), a("you"), a("graveyard"), p.clone()]);
+        let set = if named.contains_key("cards") {
+            graveyard
+        } else {
+            let mine = l(vec![
+                a("and"),
+                p.clone(),
+                l(vec![a("controlled-by"), a("you")]),
+                l(vec![a("not"), l(vec![a("is"), a("this")])]),
+            ]);
+            l(vec![a("union"), l(vec![a("permanents"), mine]), graveyard])
+        };
+        named.finish(g)?;
+        let (from, _) = expr(&set, cx)?;
+        let bind = cx.bind("craft-materials", Ty::Objects, BindKind::Live);
+        c.parts.push(CostPart::Materials { bind, from, min, max });
+        materials.push(Expr::Var(bind));
+    }
+    let body = vec![Stmt::Verb(Verb::CraftReturn(Expr::Var(card), materials))];
+    let program = tcg_ir::Program { header: tcg_ir::Header::default(), body, binds: std::mem::take(&mut cx.kinds) };
+    let opts = ActivationOpts { sorcery: true, ..ActivationOpts::default() };
+    Ok(Ability::Activated { cost: c, opts, program })
 }
 
 /// "[PRED] spells you cast have [keyword]": with each `affect` on players holding a `spells-have`, a rule giving

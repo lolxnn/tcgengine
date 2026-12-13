@@ -1,0 +1,17 @@
+name: Start // Finish
+oracle_id: 4ae2750e-3650-42df-a539-ea4cb72fa136
+layout: split
+faces: 2
+face 1: Start
+  mana_cost: {2}{W}
+  type_line: Instant
+  oracle_text:
+    Create two 1/1 white Warrior creature tokens with vigilance.
+face 2: Finish
+  mana_cost: {2}{B}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    As an additional cost to cast this spell, sacrifice a creature.
+    Destroy target creature.
+keywords: Aftermath

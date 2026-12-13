@@ -1,0 +1,16 @@
+name: Way of the Cryomancer
+oracle_id: 7d32c63d-aa9e-4f5d-a3e6-51377a786009
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): Any choices made when the spell resolves won't have been made yet when it's copied. Any such choices will be made separately when the copy resolves.
+- 2026-08-21 (wotc): Empower Jace won't let you put loyalty counters on nontoken Jace planeswalkers. However, if you control a Jace planeswalker token that you got another way (such as an effect that creates a token that's a copy of a permanent), empower Jace will put loyalty counters on that.
+- 2026-08-21 (wotc): If the copied spell divides damage or distributes counters among a number of targets, the division and number of targets can't be changed. If you choose new targets, you must choose the same number of targets.
+- 2026-08-21 (wotc): If the spell that's copied has an X whose value was determined as it was cast, the copy has the same value of X.
+- 2026-08-21 (wotc): If the spell that's copied is modal (that is, it says "Choose one —" or the like), the copy will have the same mode or modes. You can't choose different ones.
+- 2026-08-21 (wotc): If you control a Jace planeswalker token, you can't choose to create a new one when you empower Jace. You have to put the loyalty counters on your existing Jace planeswalker token. In the rare case that you control multiple Jace planeswalker tokens, you'll choose one of those tokens to put the loyalty counters on.
+- 2026-08-21 (wotc): Only one loyalty ability of each planeswalker may be activated per turn, no matter how many it has gained.
+- 2026-08-21 (wotc): Some spells and abilities that empower Jace may require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. You won't empower Jace.
+- 2026-08-21 (wotc): The copy is created on the stack, so it's not "cast." Abilities that trigger when a player casts a spell won't trigger.
+- 2026-08-21 (wotc): The copy will have the same targets as the spell it's copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If, for one of the targets, you can't choose a new legal target, then it remains unchanged (even if the current target is illegal).
+- 2026-08-21 (wotc): To empower Jace N, if you don't control a Jace planeswalker token, create a blue Jace planeswalker token with 0 loyalty, "[−1]: Surveil 1," and "[−3]: Draw a card." Choose a Jace planeswalker token you control. Put N loyalty counters on it.
+- 2026-08-21 (wotc): You can't choose to pay any additional costs for a copied spell. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copy too.

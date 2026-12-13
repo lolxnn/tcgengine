@@ -1,0 +1,20 @@
+(card "Lambholt Raconteur"
+  (oracle-id "f3c104e2-470b-429f-a047-a21edc2adb3b")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 2 4)
+  ; Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.
+  (triggered (casts _ (not creature) :by you) (together (for-each p (opponents) (damage this 1 p))))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Lambholt Ravager"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 4 4)
+    ; Whenever you cast a noncreature spell, this creature deals 2 damage to each opponent.
+    (triggered (casts _ (not creature) :by you)
+      (together (for-each p (opponents) (damage this 2 p))))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

@@ -1,0 +1,9 @@
+name: Way of the Mind Sculptor
+oracle_id: 94be2e86-ba0e-4b8d-9b9c-114adacb26db
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Enchantment
+oracle_text:
+  When Way of the Mind Sculptor enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  Whenever you activate a loyalty ability, if you removed two or more loyalty counters to activate it, draw a card.
+keywords: Surveil, Empower Jace

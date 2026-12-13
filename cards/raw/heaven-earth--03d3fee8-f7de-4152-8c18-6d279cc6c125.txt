@@ -1,0 +1,16 @@
+name: Heaven // Earth
+oracle_id: 03d3fee8-f7de-4152-8c18-6d279cc6c125
+layout: split
+faces: 2
+face 1: Heaven
+  mana_cost: {X}{G}
+  type_line: Instant
+  oracle_text:
+    Heaven deals X damage to each creature with flying.
+face 2: Earth
+  mana_cost: {X}{R}{R}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Earth deals X damage to each creature without flying.
+keywords: Aftermath

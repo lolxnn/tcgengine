@@ -1,0 +1,16 @@
+(card "Struggle // Survive"
+  (oracle-id "0b1f2522-960c-405f-9622-4cadbc7ba545")
+  (half "Struggle"
+    (cost {2}{R})
+    (types instant)
+    ; Struggle deals damage to target creature equal to the number of lands you control.
+    (spell
+      (target t creature-permanent)
+      (damage this (count (permanents (and land (controlled-by you)))) t)))
+  (half "Survive"
+    (cost {1}{G})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Each player shuffles their graveyard into their library.
+    (spell (for-each p (players) (move (cards-in p graveyard) :to library) (shuffle p)))))

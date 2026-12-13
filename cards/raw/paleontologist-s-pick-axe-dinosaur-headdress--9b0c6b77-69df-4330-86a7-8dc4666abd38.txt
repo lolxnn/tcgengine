@@ -1,0 +1,20 @@
+name: Paleontologist's Pick-Axe // Dinosaur Headdress
+oracle_id: 9b0c6b77-69df-4330-86a7-8dc4666abd38
+layout: transform
+faces: 2
+face 1: Paleontologist's Pick-Axe
+  mana_cost: {2}
+  type_line: Artifact — Equipment
+  oracle_text:
+    Whenever equipped creature attacks, draw a card, then discard a card.
+    Equip {1}
+    Craft with one or more creatures {5} ({5}, Exile this artifact, Exile one or more creatures you control and/or creature cards from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Dinosaur Headdress
+  mana_cost: 
+  type_line: Artifact — Equipment
+  oracle_text:
+    When this Equipment enters, attach it to target creature you control.
+    As this Equipment becomes attached to a creature, choose an exiled creature card used to craft this Equipment.
+    Equipped creature is a copy of the last chosen card.
+    Equip {2}
+keywords: Craft, Transform, Equip

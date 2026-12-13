@@ -1,0 +1,6 @@
+name: Dorothea, Vengeful Victim // Dorothea's Retribution
+oracle_id: 2cef4171-8151-4ee9-83a7-bcb5116451bf
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Although the token is attacking, it was never declared as an attacking creature (for purposes of abilities that trigger whenever a creature attacks, for example, like training).
+- 2021-11-19 (wotc): You declare which player or planeswalker the token is attacking as you put it onto the battlefield. It doesn't have to be the same player or planeswalker the enchanted creature is attacking.

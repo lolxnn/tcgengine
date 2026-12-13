@@ -1,0 +1,17 @@
+(card "Saheeli's Lattice"
+  (oracle-id "ef8df503-6160-4e40-a689-49e97fd56cd0")
+  (cost {1}{R})
+  (types artifact)
+  ; When this artifact enters, you may discard a card. If you do, draw two cards.
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 2)))
+  ; Craft with one or more Dinosaurs {4}{R} ({4}{R}, Exile this artifact, Exile one or more Dinosaurs you control and/or Dinosaur cards from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials (subtype dinosaur) :min 1) (cost {4}{R}))
+  (back-face "Mastercraft Raptor"
+    (types artifact creature)
+    (subtypes dinosaur)
+    (colors red)
+    (pt 0 4)
+    ; Mastercraft Raptor's power is equal to the total power of the exiled cards used to craft it.
+    (static (affect this (cda-pt (sum-over c (used-to-craft this) (power c)) 4)))))

@@ -1,0 +1,16 @@
+(card "Lunar Rejection"
+  (oracle-id "d2f693d9-f338-41d6-b7e2-ddaa5f4bcc3b")
+  (cost {1}{U})
+  (types instant)
+  ; Cleave {3}{U}
+  (keyword cleave (cost {3}{U}))
+  ; Return target [Wolf or Werewolf] creature to its owner's hand.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature (or (subtype wolf) (subtype werewolf)))))
+    (move t :to hand)
+    (draw you 1))
+  (spell :via cleave
+    (target t (permanents creature))
+    (move t :to hand)
+    (draw you 1)))

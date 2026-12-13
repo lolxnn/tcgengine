@@ -170,9 +170,6 @@ events are batches of their own; an as-enters `choose` offers the entering objec
   don't look back (603.10) are judged with an Equipment still attached to a creature sacrificed as a cost, before 704.5n
   unattaches it (Illusionist's Bracers copies that ability; XMage known); `(enchanted)` keeps the stale attachment for
   the look-back dies triggers.
-- From gap round 10 (2026-12-12): "choose one; if the additional cost was paid, choose both instead" (Pyrrhic Strike)
-  behaves exactly as `(choose-one :entwine …)` with an optional cost labelled `entwine`, but the label is a keyword's
-  name: blocked (`prose/choose-all-modes-if-cost-paid`) until the owner decides on a neutral form (e.g. `:entwine NAME`).
   The XMage runner auto-pays with the first mana ability, even one that produces nothing then (Plaza of Heroes), and
   `activate` can't tell two abilities with the same start of cost text ("{T}, Blight 1" / "{T}, Blight 2"). The
   mandatory `(blight P N)` verb lets P choose a creature that can't have the counters (701.68a reads "put … on a

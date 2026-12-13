@@ -1,0 +1,17 @@
+(card "Green Goblin, Back for More"
+  (oracle-id "622fbc01-9099-4b6c-b2ce-e41247fc7355")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin human villain)
+  (pt 4 4)
+  ; Flying, menace
+  (keyword flying)
+  (keyword menace)
+  ; At the beginning of combat on your turn, you may discard a card. If you do, each opponent discards a card.
+  (triggered (step-begins beginning-of-combat :of you)
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid
+      (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d)))))
+  ; Mayhem {3}{B}{B} (You may cast this card from your graveyard for {3}{B}{B} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {3}{B}{B}))

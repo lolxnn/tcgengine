@@ -1,0 +1,5 @@
+name: Wolfkin Outcast // Wedding Crasher
+oracle_id: ac3d07cd-88c4-4e22-9d86-f92d34f406d4
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Wolfkin Outcast costs {2} less to cast if you control a Wolf or Werewolf even if it's currently night.

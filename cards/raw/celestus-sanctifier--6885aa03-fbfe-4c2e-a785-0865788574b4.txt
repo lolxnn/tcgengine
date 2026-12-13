@@ -1,0 +1,9 @@
+name: Celestus Sanctifier
+oracle_id: 6885aa03-fbfe-4c2e-a785-0865788574b4
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Cleric
+power/toughness: 3/2
+oracle_text:
+  If it's neither day nor night, it becomes day as this creature enters.
+  Whenever day becomes night or night becomes day, look at the top two cards of your library. Put one of them into your graveyard.

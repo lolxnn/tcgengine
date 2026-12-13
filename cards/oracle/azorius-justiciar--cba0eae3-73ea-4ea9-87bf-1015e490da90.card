@@ -1,0 +1,10 @@
+(card "Azorius Justiciar"
+  (oracle-id "cba0eae3-73ea-4ea9-87bf-1015e490da90")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, detain up to two target creatures your opponents control. (Until your next turn, those creatures can't attack or block and their activated abilities can't be activated.)
+  (triggered (enters _ (is this))
+    (target ts (permanents (and creature (controlled-by (opponents)))) :up-to 2)
+    (detain ts)))

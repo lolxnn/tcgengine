@@ -1,0 +1,10 @@
+name: Chameleon, Master of Disguise
+oracle_id: 1ce239f2-79ad-4a30-8e8f-f985045f78dc
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Human Shapeshifter Villain
+power/toughness: 2/3
+oracle_text:
+  You may have Chameleon enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise.
+  Mayhem {2}{U} (You may cast this card from your graveyard for {2}{U} if you discarded it this turn. Timing rules still apply.)
+keywords: Mayhem

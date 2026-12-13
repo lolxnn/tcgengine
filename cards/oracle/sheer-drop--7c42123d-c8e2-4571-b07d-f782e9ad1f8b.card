@@ -1,0 +1,12 @@
+(card "Sheer Drop"
+  (oracle-id "7c42123d-c8e2-4571-b07d-f782e9ad1f8b")
+  (cost {2}{W})
+  (types sorcery)
+  ; Destroy target tapped creature.
+  ; Awaken 3—{5}{W} (If you cast this spell for {5}{W}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {5}{W})
+  (spell
+    (target t (permanents (and creature tapped)))
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (destroy t)
+    (awaken l 3)))

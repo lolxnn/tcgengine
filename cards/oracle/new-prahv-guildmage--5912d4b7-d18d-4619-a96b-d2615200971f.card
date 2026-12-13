@@ -1,0 +1,14 @@
+(card "New Prahv Guildmage"
+  (oracle-id "5912d4b7-d18d-4619-a96b-d2615200971f")
+  (cost {W}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; {W}{U}: Target creature gains flying until end of turn.
+  (activated (cost {W}{U})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword flying)))))
+  ; {3}{W}{U}: Detain target nonland permanent an opponent controls. (Until your next turn, that permanent can't attack or block and its activated abilities can't be activated.)
+  (activated (cost {3}{W}{U})
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (detain t)))

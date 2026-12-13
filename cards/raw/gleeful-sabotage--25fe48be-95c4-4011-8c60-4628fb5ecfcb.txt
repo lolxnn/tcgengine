@@ -1,0 +1,9 @@
+name: Gleeful Sabotage
+oracle_id: 25fe48be-95c4-4011-8c60-4628fb5ecfcb
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Destroy target artifact or enchantment.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

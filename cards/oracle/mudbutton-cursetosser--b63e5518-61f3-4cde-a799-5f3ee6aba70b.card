@@ -1,0 +1,14 @@
+(card "Mudbutton Cursetosser"
+  (oracle-id "b63e5518-61f3-4cde-a799-5f3ee6aba70b")
+  (cost {B})
+  (types creature)
+  (subtypes goblin warlock)
+  (pt 2 1)
+  ; As an additional cost to cast this spell, behold a Goblin or pay {2}. (To behold a Goblin, choose a Goblin you control or reveal a Goblin card from your hand.)
+  (additional-cost (cost (one-of (cost (behold (subtype goblin))) (cost {2}))))
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; When this creature dies, destroy target creature an opponent controls with power 2 or less.
+  (triggered (dies _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)) (power <= 2))))
+    (destroy t)))

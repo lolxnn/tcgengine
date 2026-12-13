@@ -154,7 +154,10 @@ impl Game {
     pub(crate) fn free_faces(&self, card: ObjectId) -> Vec<CastFace> {
         let Some(d) = self.state.object(card).map(|o| o.card) else { return Vec::new() };
         if self.db.halves_of(d).is_some() {
-            return alloc::vec![CastFace::Half(0), CastFace::Half(1)];
+            // 702.127a: an aftermath half, only from a graveyard.
+            let graveyard = self.state.object(card).is_some_and(|o| o.zone == Zone::Graveyard);
+            let after = self.aftermath_half(d).filter(|_| !graveyard);
+            return [0, 1].into_iter().filter(|&h| Some(h) != after).map(CastFace::Half).collect();
         }
         let mut faces = Vec::new();
         if !self.chars(card).is_some_and(|c| c.is(CardType::Land)) && !self.db.def(d).has_type(CardType::Land) {

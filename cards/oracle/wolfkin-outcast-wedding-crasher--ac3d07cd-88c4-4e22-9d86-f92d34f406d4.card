@@ -1,0 +1,23 @@
+(card "Wolfkin Outcast"
+  (oracle-id "ac3d07cd-88c4-4e22-9d86-f92d34f406d4")
+  (cost {5}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 5 4)
+  ; This spell costs {2} less to cast if you control a Wolf or Werewolf.
+  (static :zone stack
+    :if (exists (permanents (and (or (subtype wolf) (subtype werewolf)) (controlled-by you))))
+    (cost-reduction (is this) 2))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Wedding Crasher"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 6 5)
+    ; Whenever this creature or another Wolf or Werewolf you control dies, draw a card.
+    (triggered (dies _
+        (or (is this) (and (or (subtype wolf) (subtype werewolf)) (controlled-by you))))
+      (draw you 1))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

@@ -1,0 +1,11 @@
+name: Skarrgan Hellkite
+oracle_id: bfbe28a2-b656-4575-8b7e-9dbc22f8d4bc
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Flying
+  {3}{R}: This creature deals 2 damage divided as you choose among one or two targets. Activate only if this creature has a +1/+1 counter on it.
+keywords: Flying, Riot

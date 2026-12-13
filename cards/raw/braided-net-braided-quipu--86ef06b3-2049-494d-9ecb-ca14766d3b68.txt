@@ -1,0 +1,18 @@
+name: Braided Net // Braided Quipu
+oracle_id: 86ef06b3-2049-494d-9ecb-ca14766d3b68
+layout: transform
+faces: 2
+face 1: Braided Net
+  mana_cost: {2}{U}
+  type_line: Artifact
+  oracle_text:
+    This artifact enters with three net counters on it.
+    {T}, Remove a net counter from this artifact: Tap another target nonland permanent. Its activated abilities can't be activated for as long as it remains tapped.
+    Craft with artifact {1}{U}
+face 2: Braided Quipu
+  mana_cost: 
+  type_line: Artifact
+  color_indicator: U
+  oracle_text:
+    {3}{U}, {T}: Draw a card for each artifact you control, then put this artifact into its owner's library third from the top.
+keywords: Craft, Transform

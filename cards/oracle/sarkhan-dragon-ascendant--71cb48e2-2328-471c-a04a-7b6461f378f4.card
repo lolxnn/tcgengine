@@ -1,0 +1,15 @@
+(card "Sarkhan, Dragon Ascendant"
+  (oracle-id "71cb48e2-2328-471c-a04a-7b6461f378f4")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human druid)
+  (pt 2 2)
+  ; When Sarkhan enters, you may behold a Dragon. If you do, create a Treasure token. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (behold (subtype dragon))) :by you :optional))
+    (if paid (create-treasures 1)))
+  ; Whenever a Dragon you control enters, put a +1/+1 counter on Sarkhan. Until end of turn, Sarkhan becomes a Dragon in addition to his other types and gains flying.
+  (triggered (enters _ (and (subtype dragon) (controlled-by you)))
+    (put-counters this +1/+1 1)
+    (effect :end-of-turn (affect this (add-subtypes dragon) (add-ability (keyword flying))))))

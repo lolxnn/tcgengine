@@ -1,0 +1,11 @@
+name: Mudbutton Cursetosser
+oracle_id: b63e5518-61f3-4cde-a799-5f3ee6aba70b
+layout: normal
+mana_cost: {B}
+type_line: Creature — Goblin Warlock
+power/toughness: 2/1
+oracle_text:
+  As an additional cost to cast this spell, behold a Goblin or pay {2}. (To behold a Goblin, choose a Goblin you control or reveal a Goblin card from your hand.)
+  This creature can't block.
+  When this creature dies, destroy target creature an opponent controls with power 2 or less.
+keywords: Behold

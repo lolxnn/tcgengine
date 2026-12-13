@@ -1,0 +1,9 @@
+name: Earthen Arms
+oracle_id: 2146fa14-dc6a-4e13-bed0-dda235784ee6
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Put two +1/+1 counters on target permanent.
+  Awaken 4—{6}{G} (If you cast this spell for {6}{G}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

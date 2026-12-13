@@ -1,0 +1,9 @@
+name: Electro's Bolt
+oracle_id: e9222f89-e495-4502-bb0c-f5e802686b01
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Electro's Bolt deals 4 damage to target creature.
+  Mayhem {1}{R} (You may cast this card from your graveyard for {1}{R} if you discarded it this turn. Timing rules still apply.)
+keywords: Mayhem

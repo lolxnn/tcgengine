@@ -1,0 +1,17 @@
+(card "Analyze the Pollen"
+  (oracle-id "ec7d550b-9e13-4249-89c7-6ad43f71ea11")
+  (cost {G})
+  (types sorcery)
+  ; As an additional cost to cast this spell, you may collect evidence 8. (Exile cards with total mana value 8 or greater from your graveyard.)
+  (static :zone stack
+    (affect this (optional-cost (cost (collect-evidence 8)) :as collect-evidence)))
+  ; Search your library for a basic land card. If evidence was collected, instead search your library for a creature or land card. Reveal that card, put it into your hand, then shuffle.
+  (spell
+    (if (holds this (cast-via collect-evidence))
+      (search c you library (or creature land) 1)
+      (reveal c)
+      (move c :to hand)
+      :else (search d you library (and land (supertype basic)) 1)
+      (reveal d)
+      (move d :to hand))
+    (shuffle you)))

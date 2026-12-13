@@ -1,0 +1,18 @@
+(card "Way of the Wildspeaker"
+  (oracle-id "501580b9-692c-4804-be34-012a25ba8adf")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Way of the Wildspeaker enters, empower Jace 7. (Put seven loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (triggered (enters _ (is this)) (empower-jace you 7))
+  ; Planeswalkers you control have "[−4]: Create a 4/4 green Beast creature token with trample."
+  (static
+    (affect (permanents (and planeswalker (controlled-by you)))
+      (add-ability (loyalty-ability -4
+          (create-tokens 1
+            (token "Beast"
+              (types creature)
+              (subtypes beast)
+              (colors green)
+              (pt 4 4)
+              (keyword trample))))))))

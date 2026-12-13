@@ -1,0 +1,11 @@
+name: Widow's Bite
+oracle_id: 39f2a632-30d2-4b35-9e7f-fef27713a4f7
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.)
+  Choose one. If this spell was cast using teamwork, choose both instead.
+  • Target creature gains deathtouch until end of turn.
+  • Target creature gets -2/-2 until end of turn.
+keywords: Teamwork

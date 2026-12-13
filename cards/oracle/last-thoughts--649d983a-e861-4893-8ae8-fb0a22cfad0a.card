@@ -1,0 +1,10 @@
+(card "Last Thoughts"
+  (oracle-id "649d983a-e861-4893-8ae8-fb0a22cfad0a")
+  (cost {3}{U})
+  (types sorcery)
+  ; Draw a card.
+  ; Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+  (spell
+    (draw you 1)
+    (cipher))
+  (keyword cipher))

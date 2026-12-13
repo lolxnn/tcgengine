@@ -1,0 +1,11 @@
+name: Izoni, Center of the Web
+oracle_id: 8074afbf-190b-4a24-b939-cc559bdffe38
+layout: normal
+mana_cost: {4}{B}{G}
+type_line: Legendary Creature — Elf Detective
+power/toughness: 5/4
+oracle_text:
+  Menace
+  Whenever Izoni enters or attacks, you may collect evidence 4. If you do, create two 2/1 black and green Spider creature tokens with reach and menace.
+  Sacrifice four tokens: Surveil 2, then draw two cards. You gain 2 life.
+keywords: Collect evidence, Surveil, Menace

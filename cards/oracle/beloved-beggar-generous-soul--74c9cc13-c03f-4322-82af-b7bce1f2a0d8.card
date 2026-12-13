@@ -1,0 +1,18 @@
+(card "Beloved Beggar"
+  (oracle-id "74c9cc13-c03f-4322-82af-b7bce1f2a0d8")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human peasant)
+  (pt 0 4)
+  ; Disturb {4}{W}{W}
+  (keyword disturb (cost {4}{W}{W}))
+  (back-face "Generous Soul"
+    (types creature)
+    (subtypes spirit)
+    (colors white)
+    (pt 4 4)
+    ; Flying, vigilance
+    (keyword flying)
+    (keyword vigilance)
+    ; If Generous Soul would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

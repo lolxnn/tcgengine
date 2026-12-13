@@ -1,0 +1,15 @@
+(card "Vraska's Final Mercy"
+  (oracle-id "7799413d-e313-4a05-ad28-f4c926c26d28")
+  (cost {B}{B})
+  (types sorcery)
+  ; Choose one —
+  ; • You lose 2 life. Destroy target creature or planeswalker.
+  ; • You lose 2 life. Empower Jace 6. (Put six loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (spell
+    (choose-one (mode
+        (target t (permanents (or creature planeswalker)))
+        (lose-life you 2)
+        (destroy t))
+      (mode
+        (lose-life you 2)
+        (empower-jace you 6)))))

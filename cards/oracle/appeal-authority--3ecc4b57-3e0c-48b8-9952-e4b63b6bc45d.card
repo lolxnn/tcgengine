@@ -1,0 +1,21 @@
+(card "Appeal // Authority"
+  (oracle-id "3ecc4b57-3e0c-48b8-9952-e4b63b6bc45d")
+  (half "Appeal"
+    (cost {G})
+    (types sorcery)
+    ; Until end of turn, target creature gains trample and gets +X/+X, where X is the number of creatures you control.
+    (spell
+      (target t creature-permanent)
+      (let n (count (permanents (and creature (controlled-by you)))))
+      (effect :end-of-turn (affect t (add-ability (keyword trample)) (modify-pt n n)))))
+  (half "Authority"
+    (cost {1}{W})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Tap up to two target creatures your opponents control. Creatures you control gain vigilance until end of turn.
+    (spell
+      (target ts (permanents (and creature (controlled-by (opponents)))) :up-to 2)
+      (tap ts)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance)))))))

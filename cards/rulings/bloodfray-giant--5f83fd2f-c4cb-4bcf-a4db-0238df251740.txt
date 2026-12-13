@@ -1,0 +1,8 @@
+name: Bloodfray Giant
+oracle_id: 5f83fd2f-c4cb-4bcf-a4db-0238df251740
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): A creature with unleash can’t block if it has any +1/+1 counter on it, not just one put on it by the unleash ability.
+- 2013-04-15 (wotc): Putting a +1/+1 counter on a creature with unleash that’s already blocking won’t remove it from combat. It will continue to block.
+- 2013-04-15 (wotc): The unleash ability applies no matter where the creature is entering the battlefield from.
+- 2013-04-15 (wotc): You make the choice to have the creature with unleash enter the battlefield with a +1/+1 counter or not as it’s entering the battlefield. At that point, it’s too late for a player to respond to the creature spell by trying to counter it, for example.

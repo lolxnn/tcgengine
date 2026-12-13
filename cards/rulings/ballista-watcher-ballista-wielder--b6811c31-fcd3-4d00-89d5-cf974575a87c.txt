@@ -1,0 +1,5 @@
+name: Ballista Watcher // Ballista Wielder
+oracle_id: b6811c31-fcd3-4d00-89d5-cf974575a87c
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): The activated abilities of Ballista Watcher and Ballista Wielder are completely independent of one another. For example, if you activate Ballista Watcher's ability targeting a creature and then it becomes night, the targeted creature can still block this turn. Conversely, if you resolve Ballista Wielder's ability targeting a creature, transforming it into Ballista Watcher won't allow the creature dealt damage this way to block.

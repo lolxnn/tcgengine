@@ -1,0 +1,13 @@
+(card "Ondu Rising"
+  (oracle-id "01081f81-f588-43ab-8d47-13593aa19ce1")
+  (cost {1}{W})
+  (types sorcery)
+  ; Whenever a creature attacks this turn, it gains lifelink until end of turn.
+  ; Awaken 4—{4}{W} (If you cast this spell for {4}{W}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {4}{W})
+  (spell
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (delayed (attacks x creature)
+      :this-turn
+      (effect :end-of-turn (affect x (add-ability (keyword lifelink)))))
+    (awaken l 4)))

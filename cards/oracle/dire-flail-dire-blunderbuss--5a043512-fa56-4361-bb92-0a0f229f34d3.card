@@ -1,0 +1,27 @@
+(card "Dire Flail"
+  (oracle-id "5a043512-fa56-4361-bb92-0a0f229f34d3")
+  (cost {R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip {1}
+  (keyword equip {1})
+  ; Craft with artifact {3}{R}{R} ({3}{R}{R}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {3}{R}{R}))
+  (back-face "Dire Blunderbuss"
+    (types artifact)
+    (subtypes equipment)
+    (colors red)
+    ; Equipped creature gets +3/+0 and has "Whenever this creature attacks, you may sacrifice an artifact other than Dire Blunderbuss. When you do, this creature deals damage equal to its power to target creature."
+    (static
+      (affect (enchanted)
+        (modify-pt 3 0)
+        (add-ability (triggered (attacks _ (is this))
+            (as paid
+              (pay (cost (sacrifice _
+                    (permanents (and artifact (controlled-by you) (not (is granter))))))
+                :by you :optional))
+            (if paid (reflexive (target t (permanents creature)) (damage this (power this) t)))))))
+    ; Equip {1}
+    (keyword equip {1})))

@@ -1,0 +1,9 @@
+name: Extract a Confession
+oracle_id: 96480e86-70a8-401d-abf8-a7d509311b73
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, you may collect evidence 6. (Exile cards with total mana value 6 or greater from your graveyard.)
+  Each opponent sacrifices a creature of their choice. If evidence was collected, instead each opponent sacrifices a creature with the greatest power among creatures they control.
+keywords: Collect evidence

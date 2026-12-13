@@ -1,0 +1,10 @@
+(card "Sadistic Slash"
+  (oracle-id "0e471b6d-4ba4-46aa-a802-81e401cbfa56")
+  (cost {3}{B})
+  (types instant)
+  ; Target creature gets -5/-5 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -5 -5))))
+  ; Mayhem {1}{B} (You may cast this card from your graveyard for {1}{B} if you discarded it this turn.)
+  (keyword mayhem {1}{B}))

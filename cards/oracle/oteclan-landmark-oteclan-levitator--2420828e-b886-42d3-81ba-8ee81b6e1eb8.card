@@ -1,0 +1,19 @@
+(card "Oteclan Landmark"
+  (oracle-id "2420828e-b886-42d3-81ba-8ee81b6e1eb8")
+  (cost {W})
+  (types artifact)
+  ; When this artifact enters, scry 2.
+  (triggered (enters _ (is this)) (scry you 2))
+  ; Craft with artifact {2}{W} ({2}{W}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {2}{W}))
+  (back-face "Oteclan Levitator"
+    (types artifact creature)
+    (subtypes golem)
+    (colors white)
+    (pt 1 4)
+    ; Flying
+    (keyword flying)
+    ; Whenever this creature attacks, target attacking creature without flying gains flying until end of turn.
+    (triggered (attacks _ (is this))
+      (target t (permanents (and creature attacking (not (has flying)))))
+      (effect :end-of-turn (affect t (add-ability (keyword flying)))))))

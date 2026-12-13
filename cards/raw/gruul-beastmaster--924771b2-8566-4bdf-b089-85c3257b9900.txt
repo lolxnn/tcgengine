@@ -1,0 +1,10 @@
+name: Gruul Beastmaster
+oracle_id: 924771b2-8566-4bdf-b089-85c3257b9900
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Whenever this creature attacks, another target creature you control gets +X/+0 until end of turn, where X is this creature's power.
+keywords: Riot

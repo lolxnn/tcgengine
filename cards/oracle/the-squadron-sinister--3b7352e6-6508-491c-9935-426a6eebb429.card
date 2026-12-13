@@ -1,0 +1,18 @@
+(card "The Squadron Sinister"
+  (oracle-id "3b7352e6-6508-491c-9935-426a6eebb429")
+  (cost {5}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human villain)
+  (pt 5 5)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Other Villains you control get +2/+2 and have flying and haste.
+  (static
+    (affect (permanents (and (subtype villain) other (controlled-by you)))
+      (modify-pt 2 2)
+      (add-ability (keyword flying))
+      (add-ability (keyword haste))))
+  ; Mayhem {3}{U}{R} (You may cast this card from your graveyard for {3}{U}{R} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {3}{U}{R}))

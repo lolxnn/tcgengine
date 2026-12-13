@@ -1,0 +1,11 @@
+name: Carnage, Crimson Chaos
+oracle_id: c0efafc6-8ffb-4908-ae64-3f391722370a
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Legendary Creature — Symbiote Villain
+power/toughness: 4/3
+oracle_text:
+  Trample
+  When Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains "This creature attacks each combat if able" and "When this creature deals combat damage to a player, sacrifice it."
+  Mayhem {B}{R}
+keywords: Mayhem, Trample

@@ -1,0 +1,9 @@
+name: Dig Up
+oracle_id: ae96fe7e-8d89-4f44-9cc4-3c9b124fdc4b
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): A cleave cost is an alternative cost that's paid instead of the spell's mana cost. Casting a spell for its cleave cost doesn't change the spell's mana value.
+- 2021-11-19 (wotc): If an effect allows you to “cast a spell without paying its mana cost,” you can't cast that spell for its cleave cost.
+- 2021-11-19 (wotc): If you cast a spell for its cleave cost, that spell doesn't have any of the text in square brackets while it's on the stack.
+- 2021-11-19 (wotc): If you paid the cleave cost, you must put a card into your hand as Dig Up resolves (assuming there is at least one card in your library).
+- 2021-11-19 (wotc): You can't cast a spell for both its cleave cost and another alternative cost. For example, if an effect gives an Alchemist's Retrieval in your graveyard a flashback cost of {U}, you can't cast it from your graveyard for its cleave cost.

@@ -1,0 +1,9 @@
+name: Rejuvenation Chamber
+oracle_id: c1ebe189-db71-47cd-a763-8cb8c305383a
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Fading 2 (This artifact enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  {T}: You gain 2 life.
+keywords: Fading

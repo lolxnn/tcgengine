@@ -1,0 +1,9 @@
+name: Roil Spout
+oracle_id: ebc1d343-26f1-4d85-ac3a-610da24c990e
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Sorcery
+oracle_text:
+  Put target creature on top of its owner's library.
+  Awaken 4—{4}{W}{U} (If you cast this spell for {4}{W}{U}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

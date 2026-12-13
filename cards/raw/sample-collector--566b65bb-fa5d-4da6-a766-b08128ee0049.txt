@@ -1,0 +1,9 @@
+name: Sample Collector
+oracle_id: 566b65bb-fa5d-4da6-a766-b08128ee0049
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Troll Detective
+power/toughness: 2/3
+oracle_text:
+  Whenever this creature attacks, you may collect evidence 3. When you do, put a +1/+1 counter on target creature you control. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)
+keywords: Collect evidence

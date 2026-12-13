@@ -1,0 +1,9 @@
+name: Hidden Strings
+oracle_id: a50737d7-dd2d-40da-817c-f913f76b5011
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  You may tap or untap target permanent, then you may tap or untap another target permanent.
+  Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+keywords: Cipher

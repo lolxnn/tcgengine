@@ -1,0 +1,12 @@
+name: Mistbind Clique
+oracle_id: d1946f91-0653-4647-b3de-95d78b9597c4
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Faerie Wizard
+power/toughness: 4/4
+oracle_text:
+  Flash
+  Flying
+  Champion a Faerie (When this enters, sacrifice it unless you exile another Faerie you control. When this leaves the battlefield, that card returns to the battlefield.)
+  When a Faerie is championed with this creature, tap all lands target player controls.
+keywords: Flying, Champion, Flash

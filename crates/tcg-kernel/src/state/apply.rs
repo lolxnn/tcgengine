@@ -68,7 +68,7 @@ impl State {
                 match pl.library.last().copied() {
                     None => pl.drew_from_empty = true,
                     Some(top) => {
-                        let new = self.relocate(db, top, Zone::Hand, Position::Top, false, None)?;
+                        let new = self.relocate(top, Zone::Hand, Position::Top, false, None)?;
                         *card = Some(new);
                         self.core.drawn_this_turn.push(new);
                         visibility = Visibility::Private {
@@ -83,6 +83,8 @@ impl State {
                 // 610.3: a linked object that moves is no longer linked; nor is a leaving source's.
                 let gone = *object;
                 self.core.links.retain(|(_, x, _)| *x != gone);
+                // 702.99c: encoded only while the card stays in exile and the creature on the battlefield.
+                self.core.encoded.retain(|&(c, on)| c != gone && on != gone);
                 *card = Some(o.card);
                 *from = o.zone;
                 // 716.3d: an Adventure that resolves is exiled, and its controller may cast it.
@@ -98,7 +100,7 @@ impl State {
                 let commander_cast = (*from == Zone::Command && *to == Zone::Stack && env.cause == Cause::Cast)
                     .then_some(o.instance)
                     .filter(|i| self.core.commanders.iter().any(|(x, _)| x == i));
-                let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
+                let moved = self.relocate(*object, *to, *position, *tapped, *controller)?;
                 if let Some(p) = adventure {
                     self.core.adventures.push((moved, p));
                 }
@@ -129,6 +131,13 @@ impl State {
                         && let Some(n) = self.core.objects.get_mut(moved.0)
                     {
                         n.transformed = true;
+                    }
+                }
+                // 702.167c: returned by a craft ability, the permanent was crafted with the materials.
+                if let Some(i) = self.core.crafting.iter().position(|(x, _)| x == object) {
+                    let (_, materials) = self.core.crafting.remove(i);
+                    if *to == Zone::Battlefield {
+                        self.core.crafted_with.extend(materials.into_iter().map(|m| (moved, m)));
                     }
                 }
                 // 614.12a: what was chosen or set up as it entered belongs to the permanent.
@@ -668,6 +677,19 @@ impl State {
                 }
             }
             Event::Link { source, object, auto } => self.core.links.push((*source, *object, *auto)),
+            // 702.99b: the card exiled by the move it accompanies (or already in exile).
+            Event::Encode { card, on } => {
+                let id = if self.core.objects.get(card.0).is_some() {
+                    *card
+                } else {
+                    self.follow(*card, same_batch).unwrap_or(*card)
+                };
+                let zone = |o: ObjectId| self.core.objects.get(o.0).map(|x| x.zone);
+                if zone(id) == Some(Zone::Exile) && zone(*on) == Some(Zone::Battlefield) {
+                    self.core.encoded.retain(|(c, _)| *c != id);
+                    self.core.encoded.push((id, *on));
+                }
+            }
             // 702.26b: treated as though it doesn't exist; no zone change.
             // 725.1a: abilities that triggered before the process began and aren't on the stack yet
             // cease to exist (those its own events trigger are found after this batch, 725.1f).
@@ -991,7 +1013,12 @@ impl State {
                 }
             }
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),
+            Event::DayNight { to, .. } => self.core.day_night = Some(*to),
             Event::ExtraTurn { player } => self.core.extra_turns.push(*player),
+            Event::WillBeCrafted { object, materials } => {
+                self.core.crafting.retain(|(x, _)| x != object);
+                self.core.crafting.push((*object, materials.clone()));
+            }
             // It shows its back face from now (the move onto the battlefield follows): 614.12.
             Event::WillEnterTransformed { object } => {
                 self.core.enter_transformed.push(*object);
@@ -1257,6 +1284,7 @@ impl State {
                 // 610.3: what it exiled until it leaves stays linked (it returns, 800.4a then
                 // 610.3); links to it as the exiled object end.
                 self.core.links.retain(|(_, x, _)| *x != gone);
+                self.core.encoded.retain(|&(c, on)| c != gone && on != gone);
                 self.core.memory.retain(|(x, _)| *x != gone);
                 self.core.modes_chosen.retain(|(x, ..)| *x != gone);
                 self.core.phased.retain(|&x| x != gone);
@@ -1319,7 +1347,6 @@ impl State {
     /// 400.7: the object leaves its zone and a new object enters `to`.
     pub(super) fn relocate(
         &mut self,
-        db: &CardDb,
         id: ObjectId,
         to: Zone,
         position: Position,
@@ -1385,9 +1412,10 @@ impl State {
             down_as: if stays_down { old.down_as } else { crate::state::FaceDown::Plain },
             // 712.8a, 712.3: a modal double-faced card cast or played back face up stays so onto the
             // stack and the battlefield, from whatever zone (exile, the command zone: cascade, "you may
-            // play that card"); anywhere else (and any other card) it is front face up.
+            // play that card"); anywhere else it is front face up. 712.8a, 712.10, 702.146b: so does a
+            // nonmodal one cast transformed (disturb): outside the battlefield it is back face up only
+            // as it is being cast.
             transformed: old.transformed
-                && db.def(old.card).modal
                 && old.zone != Zone::Battlefield
                 && matches!(to, Zone::Stack | Zone::Battlefield)
                 // 707.8a: a token created with its back face up.

@@ -1,0 +1,16 @@
+name: Appeal // Authority
+oracle_id: 3ecc4b57-3e0c-48b8-9952-e4b63b6bc45d
+layout: split
+faces: 2
+face 1: Appeal
+  mana_cost: {G}
+  type_line: Sorcery
+  oracle_text:
+    Until end of turn, target creature gains trample and gets +X/+X, where X is the number of creatures you control.
+face 2: Authority
+  mana_cost: {1}{W}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Tap up to two target creatures your opponents control. Creatures you control gain vigilance until end of turn.
+keywords: Aftermath

@@ -1,0 +1,15 @@
+(card "Cruel Alliance"
+  (oracle-id "6897f9e0-f654-4c0a-9fda-2ad4e264bf9a")
+  (cost {2}{B})
+  (types sorcery)
+  ; Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  (keyword teamwork 2)
+  ; Exile target creature with mana value 3 or less. If this spell was cast using teamwork, instead exile target creature and you gain 3 life.
+  (spell
+    (target a (permanents (and creature (mana-value <= 3)))
+      :if (not (holds this (cast-via teamwork))))
+    (target b creature-permanent :if (holds this (cast-via teamwork)))
+    (if (holds this (cast-via teamwork))
+      (exile b)
+      (gain-life you 3)
+      :else (exile a))))

@@ -1,0 +1,9 @@
+(card "Campus Crier"
+  (oracle-id "c1a9d60f-a469-48f9-8f1c-3ca5ae86bd64")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human advisor)
+  (pt 3 1)
+  ; {1}, Exile this card from your graveyard: Empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  (activated (cost {1} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
+    (empower-jace you 2)))

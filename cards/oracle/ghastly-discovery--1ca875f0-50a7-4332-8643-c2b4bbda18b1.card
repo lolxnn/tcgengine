@@ -1,0 +1,11 @@
+(card "Ghastly Discovery"
+  (oracle-id "1ca875f0-50a7-4332-8643-c2b4bbda18b1")
+  (cost {2}{U})
+  (types sorcery)
+  ; Draw two cards, then discard a card.
+  (spell
+    (draw you 2)
+    (choose d (cards-in you hand) :by you :hidden)
+    (discard d))
+  ; Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it.)
+  (keyword conspire))

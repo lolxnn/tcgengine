@@ -1,0 +1,9 @@
+name: Firmament Sage
+oracle_id: 57163ade-fe89-4ba0-98a9-daeeed5badb9
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/3
+oracle_text:
+  If it's neither day nor night, it becomes day as this creature enters.
+  Whenever day becomes night or night becomes day, draw a card.

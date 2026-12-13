@@ -1,0 +1,15 @@
+(card "Unnatural Moonrise"
+  (oracle-id "df33b298-9e4b-4522-96e5-c8d8d6af2bb4")
+  (cost {R}{G})
+  (types sorcery)
+  ; It becomes night. Until end of turn, target creature gets +1/+0 and gains trample and "Whenever this creature deals combat damage to a player, draw a card."
+  (spell
+    (target t creature-permanent)
+    (become-night)
+    (effect :end-of-turn
+      (affect t (modify-pt 1 0)
+        (add-ability (keyword trample))
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+            (draw you 1))))))
+  ; Flashback {2}{R}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {2}{R}{G}))

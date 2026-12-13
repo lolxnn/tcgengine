@@ -1,0 +1,19 @@
+name: Dire Flail // Dire Blunderbuss
+oracle_id: 5a043512-fa56-4361-bb92-0a0f229f34d3
+layout: transform
+faces: 2
+face 1: Dire Flail
+  mana_cost: {R}
+  type_line: Artifact — Equipment
+  oracle_text:
+    Equipped creature gets +2/+0.
+    Equip {1}
+    Craft with artifact {3}{R}{R} ({3}{R}{R}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Dire Blunderbuss
+  mana_cost: 
+  type_line: Artifact — Equipment
+  color_indicator: R
+  oracle_text:
+    Equipped creature gets +3/+0 and has "Whenever this creature attacks, you may sacrifice an artifact other than Dire Blunderbuss. When you do, this creature deals damage equal to its power to target creature."
+    Equip {1}
+keywords: Craft, Transform, Equip

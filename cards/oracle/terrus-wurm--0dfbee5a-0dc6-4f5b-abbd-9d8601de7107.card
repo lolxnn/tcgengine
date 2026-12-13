@@ -1,0 +1,8 @@
+(card "Terrus Wurm"
+  (oracle-id "0dfbee5a-0dc6-4f5b-abbd-9d8601de7107")
+  (cost {6}{B})
+  (types creature)
+  (subtypes zombie wurm)
+  (pt 5 5)
+  ; Scavenge {6}{B} ({6}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+  (keyword scavenge {6}{B}))

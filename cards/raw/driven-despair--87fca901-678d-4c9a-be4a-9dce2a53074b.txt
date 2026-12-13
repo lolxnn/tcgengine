@@ -1,0 +1,16 @@
+name: Driven // Despair
+oracle_id: 87fca901-678d-4c9a-be4a-9dce2a53074b
+layout: split
+faces: 2
+face 1: Driven
+  mana_cost: {1}{G}
+  type_line: Sorcery
+  oracle_text:
+    Until end of turn, creatures you control gain trample and "Whenever this creature deals combat damage to a player, draw a card."
+face 2: Despair
+  mana_cost: {1}{B}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Until end of turn, creatures you control gain menace and "Whenever this creature deals combat damage to a player, that player discards a card."
+keywords: Aftermath

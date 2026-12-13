@@ -188,6 +188,8 @@ enum Assert {
     ManaValue(String, u32),
     /// 726: who is the monarch (`None`: nobody).
     Monarch(Option<PlayerId>),
+    /// 732.1: day, night, or neither (`None`).
+    DayNight(Option<tcg_kernel::DayNight>),
     /// How many cards of that name (or any, `-`) the player owns in the command zone (408, 903.6).
     Command(PlayerId, Option<String>, usize),
     /// 903.10a: the combat damage the commander of that name has dealt to the player over the game.
@@ -362,6 +364,15 @@ fn adventure_named(g: &Game, o: ObjectId, n: &str) -> bool {
     card.and_then(|c| g.db().get(c)).and_then(|d| d.adventure.as_ref()).is_some_and(|a| a.name == n)
 }
 
+/// Whether the object is a double-faced card whose back face is named `n` (712.8a: "… using Disturb" casts it
+/// transformed).
+fn back_named(g: &Game, o: ObjectId, n: &str) -> bool {
+    let v = g.view(Audience::Omniscient);
+    let mut zones = v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)).chain(&v.exile);
+    let card = zones.find(|x| x.id == o).and_then(|x| x.card);
+    card.and_then(|c| g.db().get(c)).and_then(|d| d.back.as_ref()).is_some_and(|b| b.name == n)
+}
+
 fn norm(s: &str) -> String {
     s.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_lowercase()
 }
@@ -421,7 +432,9 @@ fn cost_text(c: &tcg_ir::Cost) -> String {
             Tap => "{T}".into(),
             Sacrifice { .. } => "Sacrifice".into(),
             Discard { .. } => "Discard".into(),
-            ExileFrom { .. } | ExileX { .. } => "Exile".into(),
+            ExileFrom { .. } | ExileX { .. } | Materials { .. } => "Exile".into(),
+            CollectEvidence(_) => "Collect evidence".into(),
+            Behold { .. } => "Behold".into(),
             PayLife(k) => format!("Pay {k} life"),
             PayEnergy(_) => "Pay".into(),
             Loyalty(k) if *k > 0 => format!("+{k}"),
@@ -518,6 +531,11 @@ fn ability_matches(
             let printed = t.find('{').map(|i| &t[i..]).filter(|m| m.ends_with('}'));
             return printed.is_none_or(|m| instance.is_none_or(|c| norm(&cost_text(c)) == m));
         }
+        // "{5}:": a keyword's ability XMage names by its cost, not by the keyword: one after its first
+        // (reconfigure's unattach ability, 702.151a; its attach ability is "Reconfigure").
+        if let Some(printed) = t.strip_suffix(':').filter(|m| m.starts_with('{') && m.ends_with('}')) {
+            return ability > 0 && instance.is_some_and(|c| norm(&cost_text(c)) == norm(printed));
+        }
         return !t.is_empty() && (t.starts_with(&k) || k.starts_with(&t));
     }
     let Some(tcg_ir::Ability::Activated { cost, program, .. }) =
@@ -533,6 +551,10 @@ fn ability_matches(
         return activated == 1;
     }
     let ours = norm(&cost_text(cost));
+    // "Craft" (702.167a): the ability the keyword compiles to, named by the keyword.
+    if norm(t).starts_with("craft") {
+        return program.body.iter().any(|s| matches!(s, tcg_ir::Stmt::Verb(tcg_ir::Verb::CraftReturn(..))));
+    }
     if norm(t).starts_with("equip") {
         return format!("{program:?}").contains("Attach")
             && t.split_whitespace().nth(1).is_none_or(|m| ours == norm(m));
@@ -897,6 +919,7 @@ fn run_logged(
                             .trim_end_matches(" using Morph")
                             .trim_end_matches(" using Disguise")
                             .trim_end_matches(" using bestow")
+                            .trim_end_matches(" using Disturb")
                             .trim_end_matches(" with overload")
                             .trim_end_matches(" with Warp")
                             .trim_end_matches(" with Blitz")
@@ -915,7 +938,7 @@ fn run_logged(
                     // XMage casts some spells through an "activate" step ("Cast Abolish"): a cast.
                     "activate" if arg(5).starts_with("Cast ") => {
                         let card = arg(5)["Cast ".len()..].to_string();
-                        if let Err(o) = id(card.trim_end_matches(" with overload")) {
+                        if let Err(o) = id(card.trim_end_matches(" with overload").trim_end_matches(" using Disturb")) {
                             return o;
                         }
                         let ts = l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default();
@@ -1251,6 +1274,9 @@ fn run_logged(
                             let (card, way) = match card.split_once(" using ") {
                                 Some((c, "Prototype")) => (c, tcg_kernel::CastFace::Prototype),
                                 Some((c, "bestow")) => (c, tcg_kernel::CastFace::Bestow),
+                                // "BACK FACE NAME using Disturb": cast transformed, named by its back face
+                                // (702.146a, 712.8a).
+                                Some((c, "Disturb")) => (c, tcg_kernel::CastFace::Back),
                                 Some((c, "Morph" | "Disguise")) => {
                                     down_want = true;
                                     (c, tcg_kernel::CastFace::Front)
@@ -1275,8 +1301,16 @@ fn run_logged(
                                 }
                                 None => card,
                             };
-                            let mut r =
-                                legal.iter().find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card))).cloned();
+                            let mut r = match way {
+                                tcg_kernel::CastFace::Back => legal
+                                    .iter()
+                                    .find(|r| matches!(r, Response::Cast(o) if back_named(&g, *o, card)))
+                                    .cloned(),
+                                _ => legal
+                                    .iter()
+                                    .find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card)))
+                                    .cloned(),
+                            };
                             face_want = Some(way);
                             // 709.3: a split card cast by one half's name is cast as that half.
                             if let Some(Response::Cast(o)) = &r
@@ -1329,8 +1363,26 @@ fn run_logged(
                                 // Adventure): begin the cast on a copy of the game and read its ways.
                                 Some(card) => legal.iter().any(|r| {
                                     let Response::Cast(o) = r else { return false };
-                                    let want = if named(&g, *o, card) {
-                                        tcg_kernel::CastFace::Front
+                                    let disturb = card.strip_suffix(" using Disturb");
+                                    let want = if let Some(b) = disturb {
+                                        if !back_named(&g, *o, b) {
+                                            return false;
+                                        }
+                                        tcg_kernel::CastFace::Back
+                                    } else if named(&g, *o, card) {
+                                        // 709.3: a split card is checked by the half named.
+                                        g.view(Audience::Omniscient)
+                                            .players
+                                            .iter()
+                                            .flat_map(|p| p.hand.iter().chain(p.graveyard.iter()))
+                                            .chain(g.view(Audience::Omniscient).exile.iter())
+                                            .find(|x| x.id == *o)
+                                            .and_then(|x| x.card)
+                                            .and_then(|c| g.db().get(c))
+                                            .and_then(|d| d.halves.iter().position(|h| h.name == card))
+                                            .map_or(tcg_kernel::CastFace::Front, |h| {
+                                                tcg_kernel::CastFace::Half(h as u8)
+                                            })
                                     } else if adventure_named(&g, *o, card) {
                                         tcg_kernel::CastFace::Adventure
                                     } else {
@@ -1356,7 +1408,7 @@ fn run_logged(
                                             .stack
                                             .last()
                                             .and_then(|x| probe.chars(x.id))
-                                            .is_none_or(|c| c.name == card),
+                                            .is_none_or(|c| c.name == disturb.unwrap_or(card)),
                                     }
                                 }),
                                 None => legal.iter().any(|r| match r {
@@ -1369,17 +1421,24 @@ fn run_logged(
                                     }
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     Response::TurnFaceUp(_) => face_up_text(&g, r, text),
+                                    // `check "Activate TEXT"`: TEXT names the ability as `activate` does.
                                     Response::Activate { source, card, ability, nth } => ability_matches(
                                         db,
                                         *card,
                                         *ability,
-                                        text,
+                                        text.strip_prefix("Activate ").unwrap_or(text),
                                         g.instance_cost(*source, *card, *ability, *nth).as_ref(),
                                     ),
                                     Response::ActivateMana {
                                         ability: tcg_kernel::ManaAbility::Printed { card, ability },
                                         ..
-                                    } => ability_matches(db, *card, *ability, text, None),
+                                    } => ability_matches(
+                                        db,
+                                        *card,
+                                        *ability,
+                                        text.strip_prefix("Activate ").unwrap_or(text),
+                                        None,
+                                    ),
                                     _ => false,
                                 }),
                             };
@@ -2262,6 +2321,13 @@ fn parse_assert(l: &[Sx]) -> Option<Assert> {
             Some(Sx::Atom(a, _)) if a == "none" => Some(Assert::Monarch(None)),
             x => x.and_then(who).map(|p| Assert::Monarch(Some(p))),
         },
+        // `(assert day-night day)`, `night`, `neither`.
+        "day-night" if l.len() == 3 => match l.get(2) {
+            Some(Sx::Atom(a, _)) if a == "day" => Some(Assert::DayNight(Some(tcg_kernel::DayNight::Day))),
+            Some(Sx::Atom(a, _)) if a == "night" => Some(Assert::DayNight(Some(tcg_kernel::DayNight::Night))),
+            Some(Sx::Atom(a, _)) if a == "neither" => Some(Assert::DayNight(None)),
+            _ => None,
+        },
         // `(assert command A "Name" 1)`, `(assert command A - 0)`.
         "command" => l
             .get(2)
@@ -2474,6 +2540,9 @@ fn eval_assert(g: &Game, log: &[Asked], a: &Assert) -> Result<(), String> {
             g.monarch().map_or("none".into(), |p| player_name(p).to_string()),
             want.map_or("none".into(), |p| player_name(p).to_string())
         )),
+        Assert::DayNight(want) => {
+            (g.day_night() == *want).then_some(()).ok_or(format!("day/night: {:?}, expected {want:?}", g.day_night()))
+        }
         Assert::Command(p, c, n) => {
             let k =
                 v.command.iter().filter(|o| o.controller == *p && c.as_ref().is_none_or(|c| name_is(o.id, c))).count();

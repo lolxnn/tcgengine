@@ -1,0 +1,9 @@
+name: Dispelling Exhale
+oracle_id: dd3a4b64-0987-4e9b-a18d-c54365438857
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, you may behold a Dragon. (You may choose a Dragon you control or reveal a Dragon card from your hand.)
+  Counter target spell unless its controller pays {2}. If a Dragon was beheld, counter that spell unless its controller pays {4} instead.
+keywords: Behold

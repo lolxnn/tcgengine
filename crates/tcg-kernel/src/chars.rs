@@ -59,18 +59,37 @@ impl AbilityInst {
         AbilityInst { def, args: Vec::new(), provenance: Provenance::Printed }
     }
     /// A small stable number for this instance's identity (rule keys, 116.2d): a printed
-    /// ability keeps its index; another instance mixes in its provenance.
+    /// ability keeps its index; another instance mixes in its provenance. A printed keyword's
+    /// index counts within the keyword's definition, so it mixes in the keyword and its arguments:
+    /// two keywords' rules are different rule objects (616.1e: modular and riot on one permanent
+    /// each apply; 614.5 bars only the rule already applied).
     pub(crate) fn ident(&self, index: u32) -> u32 {
-        match self.provenance {
-            Provenance::Printed => index,
-            p => {
-                let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-                for b in alloc::format!("{p:?}{index}").bytes() {
-                    h = (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
+        // FNV-1a, written to without allocating (this runs on every characteristics pass).
+        struct Fnv(u64);
+        impl core::fmt::Write for Fnv {
+            fn write_str(&mut self, s: &str) -> core::fmt::Result {
+                for b in s.bytes() {
+                    self.0 = (self.0 ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
                 }
-                (h as u32) | 0x8000_0000
+                Ok(())
             }
         }
+        use core::fmt::Write as _;
+        let mut h = Fnv(0xcbf2_9ce4_8422_2325);
+        match (self.provenance, &self.def) {
+            (Provenance::Printed, AbilityRef::Keyword(k)) => {
+                let _ = h.write_str(k);
+                if !self.args.is_empty() {
+                    let _ = write!(h, "{:?}", self.args);
+                }
+                let _ = write!(h, "{index}");
+            }
+            (Provenance::Printed, _) => return index,
+            (p, _) => {
+                let _ = write!(h, "{p:?}{index}");
+            }
+        }
+        (h.0 as u32) | 0x8000_0000
     }
 }
 
@@ -694,6 +713,10 @@ impl Game {
             }
             _ => c,
         };
+        // 202.3b: cast transformed, a nonmodal back face has its front face's mana value (disturb).
+        if face == CastFace::Back && !self.db.def(o.card).modal {
+            c.mana_value = self.db.def(o.card).mana_cost.map_or(0, |m| m.mana_value());
+        }
         // 601.2f, 702.51a: "[PRED] spells you cast have [keyword]", for the spell it would be.
         for (k, args, source) in self.spells_have(id, you) {
             c.abilities.push(AbilityInst {
@@ -1730,6 +1753,12 @@ impl Game {
                                             || matches!(r, Rule::Replace {
                                                 action: tcg_ir::ReplaceAction::Modify(cs), ..
                                             } if cs.iter().any(|c| matches!(c, tcg_ir::Change::WithCounters(..))))
+                                            // 702.136b riot, 702.82 devour, unleash: an "as it enters" choice is
+                                            // made for each instance (Rhythm of the Wild's ruling: two riots give
+                                            // two counters, a counter and haste, or haste twice).
+                                            || matches!(r, Rule::Replace {
+                                                action: tcg_ir::ReplaceAction::AsEnters(_), ..
+                                            })
                                     }),
                                     _ => false,
                                 })

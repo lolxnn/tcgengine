@@ -1,0 +1,24 @@
+(card "Idol of the Deep King"
+  (oracle-id "e7ba349e-b9c1-4373-b79f-755688138b7c")
+  (cost {2}{R})
+  (types artifact)
+  ; Flash
+  (keyword flash)
+  ; When this artifact enters, it deals 2 damage to any target.
+  (triggered (enters _ (is this))
+    (target t any-target)
+    (damage this 2 t))
+  ; Craft with artifact {2}{R} ({2}{R}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {2}{R}))
+  (back-face "Sovereign's Macuahuitl"
+    (types artifact)
+    (subtypes equipment)
+    (colors red)
+    ; When this Equipment enters, attach it to target creature you control.
+    (triggered (enters _ (is this))
+      (target c (permanents (and creature (controlled-by you))))
+      (attach this c))
+    ; Equipped creature gets +2/+0.
+    (static (affect (enchanted) (modify-pt 2 0)))
+    ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+    (keyword equip {2})))

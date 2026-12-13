@@ -15,7 +15,7 @@ pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Re
     Ok(p)
 }
 
-/// (target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q | :divide-evenly Q]
+/// (target NAME SET [:up-to N | :count N | :any-number | :if COND] [:min N] [:divide Q | :divide-evenly Q]
 /// [:other-than EARLIER]): one target slot (601.2c).
 pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Target, Error> {
     let l = list(f, "(target NAME SET …)")?;
@@ -32,6 +32,19 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
     // creatures", "X target creatures"), evaluated as the targets are chosen. (Before it was
     // supported, a computed `:up-to` was silently read as one target: Nyssa of Traken, c1.)
     let mut count = None;
+    // 601.2c (702.113b, 702.174a, 702.194c): `:if COND`, a target chosen only if COND holds as targets are chosen
+    // ("if this spell's awaken cost was paid, … target land you control"): one target, else none. The same
+    // program as `:count (count (when COND you))`.
+    if let Some(c) = named.get("if").copied().flatten() {
+        if named.contains_key("count") || named.contains_key("up-to") || named.contains_key("any-number") {
+            return err(c, ":if is one target or none: not with :count, :up-to or :any-number");
+        }
+        let s = c.span();
+        let when = Sx::List(vec![Sx::Atom("when".into(), s), c.clone(), Sx::Atom("you".into(), s)], s);
+        let (e, t) = expr(&Sx::List(vec![Sx::Atom("count".into(), s), when], s), cx)?;
+        expect(c, t, &[Ty::Int], "a condition")?;
+        count = Some((e, true));
+    }
     for (k, exact) in [("up-to", false), ("count", true)] {
         if let Some(v) = named.get(k).copied().flatten()
             && num(k).is_none()
@@ -200,6 +213,7 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         header.mode = Some(b);
         header.modes_any = std::mem::take(&mut cx.modes_any);
         header.modes_any_if = cx.modes_any_if.take();
+        header.modes_all_if = cx.modes_all_if.take();
         header.modes_count = cx.modes_count.take();
         header.modes_up_to = cx.modes_up_to.take();
         header.entwine = std::mem::take(&mut cx.entwine);
@@ -358,7 +372,9 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
             //: (one-of COST COST…)
             //: One of these costs, the payer's choice ("Equip—Pay {3} or remove a counter", 601.2b). Only in an
             //: activated ability's cost or a spell's additional cost ("As an additional cost to cast this spell,
-            //: sacrifice a creature or discard a card"), chosen as the spell is cast among those that can be paid.
+            //: sacrifice a creature or discard a card"), chosen as the spell is cast among those that can be paid. Also
+            //: the cost argument of a keyword that uses it only as its activated abilities' whole cost
+            //: ("Reconfigure—Pay {2} or {E}{E}{E}": `(keyword reconfigure (cost (one-of (cost {2}) (cost (pay-energy 3)))))`).
             "one-of" => {
                 let mut costs = Vec::new();
                 for p in &pos {
@@ -372,7 +388,7 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 if costs.len() < 2 || !cx.one_of {
                     return err(
                         part,
-                        "(one-of COST COST…), in an activated ability's cost or a spell's additional cost",
+                        "(one-of COST COST…), in an activated ability's cost or a spell's additional cost (or a keyword's activation cost)",
                     );
                 }
                 c.parts.push(CostPart::OneOf(costs));
@@ -417,6 +433,45 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 let (from, _) = expr(&set, cx)?;
                 let bind = cx.bind_name(name, Ty::Object, BindKind::Live, Blank::Allowed)?;
                 c.parts.push(CostPart::Blight { bind, from, n });
+            }
+            //: (collect-evidence N)
+            //: "Collect evidence N" (701.59a): the payer exiles any number of cards from their graveyard with total
+            //: mana value N or greater, chosen one at a time as it's paid (once they are enough, they may stop or
+            //: go on). N is a number or an expression read as the cost is paid (a spell's targets are chosen by
+            //: then: "where X is the total mana value of the permanents this spell targets"). A player who can't
+            //: can't choose to (701.59b): neither an optional cost (`(optional-cost … :as collect-evidence)`, "As
+            //: an additional cost …, you may collect evidence 6", read by `(cast-via collect-evidence)`: "if evidence
+            //: was collected", 701.59c) nor `(pay … :optional)` ("you may collect evidence 4. If you do") is
+            //: offered then. Paying it is collecting evidence: `(acts p you :action collect-evidence)` triggers.
+            //: The exiled cards are linked to the object the cost was paid for (`(linked)`, 607.2a, 607.2q).
+            //: Ward—Collect evidence 4 is `(keyword ward (cost (collect-evidence 4)))`.
+            "collect-evidence" => {
+                let [n] = pos[..] else { return err(part, "(collect-evidence N)") };
+                let (e, t) = expr(n, cx)?;
+                expect(n, t, &[Ty::Int], "a number")?;
+                c.parts.push(CostPart::CollectEvidence(e));
+            }
+            //: (behold PRED [:exile])
+            //: "Behold a [quality]" (701.4a): the payer reveals a card matching PRED from their hand or chooses a
+            //: permanent matching PRED they control; with neither, it can't be paid (nor chosen as an optional
+            //: cost). The quality is judged as the player beholds (701.4b): "if a Dragon was beheld" is the
+            //: optional cost's `(cast-via NAME)` (`(optional-cost (cost (behold (subtype dragon))) :as behold)`),
+            //: whatever the object is later. `:exile`: "behold a [quality] and exile it": the card or permanent
+            //: is exiled, linked to the object the cost was paid for: a spell's link passes to the permanent it
+            //: becomes, which reads it with `(linked)` ("return the exiled card to its owner's hand", 607.2q).
+            //: "Behold a Kithkin or pay {2}" is `(one-of (cost (behold (subtype kithkin))) (cost {2}))`.
+            "behold" => {
+                let [p] = pos[..] else { return err(part, "(behold PRED [:exile])") };
+                let span = part.span();
+                let a = |s: &str| Sx::Atom(s.into(), span);
+                let l = |items: Vec<Sx>| Sx::List(items, span);
+                let set = l(vec![
+                    a("union"),
+                    l(vec![a("cards-in"), a("you"), a("hand"), p.clone()]),
+                    l(vec![a("permanents"), l(vec![a("and"), p.clone(), l(vec![a("controlled-by"), a("you")])])]),
+                ]);
+                let (from, _) = expr(&set, cx)?;
+                c.parts.push(CostPart::Behold { from, exile: named.contains_key("exile") });
             }
             //: (mana-x Q)
             //: Q generic mana more, Q an expression read when the cost is fixed: "pay {X}" during resolution,
@@ -686,7 +741,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                     (Ty::Int, BindKind::Result)
                 }
                 Stmt::Verb(Verb::CopySpell { .. } | Verb::CopyCard(_)) => (Ty::Object, BindKind::Moved),
-                Stmt::Verb(Verb::FlipCoin(_)) => (Ty::Bool, BindKind::Result),
+                Stmt::Verb(Verb::FlipCoin(_) | Verb::EnterWithCounters(..)) => (Ty::Bool, BindKind::Result),
                 Stmt::Verb(Verb::RollDie(..) | Verb::AddPhases(_)) => (Ty::Int, BindKind::Result),
                 Stmt::Verb(_) | Stmt::Together(_) => (Ty::Objects, BindKind::Moved),
                 Stmt::ForEach { .. } => (Ty::Objects, BindKind::Live),
@@ -895,11 +950,13 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind_name(name, Ty::Int, BindKind::Result, Blank::Refused)?;
             Stmt::ChooseValue { bind, domain, by, of }
         }
-        //: (choose-one [:one-or-more | :one-or-more-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)
+        //: (choose-one [:one-or-more | :one-or-more-if COND | :all-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)
         //: A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the
         //: stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d);
         //: `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as
-        //: the modes are chosen, else one. `:up-to N`: "choose up to N" (N the number of modes: "choose any
+        //: the modes are chosen, else one. `:all-if COND`, "choose one; if COND, choose both instead": every mode
+        //: if COND holds as the modes are chosen, else one; an optional cost it reads, `(cast-via NAME)`, is
+        //: announced before the modes (601.2b). `:up-to N`: "choose up to N" (N the number of modes: "choose any
         //: number"), at most N different modes; a triggered ability may choose none and is then removed from
         //: the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`):
         //: one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)`
@@ -922,7 +979,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                     "(choose-one …) must be the whole body: modes are chosen as it's put on the stack (700.2)",
                 );
             }
-            const USAGE: &str = "(choose-one [:one-or-more | :one-or-more-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode …) …)";
+            const USAGE: &str = "(choose-one [:one-or-more | :one-or-more-if COND | :all-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode …) …)";
             let number = |i: usize, at_least: u8| -> Result<u8, Error> {
                 l.get(i)
                     .and_then(Sx::atom)
@@ -932,6 +989,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             };
             let (mut one_or_more, mut entwine, mut spree, mut repeat) = (false, false, false, false);
             let (mut cond_any, mut count, mut up_to, mut pawprints, mut unchosen) = (None, None, None, None, None);
+            let mut cond_all = None;
             let mut i = 1;
             while let Some(a) = l.get(i).and_then(Sx::atom) {
                 match a {
@@ -944,6 +1002,15 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                         let (e, t) = expr(c, cx)?;
                         expect(c, t, &[Ty::Bool], "a condition")?;
                         cond_any = Some(e);
+                        i += 1;
+                    }
+                    // Every mode if COND holds as the modes are chosen, else one ("choose one; if this
+                    // spell was cast using teamwork, choose both instead").
+                    ":all-if" => {
+                        let c = l.get(i + 1).ok_or_else(|| Error { message: USAGE.into(), span: x.span() })?;
+                        let (e, t) = expr(c, cx)?;
+                        expect(c, t, &[Ty::Bool], "a condition")?;
+                        cond_all = Some(e);
                         i += 1;
                     }
                     // 700.2: "choose two": exactly N different modes.
@@ -971,12 +1038,25 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 }
                 i += 1;
             }
-            let kinds = [one_or_more, cond_any.is_some(), count.is_some(), up_to.is_some(), pawprints.is_some(), spree];
+            let kinds = [
+                one_or_more,
+                cond_any.is_some(),
+                cond_all.is_some(),
+                count.is_some(),
+                up_to.is_some(),
+                pawprints.is_some(),
+                spree,
+            ];
             if kinds.iter().filter(|k| **k).count() > 1 {
                 return err(
                     x,
-                    format!("one of :one-or-more, :one-or-more-if, :count, :up-to, :pawprints, :spree: {USAGE}"),
+                    format!(
+                        "one of :one-or-more, :one-or-more-if, :all-if, :count, :up-to, :pawprints, :spree: {USAGE}"
+                    ),
                 );
+            }
+            if cond_all.is_some() && (entwine || repeat || unchosen.is_some()) {
+                return err(x, ":all-if with :entwine, :repeat or :unchosen");
             }
             if repeat && count.or(up_to).or(pawprints).is_none() {
                 return err(
@@ -991,6 +1071,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             cx.modes_count = count;
             cx.modes_up_to = up_to;
             cx.modes_any_if = cond_any.clone();
+            cx.modes_all_if = cond_all.clone();
             let any = kinds.iter().any(|k| *k) || entwine;
             let modes = &l[i..];
             // Each mode's options and its number of copies (700.2d).

@@ -1,0 +1,65 @@
+# n	oracle_id	name
+1	271d8db6-8606-46d7-9812-75aa22fcfd8e	Alchemist's Gambit
+2	8651da8e-9b2c-4530-a521-aea490ad88d4	Alchemist's Retrieval
+3	3ecc4b57-3e0c-48b8-9952-e4b63b6bc45d	Appeal // Authority
+4	c6bb4b41-8dae-429a-b928-ae9d39c74711	Baithook Angler // Hook-Haunt Drifter
+5	74c9cc13-c03f-4322-82af-b7bce1f2a0d8	Beloved Beggar // Generous Soul
+6	5e1bd17d-3825-45c0-9e7c-6887b7e2cb5c	Binding Geist // Spectral Binding
+7	8845ba0d-c2f4-49e4-b06e-54a06a8297e0	Brine Comber // Brinebound Gift
+8	c21d1ca3-3d19-4b4d-bbfa-07b5b7bcea4b	Chaplain of Alms // Chapel Shieldgeist
+9	16da9e4b-c6ee-4e70-8653-31ca147f3b01	Claim // Fame
+10	56fd8895-3be2-4591-86fa-87567d9cdc14	Commit // Memory
+11	8fe7436b-2467-486e-8a2d-7cbf21a65da9	Consign // Oblivion
+12	5d0b8dc6-f4b6-4650-805d-4240d4a4ab82	Covert Cutpurse // Covetous Geist
+13	8f3e6554-eb8a-4096-81a3-2411186d9cb4	Covetous Castaway // Ghostly Castigator
+14	98a5bf1a-1088-4339-9a9b-6ee5e4956cf1	Cut // Ribbons
+15	45802eb2-6848-416c-95e0-c1c1ea0620d0	Dennick, Pious Apprentice // Dennick, Pious Apparition
+16	7ebde396-6672-491a-a6ce-1de49b12379b	Destined // Lead
+17	0a154fb2-9f23-4c22-baee-728492385d6d	Devoted Grafkeeper // Departed Soulkeeper
+18	ae96fe7e-8d89-4f44-9cc4-3c9b124fdc4b	Dig Up
+19	2fcd5779-7234-49e3-b3c5-ebc07db74462	Distracting Geist // Clever Distraction
+20	2cef4171-8151-4ee9-83a7-bcb5116451bf	Dorothea, Vengeful Victim // Dorothea's Retribution
+21	efe4194a-b3c5-4308-abfe-553e035f5e64	Dread Fugue
+22	87fca901-678d-4c9a-be4a-9dce2a53074b	Driven // Despair
+23	389bcb9f-4e66-4704-9968-a1c1574ec2c8	Drogskol Infantry // Drogskol Armaments
+24	7bc3f92f-68a2-4934-afc4-89f6d0e8cf98	Dusk // Dawn
+25	ed8184f8-f6a7-4f97-9f4e-bf72077af754	Failure // Comply
+26	830e3e37-a80c-4b0e-b9af-393ad4ca01d7	Faithbound Judge // Sinner's Judgment
+27	2ab857cc-64b9-4115-8fa5-6dfae9edbdb5	Farm // Market
+28	83094dd2-b8e9-4753-a8a0-657b446def60	Fierce Retribution
+29	ba88575a-4b9a-40cd-abbc-4539912c9455	Galedrifter // Waildrifter
+30	ab5b697b-ab62-4ee7-a10e-cc937fef3095	Grind // Dust
+31	d2d753d4-3bb7-4503-8cc0-8f948b7a461e	Gutter Skulker // Gutter Shortcut
+32	03d3fee8-f7de-4152-8c18-6d279cc6c125	Heaven // Earth
+33	abcb5b99-bf5e-402f-97a2-abb1ab39dd72	Indulge // Excess
+34	5f1386d5-b802-46b2-9803-275621ebda80	Inspired Idea
+35	47543892-4d60-4c6b-a6a4-69b9172af01e	Insult // Injury
+36	493b2820-c250-48bd-9f3c-e1b5639ee101	Katilda, Dawnhart Martyr // Katilda's Rising Dawn
+37	ee049bf3-b31c-4dcc-996f-bb076848432b	Kindly Ancestor // Ancestor's Embrace
+38	67a025eb-6e65-435c-becb-b51085175292	Lantern Bearer // Lanterns' Lift
+39	06a1c404-d76f-4206-8740-7ad7488fac33	Lantern Flare
+40	dff5d16f-3a41-4873-8188-076e77f18c75	Leave // Chance
+41	d2f693d9-f338-41d6-b7e2-ddaa5f4bcc3b	Lunar Rejection
+42	0761a0e7-d443-4bab-bb15-307c83d4a6a1	Lunarch Veteran // Luminous Phantom
+43	51233ade-70cd-4539-9f41-5ffab761da54	Malevolent Hermit // Benevolent Geist
+44	5768fe50-a134-492c-a725-5ed02610c39f	Mirrorhall Mimic // Ghastly Mimicry
+45	4d0a0027-53b3-45a1-8736-f0ac86b19342	Mischievous Catgeist // Catlike Curiosity
+46	600db821-4210-4996-a3f7-e05a143e50c2	Mourning Patrol // Morning Apparition
+47	980f6341-3c13-4405-8550-b838b228f788	Mouth // Feed
+48	bf276236-18a6-4a48-b47d-5227832d26e6	Never // Return
+49	9a52c1ea-35ac-4028-8c1f-b7971c1df886	Onward // Victory
+50	13c90d78-cfb1-4d40-a35e-1fd170450b45	Overwhelmed Archivist // Archive Haunt
+51	d9763c75-75f7-4766-8cca-84c899796e3c	Parasitic Grasp
+52	d41987b0-2ea0-4cc7-8608-70c486db76eb	Path of Peril
+53	fed7a6ad-68d8-4923-9ef0-619f73bfd6c2	Prepare // Fight
+54	c2c66419-c2ca-4259-afc6-eaec6d3bb897	Rags // Riches
+55	e2b152ea-82d5-465e-8e13-3d62aacd6692	Reason // Believe
+56	cac993d5-28a1-48b6-9c2f-f216cb5f521d	Reduce // Rubble
+57	7db22241-fe43-4071-9af9-de1cf394f7f5	Refuse // Cooperate
+58	f18d8939-7ee8-4a44-a1c8-6ae3a08f52fd	Road // Ruin
+59	6dd7e861-7ae2-49e6-a9ab-8fd761939e22	Spring // Mind
+60	4ae2750e-3650-42df-a539-ea4cb72fa136	Start // Finish
+61	0b1f2522-960c-405f-9622-4cadbc7ba545	Struggle // Survive
+62	4db96d32-b4c2-44e9-a73f-aca7dad279b6	Twinblade Geist // Twinblade Invocation
+63	a4630da0-fe9b-4ead-9621-eac4b7825c35	Wash Away
+64	378567f8-7aef-42b6-853e-8591641052e8	Winged Portent

@@ -1,0 +1,11 @@
+(card "Evidence Examiner"
+  (oracle-id "a3468804-26ad-4919-b030-a1906a7029e8")
+  (cost {G}{U})
+  (types creature)
+  (subtypes merfolk detective)
+  (pt 2 2)
+  ; At the beginning of combat on your turn, you may collect evidence 4. (Exile cards with total mana value 4 or greater from your graveyard.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (pay (cost (collect-evidence 4)) :by you :optional))
+  ; Whenever you collect evidence, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (acts you :action collect-evidence) (investigate)))

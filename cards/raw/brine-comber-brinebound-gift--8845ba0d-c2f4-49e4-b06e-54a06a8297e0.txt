@@ -1,0 +1,20 @@
+name: Brine Comber // Brinebound Gift
+oracle_id: 8845ba0d-c2f4-49e4-b06e-54a06a8297e0
+layout: transform
+faces: 2
+face 1: Brine Comber
+  mana_cost: {1}{W}{U}
+  type_line: Creature — Spirit
+  power/toughness: 1/1
+  oracle_text:
+    Whenever this creature enters or becomes the target of an Aura spell, create a 1/1 white Spirit creature token with flying.
+    Disturb {W}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Brinebound Gift
+  mana_cost: 
+  type_line: Enchantment — Aura
+  color_indicator: UW
+  oracle_text:
+    Enchant creature
+    Whenever this Aura enters or enchanted creature becomes the target of an Aura spell, create a 1/1 white Spirit creature token with flying.
+    If this Aura would be put into a graveyard from anywhere, exile it instead.
+keywords: Transform, Enchant, Disturb

@@ -1,0 +1,29 @@
+(card "Faithbound Judge"
+  (oracle-id "830e3e37-a80c-4b0e-b9af-393ad4ca01d7")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes spirit soldier)
+  (pt 4 4)
+  ; Defender, flying, vigilance
+  (keyword defender)
+  (keyword flying)
+  (keyword vigilance)
+  ; At the beginning of your upkeep, if this creature has two or fewer judgment counters on it, put a judgment counter on it.
+  (triggered (step-begins upkeep :of you) :if (<= (counters this judgment) 2)
+    (put-counters this judgment 1))
+  ; As long as this creature has three or more judgment counters on it, it can attack as though it didn't have defender.
+  (static :if (>= (counters this judgment) 3) (affect this (attacks-despite-defender)))
+  ; Disturb {5}{W}{W}
+  (keyword disturb (cost {5}{W}{W}))
+  (back-face "Sinner's Judgment"
+    (types enchantment)
+    (subtypes aura curse)
+    (colors white)
+    ; Enchant player
+    (enchant player)
+    ; At the beginning of your upkeep, put a judgment counter on this Aura. Then if there are three or more judgment counters on it, enchanted player loses the game.
+    (triggered (step-begins upkeep :of you)
+      (put-counters this judgment 1)
+      (if (>= (counters this judgment) 3) (lose-game (enchanted-player))))
+    ; If Sinner's Judgment would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

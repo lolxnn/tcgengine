@@ -1,0 +1,19 @@
+name: Visage of Dread // Dread Osseosaur
+oracle_id: 7cad43df-31c9-47b5-bc05-4a0f6544b396
+layout: transform
+faces: 2
+face 1: Visage of Dread
+  mana_cost: {1}{B}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, target opponent reveals their hand. You choose an artifact or creature card from it. That player discards that card.
+    Craft with two creatures {5}{B} ({5}{B}, Exile this artifact, Exile the two from among creatures you control and/or creature cards in your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Dread Osseosaur
+  mana_cost: 
+  type_line: Creature — Dinosaur Skeleton Horror
+  power/toughness: 5/4
+  color_indicator: B
+  oracle_text:
+    Menace
+    Whenever this creature enters or attacks, you may mill two cards. (You may put the top two cards of your library into your graveyard.)
+keywords: Craft, Transform, Menace, Mill

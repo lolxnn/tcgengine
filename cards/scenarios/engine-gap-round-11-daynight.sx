@@ -1,0 +1,230 @@
+; Gap round 11 (2026-12-13), bundle DAYNIGHT: day and night (732), daybound and nightbound (702.145).
+; Turn order A, B, C: turn 1 is A's, 2 B's, 3 C's, 4 A's.
+
+; 702.145d: a daybound permanent makes it day; 732.2a: night after a turn whose active player cast nothing.
+(test "daybound: casting Tavern Ruffian makes it day, which stays day after a turn with a spell"
+  (player A (hand "Tavern Ruffian") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Tavern Ruffian" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert day-night day))
+  (assert day-night day)
+  (assert permanents A "Tavern Ruffian" 1)
+  (stop 2 upkeep))
+(test
+  "732.2a: day becomes night after B's turn without a spell; Tavern Ruffian transforms (702.145b)"
+  (player A (hand "Tavern Ruffian") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Tavern Ruffian" ())
+  (action 1 precombat-main A wait)
+  (check 2 end B (assert day-night day))
+  (assert day-night night)
+  (assert permanents A "Tavern Smasher" 1)
+  (assert pt A "Tavern Smasher" 6 5)
+  (stop 3 upkeep))
+; 732.2a, n players: the previous turn's active player, not whoever cast spells in it.
+(test "732.2a: A's two spells in B's turn don't count; B cast none, so it becomes night (3 players)"
+  (player A (hand "Memnite" "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Tavern Ruffian" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main A cast "Lightning Bolt" ((player C)))
+  (action 2 precombat-main A wait)
+  (action 2 precombat-main A cast "Lightning Bolt" ((player C)))
+  (action 2 precombat-main A wait)
+  (check 2 end B (assert day-night day))
+  (assert day-night night)
+  (assert permanents A "Tavern Smasher" 1)
+  (assert life C 14)
+  (stop 3 upkeep))
+(test
+  "732.2a: the turn's active player is read for each turn: C's spell keeps it day after C's turn"
+  (player A (battlefield "Tavern Ruffian"))
+  (player B (hand "Memnite"))
+  (player C (hand "Ornithopter"))
+  (action 1 precombat-main A wait)
+  (check 2 upkeep B (assert day-night night))
+  (action 2 precombat-main B cast "Memnite" ())
+  (action 2 precombat-main B wait)
+  (check 3 upkeep C (assert day-night night))
+  (action 3 precombat-main C cast "Ornithopter" ())
+  (action 3 precombat-main C wait)
+  (assert day-night night)
+  (assert permanents A "Tavern Smasher" 1)
+  (stop 4 upkeep))
+; 732.2b: night becomes day after two spells by the previous turn's active player.
+(test
+  "732.2b: night becomes day after B cast two spells in B's turn; Tavern Smasher transforms back (702.145e)"
+  (player A (battlefield "Tavern Ruffian"))
+  (player B (hand "Memnite" "Ornithopter"))
+  (player C)
+  (check 2 upkeep B (assert day-night night))
+  (check 2 upkeep B (assert permanents A "Tavern Smasher" 1))
+  (action 2 precombat-main B cast "Memnite" ())
+  (action 2 precombat-main B wait)
+  (action 2 precombat-main B cast "Ornithopter" ())
+  (action 2 precombat-main B wait)
+  (assert day-night day)
+  (assert permanents A "Tavern Ruffian" 1)
+  (stop 3 upkeep))
+(test "732.2b: one spell at night isn't enough: it stays night"
+  (player A (battlefield "Tavern Ruffian"))
+  (player B (hand "Memnite"))
+  (player C)
+  (action 2 precombat-main B cast "Memnite" ())
+  (action 2 precombat-main B wait)
+  (assert day-night night)
+  (assert permanents A "Tavern Smasher" 1)
+  (stop 3 upkeep))
+; 732.2c: with neither, no check.
+(test "732.2c: with neither day nor night, a turn without spells changes nothing"
+  (player A (battlefield "Mountain"))
+  (player B)
+  (assert day-night neither)
+  (stop 3 upkeep))
+; 702.145b: enters transformed at night (a spell cast at night too: its back face as it enters).
+(test "daybound: Tavern Ruffian cast at night enters as Tavern Smasher"
+  (player A (hand "Tavern Ruffian")
+    (battlefield "Tavern Ruffian" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (check 2 upkeep B (assert day-night night))
+  (action 3 precombat-main A cast "Tavern Ruffian" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "Tavern Smasher" 2)
+  (assert permanents A "Tavern Ruffian" 0)
+  (stop 3 postcombat-main))
+; 702.145b: can't transform except by daybound (Moonmist's ruling).
+(test "daybound: Moonmist doesn't transform Tavern Ruffian"
+  (player A (hand "Moonmist") (battlefield "Tavern Ruffian" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Moonmist" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Tavern Ruffian" 1)
+  (assert day-night day)
+  (stop 1 postcombat-main))
+; 732.1, 702.145b: an effect makes it night; the daybound permanent transforms with it.
+(test "Into the Night: it becomes night and Tavern Ruffian transforms at once"
+  (player A (hand "Into the Night")
+    (battlefield "Tavern Ruffian" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Into the Night" ())
+  (action 1 precombat-main A wait)
+  (assert day-night night)
+  (assert permanents A "Tavern Smasher" 1)
+  (assert hand A - 1)
+  (stop 1 postcombat-main))
+; 732.1a: the first designation isn't "day becomes night or night becomes day".
+(test
+  "day-night-changes: Brimstone Vandal makes it day without triggering, then night deals 1 to each opponent"
+  (player A (hand "Brimstone Vandal") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Brimstone Vandal" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert day-night day))
+  (check 1 postcombat-main A (assert life B 20))
+  (assert day-night night)
+  (assert life B 19)
+  (assert life C 19)
+  (assert life A 20)
+  (stop 3 draw))
+(test "The Celestus: it becomes night from day; the trigger gains 1 life, draws, then discards"
+  (player A (hand "The Celestus")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Island" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "The Celestus" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{3}, {T}")
+  (action 1 precombat-main A wait)
+  (choice A yes)
+  (assert day-night night)
+  (assert life A 21)
+  (assert graveyard A "Forest" 1)
+  (assert hand A - 0)
+  (stop 1 postcombat-main))
+; 702.145e, 701.27: becoming day transforms the nightbound face back, and "transforms into" triggers.
+(test
+  "Brutal Cathar: night becomes day after B's two spells; transforming into Brutal Cathar exiles B's creature"
+  (player A (battlefield "Brutal Cathar"))
+  (player B (hand "Memnite" "Ornithopter"))
+  (player C)
+  (check 2 upkeep B (assert permanents A "Moonrage Brute" 1))
+  (action 2 precombat-main B cast "Memnite" ())
+  (action 2 precombat-main B wait)
+  (action 2 precombat-main B cast "Ornithopter" ())
+  (action 2 precombat-main B wait)
+  (target A "Memnite")
+  (assert day-night day)
+  (assert permanents A "Brutal Cathar" 1)
+  (assert permanents B "Memnite" 0)
+  (assert exile B "Memnite" 1)
+  (assert permanents B "Ornithopter" 1)
+  (stop 3 precombat-main))
+; 702.145b: a daybound card entering at night enters with its back face up, and "enters" triggers.
+(test
+  "Howlpack Piper: Wildsong Howler enters at night and its enters trigger puts a creature into hand"
+  (player A (hand "Howlpack Piper")
+    (battlefield "Tavern Ruffian" "Forest" "Forest" "Forest" "Forest")
+    (library "Grizzly Bears" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B)
+  (check 2 upkeep B (assert day-night night))
+  (action 3 precombat-main A cast "Howlpack Piper" ())
+  (action 3 precombat-main A wait)
+  (choice A "Grizzly Bears")
+  (assert permanents A "Wildsong Howler" 1)
+  (assert hand A "Grizzly Bears" 1)
+  (stop 3 postcombat-main))
+(test "Moonrager's Slash costs {R} at night, and Olivia's Midnight Ambush gives -13/-13"
+  (player A (hand "Moonrager's Slash" "Olivia's Midnight Ambush")
+    (battlefield "Tavern Ruffian" "Mountain" "Swamp" "Swamp"))
+  (player B (battlefield "Colossal Dreadmaw"))
+  (check 2 upkeep B (assert day-night night))
+  (action 3 precombat-main A cast "Moonrager's Slash" ((player B)))
+  (action 3 precombat-main A wait)
+  (action 3 precombat-main A cast "Olivia's Midnight Ambush" ("Colossal Dreadmaw"))
+  (action 3 precombat-main A wait)
+  (assert life B 17)
+  (assert permanents B "Colossal Dreadmaw" 0)
+  (stop 3 postcombat-main))
+; Tovolar's ruling: its transform is for Human Werewolves without daybound; the daybound ones
+; transform as it becomes night (702.145b). One spell in each turn keeps it day until then; the
+; third Werewolf is cast in turn 1, so the first upkeep doesn't trigger.
+(test
+  "Tovolar: at A's upkeep it becomes night (Tovolar and Tavern Ruffian transform), then Gatstaf Shepherd is transformed"
+  (player A (hand "Tavern Ruffian")
+    (battlefield "Tovolar, Dire Overlord" "Gatstaf Shepherd" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
+  (player B (hand "Ornithopter"))
+  (action 1 precombat-main A cast "Tavern Ruffian" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B cast "Ornithopter" ())
+  (action 2 precombat-main B wait)
+  (check 2 end B (assert day-night day))
+  (choice A "Gatstaf Shepherd")
+  (assert day-night night)
+  (assert permanents A "Tovolar, the Midnight Scourge" 1)
+  (assert permanents A "Tavern Smasher" 1)
+  (assert permanents A "Gatstaf Howler" 1)
+  (stop 3 draw))
+; 702.145g: a nightbound permanent with neither day nor night makes it night.
+(test "nightbound: Tavern Smasher on the battlefield with neither makes it night"
+  (player A (battlefield "Tavern Smasher"))
+  (player B)
+  (check 1 upkeep A (assert day-night night))
+  (assert permanents A "Tavern Smasher" 1)
+  (stop 1 draw))
+; 732.1a and a graveyard trigger: Sunstreak Phoenix returns when day becomes night.
+(test
+  "Sunstreak Phoenix: day becomes night after B's turn without spells; it returns from the graveyard tapped"
+  (player A (graveyard "Sunstreak Phoenix") (battlefield "Tavern Ruffian" "Mountain" "Mountain"))
+  (player B)
+  (choice A yes)
+  (assert day-night night)
+  (assert permanents A "Sunstreak Phoenix" 1)
+  (assert tapped A "Sunstreak Phoenix" yes)
+  (stop 2 draw))

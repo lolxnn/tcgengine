@@ -1,0 +1,20 @@
+(card "Commit // Memory"
+  (oracle-id "56fd8895-3be2-4591-86fa-87567d9cdc14")
+  (half "Commit"
+    (cost {3}{U})
+    (types instant)
+    ; Put target spell or nonland permanent into its owner's library second from the top.
+    (spell
+      (target t (union (spells) (permanents (not land))))
+      (move t :to library :position 2)))
+  (half "Memory"
+    (cost {4}{U}{U})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Each player shuffles their hand and graveyard into their library, then draws seven cards.
+    (spell
+      (for-each p (players)
+        (move (union (cards-in p hand) (cards-in p graveyard)) :to library)
+        (shuffle p))
+      (for-each p (players) (draw p 7)))))

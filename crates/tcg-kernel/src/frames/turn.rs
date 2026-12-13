@@ -131,6 +131,12 @@ impl Game {
                             let events = phasing.iter().map(|&object| Event::PhaseIn { object }).collect();
                             return Next::Call(Frame::Step { step, stage: 1 }, propose(Cause::Procedure, events));
                         }
+                        // 502.2, 732.2: second, day becomes night or night becomes day. Back in this stage
+                        // the check doesn't change it again: the two changes ask for exclusive counts.
+                        if let Some(to) = self.day_night_check() {
+                            let events = self.day_night_events(to);
+                            return Next::Call(Frame::Step { step, stage: 1 }, propose(Cause::Procedure, events));
+                        }
                         let mut untaps: Vec<Event> = Vec::new();
                         untaps.extend(
                             self.state

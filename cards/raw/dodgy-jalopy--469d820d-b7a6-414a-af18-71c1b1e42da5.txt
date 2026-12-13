@@ -1,0 +1,12 @@
+name: Dodgy Jalopy
+oracle_id: 469d820d-b7a6-414a-af18-71c1b1e42da5
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Vehicle
+power/toughness: */5
+oracle_text:
+  Trample
+  Dodgy Jalopy's power is equal to the greatest mana value among creatures you control.
+  Crew 3
+  Scavenge {2}{G} ({2}{G}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+keywords: Scavenge, Crew, Trample

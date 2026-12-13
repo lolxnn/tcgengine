@@ -1,0 +1,9 @@
+name: Hands of Binding
+oracle_id: 9bc82078-2f3e-44ee-906d-707f3430d414
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.
+  Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+keywords: Cipher

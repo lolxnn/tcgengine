@@ -1,0 +1,7 @@
+name: Wolf Strike
+oracle_id: 34237f39-1db3-4b3d-b87b-5fd1fbd5462a
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +2/+0 until end of turn if it's night. Then it deals damage equal to its power to target creature you don't control.

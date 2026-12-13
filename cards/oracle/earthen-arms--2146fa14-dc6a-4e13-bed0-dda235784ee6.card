@@ -1,0 +1,12 @@
+(card "Earthen Arms"
+  (oracle-id "2146fa14-dc6a-4e13-bed0-dda235784ee6")
+  (cost {1}{G})
+  (types sorcery)
+  ; Awaken 4—{6}{G} (If you cast this spell for {6}{G}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+  (keyword awaken {6}{G})
+  ; Put two +1/+1 counters on target permanent.
+  (spell
+    (target t (permanents))
+    (target l (permanents (and land (controlled-by you))) :if (holds this (cast-via awaken)))
+    (put-counters t +1/+1 2)
+    (awaken l 4)))

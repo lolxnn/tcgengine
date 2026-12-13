@@ -1,0 +1,9 @@
+name: Way of the Warlord
+oracle_id: 10721d62-dc68-43b4-bfa2-dcb8cf8ea980
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Enchantment
+oracle_text:
+  When Way of the Warlord enters, empower Jace 5. (Put five loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  Planeswalkers you control have "[−4]: This planeswalker deals 2 damage to up to one target creature or planeswalker and 2 damage to target player."
+keywords: Surveil, Empower Jace

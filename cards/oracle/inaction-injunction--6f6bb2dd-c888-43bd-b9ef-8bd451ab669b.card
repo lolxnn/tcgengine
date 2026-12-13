@@ -1,0 +1,10 @@
+(card "Inaction Injunction"
+  (oracle-id "6f6bb2dd-c888-43bd-b9ef-8bd451ab669b")
+  (cost {1}{U})
+  (types sorcery)
+  ; Detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (detain t)
+    (draw you 1)))

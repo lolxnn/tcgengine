@@ -1,0 +1,8 @@
+(card "Skyshroud Ridgeback"
+  (oracle-id "34a160bc-5d7e-483c-b24c-ab30b7d313b0")
+  (cost {G})
+  (types creature)
+  (subtypes beast)
+  (pt 2 3)
+  ; Fading 2 (This creature enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  (keyword fading 2))

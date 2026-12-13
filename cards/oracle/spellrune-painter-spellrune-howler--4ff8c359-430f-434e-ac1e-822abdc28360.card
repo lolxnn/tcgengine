@@ -1,0 +1,21 @@
+(card "Spellrune Painter"
+  (oracle-id "4ff8c359-430f-434e-ac1e-822abdc28360")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human shaman werewolf)
+  (pt 2 3)
+  ; Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 1))))
+  ; Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+  (keyword daybound)
+  (back-face "Spellrune Howler"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 3 4)
+    ; Whenever you cast an instant or sorcery spell, this creature gets +2/+2 until end of turn.
+    (triggered (casts _ (or instant sorcery) :by you)
+      (effect :end-of-turn (affect this (modify-pt 2 2))))
+    ; Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    (keyword nightbound)))

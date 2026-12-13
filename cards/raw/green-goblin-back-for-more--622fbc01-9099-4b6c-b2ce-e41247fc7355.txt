@@ -1,0 +1,11 @@
+name: Green Goblin, Back for More
+oracle_id: 622fbc01-9099-4b6c-b2ce-e41247fc7355
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Goblin Human Villain
+power/toughness: 4/4
+oracle_text:
+  Flying, menace
+  At the beginning of combat on your turn, you may discard a card. If you do, each opponent discards a card.
+  Mayhem {3}{B}{B} (You may cast this card from your graveyard for {3}{B}{B} if you discarded it this turn. Timing rules still apply.)
+keywords: Flying, Mayhem, Menace

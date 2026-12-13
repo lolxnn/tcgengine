@@ -1,0 +1,11 @@
+name: Gavony Dawnguard
+oracle_id: 2788cc1e-18b6-4506-be4c-f4056600e33c
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  Ward {1}
+  If it's neither day nor night, it becomes day as this creature enters.
+  Whenever day becomes night or night becomes day, look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+keywords: Ward

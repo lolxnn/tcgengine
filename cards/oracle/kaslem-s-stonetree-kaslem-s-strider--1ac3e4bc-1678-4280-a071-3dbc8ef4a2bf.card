@@ -1,0 +1,20 @@
+(card "Kaslem's Stonetree"
+  (oracle-id "1ac3e4bc-1678-4280-a071-3dbc8ef4a2bf")
+  (cost {2}{G})
+  (types artifact)
+  ; When this artifact enters, look at the top six cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom in a random order.
+  (triggered (enters _ (is this))
+    (let top (top-of-library you 6))
+    (look-at you top)
+    (choose c (objects library (and (is top) land)) :by you :up-to 1)
+    (move c :to battlefield :tapped)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Craft with Cave {5}{G} ({5}{G}, Exile this artifact, Exile a Cave you control or a Cave card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials (subtype cave)) (cost {5}{G}))
+  (back-face "Kaslem's Strider"
+    (types artifact creature)
+    (subtypes golem)
+    (colors green)
+    (pt 5 5)))

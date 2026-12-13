@@ -1,0 +1,13 @@
+(card "Fierce Retribution"
+  (oracle-id "83094dd2-b8e9-4753-a8a0-657b446def60")
+  (cost {1}{W})
+  (types instant)
+  ; Cleave {5}{W}
+  (keyword cleave (cost {5}{W}))
+  ; Destroy target [attacking] creature.
+  (spell
+    (target t (permanents (and creature attacking)))
+    (destroy t))
+  (spell :via cleave
+    (target t (permanents creature))
+    (destroy t)))

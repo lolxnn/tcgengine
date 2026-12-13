@@ -1,0 +1,22 @@
+(card "Spring-Loaded Sawblades"
+  (oracle-id "fa1ed9fa-5f77-4f7d-bab0-47c719cdc5bc")
+  (cost {1}{W})
+  (types artifact)
+  ; Flash
+  (keyword flash)
+  ; When this artifact enters, it deals 5 damage to target tapped creature an opponent controls.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature tapped (controlled-by (opponents)))))
+    (damage this 5 t))
+  ; Craft with artifact {3}{W} ({3}{W}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+  (keyword craft (materials artifact) (cost {3}{W}))
+  (back-face "Bladewheel Chariot"
+    (types artifact)
+    (subtypes vehicle)
+    (colors white)
+    (pt 5 5)
+    ; Tap two other untapped artifacts you control: This Vehicle becomes an artifact creature until end of turn.
+    (activated (cost (tap-untapped _ (permanents (and artifact other (controlled-by you))) :count 2))
+      (effect :end-of-turn (affect this (add-types creature))))
+    ; Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+    (keyword crew 1)))

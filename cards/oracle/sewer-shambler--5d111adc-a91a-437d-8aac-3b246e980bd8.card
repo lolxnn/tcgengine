@@ -1,0 +1,10 @@
+(card "Sewer Shambler"
+  (oracle-id "5d111adc-a91a-437d-8aac-3b246e980bd8")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 1)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  (keyword swampwalk)
+  ; Scavenge {2}{B} ({2}{B}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery.)
+  (keyword scavenge {2}{B}))

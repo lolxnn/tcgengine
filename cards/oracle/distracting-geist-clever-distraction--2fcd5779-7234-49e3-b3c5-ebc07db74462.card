@@ -1,0 +1,26 @@
+(card "Distracting Geist"
+  (oracle-id "2fcd5779-7234-49e3-b3c5-ebc07db74462")
+  (cost {2}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Whenever this creature attacks, tap target creature defending player controls.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (controlled-by (defending-player)))))
+    (tap t))
+  ; Disturb {4}{W}
+  (keyword disturb (cost {4}{W}))
+  (back-face "Clever Distraction"
+    (types enchantment)
+    (subtypes aura)
+    (colors white)
+    ; Enchant creature
+    (enchant creature)
+    ; Enchanted creature has "Whenever this creature attacks, tap target creature defending player controls."
+    (static
+      (affect (enchanted)
+        (add-ability (triggered (attacks _ (is this))
+            (target t (permanents (and creature (controlled-by (defending-player)))))
+            (tap t)))))
+    ; If Clever Distraction would be put into a graveyard from anywhere, exile it instead.
+    (static :zone any (replace (moves _ (is this) :to graveyard) (modify (to exile))))))

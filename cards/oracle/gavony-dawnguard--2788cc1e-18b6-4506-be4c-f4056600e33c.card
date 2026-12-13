@@ -1,0 +1,21 @@
+(card "Gavony Dawnguard"
+  (oracle-id "2788cc1e-18b6-4506-be4c-f4056600e33c")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Ward {1}
+  (keyword ward {1})
+  ; If it's neither day nor night, it becomes day as this creature enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; Whenever day becomes night or night becomes day, look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  (triggered (day-night-changes)
+    (let top (top-of-library you 4))
+    (look-at you top)
+    (choose c (objects library (and (is top) creature (mana-value <= 3))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

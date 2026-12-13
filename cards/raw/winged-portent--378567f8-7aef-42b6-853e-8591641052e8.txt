@@ -1,0 +1,9 @@
+name: Winged Portent
+oracle_id: 378567f8-7aef-42b6-853e-8591641052e8
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Cleave {4}{G}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Draw a card for each creature you control [with flying].
+keywords: Cleave

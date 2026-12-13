@@ -1,0 +1,9 @@
+name: Rising Miasma
+oracle_id: 83fb7dfb-64a4-4320-b544-830c29f24df9
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  All creatures get -2/-2 until end of turn.
+  Awaken 3—{5}{B}{B} (If you cast this spell for {5}{B}{B}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

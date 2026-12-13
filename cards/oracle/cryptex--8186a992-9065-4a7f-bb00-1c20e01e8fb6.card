@@ -1,0 +1,12 @@
+(card "Cryptex"
+  (oracle-id "8186a992-9065-4a7f-bb00-1c20e01e8fb6")
+  (cost {2})
+  (types artifact)
+  ; {T}, Collect evidence 3: Add one mana of any color. Put an unlock counter on this artifact. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)
+  (activated (cost (tap) (collect-evidence 3))
+    (add-mana you (one-of W U B R G))
+    (put-counters this unlock 1))
+  ; Sacrifice this artifact: Surveil 3, then draw three cards. Activate only if this artifact has five or more unlock counters on it.
+  (activated (cost (sacrifice _ (permanents (is this)))) :if (>= (counters this unlock) 5)
+    (surveil you 3)
+    (draw you 3)))

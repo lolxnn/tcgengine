@@ -1,0 +1,9 @@
+name: Way of the Pyromancer
+oracle_id: 68d3f547-674a-4d8a-b02f-01bc2f161916
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Enchantment
+oracle_text:
+  When Way of the Pyromancer enters, empower Jace 2. (Put two loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+  Planeswalkers you control have "[+1]: Add {R}."
+keywords: Surveil, Empower Jace

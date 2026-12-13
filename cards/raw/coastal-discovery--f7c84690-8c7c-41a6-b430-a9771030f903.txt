@@ -1,0 +1,9 @@
+name: Coastal Discovery
+oracle_id: f7c84690-8c7c-41a6-b430-a9771030f903
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Draw two cards.
+  Awaken 4—{5}{U} (If you cast this spell for {5}{U}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

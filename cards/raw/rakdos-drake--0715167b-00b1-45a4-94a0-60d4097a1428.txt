@@ -1,0 +1,10 @@
+name: Rakdos Drake
+oracle_id: 0715167b-00b1-45a4-94a0-60d4097a1428
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Drake
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)
+keywords: Flying, Unleash

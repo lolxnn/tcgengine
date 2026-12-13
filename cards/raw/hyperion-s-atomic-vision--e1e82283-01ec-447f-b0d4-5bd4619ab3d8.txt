@@ -1,0 +1,9 @@
+name: Hyperion's Atomic Vision
+oracle_id: e1e82283-01ec-447f-b0d4-5bd4619ab3d8
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, you may behold a Hero. (You may choose a Hero you control or reveal a Hero card from your hand.)
+  Destroy target tapped creature. If a Hero was beheld, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+keywords: Behold, Scry

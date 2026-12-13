@@ -1,0 +1,20 @@
+name: Mischievous Catgeist // Catlike Curiosity
+oracle_id: 4d0a0027-53b3-45a1-8736-f0ac86b19342
+layout: transform
+faces: 2
+face 1: Mischievous Catgeist
+  mana_cost: {1}{U}
+  type_line: Creature — Cat Spirit
+  power/toughness: 1/1
+  oracle_text:
+    Whenever this creature deals combat damage to a player, draw a card.
+    Disturb {2}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Catlike Curiosity
+  mana_cost: 
+  type_line: Enchantment — Aura
+  color_indicator: U
+  oracle_text:
+    Enchant creature
+    Enchanted creature has "Whenever this creature deals combat damage to a player, draw a card."
+    If Catlike Curiosity would be put into a graveyard from anywhere, exile it instead.
+keywords: Transform, Enchant, Disturb

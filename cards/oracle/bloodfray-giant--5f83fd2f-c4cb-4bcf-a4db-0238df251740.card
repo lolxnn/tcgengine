@@ -1,0 +1,10 @@
+(card "Bloodfray Giant"
+  (oracle-id "5f83fd2f-c4cb-4bcf-a4db-0238df251740")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 4 3)
+  ; Trample
+  (keyword trample)
+  ; Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)
+  (keyword unleash))

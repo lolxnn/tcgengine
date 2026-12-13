@@ -1,0 +1,10 @@
+(card "Wrecking Beast"
+  (oracle-id "181a7b5a-3794-46ae-b6ff-48849ee1470f")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 6 6)
+  ; Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  (keyword riot)
+  ; Trample
+  (keyword trample))

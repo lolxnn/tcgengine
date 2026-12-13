@@ -1,0 +1,13 @@
+(card "Brimstone Vandal"
+  (oracle-id "7af23925-6d32-407d-9a99-a57b2ebb63ac")
+  (cost {2}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 2 3)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; If it's neither day nor night, it becomes day as this creature enters.
+  (static
+    (replace (enters _ (is this)) :if (not (or (is-day) (is-night))) (as-enters (become-day))))
+  ; Whenever day becomes night or night becomes day, this creature deals 1 damage to each opponent.
+  (triggered (day-night-changes) (together (for-each p (opponents) (damage this 1 p)))))

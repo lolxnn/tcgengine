@@ -29,6 +29,7 @@ impl State {
                 stack: Vec::new(),
                 stack_data: Vec::new(),
                 links: Vec::new(),
+                encoded: Vec::new(),
                 entered_as: Vec::new(),
                 history: Vec::new(),
                 turn_marks: (0, 0),
@@ -48,6 +49,7 @@ impl State {
                 left_game: 0,
                 blessed: Vec::new(),
                 monarch: None,
+                day_night: None,
                 extra_turns: Vec::new(),
                 enter_transformed: Vec::new(),
                 staging: Vec::new(),
@@ -71,6 +73,8 @@ impl State {
                 unlocked: Vec::new(),
                 cast_via: Vec::new(),
                 paid_with: Vec::new(),
+                crafting: Vec::new(),
+                crafted_with: Vec::new(),
                 saddled: Vec::new(),
                 saddlers: Vec::new(),
                 plotted: Vec::new(),
@@ -203,6 +207,15 @@ impl State {
         &self.core.links
     }
 
+    /// 702.99b-c: the creature this card is encoded on, while the card is in exile and the creature on
+    /// the battlefield (the pair is dropped as either leaves its zone).
+    pub(crate) fn encoded_on(&self, card: ObjectId) -> Option<ObjectId> {
+        self.core.encoded.iter().find(|(c, _)| *c == card).map(|&(_, on)| on).filter(|&on| {
+            self.object(card).is_some_and(|o| o.zone == Zone::Exile)
+                && self.object(on).is_some_and(|o| o.zone == Zone::Battlefield)
+        })
+    }
+
     pub fn stack_data(&self, id: ObjectId) -> Option<&StackData> {
         self.core.stack_data.iter().find(|(o, _)| *o == id).map(|(_, d)| d)
     }
@@ -316,6 +329,18 @@ impl State {
             .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.paid_with.clone()))
             .filter(|v| !v.is_empty())
             .unwrap_or_else(|| self.core.paid_with.iter().filter(|(x, _)| *x == o).map(|(_, p)| *p).collect())
+    }
+
+    /// 702.167c: the exiled cards used to craft the permanent `o`: those its craft ability's cost exiled that
+    /// are still in exile (a token exiled with them has ceased to exist, 111.7; a card that left is a new
+    /// object, 400.7).
+    pub(crate) fn used_to_craft(&self, o: ObjectId) -> Vec<ObjectId> {
+        self.core
+            .crafted_with
+            .iter()
+            .filter(|(x, m)| *x == o && self.object(*m).is_some_and(|c| c.zone == Zone::Exile))
+            .map(|(_, m)| *m)
+            .collect()
     }
 
     /// 118.9: the named alternative cost a spell, or the permanent it became, was cast with.
@@ -625,6 +650,11 @@ impl State {
     /// 726: the monarch, if there is one.
     pub fn monarch(&self) -> Option<PlayerId> {
         self.core.monarch
+    }
+
+    /// 732.1: day or night (`None`: neither, as the game starts).
+    pub fn day_night(&self) -> Option<super::DayNight> {
+        self.core.day_night
     }
 
     pub fn active(&self) -> PlayerId {

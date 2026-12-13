@@ -1,0 +1,10 @@
+name: Parallax Tide
+oracle_id: e36a92be-537d-4a63-858a-afaab064fbf7
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Fading 5 (This enchantment enters with five fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  Remove a fade counter from this enchantment: Exile target land.
+  When this enchantment leaves the battlefield, each player returns to the battlefield all cards they own exiled with it.
+keywords: Fading

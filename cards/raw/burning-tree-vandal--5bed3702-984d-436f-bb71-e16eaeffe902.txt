@@ -1,0 +1,10 @@
+name: Burning-Tree Vandal
+oracle_id: 5bed3702-984d-436f-bb71-e16eaeffe902
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Rogue
+power/toughness: 2/1
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Whenever this creature attacks, you may discard a card. If you do, draw a card.
+keywords: Riot

@@ -1,0 +1,22 @@
+name: Arlinn, the Pack's Hope // Arlinn, the Moon's Fury
+oracle_id: f227ce07-7e96-4a36-ab7c-9be6e777d649
+layout: transform
+faces: 2
+face 1: Arlinn, the Pack's Hope
+  mana_cost: {2}{R}{G}
+  type_line: Legendary Planeswalker — Arlinn
+  loyalty: 4
+  oracle_text:
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+    +1: Until your next turn, you may cast creature spells as though they had flash, and each creature you control enters with an additional +1/+1 counter on it.
+    −3: Create two 2/2 green Wolf creature tokens.
+face 2: Arlinn, the Moon's Fury
+  mana_cost: 
+  type_line: Legendary Planeswalker — Arlinn
+  loyalty: 4
+  color_indicator: GR
+  oracle_text:
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+    +2: Add {R}{G}.
+    0: Until end of turn, Arlinn becomes a 5/5 Werewolf creature with trample, indestructible, and haste.
+keywords: Transform, Daybound, Nightbound

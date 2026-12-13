@@ -1,0 +1,6 @@
+name: Boneyard Mycodrax
+oracle_id: f852adf6-3e54-4a1d-92e1-7dbc6d2228ce
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): The ability that defines Boneyard Mycodrax’s power and toughness works in all zones, not just on the battlefield.
+- 2020-04-17 (wotc): The number of counters given by Boneyard Mycodrax’s scavenge ability is its power as it last existed in your graveyard before exiling it. Players can’t change how many counters it gives out after you’ve activated the ability by changing what’s in your graveyard.

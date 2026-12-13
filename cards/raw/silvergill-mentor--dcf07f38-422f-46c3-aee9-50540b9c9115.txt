@@ -1,0 +1,10 @@
+name: Silvergill Mentor
+oracle_id: dcf07f38-422f-46c3-aee9-50540b9c9115
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 2/1
+oracle_text:
+  As an additional cost to cast this spell, behold a Merfolk or pay {2}. (To behold a Merfolk, choose a Merfolk you control or reveal a Merfolk card from your hand.)
+  When this creature enters, create a 1/1 white and blue Merfolk creature token.
+keywords: Behold

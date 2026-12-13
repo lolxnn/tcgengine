@@ -1,0 +1,15 @@
+(card "Scarlet Spider, Kaine"
+  (oracle-id "4ec8a5ea-b750-4711-8843-2bc98f4ce060")
+  (cost {B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 2 1)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; When Scarlet Spider enters, you may discard a card. If you do, put a +1/+1 counter on him.
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (put-counters this +1/+1 1)))
+  ; Mayhem {B/R} (You may cast this card from your graveyard for {B/R} if you discarded it this turn. Timing rules still apply.)
+  (keyword mayhem {B/R}))

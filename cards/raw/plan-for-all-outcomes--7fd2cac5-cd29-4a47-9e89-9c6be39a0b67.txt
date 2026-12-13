@@ -1,0 +1,9 @@
+name: Plan for All Outcomes
+oracle_id: 7fd2cac5-cd29-4a47-9e89-9c6be39a0b67
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, the owner of up to one other target nonland permanent puts it on their choice of the top or bottom of their library.
+  Whenever you cast your first noncreature spell each turn, empower Jace 1. (Put a loyalty counter on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

@@ -1,0 +1,11 @@
+name: Sunrise Cavalier
+oracle_id: 0718ea67-ced3-46bc-9164-8841e6bd73ae
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Trample, haste
+  If it's neither day nor night, it becomes day as this creature enters.
+  Whenever day becomes night or night becomes day, put a +1/+1 counter on target creature you control.
+keywords: Haste, Trample

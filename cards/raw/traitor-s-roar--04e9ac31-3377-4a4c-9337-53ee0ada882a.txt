@@ -1,0 +1,9 @@
+name: Traitor's Roar
+oracle_id: 04e9ac31-3377-4a4c-9337-53ee0ada882a
+layout: normal
+mana_cost: {4}{B/R}
+type_line: Sorcery
+oracle_text:
+  Tap target untapped creature. It deals damage equal to its power to its controller.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

@@ -1,0 +1,7 @@
+name: Hedge Whisperer
+oracle_id: 923b2a1b-d7b6-439d-9681-c7ba88165c31
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If Hedge Whisperer leaves the battlefield before its activated ability resolves, the target land won't become a creature at all.
+- 2024-02-02 (wotc): If you can't exile enough cards to meet or exceed the required mana value, you can't choose to collect evidence at all.
+- 2024-02-02 (wotc): Once you've announced that you're casting a spell, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to stop you from collecting evidence.

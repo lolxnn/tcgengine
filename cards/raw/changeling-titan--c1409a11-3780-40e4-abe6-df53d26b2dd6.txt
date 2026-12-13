@@ -1,0 +1,10 @@
+name: Changeling Titan
+oracle_id: c1409a11-3780-40e4-abe6-df53d26b2dd6
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Shapeshifter
+power/toughness: 7/7
+oracle_text:
+  Changeling (This card is every creature type.)
+  Champion a creature (When this enters, sacrifice it unless you exile another creature you control. When this leaves the battlefield, that card returns to the battlefield.)
+keywords: Champion, Changeling

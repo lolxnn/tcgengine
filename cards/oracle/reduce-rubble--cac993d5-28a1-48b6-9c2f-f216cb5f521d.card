@@ -1,0 +1,19 @@
+(card "Reduce // Rubble"
+  (oracle-id "cac993d5-28a1-48b6-9c2f-f216cb5f521d")
+  (half "Reduce"
+    (cost {2}{U})
+    (types instant)
+    ; Counter target spell unless its controller pays {3}.
+    (spell
+      (target s (spells))
+      (unless-pays (controller-of s) (cost {3}) (counter s))))
+  (half "Rubble"
+    (cost {2}{R})
+    (types sorcery)
+    ; Aftermath
+    (keyword aftermath)
+    ; Up to three target lands don't untap during their controller's next untap step.
+    (spell
+      (target ts (permanents land) :up-to 3)
+      (for-each t ts
+        (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step)))))))
