@@ -234,6 +234,10 @@ Each step is one commit, and the gate runs after each:
    later abilities (`effect`, `delayed`, `reflexive`); anything else is a verb. `(as NAME (vote …))` writes several
    statements, so it is an `if` before the dispatch, as `move-counters` already was. 670 forms, inventory identical.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
+   *Done 2026-12-13:* `scripts/file-sizes.py`, a step of `check.sh commit` that never fails; the exceptions in
+   `scripts/file-sizes-exceptions.tsv` (path, tab, reason), empty for now: the owner gives the reasons. It warns
+   about 8 files (`xmage.rs` 2,589, `state/apply.rs` 1,518, `cast/casting.rs` 1,376, `normal.rs` 1,334,
+   `interp/exec.rs` 1,292, `db.rs` 1,269, `cast/pay.rs` 1,222, `compile/mod.rs` 1,219).
 
 When: on master, with no builders or batches in flight (every move conflicts with work on other branches). The bench
 has a clean baseline (11,000, raised on 2026-12-13 after `8f6ba3f7`), so step 6's cost can be seen.

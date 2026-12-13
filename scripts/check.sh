@@ -7,7 +7,8 @@
 #   scripts/check.sh commit           before every commit, in this order: the code map and the
 #                                     language reference are up to date (docs/code-map.md,
 #                                     docs/language-reference.md), the card lint
-#                                     (scripts/card-lint.py), fmt (it formats), the card layout,
+#                                     (scripts/card-lint.py), the file sizes (a warning only,
+#                                     scripts/file-sizes.py), fmt (it formats), the card layout,
 #                                     the verification record (tcg verify gate --check), clippy, the
 #                                     page's types and the netcode's convergence test
 #                                     (web/src/net/sim, when web/src changed), all tests
@@ -131,6 +132,9 @@ case "${1:-quick}" in
     step "code map up to date" 30 python3 -I scripts/code-map.py --check
     step "language reference up to date" 30 python3 -I scripts/lang-ref.py --check
     step "card lint" 30 python3 -I scripts/card-lint.py
+    # A warning, never a failure: source files over 1,200 lines not excused in
+    # scripts/file-sizes-exceptions.tsv (P5 of docs/opinions/2026-12-13-code-structure.md).
+    step "file sizes (a warning)" 30 python3 -I scripts/file-sizes.py
     # Every card has its image (cards/images.tsv), or the simulator draws its face instead.
     step "card images" 30 python3 -I scripts/scryfall-images.py --check
     step fmt 60 cargo fmt --all
