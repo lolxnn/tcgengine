@@ -60,36 +60,21 @@ impl AbilityInst {
     }
     /// A small stable number for this instance's identity (rule keys, 116.2d): a printed
     /// ability keeps its index; another instance mixes in its provenance. A printed keyword's
-    /// index counts within the keyword's definition, so it mixes in the keyword and its arguments:
-    /// two keywords' rules are different rule objects (616.1e: modular and riot on one permanent
-    /// each apply; 614.5 bars only the rule already applied).
+    /// index counts within the keyword's definition, so it mixes in the keyword's name: two
+    /// keywords' rules are different rule objects (616.1e: modular and riot on one permanent each
+    /// apply; 614.5 bars only the rule already applied). Runs on every characteristics pass: the
+    /// printed-keyword case hashes bytes, without formatting (the bench: formatting cost 5%).
     pub(crate) fn ident(&self, index: u32) -> u32 {
-        // FNV-1a, written to without allocating (this runs on every characteristics pass).
-        struct Fnv(u64);
-        impl core::fmt::Write for Fnv {
-            fn write_str(&mut self, s: &str) -> core::fmt::Result {
-                for b in s.bytes() {
-                    self.0 = (self.0 ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
-                }
-                Ok(())
-            }
-        }
-        use core::fmt::Write as _;
-        let mut h = Fnv(0xcbf2_9ce4_8422_2325);
-        match (self.provenance, &self.def) {
+        let fnv =
+            |h: u64, bytes: &[u8]| bytes.iter().fold(h, |h, &b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
+        let h = match (self.provenance, &self.def) {
             (Provenance::Printed, AbilityRef::Keyword(k)) => {
-                let _ = h.write_str(k);
-                if !self.args.is_empty() {
-                    let _ = write!(h, "{:?}", self.args);
-                }
-                let _ = write!(h, "{index}");
+                fnv(fnv(0xcbf2_9ce4_8422_2325, k.as_bytes()), &index.to_le_bytes())
             }
             (Provenance::Printed, _) => return index,
-            (p, _) => {
-                let _ = write!(h, "{p:?}{index}");
-            }
-        }
-        (h.0 as u32) | 0x8000_0000
+            (p, _) => fnv(0xcbf2_9ce4_8422_2325, alloc::format!("{p:?}{index}").as_bytes()),
+        };
+        (h as u32) | 0x8000_0000
     }
 }
 
