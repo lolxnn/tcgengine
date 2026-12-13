@@ -368,7 +368,16 @@ concern with `scripts/split-module.py` (a checked pure move).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `canon`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
 - **`src/compile/signatures.rs`** (678 lines)
-- **`src/compile/statements.rs`** (1436 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/statements/bindings.rs`** (101 lines): Statements (ir-v2 §6): Bindings: naming results and values.
+  - fns: `stmt_bindings`
+- **`src/compile/statements/choices.rs`** (473 lines): Statements (ir-v2 §6): Choices: players choose objects, modes, numbers, colors, names.
+  - fns: `stmt_choices`
+- **`src/compile/statements/control.rs`** (117 lines): Statements (ir-v2 §6): Control flow: optional actions, conditions, repetition, simultaneous actions, payments.
+  - fns: `stmt_control`
+- **`src/compile/statements/effects.rs`** (204 lines): Statements (ir-v2 §6): Effects and later abilities: continuous effects, delayed and reflexive triggers.
+  - fns: `stmt_effects`
+- **`src/compile/statements/mod.rs`** (629 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+  - types: `Subfamily`
   - fns: `program`, `target_form`, `program_in`, `block`, `nested`, `expect`, `pays`, `stmt`, `each_may`, `vote`, `named_expr`, `zone`, `total_option`, `among_options`
 - **`src/compile/verbs/control.rs`** (31 lines): Verbs (ir-v2 §6.3): Control and attachment (701.3, 702.95, 724).
   - fns: `verb_control`

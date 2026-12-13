@@ -302,163 +302,171 @@ Changes how events matching PATTERN (`any`: whatever the event) make abilities t
 
 ## Statements: targets, choices, control flow
 
-Compiled in `crates/tcg-lang/src/compile/statements.rs` (`fn stmt`).
+Compiled in `crates/tcg-lang/src/compile/statements/`: one file per subfamily below (`fn stmt_…`), dispatched by `fn stmt`.
 
-### `as`
+### Bindings: naming results and values
+
+#### `as`
 
 `(as NAME STATEMENT)`
 
 Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded. Inside `together`, `as` on a verb other than a cast is refused: its events join the one event (101.4).
 
-### `cascade-actions`
-
-`(cascade-actions PLAYER EXILED)`
-
-702.85b: the actions PLAYER may take "as you cascade" (each `(as-you-cascade NAME …)` rule of the effects PLAYER controls), with EXILED, the cards this cascade exiled, one after another. The prelude's cascade runs it after the last card is exiled, before the cast.
-
-### `choose`
-
-`(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:distinct EXPR] [:same EXPR] [:different-names] [:hidden] [:in-order])`
-
-The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`). Relations among the chosen objects, each judged as an object is chosen against those chosen before it (601.2c), for a choice of several: `:distinct EXPR`, EXPR read on each object as `it` differs for any two ("with different mana values" is `:distinct (mana-value it)`); `:same EXPR`, it is the same for all ("from a single graveyard" is `:same (owner-of it)`); `:different-names`, each has a name and no two have one in common (201.2b; a split card has two, 201.2a). With a relation, an exact count is as many as can be chosen; a search for cards related so states a quality (701.23b).
-
-### `choose-card-name`
-
-`(choose-card-name NAME :by P [:of PRED])`
-
-The player chooses the name of a card, not of a token (201.4), bound to NAME; `:of` restricts the cards by type ("a nonland card name").
-
-### `choose-color`
-
-`(choose-color NAME :by P)`
-
-The player chooses one of the five colors (105.1), bound to NAME. As a permanent enters, with `remember` (614.12a).
-
-### `choose-creature-type`
-
-`(choose-creature-type NAME :by P)`
-
-The player chooses a creature type (205.3m), bound to NAME.
-
-### `choose-new-targets`
-
-`(choose-new-targets SPELL [:by P])`
-
-You (or P) may choose new targets for the spell, target by target, leaving any of them unchanged (115.7d, 707.10c). The chooser is the effect's controller whoever controls the spell (Deflecting Swat on an opponent's spell); `:by` names another ("that player copies the spell and may choose new targets for that copy", demonstrate).
-
-### `choose-number`
-
-`(choose-number NAME :by P (:max Q [:counters-of OBJECT I] | :options ("WORDS" …)))`
-
-The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a number of the object's counters of its kind number I (as `counters-of-kind` counts them), which the choice shows. `:options`: the choice is among these, said in words ("your choice of a +1/+1 counter or two charge counters": `("a +1/+1 counter" "two charge counters")`), the first being 0; the player sees the words.
-
-### `choose-one`
-
-`(choose-one [:one-or-more | :one-or-more-if COND | :all-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)`
-
-A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:all-if COND`, "choose one; if COND, choose both instead": every mode if COND holds as the modes are chosen, else one; an optional cost it reads, `(cast-via NAME)`, is announced before the modes (601.2b). `:up-to N`: "choose up to N" (N the number of modes: "choose any number"), at most N different modes; a triggered ability may choose none and is then removed from the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body. `:repeat`, "you may choose the same mode more than once" (700.2d), with `:count`, `:up-to` or `:pawprints`: a mode chosen twice runs twice in sequence, each time with its own targets. `:pawprints N`, "choose up to N {P} worth of modes" (700.2i): each mode says its pawprints, `(mode :pawprints 2 …)`, and the chosen ones total at most N (at least one mode). `:spree` (702.172a, with `(keyword spree)`): one or more modes, each with its additional cost `(mode :cost (cost {2}) …)`, paid for each chosen (700.2h); a mode's `:cost` is also allowed without it. `:unchosen`, "choose one that hasn't been chosen": a mode this object's ability chose before can't be chosen again (a new object starts over, 400.7; a mode chosen for an ability that was countered still counts); `:unchosen-this-turn`: chosen this turn. With no mode left, a triggered ability is removed from the stack.
-
-### `choose-permanent-type`
-
-`(choose-permanent-type NAME :by P)`
-
-The player chooses one of the six permanent types (110.4), bound to NAME.
-
-### `choose-player`
-
-`(choose-player NAME PLAYERS :by P)`
-
-The player P chooses one of the players, bound to NAME; an only candidate is chosen without asking.
-
-### `choose-random`
-
-`(choose-random NAME OBJECTS [:count N])`
-
-N of the objects (default one) chosen at random, bound to NAME: "discards a card at random" (701.9b).
-
-### `choose-random-player`
-
-`(choose-random-player NAME PLAYERS)`
-
-One of the players chosen at random, bound to NAME.
-
-### `delayed`
-
-`(delayed PATTERN [:once] [:this-turn] [:next-turn] [:forever] [:if COND] (target …)… BODY…)`
-
-Create a delayed triggered ability, which keeps this program's bindings (603.7). Its lifetime is always stated (603.7b: once, unless the text states a duration): `:once`: it triggers the next time only; `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only (with `:once`, the first time in it); `:forever`: each time, for the rest of the game (alone). With none of them it is refused. `:if`: an intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are chosen as it is put on the stack (603.3d).
-
-### `each-may`
+#### `each-may`
 
 `(each-may NAME PLAYERS BODY…)`
 
 "Each opponent may …": each player of PLAYERS, in turn order starting with the active player, chooses whether to do the body (NAME is that player), then all who chose to do it at once (101.4: choices first, then the actions, as one event). `as` binds the players who chose to: "for each opponent who does" is `(count ys)`, "each opponent who doesn't" `(except (opponents) ys)`. A payment in the body is refused (it would be paid before the others choose).
 
-### `effect`
-
-`(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | :until-your-next-end-step | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
-
-Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `:until-your-next-end-step` as your next end step begins (513.1; not the one under way); `(:next-time)` is used up the first time it applies (615.8, 701.19a), and its rules are `replace` or `prevent`; `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste, 702.62a): one of its rules affects objects.
-
-### `for-each`
-
-`(for-each NAME SET BODY…)`
-
-Do the body once for each player, object or target of SET, bound to NAME, in the set's order. SET may be a number N: N times, NAME counting from 1. `as` binds the objects the body yields.
-
-### `if`
-
-`(if COND THEN… [:else ELSE…])`
-
-Do THEN if the condition holds now, ELSE otherwise.
-
-### `let`
+#### `let`
 
 `(let NAME EXPR)`
 
 Bind NAME to the value the expression has now.
 
-### `may`
-
-`(may :by P BODY…)`
-
-The player chooses whether to do the body, as the effect is applied (608.2d). `as` binds whether they did.
-
-### `pay`
-
-`(pay (cost …) :by P [:optional])`
-
-The player pays the cost during resolution (118.12). `:optional`: they may pay; a player who can't isn't asked (118.3). `as` binds whether it was paid; the cost's parts bind what was sacrificed, discarded, exiled, returned or tapped (nothing if it wasn't paid).
-
-### `reflexive`
-
-`(reflexive (target …)… BODY…)`
-
-A reflexive triggered ability, "when you do" (603.12): it triggers as this statement runs, so it is written where the action is known to have been done (inside the `if` that tests it). Its targets are chosen as it is put on the stack.
-
-### `remember`
+#### `remember`
 
 `(remember VALUE)`
 
 (remember OBJECTS) This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it. Objects (what was sacrificed as it entered, 607.2) are added to those it remembers, and read by `(remembered-objects this)`. An object remembers a value or objects, not both.
 
-### `together`
-
-`(together BODY…)`
-
-The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their links would be lost): collect the objects first, then exile them at once. So is `pay`, which would be paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards are drawn after the rest, one at a time (121.2). One inside another is part of its event.
-
-### `vote`
+#### `vote`
 
 `(vote [:from P] (:options (WORD…) | :for SET) [:secret])`
 
 701.38a: each player, starting with P and in turn order, votes for one of the options (words naming the effects that follow) or one of the objects or players of SET (read for each voter, `you` being the vote's controller). 701.38d: a player with additional votes (`extra-vote`) casts them as they vote. Each vote is made known as it is cast (the voters after know it); `:secret` ("each player secretly votes, then those votes are revealed"): no player starts it (the active player is asked first) and the votes are revealed together once all have voted. Bound by `as`: `(as v (vote …))`, read by `votes` and `most-voted`.
 
-### `yield`
+#### `yield`
 
 `(yield OBJECTS)`
 
 In a `for-each` bound by `as`: add these objects to the set that `as` binds. Anywhere else it is refused (a `for-each` a prelude definition writes counts as bound: it may be where the definition is used).
+
+### Choices: players choose objects, modes, numbers, colors, names
+
+#### `choose`
+
+`(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:distinct EXPR] [:same EXPR] [:different-names] [:hidden] [:in-order])`
+
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`). Relations among the chosen objects, each judged as an object is chosen against those chosen before it (601.2c), for a choice of several: `:distinct EXPR`, EXPR read on each object as `it` differs for any two ("with different mana values" is `:distinct (mana-value it)`); `:same EXPR`, it is the same for all ("from a single graveyard" is `:same (owner-of it)`); `:different-names`, each has a name and no two have one in common (201.2b; a split card has two, 201.2a). With a relation, an exact count is as many as can be chosen; a search for cards related so states a quality (701.23b).
+
+#### `choose-card-name`
+
+`(choose-card-name NAME :by P [:of PRED])`
+
+The player chooses the name of a card, not of a token (201.4), bound to NAME; `:of` restricts the cards by type ("a nonland card name").
+
+#### `choose-color`
+
+`(choose-color NAME :by P)`
+
+The player chooses one of the five colors (105.1), bound to NAME. As a permanent enters, with `remember` (614.12a).
+
+#### `choose-creature-type`
+
+`(choose-creature-type NAME :by P)`
+
+The player chooses a creature type (205.3m), bound to NAME.
+
+#### `choose-new-targets`
+
+`(choose-new-targets SPELL [:by P])`
+
+You (or P) may choose new targets for the spell, target by target, leaving any of them unchanged (115.7d, 707.10c). The chooser is the effect's controller whoever controls the spell (Deflecting Swat on an opponent's spell); `:by` names another ("that player copies the spell and may choose new targets for that copy", demonstrate).
+
+#### `choose-number`
+
+`(choose-number NAME :by P (:max Q [:counters-of OBJECT I] | :options ("WORDS" …)))`
+
+The player chooses a number from 0 to Q, bound to NAME. `:counters-of`: it is a number of the object's counters of its kind number I (as `counters-of-kind` counts them), which the choice shows. `:options`: the choice is among these, said in words ("your choice of a +1/+1 counter or two charge counters": `("a +1/+1 counter" "two charge counters")`), the first being 0; the player sees the words.
+
+#### `choose-one`
+
+`(choose-one [:one-or-more | :one-or-more-if COND | :all-if COND | :up-to N | :count N | :pawprints N | :spree] [:entwine] [:repeat] [:unchosen | :unchosen-this-turn] (mode [:cost (cost …)] [:pawprints N] (target …)… BODY…) …)`
+
+A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. `:all-if COND`, "choose one; if COND, choose both instead": every mode if COND holds as the modes are chosen, else one; an optional cost it reads, `(cast-via NAME)`, is announced before the modes (601.2b). `:up-to N`: "choose up to N" (N the number of modes: "choose any number"), at most N different modes; a triggered ability may choose none and is then removed from the stack (700.2b), a spell or activated ability chooses at least one. `:entwine` (702.42a, with the prelude's `(keyword entwine COST)`): one mode (N with `:count N`), or all of them paying the entwine cost, which `(cast-via entwine)` reads. Chosen modes run in the order written (702.42b). It is the whole body. `:repeat`, "you may choose the same mode more than once" (700.2d), with `:count`, `:up-to` or `:pawprints`: a mode chosen twice runs twice in sequence, each time with its own targets. `:pawprints N`, "choose up to N {P} worth of modes" (700.2i): each mode says its pawprints, `(mode :pawprints 2 …)`, and the chosen ones total at most N (at least one mode). `:spree` (702.172a, with `(keyword spree)`): one or more modes, each with its additional cost `(mode :cost (cost {2}) …)`, paid for each chosen (700.2h); a mode's `:cost` is also allowed without it. `:unchosen`, "choose one that hasn't been chosen": a mode this object's ability chose before can't be chosen again (a new object starts over, 400.7; a mode chosen for an ability that was countered still counts); `:unchosen-this-turn`: chosen this turn. With no mode left, a triggered ability is removed from the stack.
+
+#### `choose-permanent-type`
+
+`(choose-permanent-type NAME :by P)`
+
+The player chooses one of the six permanent types (110.4), bound to NAME.
+
+#### `choose-player`
+
+`(choose-player NAME PLAYERS :by P)`
+
+The player P chooses one of the players, bound to NAME; an only candidate is chosen without asking.
+
+#### `choose-random`
+
+`(choose-random NAME OBJECTS [:count N])`
+
+N of the objects (default one) chosen at random, bound to NAME: "discards a card at random" (701.9b).
+
+#### `choose-random-player`
+
+`(choose-random-player NAME PLAYERS)`
+
+One of the players chosen at random, bound to NAME.
+
+### Control flow: optional actions, conditions, repetition, simultaneous actions, payments
+
+#### `cascade-actions`
+
+`(cascade-actions PLAYER EXILED)`
+
+702.85b: the actions PLAYER may take "as you cascade" (each `(as-you-cascade NAME …)` rule of the effects PLAYER controls), with EXILED, the cards this cascade exiled, one after another. The prelude's cascade runs it after the last card is exiled, before the cast.
+
+#### `for-each`
+
+`(for-each NAME SET BODY…)`
+
+Do the body once for each player, object or target of SET, bound to NAME, in the set's order. SET may be a number N: N times, NAME counting from 1. `as` binds the objects the body yields.
+
+#### `if`
+
+`(if COND THEN… [:else ELSE…])`
+
+Do THEN if the condition holds now, ELSE otherwise.
+
+#### `may`
+
+`(may :by P BODY…)`
+
+The player chooses whether to do the body, as the effect is applied (608.2d). `as` binds whether they did.
+
+#### `pay`
+
+`(pay (cost …) :by P [:optional])`
+
+The player pays the cost during resolution (118.12). `:optional`: they may pay; a player who can't isn't asked (118.3). `as` binds whether it was paid; the cost's parts bind what was sacrificed, discarded, exiled, returned or tapped (nothing if it wasn't paid).
+
+#### `together`
+
+`(together BODY…)`
+
+The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their links would be lost): collect the objects first, then exile them at once. So is `pay`, which would be paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards are drawn after the rest, one at a time (121.2). One inside another is part of its event.
+
+### Effects and later abilities: continuous effects, delayed and reflexive triggers
+
+#### `delayed`
+
+`(delayed PATTERN [:once] [:this-turn] [:next-turn] [:forever] [:if COND] (target …)… BODY…)`
+
+Create a delayed triggered ability, which keeps this program's bindings (603.7). Its lifetime is always stated (603.7b: once, unless the text states a duration): `:once`: it triggers the next time only; `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only (with `:once`, the first time in it); `:forever`: each time, for the rest of the game (alone). With none of them it is refused. `:if`: an intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are chosen as it is put on the stack (603.3d).
+
+#### `effect`
+
+`(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | :until-your-next-end-step | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
+
+Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `:until-your-next-end-step` as your next end step begins (513.1; not the one under way); `(:next-time)` is used up the first time it applies (615.8, 701.19a), and its rules are `replace` or `prevent`; `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste, 702.62a): one of its rules affects objects.
+
+#### `reflexive`
+
+`(reflexive (target …)… BODY…)`
+
+A reflexive triggered ability, "when you do" (603.12): it triggers as this statement runs, so it is written where the action is known to have been done (inside the `if` that tests it). Its targets are chosen as it is put on the stack.
 
 ## Verbs: statements that change the game
 

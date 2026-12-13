@@ -9,7 +9,7 @@
 What the language offers, read from its sources:
   - compiler forms: every string arm of the compiler's `match` blocks, by form family (the file:
     verbs/ verb, expressions/ and predicates.rs expression, modifications/ modifier, patterns.rs
-    event pattern, statements.rs and costs.rs statement, abilities.rs and rules.rs ability, mod.rs card
+    event pattern, statements/ and costs.rs statement, abilities.rs and rules.rs ability, mod.rs card
     field);
   - options: every `:name` the compiler reads (`named.get("…")`, `named.contains_key("…")`);
   - prelude definitions: `defverb`, `defselector`, `defkeyword` in cards/prelude.card;
@@ -31,7 +31,7 @@ COMPILE = os.path.join(ROOT, 'crates/tcg-lang/src/compile')
 OUT = os.path.join(ROOT, 'target/corpus')
 # By file; the labels are this inventory's own (unchanged when the compiler's files were split by family, 2026-12-13).
 FAMILIES = {'verbs/': 'verb', 'expressions/': 'expression', 'predicates.rs': 'expression',
-            'modifications/': 'modifier', 'patterns.rs': 'event pattern', 'statements.rs': 'statement',
+            'modifications/': 'modifier', 'patterns.rs': 'event pattern', 'statements/': 'statement',
             'costs.rs': 'statement', 'abilities.rs': 'ability', 'rules.rs': 'ability', 'mod.rs': 'card field'}
 ARM = re.compile(r'^\s*((?:"[^"\s]+"\s*\|\s*)*"[^"\s]+")\s*(?:if\b[^=]*)?=>', re.M)
 # Other ways the compiler recognizes a form: `Some("x") =>`, `(_, Some("x")) =>`, `head() == Some("x")`,

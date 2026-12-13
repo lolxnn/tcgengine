@@ -48,7 +48,7 @@ FAMILIES = [
     ('card', 'Card fields', 'mod.rs', 'compile_card_inner', (12,), True),
     ('abilities', 'Abilities', 'abilities.rs', 'ability_body', (8,), True),
     ('rules', 'Rules of a static ability or an effect', 'rules.rs', 'rule', (8, 16), True),
-    ('statements', 'Statements: targets, choices, control flow', 'statements.rs', 'stmt', (8, 16), True),
+    ('statements', 'Statements: targets, choices, control flow', 'statements/', 'stmt', (8, 16), True),
     ('verbs', 'Verbs: statements that change the game', 'verbs/', 'verb', (8,), True),
     ('costs', 'Cost parts', 'costs.rs', 'cost', (12, 20), True),
     ('expressions', 'Expressions', 'expressions/', 'expr', (8, 12, 20), True),
@@ -66,10 +66,10 @@ def family_files(fname):
     if not fname.endswith('/'):
         return [fname]
     src = open(os.path.join(COMPILE, fname, 'mod.rs'), encoding='utf-8').read()
-    m = re.search(r'const SUBFAMILIES[^=]*= \[(.*?)\];', src, re.S)
+    m = re.search(r'const SUBFAMILIES[^=]*=\s*\[(.*?)\];', src, re.S)
     if not m:
         sys.exit(f'{fname}mod.rs: no `const SUBFAMILIES` (the subfamilies, in order)')
-    order = re.findall(r'(\w+)::\w+,', m.group(1))
+    order = re.findall(r'(\w+)::\w+', m.group(1))
     # mod.rs first: forms matched by the dispatcher itself (the expressions' atoms), under its own title.
     return [fname + 'mod.rs'] + [fname + s + '.rs' for s in order]
 
@@ -95,7 +95,7 @@ PRELUDE_FAMILIES = [
 ]
 # Value lists: names an option or an argument takes, listed in the reference without doc lines.
 VALUES = [
-    ('Zone names', 'statements.rs', 'zone'),
+    ('Zone names', 'statements/mod.rs', 'zone'),
     ('Step names', 'expressions/mod.rs', 'step_named'),
     ('Color names', 'modifications/mod.rs', 'colors'),
     ('Counter kinds with rules of their own', 'mod.rs', 'counter_kind_supported'),

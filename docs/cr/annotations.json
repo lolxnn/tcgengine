@@ -32,7 +32,9 @@
       "code": [
         "crates/tcg-kernel/src/interp",
         "crates/tcg-lang/src/compile/expressions/players.rs",
-        "crates/tcg-lang/src/compile/statements.rs"
+        "crates/tcg-lang/src/compile/statements/bindings.rs",
+        "crates/tcg-lang/src/compile/statements/control.rs",
+        "crates/tcg-lang/src/compile/statements/mod.rs"
       ],
       "tags": [
         "k2"
@@ -2241,7 +2243,8 @@
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-lang/src/compile/mod.rs",
         "crates/tcg-lang/src/compile/rules.rs",
-        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-lang/src/compile/statements/choices.rs",
+        "crates/tcg-lang/src/compile/statements/mod.rs",
         "crates/tcg-kernel/src/cast/resolve.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
@@ -2710,7 +2713,7 @@
       "reasoning": "(reflexive (target …)… BODY…), a statement written inside the (if …) that tests the action ('when you do'): executing it proposes AbilityTriggered with its own program and the resolving program's bindings; it goes on the stack the next time a player would receive priority, targets chosen then (603.7 rules). Recorded bound: 'when you do' over a cost paid several times (603.12a) is the card's choice of where to put it.",
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs",
-        "crates/tcg-lang/src/compile/statements.rs"
+        "crates/tcg-lang/src/compile/statements/effects.rs"
       ],
       "tags": [
         "triggers"
@@ -3565,7 +3568,7 @@
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/frames/mod.rs",
         "crates/tcg-lang/src/compile/mod.rs",
-        "crates/tcg-lang/src/compile/statements.rs"
+        "crates/tcg-lang/src/compile/statements/choices.rs"
       ],
       "text_hash": "eb93d66451fa9ab7"
     },
@@ -3575,7 +3578,7 @@
       "reasoning": "(choose-one :one-or-more …): the mode binding is a bitmask (1..2^n−1); each chosen mode runs in order; a mode's targets apply when its bit is set (cast::mode_applies). Gap round 9: :count N :repeat / :up-to N :repeat compile each mode N times as copies (Header.mode_of), copy k only with copy k−1 (mode_set_legal), each copy with its own targets (Mystic Confluence).",
       "code": [
         "crates/tcg-lang/src/compile/mod.rs",
-        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-lang/src/compile/statements/choices.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/check.rs"
@@ -3589,7 +3592,7 @@
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-lang/src/compile/mod.rs",
-        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-lang/src/compile/statements/choices.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
@@ -3602,7 +3605,7 @@
       "status": "implemented",
       "reasoning": "Pawprints: (choose-one :pawprints N :repeat (mode :pawprints P …) …): copies of each mode up to N/P; a chosen set's pawprint total is at most N (Header.pawprints, pawprint_total; mode_set_legal). Season of the Burrow.",
       "code": [
-        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-lang/src/compile/statements/choices.rs",
         "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
@@ -4077,7 +4080,8 @@
       "status": "implemented",
       "reasoning": "(as v (vote :from P (:options (WORD…) | :for SET) [:secret])) compiles to statements that exist: each player of (players-from P), in turn, chooses (choose-number among the words, choose/choose-player among SET) once per vote; Stmt::RecordVote adds (voter, choice) to the Value::Votes bound at v and proposes Event::Voted, so later voters know it (rulings 2024-09-20: votes in turn order, each known); a :secret vote asks from the active player and reveals all votes together (Stmt::RevealVotes) once all have voted. Read by (votes v [CHOICE] [:by P]) and (most-voted v) (ties included). Bound: 'whenever players finish voting' isn't a pattern yet; a set depending on the voter ('another player') isn't sayable.",
       "code": [
-        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-lang/src/compile/statements/bindings.rs",
+        "crates/tcg-lang/src/compile/statements/mod.rs",
         "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "tags": [
@@ -4103,7 +4107,8 @@
       "reasoning": "(extra-vote N [:optional]) on players (Mod::ExtraVote); Expr::VotesCast counts them: the voter casts 1 + N votes in a row when their turn to vote comes, then each optional one under a may ('you may vote an additional time').",
       "code": [
         "crates/tcg-lang/src/compile/modifications/players.rs",
-        "crates/tcg-lang/src/compile/statements.rs",
+        "crates/tcg-lang/src/compile/statements/bindings.rs",
+        "crates/tcg-lang/src/compile/statements/mod.rs",
         "crates/tcg-kernel/src/interp/expressions/votes.rs"
       ],
       "tags": [

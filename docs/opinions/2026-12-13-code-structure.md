@@ -229,6 +229,10 @@ Each step is one commit, and the gate runs after each:
    aren't layered: combat, rules on objects (`permissions.rs`), rules on players (the `PLAYERS_ONLY` list and the
    doc lines that begin "Players:"). The kernel's `apply_layer` has no subfamilies yet; this grouping is the one it
    would take. 670 forms, the construct inventory identical.
+   *Compiler statements done 2026-12-13:* `compile/statements/`: bindings (`as`, `let`, `yield`, `remember`,
+   `each-may`), choices, control flow (`may`, `if`, `for-each`, `together`, `pay`, `cascade-actions`), effects and
+   later abilities (`effect`, `delayed`, `reflexive`); anything else is a verb. `(as NAME (vote …))` writes several
+   statements, so it is an `if` before the dispatch, as `move-counters` already was. 670 forms, inventory identical.
 7. **The size warning in the gate (P5)**, with its list of exceptions.
 
 When: on master, with no builders or batches in flight (every move conflicts with work on other branches). The bench
