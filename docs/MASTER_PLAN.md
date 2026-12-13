@@ -119,6 +119,7 @@ riot, unleash, fading, scavenge, champion, detain, conspire, teamwork, mayhem, e
 reconfigure; 21 rows built. 361 cards written, 30 blocked; blind 26: 0 wrong; 168 blind scenarios; engine fixes (riot
 instances, printed keywords' rules distinct, riot under cant-have-counters). **The top 5,000 is 90.7% playable** (4,527
 of 4,989); cards playable 13,348. Next: the owner's call on the next gap round (splice and fuse are deferred to it) |
+| Code structure pass | done 2026-12-13 | `docs/opinions/2026-12-13-code-structure.md` (the owner's decisions 1–11). Steps 1–7: the ten family names as file names in the IR, compiler and kernel; one event-pattern matcher for triggers and replacements; dispatchers by subfamily for the compiler's statements, verbs, expressions and modifications and the kernel's verbs, expressions and `State::apply` (the language reference grouped the same way, 670 forms); the bench builds non-incremental in `target/bench`; the gate warns about source files over 1,200 lines (`scripts/file-sizes.py`, 7 today: split each when next touched). Every kernel split A/B benched: no loss. Next (decision 11): a design for a dependency-tracked projection (≈48% of the bench's time is the full recompute), for the owner |
 
 ## Starting a session on this plan
 
