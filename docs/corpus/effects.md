@@ -16,7 +16,7 @@ missing.)
 | Every form the compiler accepts, by family, and how many cards use each | `python3 -I scripts/constructs.py`, then `target/corpus/constructs.md` and `constructs.tsv` |
 | The cards that use a form (for an example to copy) | `python3 -I scripts/constructs.py --find NAME`, or `rg -l '\(NAME ' cards/oracle` |
 | What is composed in the prelude (`defverb`, `defkeyword`, `defselector`) | `rg -n '^\(def' cards/prelude.card` |
-| The kernel's verbs | `enum Verb` in `crates/tcg-ir/src/prog.rs` |
+| The kernel's verbs | `enum Verb` in `crates/tcg-ir/src/prog/verbs.rs` |
 | Whether a form is compiled, and with which options | `rg -n '"NAME"' crates/tcg-lang/src/compile/` |
 | What is missing, and how many cards wait for it | `cards/gaps.tsv` (`scripts/gaps.py list`) |
 

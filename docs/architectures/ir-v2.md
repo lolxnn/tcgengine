@@ -580,7 +580,7 @@ other keywords no catalog card needs are gated.
 ## 14. Rust sketch
 
 The sketch written here at K0 was replaced by the code: the types are in
-`crates/tcg-ir/src/prog.rs` and `crates/tcg-ir/src/lib.rs`. Names that changed from the sketch:
+`crates/tcg-ir/src/prog/` (one file per family of the language) and `crates/tcg-ir/src/lib.rs`. Names that changed from the sketch:
 
 | K0 sketch | Code |
 |---|---|

@@ -9,7 +9,7 @@
 //!   defines (faces, halves, adventure, prototype, bestow, prepare, the tokens and emblems it
 //!   creates are inside it), then each keyword it names, followed through the keywords those
 //!   definitions name, with the normal form of its prelude definition (a keyword is identity in the IR,
-//!   `prog.rs` `Ability::Keyword`). A keyword the kernel implements (no prelude definition) adds
+//!   `prog/abilities.rs` `Ability::Keyword`). A keyword the kernel implements (no prelude definition) adds
 //!   only its name: a change to its procedure is a kernel change, which the record's `kernel` column
 //!   and `tcg verify stale` follow.
 //! - **The corpus version** is `tcg_lang::Prelude::version` (the prelude's macros as parsed trees,

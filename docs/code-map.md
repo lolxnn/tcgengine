@@ -100,9 +100,30 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/normal.rs`** (1335 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
   - types: `Layer`, `Pass`, `Names`, `Fix`, `Find`, `Erase`, `Sort`, `Collect`, `Apply`, `Walk`
   - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `bind`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `keywords_named`, `faces`, `with_values`, `pred_reads`, `renumber`, `walk`
-- **`src/prog.rs`** (2315 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
-  - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `Among`, `Purpose`, `TotalOf`, `ValueDomain`, `WhenSpent`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `PhaseName`, `ManaLasts`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `ZoneSet`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
-  - fns: `alt_bound`, `unbound`, `binds_of`, `fmt`, `unhidden`, `new`
+- **`src/prog/abilities.rs`** (226 lines): Abilities (ir-v2 §5): spell, activated, triggered, static and the rest, with their options.
+  - types: `ActivationOpts`, `Ability`, `AbilityKind`, `TriggerOpts`, `TriggerAction`, `StaticOpts`
+  - fns: `unhidden`, `fmt`
+- **`src/prog/costs.rs`** (187 lines): Costs (118, ir-v2 §7): mana and the other cost parts.
+  - types: `CostPart`, `Cost`
+  - fns: `alt_bound`, `unbound`, `binds_of`
+- **`src/prog/expressions.rs`** (305 lines): Expressions (ir-v2 §8): values computed from the game.
+  - types: `Expr`, `Among`, `TotalOf`, `ValueDomain`
+- **`src/prog/mod.rs`** (82 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+  - types: `Bind`, `BindKind`, `ZoneName`, `ColorIndex`
+- **`src/prog/modifications.rs`** (329 lines): Modifications (613): what an `affect` or an effect changes.
+  - types: `Mod`
+- **`src/prog/patterns.rs`** (249 lines): Event patterns (ir-v2 §9): what triggers and replacements match.
+  - types: `EventKind`, `PhaseName`, `StepName`, `PatCause`, `EventPattern`, `ZoneSet`, `Change`
+  - fns: `new`
+- **`src/prog/predicates.rs`** (151 lines): Predicates (ir-v2 §8): conditions on objects and players.
+  - types: `Cmp`, `Pred`
+- **`src/prog/rules.rs`** (89 lines): Rules of a static ability or an effect (ir-v2 §10): what they do and how long they last.
+  - types: `ReplaceAction`, `Rule`, `Duration`
+- **`src/prog/statements.rs`** (361 lines): Statements (ir-v2 §6): programs, their headers and targets, and control flow.
+  - types: `Count`, `Stmt`, `Target`, `Purpose`, `WhenSpent`, `Header`, `Program`
+  - fns: `fmt`
+- **`src/prog/verbs.rs`** (354 lines): Verbs (ir-v2 §6.3): the statements that change the game.
+  - types: `Place`, `MoveCause`, `ManaSpec`, `Verb`, `ManaLasts`
 - **`src/stable.rs`** (165 lines): The hashes of the per-card verification record (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md` §2, decided 2026-12-02).
   - fns: `hash64`, `keywords_named`, `card_hash`, `hex`, `empty`, `card`, `kw`, `pinned`, `keywords_followed`, `keywords_in_tokens`, `normal_form_hashed`
 - **`src/subtypes.rs`** (24 lines): 205.3i: the land types, in the card language's spelling (lowercase, a two-word type hyphenated: `power-plant`; Urza's is `urzas`, as the cards write it), sorted.
