@@ -47,8 +47,9 @@ impl Game {
     /// neither day nor night, a daybound permanent makes it day, else a nightbound one makes it night;
     /// at night a daybound permanent front face up transforms, at day a nightbound one back face up.
     pub(crate) fn day_night_now(&self) -> Vec<Event> {
-        // (Only in a game with a card that has either keyword.)
-        if !self.db.looks_back().contains("DayNightBound") {
+        // Only in a game with a card that has or gives either keyword (the card pool may have one
+        // while this game doesn't: the profile found every batch scanning the battlefield).
+        if !self.day_night_game {
             return Vec::new();
         }
         match self.state.day_night() {

@@ -143,6 +143,10 @@ pub struct Game {
     /// 605.4a: mana abilities being activated: the triggered mana abilities they trigger wait for
     /// them to resolve ("add one mana of any type that land produced" sees what it produced).
     pub(crate) mana_activations: u32,
+    /// 702.145: whether a card of this game has or gives daybound or nightbound (from its setup:
+    /// every object of a game is one of its cards or made from one). Without one, the permanents
+    /// aren't watched for day and night after each batch. Not part of the state.
+    pub(crate) day_night_game: bool,
 }
 
 impl Game {
@@ -224,6 +228,16 @@ impl Game {
             return Err(SetupError::TooManyObjects);
         }
         state.seal_setup();
+        let day_night_game = setup.players.iter().any(|p| {
+            p.deck
+                .iter()
+                .chain(&p.battlefield)
+                .chain(&p.hand)
+                .chain(&p.graveyard)
+                .chain(&p.exile)
+                .chain(&p.commanders)
+                .any(|&c| db.day_night_card(c))
+        });
         let mut game = Game {
             db,
             setup,
@@ -255,6 +269,7 @@ impl Game {
             follow_up: Vec::new(),
             immediate: Vec::new(),
             mana_activations: 0,
+            day_night_game,
         };
         game.run();
         Ok(game)

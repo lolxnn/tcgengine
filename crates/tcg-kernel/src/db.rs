@@ -23,6 +23,8 @@ pub enum DbError {
 #[derive(Debug)]
 pub struct CardDb {
     looks_back: alloc::collections::BTreeSet<String>,
+    /// By card: whether it has or gives daybound or nightbound (702.145).
+    day_night: Vec<bool>,
     cards: Vec<CardDef>,
     supported: Vec<Result<(), String>>,
     /// Prelude keyword definitions (v0.5 §5.9), by name.
@@ -82,6 +84,12 @@ impl CardDb {
     /// more mana available (adds mana, untaps something, moves something: `grows_mana`).
     pub(crate) fn trigger_grows_mana(&self, card: CardId, i: u16) -> bool {
         self.mana_growth.get(card.0 as usize).and_then(|v| v.get(i as usize)).copied().unwrap_or(false)
+    }
+
+    /// 702.145: whether this card, or its back face, has or gives daybound or nightbound.
+    pub(crate) fn day_night_card(&self, c: CardId) -> bool {
+        let one = |c: CardId| self.day_night.get(c.0 as usize).copied().unwrap_or(false);
+        one(c) || self.back_of(c).is_some_and(one)
     }
 
     /// 712: the back face of a double-faced card.
@@ -460,6 +468,15 @@ impl CardDb {
             .collect();
         creature_types.sort();
         creature_types.dedup();
+        // 702.145: the cards that have, or give, daybound or nightbound (a game without one never
+        // watches its permanents for day and night: `Game::day_night_game`).
+        let day_night = cards
+            .iter()
+            .map(|c| {
+                let text = alloc::format!("{:?}", c.abilities);
+                text.contains("Keyword(\"daybound\"") || text.contains("Keyword(\"nightbound\"")
+            })
+            .collect();
         // 608.2i: the kinds of events some card looks back at.
         let mut looks_back = alloc::collections::BTreeSet::new();
         for c in &cards {
@@ -470,6 +487,7 @@ impl CardDb {
         }
         Ok(CardDb {
             looks_back,
+            day_night,
             creature_types,
             exile_triggers,
             draw_abilities,
@@ -1220,10 +1238,6 @@ fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collecti
         .any(|k| text.contains(k))
     {
         out.insert(String::from("Cast"));
-    }
-    // 702.145: a game with daybound or nightbound watches its permanents after each batch (`day_night_now`).
-    if text.contains("Keyword(\"daybound\"") || text.contains("Keyword(\"nightbound\"") {
-        out.insert(String::from("DayNightBound"));
     }
     for head in [
         "ThisTurn(EventPattern { kind: ",
