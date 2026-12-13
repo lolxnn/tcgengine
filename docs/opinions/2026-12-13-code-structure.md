@@ -197,6 +197,13 @@ Each step is one commit, and the gate runs after each:
    annotations' code paths are updated with `scripts/repoint-cr-notes.py`, then `cargo cr check` and the code map.
 5. **The shared pattern matcher (P2):** the two matchers become one. The 168 + 142 round-11 scenarios and the XMage
    ratchet guard it.
+   *Done 2026-12-13:* `tcg-kernel/src/patterns.rs::pattern_matches` with `View::Proposed(hyp)` / `View::Applied(seen)`.
+   The two did differ in more than how they read objects (premise 2 above): causes (`Regenerable`, `DestroyByEffect`,
+   `UntapStep` only on the replacement side, `Sacrifice` only on the trigger side), the drawn card, the `:token` form.
+   Each difference is gated by the compiler (`:regeneration` and `:untap-step` refused outside `replace`/`forbid`,
+   `sacrificed` and `:under` refused in them, the forms marked "Triggers only") or by the kernel (`DestroyByEffect` is
+   only its shield-counter replacement), so the merged matcher checks the union of causes and no pattern that can
+   exist changes meaning. Lifting a refusal (`sacrificed` in a replacement) is now a compiler change only.
 6. **The dispatchers (P3):** the kernel's `verbs` (by the subfamilies above) and then `expressions`, with the bench
    measured on a quiet machine before and after each. Then, if the owner agrees, the compiler's `stmt`,
    `modification` and `expr`, and `State::apply` by the verbs' subfamilies.

@@ -191,7 +191,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/events/propose.rs`** (906 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
   - types: `Inherit`, `Replaced`, `Pend`, `Wait`, `ProposeFrame`, `Additional`
   - fns: `new`, `mixed`, `additional`, `enter_tapped`, `drop_companions`, `only_this`, `replaces_destruction`, `enters_as_copy`, `copies`, `drop_first`, `propose`, `impossible`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `counters_barred`, `entering_counters_barred`, `source_matches`, `draw_watched`, `enter_with_counters`, `end_unentered`, `step_propose`, `handle_propose`, `ask_may`, `token_group`
-- **`src/events/replace.rs`** (346 lines): Finding the replacement and prevention rules that apply to a proposed event (614, 615), and the `Forbid` rules that drop it (101.2).
+- **`src/events/replace.rs`** (181 lines): Finding the replacement and prevention rules that apply to a proposed event (614, 615), and the `Forbid` rules that drop it (101.2).
   - fns: `rule_applies`, `protected`, `forbidden`, `replacements`, `matching_replacements`, `pattern_env`, `pattern_env_in`, `affected`
 - **`src/frames/attack.rs`** (493 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
   - fns: `attack_candidates`, `cant_attack`, `may_attack`, `attack_cost`, `attack_options`, `pay_to_attack`, `exert_events`, `finish_attackers`, `defending_players`, `attackable`, `defender_of`, `own_blocks`, `attacked_players`, `block_options`, `block_capacity`, `finish_blockers`, `step_damage`, `combat_damage_of`, `controller`, `attack_target`
@@ -229,7 +229,10 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/invariants.rs`** (419 lines): Runtime invariants (master plan, step 6; `docs/reports/2026-12-02-step-6-invariants.md`).
   - types: `Violation`, `Why`, `Batch`
   - fns: `fmt`, `violation`, `set_checked`, `checked`, `take_capture_flags`, `check_invariants`, `after_action`, `fail`, `sba_pass`, `sba_done`, `check_targets_dropped`, `check_players`, `check_turn_start`, `check_combat`, `check_priority`, `check_sba_conditions`, `check_attachments`
-- **`src/lib.rs`** (53 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
+- **`src/lib.rs`** (54 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
+- **`src/patterns.rs`** (615 lines): Event patterns (ir-v2 §9): whether an event matches a pattern, binding the pattern's names.
+  - types: `View`
+  - fns: `zone_in_set`, `pattern_matches`
 - **`src/protocol.rs`** (290 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
 - **`src/setup.rs`** (166 lines): Game setup and limits (v0.5 §5.12).
@@ -261,9 +264,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/triggers/listen.rs`** (198 lines): The listeners: the triggered abilities of the projected abilities of objects (603.2), and state triggers (603.8).
   - types: `Listener`
   - fns: `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`
-- **`src/triggers/matching.rs`** (763 lines): Whether an event that happened matches an event pattern (603.2): the trigger side of pattern matching (step 5 of the code-structure plan merges it with the replacement side).
+- **`src/triggers/matching.rs`** (262 lines): A trigger's event pattern against an event that happened (603.2): its `:when`, and what the shared matcher (`crate::patterns`) reads for triggers: keyword actions, the zone a …
   - types: `ActionEvent`
-  - fns: `zone_in_set`, `irradiated`, `paired_with`, `paired_with_by`, `first_in_draw_step`, `cast_zone`, `action_event`, `trigger_matches`, `event_matches`, `nth_of_turn`, `event_amount`
+  - fns: `irradiated`, `paired_with`, `paired_with_by`, `first_in_draw_step`, `cast_zone`, `action_event`, `trigger_matches`, `nth_of_turn`, `event_amount`
 - **`src/triggers/mod.rs`** (284 lines): Triggered abilities (v0.5 §5.6; 603).
   - fns: `triggerable`, `every_triggerable_kind_can_match`
 - **`src/triggers/stack.rs`** (85 lines): Putting pending triggered abilities on the stack (603.3): APNAP order, each player ordering their own (603.3b).

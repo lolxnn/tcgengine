@@ -6,11 +6,10 @@ use crate::chars::EventRule;
 use crate::events::{Cause, DamageTarget, Event, LossReason};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
-use crate::interp::zone_of;
 use crate::state::Zone;
 use crate::value::Value;
 use alloc::vec::Vec;
-use tcg_ir::{EventKind, EventPattern, PatCause, Rule};
+use tcg_ir::{EventPattern, Rule};
 
 impl Game {
     /// Whether a replacement or prevention rule would apply to a queued event.
@@ -146,7 +145,7 @@ impl Game {
         r: &EventRule,
         e: &Event,
         cause: Cause,
-        hyp: Option<&alloc::collections::BTreeMap<ObjectId, alloc::sync::Arc<crate::chars::Chars>>>,
+        hyp: Option<&crate::chars::CharsMap>,
     ) -> Option<Vec<Value>> {
         let size = match &r.rule {
             Rule::Replace { binds, .. } => *binds as usize,
@@ -156,171 +155,7 @@ impl Game {
         if env.len() < size {
             env.resize(size, Value::None);
         }
-        let set = |env: &mut Vec<Value>, b: Option<tcg_ir::Bind>, v: Value| {
-            if let Some(b) = b {
-                if env.len() <= b.0 as usize {
-                    env.resize(b.0 as usize + 1, Value::None);
-                }
-                env[b.0 as usize] = v;
-            }
-        };
-        let player_ok = |env: &[Value], pl: PlayerId| match &p.players {
-            None => true,
-            Some(x) => self.eval(r.ctx, env, x).players().contains(&pl),
-        };
-        let object_ok = |env: &[Value], o: ObjectId, pred: &Option<tcg_ir::Pred>| match (pred, hyp) {
-            (None, _) => true,
-            (Some(q), Some(h)) => {
-                self.matches_in(&|id| h.get(&id).cloned().or_else(|| self.chars(id)), r.ctx, env, o, q)
-            }
-            (Some(q), None) => self.matches(r.ctx, env, o, q),
-        };
-        match (p.kind, e) {
-            // 106.12: "if you tap a permanent for mana" (not mana from a triggered ability).
-            (EventKind::AddMana, Event::AddMana { player, amount, .. }) => {
-                if p.cause == Some(PatCause::TapForMana) && cause != Cause::TapForMana {
-                    return None;
-                }
-                set(&mut env, p.player, Value::Player(*player));
-                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
-                player_ok(&env, *player).then_some(env)
-            }
-            // 504.1: "a card except the first one they draw in each of their draw steps".
-            (EventKind::Draw, Event::Draw { player, .. })
-                if p.cause == Some(PatCause::NotFirstInDrawStep) && self.first_in_draw_step(*player, None) =>
-            {
-                None
-            }
-            (EventKind::Draw, Event::Draw { player, .. }) | (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
-                set(&mut env, p.player, Value::Player(*player));
-                player_ok(&env, *player).then_some(env)
-            }
-            (EventKind::LifeGain, Event::LifeGain { player, amount })
-            | (EventKind::LifeLoss, Event::LifeLoss { player, amount }) => {
-                set(&mut env, p.player, Value::Player(*player));
-                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
-                player_ok(&env, *player).then_some(env)
-            }
-            (EventKind::Move, Event::Move { object, to, .. }) => {
-                let from = self.state.object(*object)?.zone;
-                if p.from.is_some_and(|z| zone_of(z) != from) || p.to.is_some_and(|z| zone_of(z) != *to) {
-                    return None;
-                }
-                // 603.6: from (to) one of a set of zones, or none of them.
-                if !crate::triggers::zone_in_set(p.from_set.as_deref(), from)
-                    || !crate::triggers::zone_in_set(p.to_set.as_deref(), *to)
-                {
-                    return None;
-                }
-                match p.cause {
-                    Some(PatCause::Discard) if !cause.is_discard() => return None,
-                    Some(PatCause::DiscardByEffect) if cause != Cause::Discard => return None,
-                    Some(PatCause::Cycle) if cause != Cause::Cycle => return None,
-                    Some(PatCause::Resolve) if cause != Cause::Resolve => return None,
-                    // 701.8a: every destruction, to forbid it or to replace it (umbra armor, 702.89a,
-                    // which isn't regeneration).
-                    Some(PatCause::Destroy) if !cause.is_destruction() => return None,
-                    // 122.1c: not by a state-based action.
-                    Some(PatCause::DestroyByEffect) if !matches!(cause, Cause::Destroy | Cause::DestroyNoRegen) => {
-                        return None;
-                    }
-                    // 701.19c: a regeneration doesn't apply to a destruction that can't be
-                    // regenerated, or to something that can't be.
-                    Some(PatCause::Regenerable)
-                        if !matches!(cause, Cause::Destroy | Cause::DestroyForDamage)
-                            || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>
-                    {
-                        return None;
-                    }
-                    _ => {}
-                }
-                set(&mut env, p.object, Value::Object(*object));
-                object_ok(&env, *object, &p.object_pred).then_some(env)
-            }
-            (EventKind::PutCounters, Event::PutCounters { object, kind, amount, by }) => {
-                if p.counter.as_ref().is_some_and(|k| k != kind) {
-                    return None;
-                }
-                if !self.put_by(p, r.ctx, &env, *by) {
-                    return None;
-                }
-                // 122.6: counters put on a permanent, or on an object as it enters (read through
-                // `hyp`): not on a card in exile or on its way there (suspend's time counters).
-                if hyp.is_none() && self.state.object(*object).is_some_and(|o| o.zone != Zone::Battlefield) {
-                    return None;
-                }
-                set(&mut env, p.object, Value::Object(*object));
-                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
-                object_ok(&env, *object, &p.object_pred).then_some(env)
-            }
-            (EventKind::CreateTokens, Event::CreateTokens { card, controller, count, copy, plus, .. }) => {
-                set(&mut env, p.player, Value::Player(*controller));
-                set(&mut env, p.amount, Value::Int(i64::from(crate::events::token_count(*count, plus))));
-                // `:of`: what the event would create (614.1a), any of its kinds.
-                let of = p.object_pred.as_ref().is_none_or(|q| {
-                    (*count > 0 && self.token_def_matches(r.ctx, &env, *card, *controller, copy.as_deref(), q))
-                        || plus
-                            .iter()
-                            .any(|(c, k)| *k > 0 && self.token_def_matches(r.ctx, &env, *c, *controller, None, q))
-                });
-                (of && player_ok(&env, *controller)).then_some(env)
-            }
-            (EventKind::PutPlayerCounters, Event::PutPlayerCounters { player, kind, amount, by }) => {
-                if p.counter.as_ref().is_some_and(|k| k != kind) {
-                    return None;
-                }
-                if !self.put_by(p, r.ctx, &env, *by) {
-                    return None;
-                }
-                set(&mut env, p.player, Value::Player(*player));
-                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
-                player_ok(&env, *player).then_some(env)
-            }
-            // 502.3 ("you may choose not to untap"): the untap step's untaps; "doesn't untap during
-            // its controller's (your) untap step": the untap step of the permanent's controller; with
-            // players (`:untap-step-of`), the untap step of one of them, whoever controls it.
-            (EventKind::Untap, Event::Untap { object }) => {
-                if p.cause == Some(PatCause::UntapStep) {
-                    let active = self.state.active();
-                    let whose = match &p.players {
-                        Some(ps) => self.eval(r.ctx, &env, ps).players().contains(&active),
-                        None => self.controller(*object) == active,
-                    };
-                    if self.state.step() != Some(crate::state::Step::Untap) || !whose {
-                        return None;
-                    }
-                }
-                set(&mut env, p.object, Value::Object(*object));
-                object_ok(&env, *object, &p.object_pred).then_some(env)
-            }
-            (EventKind::Damage, Event::Damage { source, to, amount, combat, .. }) => {
-                if (p.combat && !*combat) || (p.noncombat && *combat) {
-                    return None;
-                }
-                set(&mut env, p.source, Value::Object(*source));
-                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
-                if !p.source_pred.as_ref().is_none_or(|q| self.source_matches(r.ctx, &env, *source, q)) {
-                    return None;
-                }
-                match to {
-                    DamageTarget::Player(pl) => {
-                        if p.players.is_none() && p.object_pred.is_some() {
-                            return None;
-                        }
-                        set(&mut env, p.player, Value::Player(*pl));
-                        player_ok(&env, *pl).then_some(env)
-                    }
-                    DamageTarget::Object(o) => {
-                        if p.object_pred.is_none() && p.players.is_some() {
-                            return None;
-                        }
-                        set(&mut env, p.object, Value::Object(*o));
-                        object_ok(&env, *o, &p.object_pred).then_some(env)
-                    }
-                }
-            }
-            _ => None,
-        }
+        self.pattern_matches(p, r.ctx, &mut env, cause, e, crate::patterns::View::Proposed(hyp)).then_some(env)
     }
 
     /// 616.1: who chooses among replacements: the affected player, or the affected object's

@@ -410,7 +410,7 @@
       "code": [
         "crates/tcg-kernel/src/db.rs",
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
@@ -530,7 +530,7 @@
       "status": "partial",
       "reasoning": "(could-target SPELL): an object that is a legal candidate for one of the spell's targets; (targets-only PRED): exactly one target, an object matching. Gap round 2 R4: (becomes-target … :player (P PLAYERS)) matches a player becoming a target too, once per player per spell or ability. Scenario gap2-r4-actions (Unsettled Mariner).",
       "code": [
-        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-kernel/src/interp"
       ],
       "tags": [
@@ -1174,7 +1174,7 @@
         "crates/tcg-kernel/src/events/replace.rs",
         "crates/tcg-kernel/src/triggers/collect.rs",
         "crates/tcg-kernel/src/triggers/history.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-kernel/src/triggers/mod.rs",
         "crates/tcg-kernel/src/frames/events.rs"
       ],
@@ -1467,7 +1467,8 @@
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k7"
@@ -1749,7 +1750,7 @@
       "reasoning": "'You may choose not to untap' is an optional replacement on the untap step's Untap events; '... doesn't untap during its controller's (your) untap step' matches only the untap step of the permanent's controller. (untaps-during-others-untap-steps): such permanents untap in other players' untap steps too.",
       "code": [
         "crates/tcg-kernel/src/frames/turn.rs",
-        "crates/tcg-kernel/src/events/replace.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k1",
@@ -1765,7 +1766,7 @@
       "code": [
         "crates/tcg-kernel/src/frames/turn.rs",
         "crates/tcg-kernel/src/triggers/matching.rs",
-        "crates/tcg-kernel/src/events/replace.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k1"
@@ -1920,7 +1921,7 @@
       "reasoning": "(attacks NAME [PRED] :defender (P PLAYERS) [:or-planeswalkers]): the attacked player bound as P (an attack on their planeswalker counts only with :or-planeswalkers); with one-or-more, once per attacked player in the declaration.",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-lang/src/compile/patterns.rs"
       ],
       "text_hash": "f99ff5f3c606d2cf"
@@ -2184,7 +2185,8 @@
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k2",
@@ -2305,7 +2307,8 @@
       "reasoning": "casts patterns trigger on Cast events, with the caster as the player.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k2",
@@ -2403,6 +2406,7 @@
         "crates/tcg-kernel/src/triggers/collect.rs",
         "crates/tcg-kernel/src/triggers/listen.rs",
         "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-kernel/src/db.rs"
       ],
       "tags": [
@@ -2417,6 +2421,7 @@
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
         "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-kernel/src/triggers/mod.rs"
       ],
       "tags": [
@@ -2534,7 +2539,7 @@
       "reasoning": "Leaves-the-battlefield patterns (dies, moves from battlefield) match the object as it last existed there.",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k4"
@@ -2604,7 +2609,7 @@
       "reasoning": "triggers.rs looks_back: per event and pattern, the listeners, characteristics and trigger modifiers of the projection kept from before the batch (Before), else those after. Countering (603.10e) and phasing out (603.10b) have no pattern yet.",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.6",
@@ -2621,7 +2626,7 @@
       "reasoning": "Leaving the battlefield, a card leaving a graveyard (a pattern :from graveyard, not onto the battlefield), an object all players can see put into a hand or library: pre-batch listeners, characteristics and trigger modifiers. A card that left a graveyard is bound as the object it became, read with the characteristics it had there.",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-kernel/src/triggers/mod.rs"
       ],
       "tags": [
@@ -2635,7 +2640,7 @@
       "reasoning": "Unattach and moving to another host: pre-batch listeners and host; a host that left is read by its last known information (it becomes unattached as a state-based action).",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "text_hash": "b2830545a6187955"
     },
@@ -2645,7 +2650,7 @@
       "reasoning": "ControlLost patterns: control changes are found after a batch (projection diff) and matched against the listeners of the projection before it (before_control_change).",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs",
+        "crates/tcg-kernel/src/patterns.rs",
         "crates/tcg-kernel/src/frames/events.rs"
       ],
       "text_hash": "c1b3024c9f04881a"
@@ -2656,7 +2661,7 @@
       "reasoning": "Pre-batch listeners; PLAYERS and OPPONENTS still count a player who lost and hasn't left yet (losers_are_players). A concession too.",
       "code": [
         "crates/tcg-kernel/src/triggers/collect.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "text_hash": "49d640574f9aaa75"
     },
@@ -3245,7 +3250,7 @@
         "crates/tcg-kernel/src/events/mod.rs",
         "crates/tcg-kernel/src/events/modify.rs",
         "crates/tcg-kernel/src/events/propose.rs",
-        "crates/tcg-kernel/src/events/replace.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k4"
@@ -3316,7 +3321,8 @@
         "crates/tcg-kernel/src/chars/mod.rs",
         "crates/tcg-kernel/src/chars/project.rs",
         "crates/tcg-kernel/src/events/propose.rs",
-        "crates/tcg-kernel/src/events/replace.rs"
+        "crates/tcg-kernel/src/events/replace.rs",
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k4"
@@ -3574,7 +3580,7 @@
       "reasoning": "dies = put into a graveyard from the battlefield, any permanent; a card that says 'a creature dies' writes (dies x creature). Rest in Peace's exile isn't dying. 'Leaves the battlefield without dying' (gap round 2, R3): (moves x PRED :from battlefield :to (not graveyard)) (EventPattern::to_set, triggers::zone_in_set); a token that dies goes to the graveyard first, so it doesn't match. Scenario gap2-r3-forms (Dour Port-Mage).",
       "code": [
         "crates/tcg-lang/src/compile/patterns.rs",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k4"
@@ -4194,7 +4200,7 @@
       "reasoning": "The prelude's connive raises (keyword-action P connive O) once done (701.50e: not for 0); (performs x PRED :action connive) matches it, judging the object by last known information (701.50b). Test: k9_pieces::connives_trigger.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "k9"
@@ -7110,7 +7116,7 @@
       "status": "implemented",
       "reasoning": "Event::DayNight carries the previous designation; the trigger pattern (day-night-changes) matches only when there was one, so the game's first designation doesn't trigger it.",
       "code": [
-        "crates/tcg-kernel/src/triggers/matching.rs"
+        "crates/tcg-kernel/src/patterns.rs"
       ],
       "tags": [
         "daynight"

@@ -25,7 +25,7 @@ use crate::events::{Cause, DamageTarget, Event};
 use crate::frames::{Frame, Next};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
-use crate::interp::{Ctx, zone_of};
+use crate::interp::Ctx;
 use crate::invariants::{Batch, Why};
 use crate::protocol::{DecisionKind, Reason};
 use crate::state::{Step, Zone};

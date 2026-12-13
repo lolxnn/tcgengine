@@ -41,7 +41,7 @@ pub(super) fn looks_back(p: &EventPattern, e: &Event) -> bool {
 }
 /// 603.6c: an ability that triggers when a card is put into a zone "from anywhere" is never a
 /// leaves-the-battlefield ability.
-pub(super) fn from_anywhere(p: &EventPattern) -> bool {
+pub(crate) fn from_anywhere(p: &EventPattern) -> bool {
     p.kind == EventKind::Move && p.from.is_none() && p.to.is_some()
 }
 /// Whether some pattern looks back at this event (`looks_back`): always (`Some(true)`), depending

@@ -26,6 +26,7 @@ mod game;
 mod ids;
 mod interp;
 mod invariants;
+mod patterns;
 mod protocol;
 mod setup;
 mod state;
