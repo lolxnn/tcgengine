@@ -145,6 +145,17 @@ flagged sentences), **refused** (a hole or a refusal: written as now, or a gap r
   repository's scripts (text normalization, census, normal-form comparison, measurement): replaced by ours, replacing
   ours, or kept because it does something ours doesn't. Recorded in the step's report.
 
+## The order of the work: the owner's decisions (2026-12-14)
+
+- **Card conversion waits** until the authoring machinery is built: the architecture, then the merge, then batches through
+  the new pipeline ("we need to be inspired from Arena": cards come from a compiler over their text, reviewed).
+- **The merge goes ahead without a trial first**; the trial batch stays its step 8, as a measurement, not a condition.
+- **Adopted from the agent's critique:** the architecture keeps rationale and policies, not only what the code does
+  (quarantine, the escape rule, the language's conventions), and the skills are rewritten with it; sections have stable
+  ids that never change, cited from code; the agreement ratchet's time is measured, and its skip is loud; escapes found by
+  the disagreement audit on old cards are fixed and reported apart, and don't pause batches; fragarach is frozen at one
+  commit during steps 1–4; the architecture is written in reviewed slices.
+
 ## Writing the architecture: the owner's decisions (2026-12-14)
 
 - One folder, `docs/architecture/`: the compression of the code, which is the source of truth. Every other document
