@@ -135,8 +135,8 @@ asks `Refs.hs` for every sentence.
 
 The **lexicon** (`generated/lexicon.json`) is read from the corpus, in two tiers on purpose: types, supertypes, subtypes
 (including token-only ones) and keyword names come from the structured fields of every in-scope card (closed lists, not
-rules text); keyword classes, counter kinds, plurals and symbols come from the *text of the training side only*
-(work and dev). `gf_lexicon.py` turns it into GF (`generated/gf/Lexicon.gf`, `LexiconEng.gf`: one function per type,
+rules text); keyword classes, counter kinds, plurals and symbols come from the *text of the work side only* (since
+2026-12-14, merge step 3: before, work and dev; dev is seen as numbers only, so its text must not shape the grammar). `gf_lexicon.py` turns it into GF (`generated/gf/Lexicon.gf`, `LexiconEng.gf`: one function per type,
 subtype, counter, symbol, keyword by argument shape, keyword action) and into `generated/Names.hs`, the set of names the
 typed IR accepts (`fragarach.ir.names`). Keyword shapes (none, cost, number, number+cost, dash) are counted from units
 and a shape needs three sightings.
@@ -186,10 +186,11 @@ the number of parses, whether some / every parse renders the input, the chosen t
 - **Which tree is used.** The first tree whose linearization equals the input; if none does, the first tree. So a tree
   can be used that does not round-trip (counts of "parsed" and "round trip" are separate), and an ambiguous sentence is
   resolved by parser order, not by meaning. fragarach's own architecture draft wanted round-trip acceptance and an
-  ambiguity hole (its invariants 4 and 6); the code does neither. Ambiguity is reported (`parses_per_parsed_sentence`)
-  and handled only for references. **Decided** (owner, 2026-12-14): the merge adds an ambiguity outcome. A sentence
-  with more than one tree that renders the input is not settled by parser order; its draft is flagged (the `flagged`
-  tier, `fragarach.tiers`) with the readings named.
+  ambiguity hole (its invariants 4 and 6); the code does neither. **Ambiguity outcome** (decided by the owner
+  2026-12-14; recorded since merge step 3): `analyse` also returns the other trees that render the input; `measure_*.json`
+  counts them (`ambiguous`, `ambiguous_share_of_round_trip` in every rate group) and the work side writes
+  `build/ambiguous_work.tsv` (text, uses, the tree used, then the other readings). Not built yet: flagging the draft
+  (the `flagged` tier, `fragarach.tiers`, merge step 6) with the readings named.
 - **Cost.** Parsing runs in `WORKERS` processes (`parse_worker.py`), each limited to 2 GB of address space on Linux. A
   sentence that needs more makes the process die; it counts as **too costly** (and as not parsed) only if it was the
   process's first sentence, otherwise a fresh process takes it first. macOS refuses `RLIMIT_AS`, so there nothing is too

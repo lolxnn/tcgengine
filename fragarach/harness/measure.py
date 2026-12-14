@@ -24,7 +24,11 @@ def init():
 
 
 def analyse(text):
-    """(number of parses, some parse renders the input, every parse does, first tree, its rendering, seconds)"""
+    """(number of parses, some parse renders the input, every parse does, first tree, its rendering, seconds, the
+    other trees that render the input).
+
+    The last is the ambiguity outcome (arch: fragarach.grammar.parse): a sentence with more than one tree that
+    renders it is not settled by parser order; its readings are kept so that the draft is flagged with them named."""
     t0 = time.time()
     try:
         trees = {}                      # distinct trees: the parser can derive one tree twice
@@ -34,11 +38,12 @@ def analyse(text):
                 break
         trees = list(trees.values())
     except pgf.ParseError:
-        return text, (0, False, False, None, None, time.time() - t0)
+        return text, (0, False, False, None, None, time.time() - t0, [])
     back = [_lang.linearize(t) for t in trees]
     same = [b == text for b in back]
     best = same.index(True) if any(same) else 0
-    return text, (len(trees), any(same), all(same), str(trees[best]), back[best], time.time() - t0)
+    others = [str(t) for i, t in enumerate(trees) if same[i] and i != best]
+    return text, (len(trees), any(same), all(same), str(trees[best]), back[best], time.time() - t0, others)
 
 
 def parse_all(texts):
@@ -81,7 +86,7 @@ def parse_all(texts):
                 if slot[2]:  # after others: a fresh process takes it first
                     queue.append(slot[1])
                 else:
-                    out[slot[1]] = (0, False, False, None, None, COSTLY)
+                    out[slot[1]] = (0, False, False, None, None, COSTLY, [])
                 if queue:
                     start()
     return out
@@ -157,6 +162,8 @@ def rates(us, res):
     return dict(
         sentences=n, parsed=len(parsed), too_costly=sum(x[5] == COSTLY for x in r), trees_with_holes=sum('?' in x[3] for x in parsed), parsed_share=share(len(parsed)),
         round_trip=sum(x[1] for x in r), round_trip_share=share(sum(x[1] for x in r)),
+        ambiguous=sum(bool(x[6]) for x in r),   # more than one tree renders the sentence
+        ambiguous_share_of_round_trip=round(sum(bool(x[6]) for x in r) / max(1, sum(x[1] for x in r)), 4),
         round_trip_share_of_parsed=round(sum(x[1] for x in r) / max(1, len(parsed)), 4),
         parses_per_parsed_sentence=dict(
             one=round(sum(x == 1 for x in k) / max(1, len(k)), 4), mean=round(statistics.mean(k), 3) if k else 0,
@@ -226,9 +233,15 @@ def main():
         uses = collections.Counter(u['text'] for u in units)
         with open(os.path.join(BUILD, f'parses_{side}.tsv'), 'w') as f:
             for t in texts:
-                n, rt, every, tree, back, sec = res[t]
+                n, rt, every, tree, back, sec, others = res[t]
                 f.write(f'{uses[t]}\t{n}\t{int(rt)}\t{t}\t{back or ""}\t{tree or ""}\n')
         print('slowest', max(x[5] for x in res.values()), file=sys.stderr)
+    if side == 'work':  # the readings of every ambiguous work sentence: text, uses, then one tree a column
+        uses = collections.Counter(u['text'] for u in units)
+        with open(os.path.join(BUILD, 'ambiguous_work.tsv'), 'w') as f:
+            for t in texts:
+                if res[t][6]:
+                    f.write('\t'.join([t, str(uses[t]), res[t][3], *res[t][6]]) + '\n')
 
 
 if __name__ == '__main__':

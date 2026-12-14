@@ -1,8 +1,9 @@
-"""Generate the word lists and the GF lexicon from the pinned bulk data.
+"""Generate the word lists and the GF lexicon from the bulk data (common.input_path).
 
 Types, supertypes, subtypes and keyword names come from structured fields (type line, keywords) of
 all in-scope cards: closed lists, not rules text. What needs Oracle text to find (keyword classes,
-counter kinds, irregular plurals, symbols) is read from training cards only.
+counter kinds, irregular plurals, symbols) is read from the work side only: the dev side is seen as
+numbers only, so its text must not shape the grammar (arch: fragarach.measure.split).
 """
 import collections, json, os, re, sys
 from common import GENERATED, bulk, in_scope, oracle_id, side, write_json
@@ -36,7 +37,7 @@ def plural_candidates(s):
 
 def build():
     types, supers, subs, names = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
-    train = []
+    work = []
     for c in bulk():
         if c['layout'] in ('token', 'double_faced_token') and c['set_type'] not in ('funny', 'memorabilia'):
             for _, tl, _ in faces(c):       # subtypes that only tokens have (Treasure, Saproling, ...)
@@ -51,10 +52,10 @@ def build():
                 (supers if w in SUPERTYPES else types)[w] += 1
             right = right.replace('Time Lord', 'Time_Lord')
             subs.update(w.replace('_', ' ') for w in right.split())
-        if side(oracle_id(c)) != 'heldout':   # train: work and dev
-            train += [strip_reminder(t) for _, _, t in faces(c) if t]
-    text = '\n'.join(train)
-    # Keyword names by how training text uses them. An ability word is followed by a spaced dash; a
+        if side(oracle_id(c)) == 'work':
+            work += [strip_reminder(t) for _, _, t in faces(c) if t]
+    text = '\n'.join(work)
+    # Keyword names by how work text uses them. An ability word is followed by a spaced dash; a
     # keyword ability starts a line that is not a sentence, or is followed by an unspaced dash.
     dash, starts = collections.Counter(), collections.Counter()
     lower = {k.lower() for k in names}

@@ -529,13 +529,10 @@ fun
   counter_brain : CounterKind ;
   counter_brick : CounterKind ;
   counter_cage : CounterKind ;
-  counter_carrion : CounterKind ;
   counter_charge : CounterKind ;
-  counter_chorus : CounterKind ;
   counter_coin : CounterKind ;
   counter_collection : CounterKind ;
   counter_conqueror : CounterKind ;
-  counter_contested : CounterKind ;
   counter_control : CounterKind ;
   counter_corpse : CounterKind ;
   counter_corruption : CounterKind ;
@@ -543,7 +540,6 @@ fun
   counter_crystal : CounterKind ;
   counter_cube : CounterKind ;
   counter_currency : CounterKind ;
-  counter_death : CounterKind ;
   counter_deathtouch : CounterKind ;
   counter_defense : CounterKind ;
   counter_delay : CounterKind ;
@@ -557,13 +553,10 @@ fun
   counter_dream : CounterKind ;
   counter_duty : CounterKind ;
   counter_echo : CounterKind ;
-  counter_egg : CounterKind ;
   counter_elixir : CounterKind ;
-  counter_ember : CounterKind ;
   counter_eon : CounterKind ;
   counter_everything : CounterKind ;
   counter_experience : CounterKind ;
-  counter_eyeball : CounterKind ;
   counter_fade : CounterKind ;
   counter_fate : CounterKind ;
   counter_feather : CounterKind ;
@@ -574,7 +567,6 @@ fun
   counter_finality : CounterKind ;
   counter_fire : CounterKind ;
   counter_first_strike : CounterKind ;
-  counter_flame : CounterKind ;
   counter_flood : CounterKind ;
   counter_flying : CounterKind ;
   counter_foreshadow : CounterKind ;
@@ -617,7 +609,6 @@ fun
   counter_menace : CounterKind ;
   counter_mine : CounterKind ;
   counter_mining : CounterKind ;
-  counter_mire : CounterKind ;
   counter_music : CounterKind ;
   counter_muster : CounterKind ;
   counter_net : CounterKind ;
@@ -626,10 +617,8 @@ fun
   counter_omen : CounterKind ;
   counter_page : CounterKind ;
   counter_pain : CounterKind ;
-  counter_palliation : CounterKind ;
   counter_paralyzation : CounterKind ;
   counter_peace : CounterKind ;
-  counter_petal : CounterKind ;
   counter_phylactery : CounterKind ;
   counter_phyresis : CounterKind ;
   counter_pin : CounterKind ;
@@ -640,7 +629,6 @@ fun
   counter_poison : CounterKind ;
   counter_pressure : CounterKind ;
   counter_prey : CounterKind ;
-  counter_promotion : CounterKind ;
   counter_pupa : CounterKind ;
   counter_quest : CounterKind ;
   counter_rad : CounterKind ;
@@ -662,7 +650,6 @@ fun
   counter_shred : CounterKind ;
   counter_skewer : CounterKind ;
   counter_sleep : CounterKind ;
-  counter_sleight : CounterKind ;
   counter_slime : CounterKind ;
   counter_slumber : CounterKind ;
   counter_soot : CounterKind ;
@@ -671,12 +658,10 @@ fun
   counter_spore : CounterKind ;
   counter_stash : CounterKind ;
   counter_storage : CounterKind ;
-  counter_story : CounterKind ;
   counter_strife : CounterKind ;
   counter_study : CounterKind ;
   counter_stun : CounterKind ;
   counter_supply : CounterKind ;
-  counter_takeover : CounterKind ;
   counter_task : CounterKind ;
   counter_theft : CounterKind ;
   counter_tide : CounterKind ;
@@ -741,7 +726,6 @@ fun
   kw_decayed : Keyword0 ;
   kw_defender : Keyword0 ;
   kw_delve : Keyword0 ;
-  kw_demonstrate : Keyword0 ;
   kw_dethrone : Keyword0 ;
   kw_devoid : Keyword0 ;
   kw_double_strike : Keyword0 ;
@@ -759,7 +743,6 @@ fun
   kw_for_mirrodin : Keyword0 ;
   kw_forestwalk : Keyword0 ;
   kw_fuse : Keyword0 ;
-  kw_gravestorm : Keyword0 ;
   kw_haste : Keyword0 ;
   kw_haunt : Keyword0 ;
   kw_hexproof : Keyword0 ;
@@ -896,7 +879,6 @@ fun
   kwn_modular : KeywordNum ;
   kwn_rampage : KeywordNum ;
   kwn_renown : KeywordNum ;
-  kwn_ripple : KeywordNum ;
   kwn_saddle : KeywordNum ;
   kwn_soulshift : KeywordNum ;
   kwn_teamwork : KeywordNum ;
@@ -907,7 +889,6 @@ fun
   kwnc_impending : KeywordNumCost ;
   kwnc_reinforce : KeywordNumCost ;
   kwnc_suspend : KeywordNumCost ;
-  act_forage : Action0 ;
   act_investigate : Action0 ;
   act_learn : Action0 ;
   act_populate : Action0 ;

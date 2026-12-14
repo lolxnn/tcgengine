@@ -529,13 +529,10 @@ lin
   counter_brain = ss ("brain") ;
   counter_brick = ss ("brick") ;
   counter_cage = ss ("cage") ;
-  counter_carrion = ss ("carrion") ;
   counter_charge = ss ("charge") ;
-  counter_chorus = ss ("chorus") ;
   counter_coin = ss ("coin") ;
   counter_collection = ss ("collection") ;
   counter_conqueror = ss ("conqueror") ;
-  counter_contested = ss ("contested") ;
   counter_control = ss ("control") ;
   counter_corpse = ss ("corpse") ;
   counter_corruption = ss ("corruption") ;
@@ -543,7 +540,6 @@ lin
   counter_crystal = ss ("crystal") ;
   counter_cube = ss ("cube") ;
   counter_currency = ss ("currency") ;
-  counter_death = ss ("death") ;
   counter_deathtouch = ss ("deathtouch") ;
   counter_defense = ss ("defense") ;
   counter_delay = ss ("delay") ;
@@ -557,13 +553,10 @@ lin
   counter_dream = ss ("dream") ;
   counter_duty = ss ("duty") ;
   counter_echo = ss ("echo") ;
-  counter_egg = ss ("egg") ;
   counter_elixir = ss ("elixir") ;
-  counter_ember = ss ("ember") ;
   counter_eon = ss ("eon") ;
   counter_everything = ss ("everything") ;
   counter_experience = ss ("experience") ;
-  counter_eyeball = ss ("eyeball") ;
   counter_fade = ss ("fade") ;
   counter_fate = ss ("fate") ;
   counter_feather = ss ("feather") ;
@@ -574,7 +567,6 @@ lin
   counter_finality = ss ("finality") ;
   counter_fire = ss ("fire") ;
   counter_first_strike = ss ("first" ++ "strike") ;
-  counter_flame = ss ("flame") ;
   counter_flood = ss ("flood") ;
   counter_flying = ss ("flying") ;
   counter_foreshadow = ss ("foreshadow") ;
@@ -617,7 +609,6 @@ lin
   counter_menace = ss ("menace") ;
   counter_mine = ss ("mine") ;
   counter_mining = ss ("mining") ;
-  counter_mire = ss ("mire") ;
   counter_music = ss ("music") ;
   counter_muster = ss ("muster") ;
   counter_net = ss ("net") ;
@@ -626,10 +617,8 @@ lin
   counter_omen = ss ("omen") ;
   counter_page = ss ("page") ;
   counter_pain = ss ("pain") ;
-  counter_palliation = ss ("palliation") ;
   counter_paralyzation = ss ("paralyzation") ;
   counter_peace = ss ("peace") ;
-  counter_petal = ss ("petal") ;
   counter_phylactery = ss ("phylactery") ;
   counter_phyresis = ss ("phyresis") ;
   counter_pin = ss ("pin") ;
@@ -640,7 +629,6 @@ lin
   counter_poison = ss ("poison") ;
   counter_pressure = ss ("pressure") ;
   counter_prey = ss ("prey") ;
-  counter_promotion = ss ("promotion") ;
   counter_pupa = ss ("pupa") ;
   counter_quest = ss ("quest") ;
   counter_rad = ss ("rad") ;
@@ -662,7 +650,6 @@ lin
   counter_shred = ss ("shred") ;
   counter_skewer = ss ("skewer") ;
   counter_sleep = ss ("sleep") ;
-  counter_sleight = ss ("sleight") ;
   counter_slime = ss ("slime") ;
   counter_slumber = ss ("slumber") ;
   counter_soot = ss ("soot") ;
@@ -671,12 +658,10 @@ lin
   counter_spore = ss ("spore") ;
   counter_stash = ss ("stash") ;
   counter_storage = ss ("storage") ;
-  counter_story = ss ("story") ;
   counter_strife = ss ("strife") ;
   counter_study = ss ("study") ;
   counter_stun = ss ("stun") ;
   counter_supply = ss ("supply") ;
-  counter_takeover = ss ("takeover") ;
   counter_task = ss ("task") ;
   counter_theft = ss ("theft") ;
   counter_tide = ss ("tide") ;
@@ -741,7 +726,6 @@ lin
   kw_decayed = ss ("decayed") ;
   kw_defender = ss ("defender") ;
   kw_delve = ss ("delve") ;
-  kw_demonstrate = ss ("demonstrate") ;
   kw_dethrone = ss ("dethrone") ;
   kw_devoid = ss ("devoid") ;
   kw_double_strike = ss ("double" ++ "strike") ;
@@ -759,7 +743,6 @@ lin
   kw_for_mirrodin = ss ("for" ++ "mirrodin" ++ "!") ;
   kw_forestwalk = ss ("forestwalk") ;
   kw_fuse = ss ("fuse") ;
-  kw_gravestorm = ss ("gravestorm") ;
   kw_haste = ss ("haste") ;
   kw_haunt = ss ("haunt") ;
   kw_hexproof = ss ("hexproof") ;
@@ -896,7 +879,6 @@ lin
   kwn_modular = ss ("modular") ;
   kwn_rampage = ss ("rampage") ;
   kwn_renown = ss ("renown") ;
-  kwn_ripple = ss ("ripple") ;
   kwn_saddle = ss ("saddle") ;
   kwn_soulshift = ss ("soulshift") ;
   kwn_teamwork = ss ("teamwork") ;
@@ -907,7 +889,6 @@ lin
   kwnc_impending = ss ("impending") ;
   kwnc_reinforce = ss ("reinforce") ;
   kwnc_suspend = ss ("suspend") ;
-  act_forage = mkV ("forage") ;
   act_investigate = mkV ("investigate") ;
   act_learn = mkV ("learn") ;
   act_populate = mkV ("populate") ;
