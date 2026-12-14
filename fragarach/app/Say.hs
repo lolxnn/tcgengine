@@ -3,7 +3,7 @@
 -- OUT gets what happened, to be read (not with "numbers": the way to run it on dev). SAID gets the sentences as units
 -- without trees, for `circle.py`, which parses them anew; `say again CARDS` then compiles those and compares.
 -- `say cards PGF CARDS K N` prints all there is to know of each card (the K-th of every N), for the tracker.
-module Main (main) where
+module Say (main) where
 
 import Data.Function (on)
 import Data.List (groupBy, intercalate, sortOn)

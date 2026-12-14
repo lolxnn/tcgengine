@@ -1,7 +1,7 @@
 -- | Reads build/cards_*.tsv on stdin: one line per unit with its card, face, type line, ability, kind, label, tree
 -- and text. Joins the sentences of each card into one program and says what is missing where that fails.
 -- Prints counts; with an argument, also writes the programs there.
-module Main (main) where
+module Compile (main) where
 
 import Data.List (intercalate, nub, partition, sortOn)
 import qualified Data.Map.Strict as M

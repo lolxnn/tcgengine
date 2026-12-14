@@ -1,6 +1,6 @@
 """Compiled cards in the engine's card language, checked with the engine's own tool.
 
-    convert.py work|dev CONVERT_EXE
+    convert.py work|dev FRAGARACH_EXE
 
 Writes build/engine/SIDE/*.card (never anything in the engine's folder) and prints counts only: converted or refused,
 accepted or rejected by `tcg check`, and, where the engine has the card, whether both have the same normal form.
@@ -69,7 +69,7 @@ def main():
         for c in bulk():
             if in_scope(c) and oracle_id(c) in wanted:
                 f.writelines('\t'.join(h) + '\n' for h in headers_of(c))
-    text = subprocess.run([exe, headers], stdin=open(rows), capture_output=True, text=True, check=True).stdout
+    text = subprocess.run([exe, 'convert', headers], stdin=open(rows), capture_output=True, text=True, check=True).stdout
     status, files = {}, {}
     for chunk in text.split('>> ')[1:]:
         first, _, body = chunk.partition('\n')

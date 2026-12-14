@@ -1,7 +1,7 @@
 -- | Writes compiled cards in the engine's card language. Reads build/cards_*.tsv on stdin; the argument is a file with
 -- what is printed on each face of each card besides its text. For each card: a line with its id and "ok" or the reason
 -- of the refusal, then the card. It converts the canonical form, as `ir engine` does from a file.
-module Main (main) where
+module Convert (main) where
 
 import Data.List (nub)
 import qualified Data.Map.Strict as M

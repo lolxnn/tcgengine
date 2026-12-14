@@ -1,6 +1,6 @@
 -- | Exploration: every use of a word in the complete core programs: card, the place it stands in, the word and its arity.
--- passes/explore/sorts.py reads this and infers one sort per word.
-module Main (main) where
+-- harness/sorts.py reads this and infers one sort per word.
+module Census (main) where
 
 import Core
 import Face

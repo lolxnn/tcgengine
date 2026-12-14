@@ -1,6 +1,6 @@
 -- Reads build/abilities_*.tsv (ability, has-reference flag, tree or "-", text) on stdin. Prints counts; with an
 -- argument, also writes every decision to that file, for reading samples of the work set.
-module Main (main) where
+module Resolve (main) where
 
 import Data.Function (on)
 import Data.List (groupBy, intercalate)

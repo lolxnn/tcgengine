@@ -1,0 +1,53 @@
+cabal-version: 2.4
+name: fragarach
+version: 0.1.0.0
+build-type: Simple
+
+-- One library by layer (arch: fragarach.layout), one binary with a command for each former executable, the laws.
+common shared
+  build-depends: base, pgf, containers, mtl, template-haskell
+  default-language: Haskell2010
+  ghc-options: -Werror=incomplete-patterns
+
+library
+  import: shared
+  hs-source-dirs: src src/Text src/Refs src/Core src/IR src/Say generated
+  exposed-modules:
+    -- Text: the tree read from GF
+    Tree
+    -- Refs: reference binding
+    Refs
+    -- Core: the core language and elaboration
+    Core Elab Face
+    -- IR: the typed IR, its syntax and its files
+    IR Typed Invertible Wording Prism Sexp IrCheck Wrongs Names
+    -- Say: the IR back to English, the generator
+    Back Mutate Par
+    -- Engine: the tcgengine backend
+    Engine Engine.Base Engine.Term Engine.Cost Engine.Keyword Engine.Statement
+  ghc-options: -O1
+
+-- The typed abstract syntax GF exports (bin/build-grammar writes it): large, built without optimisation.
+library oracle
+  hs-source-dirs: ../target/fragarach/build/haskell
+  exposed-modules: Oracle
+  build-depends: base, pgf
+  default-language: Haskell2010
+  ghc-options: -O0
+
+executable fragarach
+  import: shared
+  main-is: Main.hs
+  hs-source-dirs: app
+  other-modules: Passes Resolve Compile Convert Census Say Types IrFile
+  build-depends: fragarach, oracle
+  ghc-options: -O1 -threaded -rtsopts "-with-rtsopts=-N -qg"
+
+-- laws that need no card data: run by `cabal test`, by run.sh and on a clean machine
+test-suite laws
+  import: shared
+  type: exitcode-stdio-1.0
+  main-is: Laws.hs
+  hs-source-dirs: test
+  build-depends: fragarach, QuickCheck
+  ghc-options: -O0

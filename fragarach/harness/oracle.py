@@ -20,7 +20,7 @@ def cards_in(s):
 
 
 def main():
-    ir = sys.argv[1]
+    exe = sys.argv[1]   # the fragarach binary
     cs = cards_in(sys.stdin.read())
     words = Words(json.load(open(LIST)))
     rows = []   # (card, face, types, ability, kind, label, text): the columns of build/cards_*.tsv but the tree
@@ -31,7 +31,7 @@ def main():
     trees = measure.parse_all(sorted({u['text'] for _, _, _, u in rows}))
     lines = ['\t'.join([oracle_id(c), c['name'], str(f), tl, str(u['ability']), u['kind'], u['label'] or '', trees[u['text']][3] or '-',
                         u['text']]) + '\n' for c, f, tl, u in rows]
-    out = subprocess.run([ir, 'read'], input=''.join(lines), capture_output=True, text=True, check=True).stdout
+    out = subprocess.run([exe, 'ir', 'read'], input=''.join(lines), capture_output=True, text=True, check=True).stdout
     sys.stdout.write(out)
     done = {oracle_id(c) for c, _, _, _ in rows}
     for c in cs:   # a card with no text to read (a vanilla creature) has no units

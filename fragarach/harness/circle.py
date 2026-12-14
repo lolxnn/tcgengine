@@ -9,7 +9,7 @@ import sys
 
 import pgf
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../harness'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.'))
 from common import BUILD  # noqa: E402
 
 lang = None

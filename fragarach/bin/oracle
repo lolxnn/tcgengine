@@ -9,15 +9,14 @@ set -euo pipefail
 TYPES="${2:+$(cd "$(dirname "$2")" && pwd)/$(basename "$2")}"   # before the cd: a path given from the caller's folder
 cd "$(dirname "$0")/.."
 source ./env.sh
-P=passes
 PGF=$BUILD/gf/Oracle.pgf
 [ -f "$PGF" ] || { echo "no $PGF: run bin/build-grammar" >&2; exit 2; }
-exe() { (cd "$P" && cabal build -v0 --builddir="$CABAL_BUILD" "exe:$1" >&2 && cabal list-bin -v0 --builddir="$CABAL_BUILD" "exe:$1"); }
+exe() { cabal build -v0 --builddir="$CABAL_BUILD" exe:fragarach >&2 && cabal list-bin -v0 --builddir="$CABAL_BUILD" exe:fragarach; }
 case "${1:-}" in
   read)
-    IR="$(exe ir)"
-    cd harness && exec "$PY" oracle.py "$IR" ;;
+    F="$(exe)"
+    cd harness && exec "$PY" oracle.py "$F" ;;
   say)
-    exec "$(exe say)" ir "$PGF" ${TYPES:+"$TYPES"} ;;
+    exec "$(exe)" say ir "$PGF" ${TYPES:+"$TYPES"} ;;
   *) sed -n '2,7p' "$0"; exit 2 ;;
 esac

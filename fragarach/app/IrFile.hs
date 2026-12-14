@@ -5,7 +5,7 @@
 --   ir check < FILE           reads, checks the types, and says what is wrong and where
 --   ir engine HEADERS < FILE   each card in the engine's card language, as `convert` writes it (HEADERS: what is printed besides the text)
 --   ir test < CARDS           the law: written and read again, each ability is the same IR. Numbers only
-module Main (main) where
+module IrFile (main) where
 
 import Data.Either (lefts)
 import Data.Function (on)

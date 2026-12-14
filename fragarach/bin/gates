@@ -12,52 +12,52 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source ./env.sh
-exe() { (cd passes && cabal list-bin -v0 --builddir="$CABAL_BUILD" "exe:$1"); }
+exe() { cabal list-bin -v0 --builddir="$CABAL_BUILD" exe:fragarach; }
 T=$SECONDS; lap() { echo "  [$((SECONDS - T)) s] $*" >&2; T=$SECONDS; }
 LAST="$(cat $BUILD/snap/LAST 2>/dev/null || true)"
 case "${1:-}" in
-  save) "$PY" harness/gates.py save "$2" "$(exe ir)" && echo "$2" > $BUILD/snap/LAST ;;
-  check) "$PY" harness/gates.py check "${2:-$LAST}" "$(exe ir)" ;;
+  save) "$PY" harness/gates.py save "$2" "$(exe)" && echo "$2" > $BUILD/snap/LAST ;;
+  check) "$PY" harness/gates.py check "${2:-$LAST}" "$(exe)" ;;
   run)
     bin/build-grammar
     bin/build-passes 2>&1 | grep -iE "^Error|error:" -A5 || true; lap grammar and passes
-    COMPILE="$(exe compile)" IR="$(exe ir)" TYPES="$(exe types)" SAY="$(exe say)"
+    F="$(exe)"
     if [ "${2:-}" != full ]; then
       [ -n "$LAST" ] || { echo "no snapshot: bin/gates save NAME first" >&2; exit 2; }
       rm -rf $BUILD/quick; mkdir -p $BUILD/quick
       PARSE=changed $PY harness/measure.py work > /dev/null; lap parse
       "$PY" harness/gates.py cards "$LAST" > $BUILD/quick/cards_work.tsv
       echo "  $(cut -f1 $BUILD/quick/cards_work.tsv | sort -u | wc -l) cards to compile" >&2
-      "$IR" write < $BUILD/quick/cards_work.tsv > $BUILD/quick/work.ir 2> /dev/null; lap IR of those cards
-      (cd passes && cabal test -v0 --builddir="$CABAL_BUILD" laws --test-show-details=direct | tail -1); lap laws
-      "$SAY" gen $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 25 2 $BUILD/quick/gen_work.txt $BUILD/quick/gen_said.tsv > $BUILD/quick/gen.tsv
-      $PY passes/explore/circle.py $BUILD/quick/gen_said.tsv $BUILD/quick/gen_parsed.tsv >> $BUILD/quick/gen.tsv
-      "$SAY" again $BUILD/quick/gen_parsed.tsv >> $BUILD/quick/gen.tsv; lap generator, 1 cell in 25
+      "$F" ir write < $BUILD/quick/cards_work.tsv > $BUILD/quick/work.ir 2> /dev/null; lap IR of those cards
+      (cabal test -v0 --builddir="$CABAL_BUILD" laws --test-show-details=direct | tail -1); lap laws
+      "$F" say gen $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 25 2 $BUILD/quick/gen_work.txt $BUILD/quick/gen_said.tsv > $BUILD/quick/gen.tsv
+      $PY harness/circle.py $BUILD/quick/gen_said.tsv $BUILD/quick/gen_parsed.tsv >> $BUILD/quick/gen.tsv
+      "$F" say again $BUILD/quick/gen_parsed.tsv >> $BUILD/quick/gen.tsv; lap generator, 1 cell in 25
       exit 0
     fi
     rm -rf $BUILD/quick
     for s in work dev; do $PY harness/measure.py $s > /dev/null; done; lap parse
-    "$COMPILE" $BUILD/programs_work.txt < $BUILD/cards_work.tsv > $RESULTS/compile_work.tsv
-    "$COMPILE" < $BUILD/cards_dev.tsv > $RESULTS/compile_dev.tsv; lap compile
-    (cd passes && cabal test -v0 --builddir="$CABAL_BUILD" laws --test-show-details=direct | tail -1); lap laws
+    "$F" compile $BUILD/programs_work.txt < $BUILD/cards_work.tsv > $RESULTS/compile_work.tsv
+    "$F" compile < $BUILD/cards_dev.tsv > $RESULTS/compile_dev.tsv; lap compile
+    (cabal test -v0 --builddir="$CABAL_BUILD" laws --test-show-details=direct | tail -1); lap laws
     for s in work dev; do
-      "$IR" test < $BUILD/cards_$s.tsv > $RESULTS/ir_$s.tsv
-      "$TYPES" numbers < $BUILD/cards_$s.tsv > $RESULTS/types_$s.tsv
+      "$F" ir test < $BUILD/cards_$s.tsv > $RESULTS/ir_$s.tsv
+      "$F" types numbers < $BUILD/cards_$s.tsv > $RESULTS/types_$s.tsv
     done
-    "$IR" read < $BUILD/cards_work.tsv 2> $RESULTS/total_work.tsv > $BUILD/total_work.ir
+    "$F" ir read < $BUILD/cards_work.tsv 2> $RESULTS/total_work.tsv > $BUILD/total_work.ir
     fits() { tail -1 | awk '{print "cards read back\t" $1; print "cards not read back\t" $4}'; }
-    "$IR" check < $BUILD/total_work.ir | fits >> $RESULTS/total_work.tsv
-    "$IR" read < $BUILD/cards_dev.tsv 2> $RESULTS/total_dev.tsv | "$IR" check | fits >> $RESULTS/total_dev.tsv; lap IR
-    "$SAY" gen $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 5 2 $BUILD/gen_work.txt $BUILD/gen_said.tsv > $RESULTS/gen_work.tsv
-    $PY passes/explore/circle.py $BUILD/gen_said.tsv $BUILD/gen_parsed.tsv >> $RESULTS/gen_work.tsv
-    "$SAY" again $BUILD/gen_parsed.tsv >> $RESULTS/gen_work.tsv; lap generator
-    "$SAY" $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 10 $BUILD/circle_work.txt $BUILD/circle_said.tsv > $RESULTS/circle_work.tsv
-    $PY passes/explore/circle.py $BUILD/circle_said.tsv $BUILD/circle.tsv >> $RESULTS/circle_work.tsv
-    "$SAY" again $BUILD/circle.tsv >> $RESULTS/circle_work.tsv
-    "$SAY" $BUILD/gf/Oracle.pgf $BUILD/cards_dev.tsv 2 $BUILD/circle_dev.txt $BUILD/circle_dev_said.tsv numbers > $RESULTS/circle_dev.tsv
-    $PY passes/explore/circle.py $BUILD/circle_dev_said.tsv $BUILD/circle_dev.tsv >> $RESULTS/circle_dev.tsv
-    "$SAY" again $BUILD/circle_dev.tsv >> $RESULTS/circle_dev.tsv; lap circle
-    "$SAY" $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 1 $BUILD/wording_work.txt $BUILD/wording_said.tsv > /dev/null
+    "$F" ir check < $BUILD/total_work.ir | fits >> $RESULTS/total_work.tsv
+    "$F" ir read < $BUILD/cards_dev.tsv 2> $RESULTS/total_dev.tsv | "$F" ir check | fits >> $RESULTS/total_dev.tsv; lap IR
+    "$F" say gen $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 5 2 $BUILD/gen_work.txt $BUILD/gen_said.tsv > $RESULTS/gen_work.tsv
+    $PY harness/circle.py $BUILD/gen_said.tsv $BUILD/gen_parsed.tsv >> $RESULTS/gen_work.tsv
+    "$F" say again $BUILD/gen_parsed.tsv >> $RESULTS/gen_work.tsv; lap generator
+    "$F" say $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 10 $BUILD/circle_work.txt $BUILD/circle_said.tsv > $RESULTS/circle_work.tsv
+    $PY harness/circle.py $BUILD/circle_said.tsv $BUILD/circle.tsv >> $RESULTS/circle_work.tsv
+    "$F" say again $BUILD/circle.tsv >> $RESULTS/circle_work.tsv
+    "$F" say $BUILD/gf/Oracle.pgf $BUILD/cards_dev.tsv 2 $BUILD/circle_dev.txt $BUILD/circle_dev_said.tsv numbers > $RESULTS/circle_dev.tsv
+    $PY harness/circle.py $BUILD/circle_dev_said.tsv $BUILD/circle_dev.tsv >> $RESULTS/circle_dev.tsv
+    "$F" say again $BUILD/circle_dev.tsv >> $RESULTS/circle_dev.tsv; lap circle
+    "$F" say $BUILD/gf/Oracle.pgf $BUILD/cards_work.tsv 1 $BUILD/wording_work.txt $BUILD/wording_said.tsv > /dev/null
     $PY harness/wording.py $BUILD/wording_work.txt $BUILD/cards_work.tsv $BUILD/wording_sample.txt > $RESULTS/wording_work.tsv; lap wording ;;
   *) sed -n '2,13p' "$0"; exit 2 ;;
 esac

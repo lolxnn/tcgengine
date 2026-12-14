@@ -39,26 +39,34 @@ knows tcgengine.
 ## Layout {#fragarach.layout}
 
 Status: **Designed**, 2026-12-14 (D1, D2). Decided: `fragarach/` at the top level; the kept files are copied in one
-commit naming `7575e55`; the old repository is archived read-only as the record. Built so far (merge step 2): the files
-are copied with their old layout (`passes/`, `bin/`, `run.sh`, `env.sh`, `bootstrap.sh`, `inputs/`), with only the paths
-changed; the layout below is reached by steps 3 and 4.
+commit naming `7575e55`; the old repository is archived read-only as the record. Built (merge steps 2-4): the files
+were copied with their old layout (step 2), the inputs rewired (step 3), then restructured by pure moves into the layout
+below (step 4); `bin/`, `run.sh`, `env.sh` and `bootstrap.sh` remain until the one entry replaces them
+(`fragarach.entry`).
 
 ```
 fragarach/
   grammar/        hand-written GF: Cats, CatsEng, Oracle, OracleEng, ResEng
   generated/      lexicon.json, keyword_shapes.json, Names.hs, gf/Lexicon*.gf: committed, checked up to date by the gate
-  src/            Text/ Refs/ Core/ IR/ Say/ Engine/   (by layer; today passes/app and passes/explore)
-  app/            one `fragarach` binary with subcommands (today eight executables)
+  src/            Text/ Refs/ Core/ IR/ Say/, Engine.hs and Engine/   (the library, by layer)
+  app/            one `fragarach` binary: `fragarach COMMAND ARGS`, a command per former executable
   test/           the laws (no card data)
   harness/        Python
-  split.json  toolchain.json  fragarach.cabal  cabal.project.freeze  tracker/
+  split.json  toolchain.json  fragarach.cabal  cabal.project  cabal.project.freeze  hie.yaml  tracker/
 target/fragarach/ builds, drafts, measurements (git-ignored)
 .toolchain/       GHC, cabal, GF, the venv (git-ignored; outside target/ so `cargo clean` keeps 6 GB)
 ```
 
-Why one cabal package: today `passes.cabal` lists eight executables that each re-list the modules they use
-(`other-modules`), which is how a module change reaches seven build lines. One library and one binary remove that. The
-restructure is a pure move: outputs must be identical (`fragarach.merge`).
+Why one cabal package: `passes.cabal` listed eight executables that each re-listed the modules they used
+(`other-modules`), which is how a module change reached seven build lines. One library and one binary remove that. The
+restructure was a pure move: outputs identical (`fragarach.merge`).
+
+The library's layers are source folders (`hs-source-dirs`), so its modules kept their names (`Tree`, `Refs`, `Core`,
+`Elab`, `Face`, `IR`, `Typed`, ...): only the engine backend has dotted names, `Engine` and `Engine.*` under `src/`. The
+commands are `passes`, `resolve`, `compile`, `convert`, `census`, `say`, `types` and `ir` (`app/Main.hs` runs the old
+`main` of each with the arguments after the command). The typed syntax GF exports (`build/haskell/Oracle.hs`) is a
+second, internal library built without optimisation, as the `passes` executable was; `passes` keeps `-O0` by a pragma.
+The binary is threaded (`-N`), as `say` was.
 
 `generated/` is committed, not rebuilt on demand, because the grammar's word lists decide what parses: a reviewer must
 see a lexicon change in the diff. The gate step regenerates it and fails on a difference, as it does for
@@ -109,7 +117,7 @@ reads trees as `PGF.Expr` and numbers each node by its place (`Tree.hs`: `Tree {
 when they say the same thing wherever they stand). A node's `path` (`[face, ability, unit, child...]`) is its identity as
 a **name** (`Var`) in everything after, which is why references and the core need no gensym.
 
-Only the `passes` executable uses the generated typed Haskell abstract syntax (`build/haskell/Oracle.hs`, `GUnit`...),
+Only the `passes` command (`app/Passes.hs`) uses the generated typed Haskell abstract syntax (`build/haskell/Oracle.hs`, `GUnit`...),
 as a proof that the exported types and the trees agree and as a census of which functions cards use; the rest read
 untyped trees.
 
@@ -159,7 +167,7 @@ Rules of the grammar:
   freezes."
 - In a `variants` (`|`) the **first** wording is canonical (used to render); the others only parse, so they parse but do
   not round-trip. This is how Oracle's alternative phrasings are accepted while one is said back.
-- Idioms (`Idiom...`) are whole-sentence functions, listed and counted (`Main.hs` of the `passes` executable names them).
+- Idioms (`Idiom...`) are whole-sentence functions, listed and counted (`app/Passes.hs` names them).
 
 Traps, each learned the hard way (they are why these lines are in the file):
 
@@ -202,7 +210,7 @@ the number of parses, whether some / every parse renders the input, the chosen t
 
 ### References {#fragarach.refs}
 
-Status: **Designed**, 2026-12-14. Today `passes/app/Refs.hs` (423 lines).
+Status: **Designed**, 2026-12-14. Today `src/Refs/Refs.hs` (423 lines).
 
 "It", "that creature", "that much", "if you do" parse to unresolved leaves (the `leaves` and `actions` lists of
 `Elab.hs`). `Refs.hs` binds them against the phrases said before, over the units of one face, **never guessing**:
@@ -222,13 +230,13 @@ statement would have made (`notMade`); a counter is counted like an object but "
 (the exiled, the chosen type) are set up by *another ability of the card* (linked abilities) and are left to the
 core's scope check.
 
-Output: one `Result {outcome, place, reference, found}` per leaf. The `resolve` executable counts them, and with a file
+Output: one `Result {outcome, place, reference, found}` per leaf. The `resolve` command (`app/Resolve.hs`) counts them, and with a file
 argument writes every decision for reading samples. `Elab` uses only `Bound` and `ByRule`; anything else is a gap
 `reference <Outcome>`.
 
 ### The core language and elaboration {#fragarach.core}
 
-Status: **Designed**, 2026-12-14. Today `passes/app/Core.hs` (329), `Elab.hs` (964), `Face.hs` (89).
+Status: **Designed**, 2026-12-14. Today `src/Core/`: `Core.hs` (329), `Elab.hs` (964), `Face.hs` (89).
 
 The core is a small program per ability (`Core.hs`). It differs from the parsed tree in six ways: targets are declared
 once at the head of the ability; whatever is referred to has a **name** (a `Var` = node path), so "it" is gone; a choice
@@ -262,7 +270,7 @@ string (`reference Ambiguous`, `two names read as one`, ...) and yields the term
 
 ### Unread abilities {#fragarach.core.unread}
 
-Status: **Designed**, 2026-12-14. Today `passes/explore/IrFile.hs` (`readOne`).
+Status: **Designed**, 2026-12-14. Today `app/IrFile.hs` (`readOne`).
 
 Every card has an IR. An ability a stage could not read stays in place as `Unread stage [reasons] text`; its neighbours are
 read as usual. The **stage** is the first that refused it, and an ability counts once:
@@ -281,8 +289,8 @@ unread whole), and holes that carry the parsed spans and names in scope.
 
 ### The typed IR {#fragarach.ir}
 
-Status: **Designed**, 2026-12-14. Today `passes/explore/IR.hs` (276), `Typed.hs` (564), `Invertible.hs`, `Prism.hs`,
-`Wording.hs`, `Types.hs`, `Wrongs.hs`.
+Status: **Designed**, 2026-12-14. Today `src/IR/`: `IR.hs` (276), `Typed.hs` (564), `Invertible.hs`, `Prism.hs`,
+`Wording.hs`, `Wrongs.hs`; the `types` command (`app/Types.hs`).
 
 A second language, stricter than the core. `IR.hs` is data with types: an `Object` is indexed by a `Place`
 (`Permanent | Card | Spell | Anywhere`, a GADT), so "destroy" takes a permanent, "discard" a card, "counter" a spell, and a
@@ -333,7 +341,7 @@ grammar and the IR cannot disagree on a name.
 
 ### IR as text {#fragarach.irfile}
 
-Status: **Designed**, 2026-12-14. Today `Sexp.hs` (364), `IrFile.hs` (130), `IrCheck.hs`, `docs/ir-format.md`.
+Status: **Designed**, 2026-12-14. Today `src/IR/Sexp.hs` (364), `src/IR/IrCheck.hs`, the `ir` command (`app/IrFile.hs`, 130).
 
 S-expressions for other software; it looks like the engine's card language and is not it. `(card "name" (oracle-id "..")
 ability...)`, faces as `(face N ...)`; abilities `spell static triggered activated keyword as-enters additional-cost
@@ -345,14 +353,15 @@ What is written is the **canonical form** (`plain` of the typed IR), so a meanin
 program in shape; `typed` then checks it, and `IrCheck` also requires every name defined once, before use. The law, tested
 on every card: written then read is the same IR.
 
-Commands (`ir` today; subcommands of the one binary later): `write` (cards with a full IR), `read` (every card, `unread`
+Commands (`fragarach ir`): `write` (cards with a full IR), `read` (every card, `unread`
 for the rest, counts by stage on stderr), `check`, `test` (the round-trip law, numbers only), `engine HEADERS`
 (`fragarach.engine`). `oracle read < CARDS` and `oracle say [TYPES] < IR` are the entries for other software: Scryfall
 objects to an IR file, an IR file back to the grammar's words.
 
 ### Saying it back {#fragarach.say}
 
-Status: **Designed**, 2026-12-14. Today `Back.hs` (685), `Say.hs` (262), `Mutate.hs` (127), `Par.hs`, `circle.py`, `lost.py`.
+Status: **Designed**, 2026-12-14. Today `src/Say/`: `Back.hs` (685), `Mutate.hs` (127), `Par.hs`; the `say` command (`app/Say.hs`, 262);
+`harness/circle.py`, `harness/lost.py`.
 
 `Back.hs` goes from a core program to English by **searching the grammar**: to say a term as a phrase of a category,
 try the functions of that category whose meaning has the term's head (`heads` keyed by category, head, argument count,
@@ -361,7 +370,7 @@ become phrases at first mention and references after it. The search may propose 
 proposal again and **keeps the first that gives back the same IR**. Nothing in Back needs to be trusted. This is
 the "circle": English, IR, English, IR.
 
-`Say.hs` (executable `say`) modes: the circle on one ability in N; `again` (compile the sentences `circle.py` parsed
+`fragarach say` modes: the circle on one ability in N; `again` (compile the sentences `circle.py` parsed
 anew and compare the IR); `gen` (the generator, below); `cards` (everything known per card, for the tracker); `why`
 (the nearest failed attempt); `ir` (an IR file back to English: an ability a line, `;` for what has no sentence).
 Phase times print to stderr; the search runs on every core (`Par.forceAll`; lazy file reading is forced first because
@@ -380,8 +389,10 @@ Oracle text, with differing meaning-carrying words marked (`lost.py` finds what 
 
 ### The engine backend {#fragarach.engine}
 
-Status: **Designed**, 2026-12-14. Today `passes/app/Engine.hs` (1,543), `Convert.hs`; will be `src/Engine/`, split by the
-card language's ten families (`language.ir.families`) with the pure moves of step 4.
+Status: **Designed**, 2026-12-14. Built 2026-12-14 (merge step 4): `Engine.hs` (1,543 lines) split by pure moves into
+`src/Engine.hs` (the card) and `src/Engine/`; the `convert` command (`app/Convert.hs`). The design asked for a split by
+the card language's ten families (`language.ir.families`); the file's recursion allows six modules without `.hs-boot`
+files, below.
 
 `convert oid layout [(Header, [Ability])] :: Either String Sx` writes one card. A `Header` is what is printed besides the
 text (name, mana cost, supertypes, types, subtypes, P/T, loyalty, colour indicator): an 11-column TSV
@@ -396,10 +407,18 @@ cards of a binding are (`zones`), what was chosen from among them (`taken`), x, 
 (`done_`), what the mana may be spent on (`only_`), what this card exiles (`linked`), and context flags (`resolving`,
 `delayed_`, `together`).
 
-Structure of the file, which the split follows: objects and players (`object`, `players`, `set`, `moving`), predicates
-(`pred1`), numbers and conditions, events (a trigger), costs, keywords and granted abilities, changes and durations,
-statements (`run`, `stmt_`, `act`: the largest case), abilities (`ability_`), static abilities, `tidy` (inline simple
-forms), the card (`convert`, `printedFace`). `printedFace` adds the mana cost, supertypes, types, subtypes, colours, `pt`
+The modules, each importing the ones before it:
+
+| Module | Lines | Holds |
+|---|---|---|
+| `Engine.Base` | 103 | the headers file, `Sx` and `render`, the refusal `C` (`no`, `headOf`), the state `E` |
+| `Engine.Term` | 525 | objects and players (`object`, `players`, `set`, `moving`), predicates (`pred1`), numbers and conditions, events (a trigger): one recursive group, since an object is described by predicates that count objects and name events |
+| `Engine.Cost` | 103 | costs |
+| `Engine.Keyword` | 53 | keywords, protection |
+| `Engine.Statement` | 655 | granted abilities, lasting changes and durations, statements (`run`, `stmt_`, `act`: the largest case), abilities (`ability_`), static abilities: one recursive group, since an ability holds statements that grant abilities |
+| `Engine` | 181 | `tidy` (inline simple forms), the card (`convert`, `printedFace`); exports `Header (..)`, `headers`, `convert`, `render` |
+
+Finer modules along the families would need `.hs-boot` files to cut the two recursive groups. `printedFace` adds the mana cost, supertypes, types, subtypes, colours, `pt`
 (a `*` is `0` because the engine applies the ability over a base of 0, the rule for characteristic-defining abilities),
 loyalty, the additional cost into the spell, overload, and the `(paradigm)` / `(cipher)` / `:entwine` marks.
 
@@ -409,7 +428,7 @@ file. The two must give the same card (measured at 15,272 of 15,272 work cards o
 harness comparison.
 
 **Output protocol.** For each card: a line `>> OID<TAB>ok` or `>> OID<TAB><reason of the refusal>`, then the card
-(`render`: S-expression, flat when up to 100 characters (`Engine.hs` line 33), else broken). Refusal reasons are the backend's gap names.
+(`render`: S-expression, flat when up to 100 characters (`Engine/Base.hs`, `render`), else broken). Refusal reasons are the backend's gap names.
 
 #### Independence {#fragarach.engine.independence}
 
@@ -436,7 +455,7 @@ and any backend fallback or marked guess. Tiers:
 - **refused**: a hole or a refusal; written as now, or a gap row. Refusal reasons map to rows of `cards/gaps.tsv`
   (fragarach reports 325 distinct reasons, the largest covering 64 cards; the table is deliverable 3 of its reply).
 
-Not built: the "fallback" and "guess" markers (no backend case makes a guess today; an audit of `Engine.hs` for defaults
+Not built: the "fallback" and "guess" markers (no backend case makes a guess today; an audit of `Engine` and `Engine.*` for defaults
 is open), the tier computation, the English-with-marks page. The authoring side of all this is `authoring.*`.
 
 ## Measurement {#fragarach.measure}
@@ -533,7 +552,7 @@ Built 2026-12-14 (merge step 2): `.toolchain/` is at the top of this repository,
 `UV_PROJECT_ENVIRONMENT`), and `tcg fragarach setup` runs the bootstrap (a fresh install without HLS: 3.8 GB, about
 3 minutes, then about 6 minutes to build the Haskell dependencies on the first `build`). Will change: the build products
 moved to `target/fragarach/build` and `target/fragarach/results` (step 3; `env.sh` sets `BUILD` and `RESULTS`,
-`harness/common.py` the same for Python, `passes.cabal` reads the generated Haskell from there); the `duckdb` Python package is dropped (`tcg query` uses the DuckDB
+`harness/common.py` the same for Python, `fragarach.cabal` reads the generated Haskell from there); the `duckdb` Python package is dropped (`tcg query` uses the DuckDB
 binary, D8); the new-machine setup (`tools.*`) lists GHC, cabal, GF and the venv as optional, the way the XMage clone is.
 
 ## The entry and the harness {#fragarach.entry}

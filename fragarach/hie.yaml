@@ -1,0 +1,11 @@
+# For editors: which component each folder is read as.
+cradle:
+  cabal:
+    - path: "./src"
+      component: "lib:fragarach"
+    - path: "./generated"
+      component: "lib:fragarach"
+    - path: "./app"
+      component: "exe:fragarach"
+    - path: "./test"
+      component: "test:laws"

@@ -1,6 +1,6 @@
 -- | Exploration: how many complete programs fit the typed IR, and is anything lost? Reads build/cards_*.tsv on stdin.
 -- With the argument "numbers" it prints counts only: the way to run it on dev, whose text is not to be read.
-module Main (main) where
+module Types (main) where
 
 import Control.Monad (unless)
 import Data.List (isPrefixOf, sortOn)

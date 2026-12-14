@@ -1,7 +1,8 @@
+{-# OPTIONS_GHC -O0 #-}
 -- Pipeline proof: read trees parsed by GF, convert them to the exported Haskell types, run a trivial
 -- pass, and check that converting back gives the same tree. One tree per line on stdin, with its use
 -- count: "<uses>\t<tree>".
-module Main (main) where
+module Passes (main) where
 
 import qualified Data.Map.Strict as M
 import Data.List (isPrefixOf)

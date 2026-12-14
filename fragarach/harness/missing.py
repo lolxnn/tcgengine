@@ -4,14 +4,14 @@ Reads build/refused.tsv (`types refused`) and build/uses.tsv (`census`), both of
 A word is known if a program that fits uses it. For each other word: the programs that use it, and those where it is
 the only thing missing. Then how far the commonest words would get, and random examples.
 
-    python3 -I passes/explore/missing.py [words to show, default 60] [examples each, default 0]
+    python3 -I harness/missing.py [words to show, default 60] [examples each, default 0]
 """
 import collections
 import os
 import random
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../harness"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "."))
 from common import BUILD  # noqa: E402
 
 show = int(sys.argv[1]) if len(sys.argv) > 1 else 60

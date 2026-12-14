@@ -1,6 +1,7 @@
 #!/bin/bash
-# Compile the Haskell passes into $BUILD/cabal. Needs $BUILD/haskell/Oracle.hs, which bin/build-grammar writes.
+# Compile the Haskell passes (the library, the `fragarach` binary, the laws) into $BUILD/cabal. Needs
+# $BUILD/haskell/Oracle.hs, which bin/build-grammar writes.
 set -euo pipefail
 source "$(dirname "$0")/../env.sh"
-cd "$ROOT/passes"
-cabal build -v1 --builddir="$CABAL_BUILD" exe:passes exe:resolve exe:compile exe:convert exe:ir exe:types exe:say test:laws
+cd "$ROOT"
+cabal build -v1 --builddir="$CABAL_BUILD" exe:fragarach test:laws

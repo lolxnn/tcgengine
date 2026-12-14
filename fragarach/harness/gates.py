@@ -25,8 +25,8 @@ QUICK = Path(BUILD, "quick")
 def passes_hash():
     """The Haskell that turns a tree into an IR: if it changed, any card's IR may have."""
     h = hashlib.sha256()
-    for f in sorted([*Path("passes/app").glob("*.hs"), *Path("passes/explore").glob("*.hs"), *Path("generated").glob("*.hs")]):
-        h.update(f.name.encode() + f.read_bytes())
+    for f in sorted([*Path("src").rglob("*.hs"), *Path("app").glob("*.hs"), *Path("generated").glob("*.hs")]):
+        h.update(str(f).encode() + f.read_bytes())
     return h.hexdigest()
 
 
@@ -34,7 +34,7 @@ def ir_files(dest: Path, ir: str):
     dest.mkdir(parents=True, exist_ok=True)
     for s in ("work", "dev"):
         with open(Path(BUILD, f"cards_{s}.tsv")) as i, open(dest / f"{s}.ir", "w") as o:
-            subprocess.run([ir, "write"], stdin=i, stdout=o, stderr=subprocess.DEVNULL, check=True)
+            subprocess.run([ir, "ir", "write"], stdin=i, stdout=o, stderr=subprocess.DEVNULL, check=True)
 
 
 def save(name: str, ir: str):
