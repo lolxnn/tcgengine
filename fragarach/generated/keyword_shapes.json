@@ -1,0 +1,613 @@
+{
+ "Doctor 's companion": {
+  "none": 19
+ },
+ "affinity": {
+  "other": 60
+ },
+ "afflict": {
+  "num": 9
+ },
+ "afterlife": {
+  "num": 7
+ },
+ "aftermath": {
+  "none": 22
+ },
+ "amplify": {
+  "num": 8
+ },
+ "annihilator": {
+  "num": 12
+ },
+ "ascend": {
+  "none": 22
+ },
+ "assist": {
+  "none": 12
+ },
+ "awaken": {
+  "numcost": 11
+ },
+ "backup": {
+  "num": 21
+ },
+ "banding": {
+  "none": 21
+ },
+ "bargain": {
+  "none": 16
+ },
+ "basic landcycling": {
+  "cost": 35
+ },
+ "battle cry": {
+  "none": 14
+ },
+ "beam me up": {
+  "cost": 6
+ },
+ "bestow": {
+  "cost": 35,
+  "dash": 1
+ },
+ "blitz": {
+  "cost": 10,
+  "dash": 2
+ },
+ "bloodthirst": {
+  "num": 20
+ },
+ "bushido": {
+  "num": 28
+ },
+ "buyback": {
+  "cost": 25,
+  "dash": 7
+ },
+ "cascade": {
+  "none": 36
+ },
+ "casualty": {
+  "num": 13
+ },
+ "champion": {
+  "other": 11
+ },
+ "changeling": {
+  "none": 52
+ },
+ "cipher": {
+  "none": 13
+ },
+ "cleave": {
+  "cost": 10
+ },
+ "compleated": {
+  "none": 6
+ },
+ "conspire": {
+  "none": 10
+ },
+ "convoke": {
+  "none": 78
+ },
+ "craft": {
+  "other": 17
+ },
+ "crew": {
+  "num": 146
+ },
+ "cumulative upkeep": {
+  "cost": 51,
+  "dash": 16,
+  "other": 2
+ },
+ "cycling": {
+  "cost": 241,
+  "dash": 2
+ },
+ "dash": {
+  "cost": 17
+ },
+ "daybound": {
+  "none": 25
+ },
+ "deathtouch": {
+  "none": 260
+ },
+ "decayed": {
+  "none": 15
+ },
+ "defender": {
+  "none": 249
+ },
+ "delve": {
+  "none": 19
+ },
+ "demonstrate": {
+  "none": 5
+ },
+ "dethrone": {
+  "none": 7
+ },
+ "devoid": {
+  "none": 96
+ },
+ "devour": {
+  "num": 14,
+  "other": 3
+ },
+ "disguise": {
+  "cost": 35
+ },
+ "disturb": {
+  "cost": 24
+ },
+ "double strike": {
+  "none": 102
+ },
+ "dredge": {
+  "num": 12
+ },
+ "echo": {
+  "cost": 35,
+  "dash": 3
+ },
+ "embalm": {
+  "cost": 14
+ },
+ "emerge": {
+  "cost": 12,
+  "other": 1
+ },
+ "enchant": {
+  "other": 995
+ },
+ "encore": {
+  "cost": 22
+ },
+ "enlist": {
+  "none": 8
+ },
+ "entwine": {
+  "cost": 22,
+  "dash": 2
+ },
+ "epic": {
+  "none": 5
+ },
+ "equip": {
+  "cost": 442,
+  "dash": 11,
+  "other": 14
+ },
+ "escalate": {
+  "dash": 1,
+  "cost": 4
+ },
+ "escape": {
+  "dash": 24
+ },
+ "eternalize": {
+  "cost": 7,
+  "dash": 2
+ },
+ "evoke": {
+  "cost": 22,
+  "dash": 3
+ },
+ "evolve": {
+  "none": 18
+ },
+ "exalted": {
+  "none": 26
+ },
+ "exploit": {
+  "none": 15
+ },
+ "extort": {
+  "none": 14
+ },
+ "fabricate": {
+  "num": 12
+ },
+ "fading": {
+  "num": 15
+ },
+ "fear": {
+  "none": 35
+ },
+ "firebending": {
+  "num": 15
+ },
+ "first strike": {
+  "none": 300
+ },
+ "flanking": {
+  "none": 22
+ },
+ "flash": {
+  "none": 503
+ },
+ "flashback": {
+  "dash": 11,
+  "cost": 157
+ },
+ "flying": {
+  "none": 2552
+ },
+ "for mirrodin !": {
+  "none": 10
+ },
+ "forestcycling": {
+  "cost": 6
+ },
+ "forestwalk": {
+  "none": 20
+ },
+ "foretell": {
+  "cost": 42
+ },
+ "freerunning": {
+  "cost": 8,
+  "dash": 1
+ },
+ "fuse": {
+  "none": 28
+ },
+ "gift": {
+  "other": 20
+ },
+ "graft": {
+  "num": 12
+ },
+ "gravestorm": {
+  "none": 3
+ },
+ "harmonize": {
+  "cost": 7
+ },
+ "haste": {
+  "none": 521
+ },
+ "haunt": {
+  "none": 5
+ },
+ "hexproof": {
+  "none": 59
+ },
+ "hexproof from": {
+  "other": 11
+ },
+ "hideaway": {
+  "num": 12
+ },
+ "horsemanship": {
+  "none": 25
+ },
+ "impending": {
+  "numcost": 5
+ },
+ "improvise": {
+  "none": 15
+ },
+ "increment": {
+  "none": 8
+ },
+ "indestructible": {
+  "none": 91
+ },
+ "infect": {
+  "none": 36
+ },
+ "ingest": {
+  "none": 7
+ },
+ "intimidate": {
+  "none": 18
+ },
+ "islandcycling": {
+  "cost": 8
+ },
+ "islandwalk": {
+  "none": 30
+ },
+ "job select": {
+  "none": 15
+ },
+ "jump-start": {
+  "none": 10
+ },
+ "kicker": {
+  "cost": 146,
+  "dash": 15,
+  "other": 17
+ },
+ "level up": {
+  "cost": 22
+ },
+ "lifelink": {
+  "none": 299
+ },
+ "living metal": {
+  "none": 9
+ },
+ "living weapon": {
+  "none": 13
+ },
+ "madness": {
+  "cost": 53,
+  "dash": 2
+ },
+ "mayhem": {
+  "cost": 11
+ },
+ "megamorph": {
+  "cost": 28
+ },
+ "melee": {
+  "none": 10
+ },
+ "menace": {
+  "none": 309
+ },
+ "mentor": {
+  "none": 15
+ },
+ "miracle": {
+  "cost": 14
+ },
+ "mobilize": {
+  "num": 11
+ },
+ "modular": {
+  "dash": 1,
+  "num": 19
+ },
+ "more than meets the Eye": {
+  "cost": 10
+ },
+ "morph": {
+  "cost": 113,
+  "dash": 8
+ },
+ "mountaincycling": {
+  "cost": 12
+ },
+ "mountainwalk": {
+  "none": 14
+ },
+ "multikicker": {
+  "cost": 15
+ },
+ "mutate": {
+  "cost": 29
+ },
+ "myriad": {
+  "none": 20
+ },
+ "nightbound": {
+  "none": 25
+ },
+ "ninjutsu": {
+  "cost": 29
+ },
+ "offspring": {
+  "cost": 16
+ },
+ "outlast": {
+  "cost": 11
+ },
+ "overload": {
+  "cost": 20
+ },
+ "paradigm": {
+  "none": 3
+ },
+ "partner": {
+  "none": 47,
+  "dash": 14
+ },
+ "partner with": {
+  "other": 21
+ },
+ "persist": {
+  "none": 20
+ },
+ "phasing": {
+  "none": 10
+ },
+ "plainscycling": {
+  "cost": 11
+ },
+ "plainswalk": {
+  "none": 4
+ },
+ "plot": {
+  "cost": 27
+ },
+ "protection": {
+  "other": 149
+ },
+ "prototype": {
+  "other": 15
+ },
+ "provoke": {
+  "none": 7
+ },
+ "prowess": {
+  "none": 83
+ },
+ "prowl": {
+  "cost": 10
+ },
+ "rampage": {
+  "num": 7
+ },
+ "ravenous": {
+  "none": 8
+ },
+ "reach": {
+  "none": 324
+ },
+ "read ahead": {
+  "none": 5
+ },
+ "rebound": {
+  "none": 27
+ },
+ "reconfigure": {
+  "cost": 10,
+  "dash": 1
+ },
+ "recover": {
+  "cost": 5,
+  "dash": 1
+ },
+ "reinforce": {
+  "numcost": 7
+ },
+ "renown": {
+  "num": 16
+ },
+ "replicate": {
+  "cost": 9,
+  "dash": 3
+ },
+ "retrace": {
+  "none": 10
+ },
+ "riot": {
+  "none": 11
+ },
+ "ripple": {
+  "num": 3
+ },
+ "saddle": {
+  "num": 28
+ },
+ "scavenge": {
+  "cost": 12
+ },
+ "shadow": {
+  "none": 31
+ },
+ "shroud": {
+  "none": 28
+ },
+ "skulk": {
+  "none": 13
+ },
+ "sneak": {
+  "cost": 18
+ },
+ "soulbond": {
+  "none": 19
+ },
+ "soulshift": {
+  "num": 24
+ },
+ "spectacle": {
+  "cost": 10
+ },
+ "splice": {
+  "other": 21
+ },
+ "split second": {
+  "none": 20
+ },
+ "spree": {
+  "none": 18
+ },
+ "squad": {
+  "cost": 7,
+  "dash": 1
+ },
+ "start your engines !": {
+  "none": 32
+ },
+ "station": {
+  "none": 55
+ },
+ "storied": {
+  "none": 8
+ },
+ "storm": {
+  "none": 26
+ },
+ "sunburst": {
+  "none": 10
+ },
+ "surge": {
+  "cost": 8
+ },
+ "suspend": {
+  "numcost": 52
+ },
+ "swampcycling": {
+  "cost": 10
+ },
+ "swampwalk": {
+  "none": 33
+ },
+ "teamwork": {
+  "num": 13
+ },
+ "tiered": {
+  "none": 5
+ },
+ "toxic": {
+  "num": 28
+ },
+ "training": {
+  "none": 11
+ },
+ "trample": {
+  "none": 814,
+  "other": 1
+ },
+ "transmute": {
+  "cost": 10
+ },
+ "tribute": {
+  "num": 10
+ },
+ "umbra armor": {
+  "none": 14
+ },
+ "undaunted": {
+  "none": 4
+ },
+ "undying": {
+  "none": 18
+ },
+ "unearth": {
+  "cost": 41,
+  "dash": 1
+ },
+ "unleash": {
+  "none": 9
+ },
+ "vanishing": {
+  "num": 14,
+  "none": 2
+ },
+ "vigilance": {
+  "none": 584
+ },
+ "ward": {
+  "cost": 119,
+  "dash": 40
+ },
+ "warp": {
+  "cost": 24,
+  "dash": 1
+ },
+ "web-slinging": {
+  "cost": 8
+ },
+ "wither": {
+  "none": 23
+ }
+}

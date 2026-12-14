@@ -54,7 +54,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-cli
 
-- **`src/main.rs`** (702 lines): `tcg pool | run | bench`
+- **`src/fragarach.rs`** (41 lines): `tcg fragarach setup | build | measure`: the one entry to the Oracle-text compiler in `fragarach/` (arch: fragarach.entry).
+  - fns: `run`, `main`
+- **`src/main.rs`** (707 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `printed_value`, `flag`, `main`
 - **`src/verify.rs`** (832 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
   - types: `Row`, `Ctx`

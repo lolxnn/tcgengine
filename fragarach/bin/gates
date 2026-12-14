@@ -1,0 +1,63 @@
+#!/bin/bash
+# The development loop of one step (docs/design/plan.md, "The cycle"), in two levels:
+#   bin/gates save NAME      before the step: keep every card's IR, results/ and the generator's cells (build/snap/NAME)
+#   bin/gates run            after each change, quick (about a minute): work only; parses again only the sentences the
+#                            grammar change can affect; compiles and writes the IR of only their cards (of every card if
+#                            the Haskell passes changed since the snapshot); the generator on 1 cell in 25. Writes to
+#                            build/quick/, never to results/
+#   bin/gates run full       before a commit: every sentence, work and dev, the generator on 1 cell in 5, the circle and
+#                            the wording measure, as run.sh does; writes results/
+#   bin/gates check [NAME]   PASS or FAIL per gate against the snapshot (the last one saved if no NAME), for whichever
+#                            run was last
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source ./env.sh
+exe() { (cd passes && cabal list-bin -v0 --builddir="$CABAL_BUILD" "exe:$1"); }
+T=$SECONDS; lap() { echo "  [$((SECONDS - T)) s] $*" >&2; T=$SECONDS; }
+LAST="$(cat build/snap/LAST 2>/dev/null || true)"
+case "${1:-}" in
+  save) "$PY" harness/gates.py save "$2" "$(exe ir)" && echo "$2" > build/snap/LAST ;;
+  check) "$PY" harness/gates.py check "${2:-$LAST}" "$(exe ir)" ;;
+  run)
+    bin/build-grammar
+    bin/build-passes 2>&1 | grep -iE "^Error|error:" -A5 || true; lap grammar and passes
+    COMPILE="$(exe compile)" IR="$(exe ir)" TYPES="$(exe types)" SAY="$(exe say)"
+    if [ "${2:-}" != full ]; then
+      [ -n "$LAST" ] || { echo "no snapshot: bin/gates save NAME first" >&2; exit 2; }
+      rm -rf build/quick; mkdir -p build/quick
+      PARSE=changed $PY harness/measure.py work > /dev/null; lap parse
+      "$PY" harness/gates.py cards "$LAST" > build/quick/cards_work.tsv
+      echo "  $(cut -f1 build/quick/cards_work.tsv | sort -u | wc -l) cards to compile" >&2
+      "$IR" write < build/quick/cards_work.tsv > build/quick/work.ir 2> /dev/null; lap IR of those cards
+      (cd passes && cabal test -v0 --builddir="$CABAL_BUILD" laws --test-show-details=direct | tail -1); lap laws
+      "$SAY" gen build/gf/Oracle.pgf build/cards_work.tsv 25 2 build/quick/gen_work.txt build/quick/gen_said.tsv > build/quick/gen.tsv
+      $PY passes/explore/circle.py build/quick/gen_said.tsv build/quick/gen_parsed.tsv >> build/quick/gen.tsv
+      "$SAY" again build/quick/gen_parsed.tsv >> build/quick/gen.tsv; lap generator, 1 cell in 25
+      exit 0
+    fi
+    rm -rf build/quick
+    for s in work dev; do $PY harness/measure.py $s > /dev/null; done; lap parse
+    "$COMPILE" build/programs_work.txt < build/cards_work.tsv > results/compile_work.tsv
+    "$COMPILE" < build/cards_dev.tsv > results/compile_dev.tsv; lap compile
+    (cd passes && cabal test -v0 --builddir="$CABAL_BUILD" laws --test-show-details=direct | tail -1); lap laws
+    for s in work dev; do
+      "$IR" test < build/cards_$s.tsv > results/ir_$s.tsv
+      "$TYPES" numbers < build/cards_$s.tsv > results/types_$s.tsv
+    done
+    "$IR" read < build/cards_work.tsv 2> results/total_work.tsv > build/total_work.ir
+    fits() { tail -1 | awk '{print "cards read back\t" $1; print "cards not read back\t" $4}'; }
+    "$IR" check < build/total_work.ir | fits >> results/total_work.tsv
+    "$IR" read < build/cards_dev.tsv 2> results/total_dev.tsv | "$IR" check | fits >> results/total_dev.tsv; lap IR
+    "$SAY" gen build/gf/Oracle.pgf build/cards_work.tsv 5 2 build/gen_work.txt build/gen_said.tsv > results/gen_work.tsv
+    $PY passes/explore/circle.py build/gen_said.tsv build/gen_parsed.tsv >> results/gen_work.tsv
+    "$SAY" again build/gen_parsed.tsv >> results/gen_work.tsv; lap generator
+    "$SAY" build/gf/Oracle.pgf build/cards_work.tsv 10 build/circle_work.txt build/circle_said.tsv > results/circle_work.tsv
+    $PY passes/explore/circle.py build/circle_said.tsv build/circle.tsv >> results/circle_work.tsv
+    "$SAY" again build/circle.tsv >> results/circle_work.tsv
+    "$SAY" build/gf/Oracle.pgf build/cards_dev.tsv 2 build/circle_dev.txt build/circle_dev_said.tsv numbers > results/circle_dev.tsv
+    $PY passes/explore/circle.py build/circle_dev_said.tsv build/circle_dev.tsv >> results/circle_dev.tsv
+    "$SAY" again build/circle_dev.tsv >> results/circle_dev.tsv; lap circle
+    "$SAY" build/gf/Oracle.pgf build/cards_work.tsv 1 build/wording_work.txt build/wording_said.tsv > /dev/null
+    $PY harness/wording.py build/wording_work.txt build/cards_work.tsv build/wording_sample.txt > results/wording_work.tsv; lap wording ;;
+  *) sed -n '2,13p' "$0"; exit 2 ;;
+esac

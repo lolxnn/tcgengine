@@ -4,6 +4,12 @@
 /tools/zed-card/target
 /tools/zed-card/grammars
 /tools/zed-card/extension.wasm
+# fragarach's toolchain (GHC, cabal, GF, uv and the venv: `tcg fragarach setup`, about 6 GB), kept outside target/ so
+# that `cargo clean` does not delete it; its build products, its results, and the bulk file it reads (arch: fragarach.layout).
+/.toolchain/
+/fragarach/build/
+/fragarach/results/
+/fragarach/inputs/*.jsonl.gz
 # Scryfall bulk downloads are cached in target/scryfall/ (scripts/scryfall_bulk.py).
 /data
 # macOS Finder metadata.
@@ -13,9 +19,9 @@ __pycache__/
 # Git worktrees Claude Code creates for isolated agents (each a checkout of its own).
 /.claude/worktrees/
 
-# Bug reports from the simulator (web/vite.config.ts); handled ones move to reports/done/.
+# Bug reports from the simulator (arch: web.reports); handled ones move to reports/done/.
 /reports/
-# The connection log of a deployed server (compose.yaml; docs/architectures/multiplayer.md §10).
+# The connection log of a deployed server (compose.yaml; arch: web.online.server).
 /netlog/
 # A deployed server's settings, with the TURN secret (compose.yaml).
 /.env

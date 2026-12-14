@@ -1,0 +1,6 @@
+#!/bin/bash
+# GF from the project-local toolchain. The package expects a system-wide prefix; nothing is installed there.
+source "$(dirname "$0")/../env.sh"
+if [ "$(uname -s)" = Darwin ]; then export DYLD_LIBRARY_PATH="$GF_HOME/lib"
+else export LD_LIBRARY_PATH="$GF_HOME/lib:$GF_HOME/lib/x86_64-linux-gnu"; fi
+exec "$GF_HOME/bin/gf" "$@"

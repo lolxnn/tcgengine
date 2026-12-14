@@ -1,0 +1,22 @@
+{
+ "bulk": {
+  "path": "inputs/oracle_cards-20261130220158.jsonl.gz",
+  "sha256": "271340e1bafa65270f7d755a5d3e1b9b0d75ee6e72dcb8994797329cc27df406",
+  "bytes": 25573442,
+  "source": "Scryfall bulk data, type oracle_cards, 2026-11-30 22:01:58 UTC",
+  "url": "https://data.scryfall.io/oracle-cards/oracle-cards-20261130220158.jsonl.gz",
+  "copied_from": "tcgengine target/scryfall/ (git-ignored there)"
+ },
+ "scope": "legalities.vintage in {legal, restricted}",
+ "split": {
+  "rule": "heldout iff int(sha256(salt + ':' + oracle_id)) mod 100 < heldout_percent",
+  "salt": "fragarach-genesis-9041982050c2e38b",
+  "heldout_percent": 20
+ },
+ "dev": {
+  "rule": "a training card is in dev iff int(sha256(salt + ':' + oracle_id)) mod 100 < dev_percent; the rest is work",
+  "salt": "fragarach-dev-2b9cde21f00bccdc",
+  "dev_percent": 15,
+  "fixed": "2026-12-10, after the genesis grammar: text of dev cards may have been seen before that"
+ }
+}

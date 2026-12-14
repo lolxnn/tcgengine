@@ -1,0 +1,23 @@
+# Installs the toolchain on a clean machine and builds everything that does not need the card data, which is not in git.
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SKIP_HLS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev libncurses-dev zstd
+      - run: ./bootstrap.sh
+      - run: bin/build-grammar
+      - name: The committed results belong to this grammar
+        run: |
+          sha=$(sha256sum build/gf/Oracle.pgf | cut -d' ' -f1)
+          grep -q "$sha" results/measure_dev.json || { echo "results/ were made with another grammar: run ./run.sh"; exit 1; }
+      - run: bin/build-passes
+      - name: Laws that need no card data
+        run: source env.sh && cd passes && cabal test -v1 --builddir="$CABAL_BUILD" laws --test-show-details=direct

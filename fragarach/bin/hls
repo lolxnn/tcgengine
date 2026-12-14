@@ -1,0 +1,5 @@
+#!/bin/bash
+# Haskell Language Server from the project-local toolchain, for editors.
+source "$(dirname "$0")/../env.sh"
+export XDG_CACHE_HOME="$TOOLS/hls-cache"
+exec "$TOOLS/.ghcup/bin/haskell-language-server-wrapper" "$@"

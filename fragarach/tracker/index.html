@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragarach tracker</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#eef1f0, #14191a);
+  --sheet: light-dark(#fbfcfb, #1b2223);
+  --line: light-dark(#cfd7d5, #2f3a3b);
+  --ink: light-dark(#17211f, #dfe7e4);
+  --quiet: light-dark(#5a6966, #8fa09c);
+  --blade: light-dark(#0c6b63, #5cc9bb);
+  --ok: light-dark(#23804a, #62bd83);
+  --some: light-dark(#a56a00, #e0a93f);
+  --none: light-dark(#8a9693, #5d6c69);
+  --bug: light-dark(#b3352b, #f0806f);
+  --check: light-dark(#4a5bb0, #98a6f0);
+  --name: light-dark(#8a3d8f, #d79bdc);
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --grid: 232px minmax(230px, 1fr) minmax(330px, 1.7fr) minmax(210px, .9fr);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", "Noto Sans", sans-serif }
+button, input, select { font: inherit; color: inherit }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid var(--blade); outline-offset: 2px }
+
+.top { padding: 20px 24px 16px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end }
+h1 { font-size: 22px; line-height: 1.2; margin: 0; font-weight: 650 }
+.top p { margin: 4px 0 0; color: var(--quiet); max-width: 62ch }
+.meter { flex: 1 1 420px }
+.bar { display: flex; height: 12px; gap: 2px; border-radius: 3px; overflow: hidden; background: var(--line) }
+.bar i { display: block; min-width: 0; transition: flex-grow .25s }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px }
+.legend button { background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--quiet); border-bottom: 2px solid transparent }
+.legend button[aria-pressed=true] { color: var(--ink); border-color: var(--blade) }
+.legend b { color: var(--ink); font-variant-numeric: tabular-nums }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px }
+
+.filters { position: sticky; top: 0; z-index: 5; background: var(--sheet); border-block: 1px solid var(--line); display: grid; grid-template-columns: var(--grid); gap: 0 }
+.filters > div { padding: 10px 14px 12px; border-left: 1px solid var(--line); display: grid; gap: 6px; align-content: start; min-width: 0 }
+.filters > div:first-child { border-left: 0 }
+.filters h2 { font-size: 13px; margin: 0; font-weight: 650; display: flex; justify-content: space-between; gap: 8px }
+.filters h2 span { font-weight: 400; color: var(--quiet) }
+input, select { width: 100%; min-width: 0; padding: 5px 8px; background: var(--ground); border: 1px solid var(--line); border-radius: 4px }
+input::placeholder { color: var(--quiet); opacity: 1 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.cost { display: grid; grid-template-columns: 1fr 52px 46px; gap: 6px }
+.cost select { padding-inline: 4px }
+.cost input { padding-inline: 6px }
+input[type=number] { appearance: textfield }
+input[type=number]::-webkit-inner-spin-button { display: none }
+.colors { display: flex; gap: 5px; align-items: center }
+.colors button { cursor: pointer; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; line-height: 0; opacity: .5 }
+.colors button[aria-pressed=true] { opacity: 1; border-color: var(--blade) }
+.act { background: none; border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; cursor: pointer }
+.act:hover { border-color: var(--quiet) }
+
+.row { display: grid; grid-template-columns: var(--grid); border-bottom: 1px solid var(--line); background: var(--sheet); content-visibility: auto; contain-intrinsic-size: auto 400px }
+.row > div { padding: 16px 14px; border-left: 1px solid var(--line); min-width: 0 }
+.row > div:first-child { border-left: 4px solid var(--state); padding-left: 10px }
+.art { position: relative; width: 204px }
+.art img { display: block; width: 204px; height: 284px; border-radius: 10px; background: var(--ground); object-fit: contain }
+.art .act { position: absolute; right: 8px; bottom: 8px; background: var(--sheet) }
+.name { font-weight: 650; font-size: 16px; line-height: 1.3; text-wrap: balance }
+.sub { color: var(--quiet); font-size: 13px }
+.mana { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: -3px }
+.pip { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; border-radius: 9px; font: 600 11px/1 system-ui, sans-serif; background: #cbc5c0; color: #1b1a18 }
+.pip.W { background: #f5efc9 } .pip.U { background: #a9d4ee } .pip.B { background: #b5aba6 } .pip.R { background: #f2ab91 } .pip.G { background: #9ecdaf }
+.oracle { white-space: pre-wrap; margin: 12px 0 0; max-width: 60ch }
+.ir { overflow-x: auto; margin: 0; font: 13px/1.6 var(--mono); tab-size: 2 }
+.irhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13px }
+.irhead .act { padding: 1px 8px }
+.ability { white-space: pre; padding: 2px 0 10px }
+.ability + .ability { border-top: 1px dashed var(--line); padding-top: 10px }
+.k { color: var(--blade); font-weight: 600 }
+.s { color: var(--some) }
+.v { color: var(--name); border-radius: 2px; cursor: default }
+.v.lit { background: color-mix(in srgb, var(--name) 28%, transparent) }
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+.reasons button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font-weight: 600; color: var(--c); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px }
+.reasons button:hover { text-decoration-color: currentColor }
+.reasons p { margin: 2px 0 0; font-size: 13px; overflow-wrap: anywhere }
+.empty { padding: 72px 24px; text-align: center; color: var(--quiet) }
+.empty .act { margin-top: 12px; color: var(--ink) }
+#more { height: 1px }
+
+@media (max-width: 1080px) {
+  .filters { grid-template-columns: 1fr 1fr; position: static }
+  .filters > div { border-left: 0 }
+  .row { grid-template-columns: 224px minmax(0, 1fr) }
+  .row > div:first-child { grid-row: span 3 }
+  .row > div + div + div { border-top: 1px solid var(--line) }
+}
+@media (max-width: 620px) {
+  .top { padding-inline: 14px }
+  .filters, .row { grid-template-columns: minmax(0, 1fr) }
+  .row > div { border-left: 4px solid var(--state) }
+  .row > div:first-child { grid-row: auto; padding-bottom: 0 }
+}
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Fragarach tracker</h1>
+    <p id="about"></p>
+  </div>
+  <div class="meter">
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="legend" id="legend" role="group" aria-label="Show only cards whose IR is"></div>
+  </div>
+</header>
+
+<form class="filters" id="filters" autocomplete="off">
+  <div>
+    <h2>Card <span id="count" role="status"></span></h2>
+    <input name="name" type="search" placeholder="Name" aria-label="Name">
+    <input name="type" type="search" placeholder="Type, e.g. legendary elf" aria-label="Type line">
+    <div class="cost">
+      <input name="cost" type="search" placeholder="Cost 2U" aria-label="Mana cost contains">
+      <select name="op" aria-label="Compare mana value"><option value="=">=</option><option value="<">≤</option><option value=">">≥</option></select>
+      <input name="mv" type="number" min="0" placeholder="MV" aria-label="Mana value">
+    </div>
+  </div>
+  <div>
+    <h2>Oracle text</h2>
+    <input name="text" type="search" placeholder="Words in the rules text" aria-label="Words in the rules text">
+    <div class="pair">
+      <select name="rarity" aria-label="Rarity"><option value="">Any rarity</option><option>common</option><option>uncommon</option><option>rare</option><option>mythic</option><option>special</option></select>
+      <input name="set" type="search" placeholder="Set code" aria-label="Set code">
+    </div>
+    <div class="colors" id="colors" role="group" aria-label="Colors"></div>
+  </div>
+  <div>
+    <h2>Compiler IR</h2>
+    <select name="sort" aria-label="Sort by"><option value="name">Sort by name</option><option value="mv">Sort by mana value</option><option value="new">Newest first</option><option value="most">Most reasons first</option><option value="long">Longest text first</option></select>
+    <div class="pair">
+      <select id="form" aria-label="Form of the IR"><option value="sexp">S-expressions</option><option value="read">Readable</option><option value="engine">tcgengine card, made here</option><option value="compiled">tcgengine IR, made here</option></select>
+      <button class="act" type="button" id="random">Random card</button>
+    </div>
+  </div>
+  <div>
+    <h2>Reasons</h2>
+    <select name="why" aria-label="Reason"></select>
+    <input name="detail" type="search" placeholder="Words in the reasons" aria-label="Words in the reasons">
+    <button class="act" type="reset">Clear filters</button>
+  </div>
+</form>
+
+<main id="rows"></main>
+<div id="more"></div>
+
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id)
+const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x }
+const STATES = { complete: ['Complete', '--ok'], partial: ['Partial', '--some'], none: ['No IR', '--none'], blank: ['No rules text', '--line'] }
+const KINDS = { b: ['Possible bug', '--bug'], g: ['Compiler gap', '--some'], c: ['Worth checking', '--check'], e: ['Engine converter', '--quiet'] }
+const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+const cards = (window.CARDS || []).map((c, i) => {
+  const [name, type, cost, mv, colors, rarity, set, year, text, images, url, state, reasons] = c
+  return { i, name, type, cost, mv, colors, rarity, set, year, text, images, url, state, reasons,
+    fName: fold(name), fType: fold(type), fText: fold(text), fWhy: fold(reasons.map(r => r[1] + ' ' + r[2]).join(' ')), fCost: cost.replace(/[{}\s]/g, '').toUpperCase() }
+})
+
+// Filters live in the address, so a view can be kept or sent.
+const form = $('filters'), state = { state: '', colors: '', view: 'sexp' }
+const FIELDS = ['name', 'type', 'cost', 'op', 'mv', 'text', 'rarity', 'set', 'sort', 'why', 'detail']
+const DEFAULTS = { op: '=', sort: 'name' }
+
+const tally = {}
+for (const c of cards) for (const key of new Set(c.reasons.map(r => r[0] + '|' + r[1]))) tally[key] = (tally[key] || 0) + 1
+const why = form.elements.why
+const option = (value, text) => { const o = el('option', '', text); o.value = value; return o }
+why.append(option('', 'With or without reasons'), option('any', 'Any reason'), option('-', 'No reasons'))
+for (const k in KINDS) {
+  const keys = Object.keys(tally).filter(x => x[0] === k).sort((a, b) => tally[b] - tally[a])
+  if (!keys.length) continue
+  const g = el('optgroup'); g.label = KINDS[k][0]
+  g.append(option(k, `${KINDS[k][0]}: any`), ...keys.map(x => option(x, `${x.slice(2)} (${tally[x].toLocaleString('en')})`)))
+  why.append(g)
+}
+for (const c of 'WUBRGC') {
+  const b = el('button'); b.type = 'button'; b.dataset.c = c; b.append(el('span', 'pip ' + c, c))
+  b.setAttribute('aria-label', { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', C: 'Colorless' }[c])
+  b.onclick = () => { state.colors = state.colors.includes(c) ? state.colors.replace(c, '') : state.colors + c; apply() }
+  $('colors').append(b)
+}
+
+const words = s => fold(s).split(/\s+/).filter(Boolean)
+let shown = [], drawn = 0
+
+function matches() {
+  const f = Object.fromEntries(FIELDS.map(x => [x, form.elements[x].value.trim()]))
+  const name = words(f.name), type = words(f.type), text = fold(f.text), detail = words(f.detail)
+  const cost = f.cost.replace(/[{}\s]/g, '').toUpperCase(), set = f.set.toUpperCase(), mv = f.mv === '' ? null : +f.mv
+  const reason = { '': () => true, any: c => c.reasons.length > 0, '-': c => !c.reasons.length }[f.why]
+    || (f.why.length === 1 ? c => c.reasons.some(r => r[0] === f.why) : c => c.reasons.some(r => r[0] + '|' + r[1] === f.why))
+  return cards.filter(c =>
+    name.every(w => c.fName.includes(w)) && type.every(w => c.fType.includes(w)) && (!text || c.fText.includes(text)) &&
+    detail.every(w => c.fWhy.includes(w)) && (!cost || c.fCost.includes(cost)) && (!f.rarity || c.rarity === f.rarity) && (!set || c.set === set) &&
+    (mv === null || (f.op === '=' ? c.mv === mv : f.op === '<' ? c.mv <= mv : c.mv >= mv)) &&
+    [...state.colors].every(x => x === 'C' ? !c.colors : c.colors.includes(x)) && reason(c))
+}
+
+function apply(keep) {
+  const found = matches(), n = { complete: 0, partial: 0, none: 0, blank: 0 }
+  for (const c of found) n[c.state]++
+  shown = state.state ? found.filter(c => c.state === state.state) : found
+  const by = { mv: (a, b) => a.mv - b.mv, new: (a, b) => b.year - a.year, most: (a, b) => b.reasons.length - a.reasons.length, long: (a, b) => b.text.length - a.text.length }[form.elements.sort.value]
+  if (by) shown = [...shown].sort((a, b) => by(a, b) || a.i - b.i)
+
+  $('bar').replaceChildren(...Object.keys(n).map(k => { const x = el('i'); x.style.cssText = `flex:${n[k]} 0 0;background:var(${STATES[k][1]})`; return x }))
+  $('legend').replaceChildren(...Object.keys(n).map(k => {
+    const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', state.state === k)
+    const dot = el('span', 'dot'); dot.style.background = `var(${STATES[k][1]})`
+    b.append(dot, STATES[k][0] + ' ', el('b', '', n[k].toLocaleString('en')), found.length ? ` ${(100 * n[k] / found.length).toFixed(1)}%` : '')
+    b.onclick = () => { state.state = state.state === k ? '' : k; apply() }
+    return b
+  }))
+  $('count').textContent = `${shown.length.toLocaleString('en')} of ${cards.length.toLocaleString('en')}`
+  for (const b of $('colors').children) b.setAttribute('aria-pressed', state.colors.includes(b.dataset.c))
+
+  const q = new URLSearchParams()
+  for (const x of FIELDS) { const v = form.elements[x].value.trim(); if (v && v !== DEFAULTS[x]) q.set(x, v) }
+  for (const x of ['state', 'colors']) if (state[x]) q.set(x, state[x])
+  if (state.view !== 'sexp') q.set('view', state.view)
+  if (!keep) history.replaceState(null, '', '#' + q)
+
+  $('rows').replaceChildren(); drawn = 0
+  if (!shown.length) {
+    const box = el('div', 'empty', cards.length ? 'No card matches these filters.' : 'The card data could not be loaded. Run tracker/run.sh if it was never made, then tracker/open.sh: some browsers may not read the files beside this page.')
+    if (cards.length) { const b = el('button', 'act', 'Clear filters'); b.onclick = () => form.reset(); box.append(el('br'), b) }
+    $('rows').append(box)
+  }
+  more()
+}
+
+// Rows are added as the end of the list comes near. Images wait for the browser, programs for their row.
+function more() {
+  const next = shown.slice(drawn, drawn + 24)
+  drawn += next.length
+  $('rows').append(...next.map(row))
+}
+new IntersectionObserver(es => { if (es[0].isIntersecting && drawn < shown.length) { more(); requestAnimationFrame(again) } }, { rootMargin: '1400px' }).observe($('more'))
+const again = () => { if ($('more').getBoundingClientRect().top < innerHeight + 1400 && drawn < shown.length) { more(); requestAnimationFrame(again) } }
+
+const chunks = {}
+window.irChunk = (n, data) => chunks[n].done(data)
+function program(i) {
+  const size = META.chunk, n = Math.floor(i / size)
+  if (!chunks[n]) {
+    const c = chunks[n] = {}
+    c.ready = new Promise((done, failed) => { c.done = done; const s = el('script'); s.src = `ir/${n}.js`; s.onerror = () => { delete chunks[n]; failed() }; document.head.append(s) })
+  }
+  return chunks[n].ready.then(d => d[i % size])
+}
+
+const mana = cost => {
+  const box = el('span', 'mana')
+  for (const part of cost.split(' // ')) {
+    if (box.childNodes.length) box.append(' // ')
+    for (const m of part.matchAll(/\{([^}]+)\}/g)) box.append(el('span', 'pip ' + (/^[WUBRG]$/.test(m[1]) ? m[1] : ''), m[1]))
+  }
+  box.setAttribute('aria-label', cost)
+  return box
+}
+
+const HEADS = /^(when|whenever|target|if|else|for|each|pay|spell|static|keyword|chapter|limit|choose|may|do|later|as|it|enters|mode|only|repeat|times|always|thisTurn|noEnd|while|of|instead|these|modes|would|happen)$/
+function paint(text) {
+  const out = document.createDocumentFragment()
+  for (const m of text.matchAll(/"(?:[^"\\]|\\.)*"|\{[^}\s]*\}|\$\d+|[A-Za-z](?:\w|-(?=\w))*|[^A-Za-z"${]+|./g)) {
+    const t = m[0], after = text[m.index + t.length]
+    const list = state.view !== 'read', rust = state.view === 'compiled'
+    const cls = /^["{]/.test(t) && !rust ? 's' : rust && t[0] === '"' ? 's' : /^(\$|v)\d+$/.test(t) && !rust ? 'v' : (rust ? /^[A-Z]/.test(t) && (after === '(' || text.startsWith(' {', m.index + t.length)) : list ? text[m.index - 1] === '(' : HEADS.test(t) && after !== '(') ? 'k' : ''
+    out.append(cls ? el('span', cls, t) : t)
+  }
+  return out
+}
+
+function row(c) {
+  const r = el('article', 'row'); r.style.setProperty('--state', `var(${STATES[c.state][1]})`)
+
+  const a = el('div'), art = el('div', 'art'), img = el('img')
+  img.loading = 'lazy'; img.decoding = 'async'; img.width = 204; img.height = 284; img.alt = c.name; img.src = c.images[0]
+  art.append(img)
+  if (c.images[1]) {
+    const b = el('button', 'act', 'Turn over'); b.type = 'button'
+    b.onclick = () => { img.src = c.images[img.src === c.images[0] ? 1 : 0] }
+    art.append(b)
+  }
+  a.append(art)
+
+  const o = el('div'), name = el('div', 'name'), link = el('a', '', c.name)
+  link.href = c.url; link.target = '_blank'; link.rel = 'noopener'; name.append(link, ' ', mana(c.cost))
+  o.append(name, el('div', 'sub', c.type), el('div', 'sub', `${c.set} ${c.year}, ${c.rarity}`), el('p', 'oracle', c.text))
+
+  const p = el('div'), head = el('div', 'irhead'), pre = el('div', 'ir')
+  const st = el('span'), dot = el('span', 'dot'); dot.style.background = 'var(--state)'; st.append(dot, STATES[c.state][0]); head.append(st)
+  p.append(head, pre)
+  if (c.state !== 'blank' && c.state !== 'none') {
+    pre.textContent = 'Loading…'
+    program(c.i).then(([as, engine, compiled]) => {
+      const copy = el('button', 'act', 'Copy'); copy.type = 'button'
+      const texts = state.view === 'engine' ? (engine ? [engine] : []) : state.view === 'compiled' ? (compiled ? [compiled] : []) : as.map(x => state.view === 'sexp' && x[2] || x[1])
+      if (!texts.length) { pre.textContent = engine && state.view === 'compiled' ? 'tcgengine rejects the card made here: the Reasons column says why.' : 'No tcgengine card made here yet: the Reasons column says why.'; return }
+      copy.onclick = () => navigator.clipboard.writeText(texts.join('\n\n')).then(() => { copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy', 1200) })
+      head.append(copy)
+      pre.replaceChildren(...texts.map(t => { const x = el('div', 'ability'); x.append(paint(t)); return x }))
+      if (state.view === 'compiled') pre.prepend(el('p', 'sub', 'The card this project made from its own IR, as tcgengine compiles it (tcg ir --normal). Not the card that tcgengine has. Fields that hold nothing (None, false, [], zeros) are left out.'))
+    }, () => { pre.textContent = 'The program file could not be loaded. Run tracker/run.sh again.' })
+  }
+
+  const w = el('div'), ul = el('ul', 'reasons')
+  for (const [key, details] of Map.groupBy(c.reasons, r => r[0] + '|' + r[1])) {
+    const k = key[0], label = key.slice(2), li = el('li'); li.style.setProperty('--c', `var(${KINDS[k][1]})`)
+    const b = el('button', '', label); b.type = 'button'; b.title = `${KINDS[k][0]}. Show every card with this reason`
+    b.onclick = () => { form.elements.why.value = key; apply(); scrollTo(0, 0) }
+    li.append(b, ...details.map(r => el('p', '', r[2]))); ul.append(li)
+  }
+  w.append(ul)
+  r.append(a, o, p, w)
+  return r
+}
+
+// A name and all its uses light up together.
+$('rows').addEventListener('pointerover', e => {
+  const v = e.target.closest?.('.v')
+  document.querySelectorAll('.v.lit').forEach(x => x.classList.remove('lit'))
+  if (v) v.closest('.ir').querySelectorAll('.v').forEach(x => x.classList.toggle('lit', x.textContent === v.textContent))
+})
+
+let wait
+form.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(apply, 120) })
+form.addEventListener('submit', e => e.preventDefault())
+form.addEventListener('reset', () => { state.state = state.colors = ''; setTimeout(() => { $('form').value = state.view; apply() }) })
+$('form').onchange = e => { e.stopPropagation(); state.view = e.target.value; apply() }
+$('random').onclick = () => { if (!shown.length) return; form.elements.name.value = shown[Math.floor(Math.random() * shown.length)].name; apply(); scrollTo(0, 0) }
+
+function restore() {
+  const q = new URLSearchParams(location.hash.slice(1))
+  for (const x of FIELDS) form.elements[x].value = q.get(x) ?? DEFAULTS[x] ?? ''
+  state.state = q.get('state') || ''; state.colors = q.get('colors') || ''; state.view = ['read', 'engine', 'compiled'].includes(q.get('view')) ? q.get('view') : 'sexp'; $('form').value = state.view
+  apply(true)
+}
+addEventListener('hashchange', restore)
+if (window.META) $('about').textContent = `What the compiler makes of ${cards.length.toLocaleString('en')} cards, at version ${META.commit} of ${META.date}. Cards kept aside for blind tests are not shown.`
+restore()
+</script>
+</body>
+</html>

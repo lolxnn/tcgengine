@@ -39,7 +39,9 @@ knows tcgengine.
 ## Layout {#fragarach.layout}
 
 Status: **Designed**, 2026-12-14 (D1, D2). Decided: `fragarach/` at the top level; the kept files are copied in one
-commit naming `7575e55`; the old repository is archived read-only as the record.
+commit naming `7575e55`; the old repository is archived read-only as the record. Built so far (merge step 2): the files
+are copied with their old layout (`passes/`, `bin/`, `run.sh`, `env.sh`, `bootstrap.sh`, `inputs/`), with only the paths
+changed; the layout below is reached by steps 3 and 4.
 
 ```
 fragarach/
@@ -520,13 +522,16 @@ except `fragarach.grammar.parse`). `cabal.project.freeze` locks Haskell packages
 `import pgf`. It needs from the system `curl tar cc make` (and on Linux `ar zstd`, gmp, ncurses). The bulk card file is not
 downloaded by it.
 
-Will change: `.toolchain/` and the build products move as the layout says (6.6 GB on disk: toolchain 5.9, build 0.55,
-venv 0.05); `tcg fragarach setup` runs the bootstrap; the `duckdb` Python package is dropped (`tcg query` uses the DuckDB
+Built 2026-12-14 (merge step 2): `.toolchain/` is at the top of this repository, the venv inside it (`venv/`,
+`UV_PROJECT_ENVIRONMENT`), and `tcg fragarach setup` runs the bootstrap (a fresh install without HLS: 3.8 GB, about
+3 minutes, then about 6 minutes to build the Haskell dependencies on the first `build`). Will change: the build products
+move to `target/fragarach/` (step 3); the `duckdb` Python package is dropped (`tcg query` uses the DuckDB
 binary, D8); the new-machine setup (`tools.*`) lists GHC, cabal, GF and the venv as optional, the way the XMage clone is.
 
 ## The entry and the harness {#fragarach.entry}
 
-Status: **Designed**, 2026-12-14 (D3, D7, D9).
+Status: **Designed**, 2026-12-14 (D3, D7, D9). Built: `tcg fragarach setup | build | measure`
+(`crates/tcg-cli/src/fragarach.rs`), which run `bootstrap.sh`, `bin/build-grammar` and `bin/build-passes`, and `run.sh`.
 
 One entry: `tcg fragarach setup | build | draft | measure | say`, which runs the Haskell binary and the Python harness. It
 replaces `run.sh`, `bin/*`, `bin/gates`, `harness/gates.py` (the gate loop becomes `measure`; its checks move into the

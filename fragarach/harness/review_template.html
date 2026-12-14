@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Did the grammar read it right?</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1d2420;--dim:#5f6b64;--line:#d9dfda;--acc:#23614a;--bad:#a3352b;--hm:#7a5b12}
+@media(prefers-color-scheme:dark){:root{--bg:#151917;--card:#1e2421;--ink:#e6ebe7;--dim:#9aa69f;--line:#323b36;--acc:#7cc4a5;--bad:#ec9086;--hm:#dcb95e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:46rem;margin:0 auto;padding:2rem 1rem 6rem}
+h1{font-size:1.5rem;margin:0 0 .5rem}ol{list-style:none;padding:0;counter-reset:n}li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1rem 0;counter-increment:n}
+.card{margin:0;color:var(--dim);font-size:.875rem}.card:before{content:counter(n) ". "}.before{margin:.5rem 0 0;color:var(--dim)}.text{margin:.25rem 0 .75rem;font:1.15rem/1.45 Georgia,serif}
+dl{display:grid;grid-template-columns:minmax(5rem,max-content) 1fr;gap:.25rem 1rem;margin:0;border-top:1px solid var(--line);padding-top:.75rem}dt{color:var(--acc);font-weight:600}dt.ref{color:var(--hm)}dd{margin:0;overflow-wrap:anywhere}
+.mark{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}button{font:inherit;padding:.3rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}button[aria-pressed=true]{background:var(--acc);color:var(--card);border-color:var(--acc)}button[data-v=wrong][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
+input{font:inherit;flex:1 1 12rem;min-width:0;padding:.3rem .6rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink)}
+footer{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line)}footer div{max-width:46rem;margin:0 auto;padding:.75rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+</style></head><body><main><h1>Did the grammar read it right?</h1>
+<p>%%N%% random sentences. The large text is the card. Below it is what the grammar understood, written from its internal structure and not from the card. Earlier sentences of the same ability are in grey.</p>
+<p>Mark “Wrong” if the meaning differs from how the card works, even slightly. Clumsy wording is fine. ⟦Brackets⟧ are words like “it”, with what they point to on their own line.</p>
+<ol>%%ITEMS%%</ol></main><footer><div><span id="c" aria-live="polite"></span><button id="copy">Copy results</button></div></footer>
+<script>
+const key='review-%%SEED%%',n=%%N%%;let s={};try{s=JSON.parse(localStorage[key]||'{}')}catch{}
+const save=()=>{try{localStorage[key]=JSON.stringify(s)}catch{}};const draw=()=>{document.querySelectorAll('.mark').forEach(m=>{const r=s[m.dataset.n]||{};m.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===r.v));const i=m.querySelector('input');if(i.value!==(r.t||''))i.value=r.t||''});document.getElementById('c').textContent=Object.values(s).filter(r=>r.v).length+' of '+n+' marked'};
+document.querySelectorAll('.mark').forEach(m=>{const k=m.dataset.n;m.addEventListener('click',e=>{const v=e.target.dataset.v;if(v){s[k]={...s[k],v};save();draw()}});m.querySelector('input').addEventListener('input',e=>{s[k]={...s[k],t:e.target.value};save()})});
+document.getElementById('copy').onclick=async e=>{const t='review seed %%SEED%%\n'+Array.from({length:n},(_,i)=>{const r=s[i+1]||{};return (i+1)+': '+(r.v||'not marked')+(r.t?' - '+r.t:'')}).join('\n');let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}e.target.textContent=ok?'Copied':'Copy failed';setTimeout(()=>e.target.textContent='Copy results',1500)};draw();
+</script></body></html>

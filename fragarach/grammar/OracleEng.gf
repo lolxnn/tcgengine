@@ -1,0 +1,1043 @@
+-- English concrete syntax over the normalized token format. In a `variants` ("|") the first wording is
+-- canonical (used to render); the others are parsed only, so they parse but do not round-trip.
+concrete OracleEng of Oracle = LexiconEng ** open ResEng in {
+lincat
+  Unit, Trigger, Event, Costs, Cost, Damageable, Attribute, ManaSymbols, Mana, Keyword,
+    Keywords, Counter, Signed, PT, PTChange, Step, Choice, Restriction, Quantity, Choosing, Energy, Done, Would, Ordinal, Window, Posture, Limit, DamageSort, Spread, Stat, Comparison, Rounding = SS ;
+  Trait = {s, pl : Str} ;
+  Condition = {s : Str ; done : Bool} ;                 -- done: a bare past, which "unless" does not take
+  Ability, Text = {s : Final => Str ; f : Final} ;
+  Statement = {s : Subj => Str ; f : Final} ;
+  Clause = {s : Subj => Str ; f : Final ; static : Bool} ;  -- static: a condition follows it
+  Deed, Action = {s : Form => Str ; subj : Bool ; f : Final} ;       -- subj: "you" is said even in a command
+  Property = {s : Mode => Number => Bool => Str ; d : DurWord ; after : Str ; f : Final} ;   -- after: "for each ..."; Bool: ends the sentence
+  EventPred = {s, past : Number => Str ; bare : Str} ;
+  Objects = {s, obj, poss : Str ; n : Number} ;         -- they, them, their
+  Color = {s, non : Str} ;
+  TypeName = {s : Number => Str} ;
+  Types = {s, mod : Number => Str} ;
+  Typed, Noun = {s : Number => Str} ;
+  Kind = {s : Number => Str ; shut : Bool} ;   -- shut: ends in a noun phrase that takes any further modifier
+  -- cmd: the subject in a command, empty for "you". It is a field, so the parser still recovers the player.
+  Player = {s, cmd, obj, poss, have : Str ; a : Agr ; many : Bool} ;   -- many: "their owners' hands"; have: "you've"
+  Amount = {s, word : Str} ;                            -- "3" / "# 3"
+  -- anum: before the noun where a verb says "a number of"; post: after the noun phrase ("equal to …"); computed: the number is
+  -- said after the noun, so "the top … of a library" becomes "… from the top of a library"
+  Count = {s, top, anum, post : Str ; n : Number ; computed : Bool} ;
+  Much = {s, post : Str} ;                              -- "3" before the noun, or "equal to …" after it   -- "a" / "# 3"; top: after "the top", empty for one
+  Zone = {s, into : Str} ;                              -- "the battlefield" / "onto the battlefield"
+  Token = {s : Number => Str ; tail : Str ; named : Bool} ;   -- named: so that "with ..." is not added twice over
+  Span = {before, after : Str} ;
+  Whose = {s : Str ; each : Bool} ;
+  Phase = {s : Str ; combat : Bool} ;
+
+oper
+  same : Str -> Final -> {s : Subj => Str ; f : Final ; static : Bool} = \s, f -> {s = \\_ => s ; f = f ; static = False} ;
+  stat : Str -> Final -> {s : Subj => Str ; f : Final ; static : Bool} = \s, f -> {s = \\_ => s ; f = f ; static = True} ;
+  plain : Str -> {s : Final => Str ; f : Final} = \s -> {s = table {Dot => s ++ "." ; Quote => s} ; f = Dot} ;
+  deed : V -> Str -> {s : Form => Str ; subj : Bool ; f : Final} = \v, o -> {s = \\a => verbF v a ++ o ; subj = False ; f = Dot} ;
+  deedYou : V -> Str -> {s : Form => Str ; subj : Bool ; f : Final} = \v, o -> {s = \\a => verbF v a ++ o ; subj = True ; f = Dot} ;
+  prop : (Mode => Number => Str) -> DurWord -> {s : Mode => Number => Bool => Str ; d : DurWord ; after : Str ; f : Final} =
+    \t, d -> {s = \\m, n, _ => t ! m ! n ; d = d ; after = [] ; f = Dot} ;
+  agree : Str -> Str -> Number -> Str = \sg, pl, n -> case n of {Sg => sg ; Pl => pl} ;
+  ev : Str -> Str -> Str -> Str -> Str -> {s, past : Number => Str ; bare : Str} = \sg, pl, psg, ppl, b ->
+    {s = table {Sg => sg ; Pl => pl} ; past = table {Sg => psg ; Pl => ppl} ; bare = b} ;
+  evV : V -> Str -> {s, past : Number => Str ; bare : Str} = \v, o -> ev (v.third ++ o) (v.bare ++ o) (v.past ++ o) (v.past ++ o) (v.bare ++ o) ;
+  evBe : Str -> {s, past : Number => Str ; bare : Str} = \o -> ev ("is" ++ o) ("are" ++ o) ("was" ++ o) ("were" ++ o) ("be" ++ o) ;
+  pred : Str -> Str -> {s : Number => Str} = \sg, pl -> {s = table {Sg => sg ; Pl => pl}} ;
+  obj : Str -> Number -> {s, obj, poss : Str ; n : Number} = \s, n -> {s, obj = s ; poss = s ++ "'s" ; n = n} ;
+  own : Agr -> Str = \a -> case a of {You => "your" ; _ => "their"} ;
+  into, onto : Str -> {s, into : Str} ;
+  into = \z -> {s = z ; into = "into" ++ z} ;
+  onto = \z -> {s = z ; into = "onto" ++ z} ;
+  libOf : {s, cmd, obj, poss, have : Str ; a : Agr ; many : Bool} -> Str = \p ->
+    p.poss ++ case p.many of {True => "libraries" | "library" ; False => "library"} ;
+  theBottom : Str -> Str -> {s, into : Str} = \p, how ->
+    {s = "the" ++ "bottom" ++ "of" ++ p ++ how ; into = "on" ++ "the" ++ "bottom" ++ "of" ++ p ++ how} ;
+  postN : {s : Number => Str ; shut : Bool} -> (Number => Str) -> Bool -> {s : Number => Str ; shut : Bool} = \k, p, b ->
+    {s = \\n => case k.shut of {False => k.s ! n ++ p ! n ; True => variants {}} ; shut = b} ;
+  post : {s : Number => Str ; shut : Bool} -> Str -> {s : Number => Str ; shut : Bool} = \k, p -> postN k (\\_ => p) False ;
+  eachOf : Number -> Str = \n -> case n of {Sg => [] ; Pl => [] | "each"} ;   -- "two target creatures each get"
+  counters : Number -> Str = \n -> agree "counter" "counters" n ;
+  endOfTurn : DurWord -> Str = \d -> case d of {UntilEnd => "until" ++ "end" ++ "of" ++ "turn" ; ThisTurn => "this" ++ "turn" ; Inside => [] ; BeforeEach => "until" ++ "end" ++ "of" ++ "turn"} ;
+
+lin
+  Say a = {s = a.s ! a.f} ;
+  KeywordUnit k = k ;
+  ModalUnit c = c ;
+  ModalTriggered t c = {s = t.s ++ "," ++ c.s} ;
+  ModalActivated t c = {s = t.s ++ ":" ++ c.s} ;
+
+  Plain s = {s = table {Dot => s.s ! Elided ++ "." ; Quote => s.s ! Elided} ; f = s.f} ;
+  -- After a trigger a condition set off by commas is an intervening "if" (TriggeredIf), so Inner excludes it.
+  Triggered t s = {s = table {Dot => t.s ++ "," ++ s.s ! Inner ++ "." ; Quote => t.s ++ "," ++ s.s ! Inner} ; f = s.f} ;
+  TriggeredIf t c s = {s = table {Dot => t.s ++ "," ++ "if" ++ c.s ++ "," ++ s.s ! Inner ++ "." ;
+                                  Quote => t.s ++ "," ++ "if" ++ c.s ++ "," ++ s.s ! Inner} ; f = s.f} ;
+  Activated c s = {s = table {Dot => c.s ++ ":" ++ s.s ! Elided ++ "." ; Quote => c.s ++ ":" ++ s.s ! Elided} ; f = s.f} ;
+  Restrict r = plain r.s ;
+  Continue s = {s = table {Dot => "then" ++ s.s ! Elided ++ "." ; Quote => "then" ++ s.s ! Elided} ; f = s.f} ;
+  EnterAsCopy k = plain ("you" ++ "may" ++ "have" ++ "~" ++ "enter" ++ "as" ++ "a" ++ "copy" ++ "of" ++ "any" ++ k.s ! Sg ++ "on" ++ "the" ++ "battlefield") ;
+  ClassLevel c n = {s = c.s ++ ":" ++ "level" ++ n.s} ;
+  Otherwise s = {s = table {Dot => "otherwise" ++ "," ++ s.s ! Elided ++ "." ; Quote => "otherwise" ++ "," ++ s.s ! Elided} ; f = s.f} ;
+  AsEntersMay d = plain ("as" ++ "~" ++ "enters" ++ "," ++ "you" ++ "may" ++ d.s ! Pres You) ;
+  AdditionalCost d = plain ("as" ++ "an" ++ "additional" ++ "cost" ++ "to" ++ "cast" ++ "~" ++ "," ++ d.s ! Pres You) ;
+  AsEnters c = plain ("as" ++ "~" ++ "enters" ++ "," ++ "choose" ++ c.s) ;
+
+  One c = {s = c.s ; f = c.f} ;
+  And c s = {s = \\j => c.s ! j ++ "and" ++ s.s ! Explicit ; f = s.f} ;
+  ThenS c s = {s = \\j => c.s ! j ++ "," ++ "then" ++ s.s ! Explicit ; f = s.f} ;
+  If k c = {s = table {
+      Elided => case c.static of {
+        True => c.s ! Elided ++ "if" ++ k.s | "if" ++ k.s ++ "," ++ c.s ! Elided ;
+        False => "if" ++ k.s ++ "," ++ c.s ! Elided | c.s ! Elided ++ "if" ++ k.s } ;
+      j => c.s ! j ++ "if" ++ k.s } ; f = c.f} ;
+  AsLongAs k c = {s = \\j => c.s ! j ++ "as" ++ "long" ++ "as" ++ k.s ; f = Dot} | {s = \\j => "as" ++ "long" ++ "as" ++ k.s ++ "," ++ c.s ! j ; f = c.f} ;
+  Unless k c = {s = \\j => case k.done of {False => c.s ! j ++ "unless" ++ k.s ; True => variants {}} ; f = Dot} ;
+  ForAsLongAs k c = {s = \\j => c.s ! j ++ "for" ++ "as" ++ "long" ++ "as" ++ k.s | "for" ++ "as" ++ "long" ++ "as" ++ k.s ++ "," ++ c.s ! j ; f = Dot} ;
+  InsteadIf k c = {s = table {Elided => "if" ++ k.s ++ "," ++ c.s ! Elided ++ "instead" | "if" ++ k.s ++ "," ++ "instead" ++ c.s ! Elided | c.s ! Elided ++ "instead" ++ "if" ++ k.s ;
+                              j => c.s ! j ++ "instead" ++ "if" ++ k.s} ; f = Dot} ;
+  Replace w c = {s = \\_ => "if" ++ w.s ++ "," ++ c.s ! Elided ++ "instead" ; f = Dot} ;
+  UnlessDo p d c = {s = \\j => c.s ! j ++ "unless" ++ p.s ++ d.s ! Pres p.a ; f = Dot} ;
+  DuringYourTurn c = {s = \\j => "during" ++ "your" ++ "turn" ++ "," ++ c.s ! j ; f = c.f} ;
+  WhereX c q = {s = \\j => c.s ! j ++ "," ++ "where" ++ "x" ++ "is" ++ q.s ; f = Dot} ;
+
+  Do p d = {s = table {
+      Explicit => p.s ++ d.s ! Pres p.a ;
+      _ => case d.subj of {True => p.s ; False => p.cmd} ++ d.s ! Pres p.a } ; f = d.f ; static = False} ;
+  May p d = same (p.s ++ "may" ++ d.s ! bare p.a) d.f ;
+  MayDuring w p d = same (w.before ++ p.s ++ "may" ++ d.s ! bare p.a ++ w.after) Dot ;
+  RatherThanCost d = same ("you" ++ "may" ++ d.s ! Pres You ++ "rather" ++ "than" ++ "pay" ++ "~" ++ "'s" ++ "mana" ++ "cost") Dot ;
+  DealDivided o n w = same (o.s ++ agree "deals" "deal" o.n ++ n.s ++ "damage" ++ "divided" ++ "as" ++ "you" ++ "choose" ++ "among" ++ w.s) Dot ;
+  PreventTo k o = same ("prevent" ++ "all" ++ k.s ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ o.obj ++ "this" ++ "turn") Dot ;
+  PreventToYou k = same ("prevent" ++ "all" ++ k.s ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ "you" ++ "this" ++ "turn") Dot ;
+  PreventBy k o = same ("prevent" ++ "all" ++ k.s ++ ("that" ++ "would" ++ "be" ++ "dealt" ++ ("this" ++ "turn" ++ "by" ++ o.obj | "by" ++ o.obj ++ "this" ++ "turn")
+                        | o.s ++ "would" ++ "deal" ++ "this" ++ "turn")) Dot ;
+  WouldHappen o e = {s = o.s ++ "would" ++ e.bare} ;
+  WouldHappenNow o e = {s = o.s ++ "would" ++ e.bare ++ "this" ++ "turn"} ;
+  WouldDo p d = {s = p.s ++ "would" ++ d.s ! bare p.a} ;
+  ThisTurnSpan = {before = [] ; after = "this" ++ "turn"} | {before = "until" ++ "end" ++ "of" ++ "turn" ++ "," ; after = []} ;
+  NextTurnSpan = {before = "until" ++ "the" ++ "end" ++ "of" ++ "your" ++ "next" ++ "turn" ++ "," ; after = []} ;
+  AnyDamage = {s = "damage"} ;
+  CombatDamage = {s = "combat" ++ "damage"} ;
+  AnyTargets = {s = "any" ++ "number" ++ "of" ++ "targets"} ;
+  OneOrTwoTargets = {s = "#" ++ "1" ++ "or" ++ "#" ++ "2" ++ "targets"} ;
+  UpToThreeTargets = {s = "#" ++ "1" ++ "," ++ "#" ++ "2" ++ "," ++ "or" ++ "#" ++ "3" ++ "targets"} ;
+  AmongObjects o = {s = o.obj} ;
+  Static o p = stat (o.s ++ p.s ! Lasting ! o.n ! True ++ p.after) p.f ;
+  ThisTurnly o p = same (case p.d of {
+      BeforeEach => o.s ++ eachOf o.n ++ p.s ! OneShot ! o.n ! False ++ (endOfTurn p.d ++ p.after | p.after ++ endOfTurn p.d) ;
+      _ => o.s ++ eachOf o.n ++ p.s ! OneShot ! o.n ! False ++ p.after ++ endOfTurn p.d }) Dot
+    | same ("until" ++ "end" ++ "of" ++ "turn" ++ "," ++ o.s ++ p.s ! OneShot ! o.n ! True ++ p.after) p.f ;
+  UntilYourNextTurn o p = same ("until" ++ "your" ++ "next" ++ "turn" ++ "," ++ o.s ++ p.s ! OneShot ! o.n ! False ++ p.after
+                        | o.s ++ p.s ! OneShot ! o.n ! False ++ p.after ++ "until" ++ "your" ++ "next" ++ "turn") Dot ;
+  Deal o n d = same (o.s ++ ([] | "also") ++ agree "deals" "deal" o.n ++ n.s ++ "damage" ++ (n.post ++ "to" ++ d.s | "to" ++ d.s ++ n.post)) Dot ;
+  EntersWith o c = stat (o.s ++ agree "enters" "enter" o.n ++ "with" ++ c.obj ++ onIt o.n) Dot ;
+  EntersTappedWith o c = stat (o.s ++ agree "enters" "enter" o.n ++ "tapped" ++ "with" ++ c.obj ++ onIt o.n) Dot ;
+  EntersWithEach o c k = stat (o.s ++ agree "enters" "enter" o.n ++ "with" ++ c.obj ++ onIt o.n ++ "for" ++ "each" ++ k.s ! Sg) Dot ;
+  DealEach o n d k = same (o.s ++ agree "deals" "deal" o.n ++ n.s ++ "damage" ++ "to" ++ d.s ++ "for" ++ "each" ++ k.s ! Sg) Dot ;
+  PlayerCant p d = stat (p.s ++ "can't" ++ d.s ! bare p.a) Dot ;
+  PlayerCantNow p d = same (p.s ++ "can't" ++ d.s ! bare p.a ++ "this" ++ "turn") Dot ;
+  Fights a b = same (a.s ++ agree "fights" "fight" a.n ++ b.obj) Dot ;
+  Gains o k = stat (o.s ++ agree "gains" "gain" o.n ++ k.s) Dot ;
+  StillIs o t = stat (o.s ++ agree ("'s" ++ "still" ++ a_Art) ("'re" ++ "still") o.n ++ t.s ! o.n) Dot ;
+  GetEmblem a = {s = \\_ => "you" ++ "get" ++ "an" ++ "emblem" ++ "with" ++ "“" ++ a.s ! Dot ++ "”" ; f = Quote ; static = False} ;
+  MayHave p d = same ("you" ++ "may" ++ "have" ++ p.obj ++ d.s ! bare p.a) d.f ;
+  MayHaveDeal o n d = same ("you" ++ "may" ++ "have" ++ o.obj ++ "deal" ++ n.s ++ "damage" ++ "to" ++ d.s) Dot ;
+  EntersTappedAttacking o = same (o.s ++ agree "enters" "enter" o.n ++ "tapped" ++ "and" ++ "attacking") Dot ;
+  EntersPrepared o = same (o.s ++ agree "enters" "enter" o.n ++ "prepared") Dot ;
+  Explores o = same (o.s ++ agree "explores" "explore" o.n) Dot ;
+  EntersTapped o = same (o.s ++ agree "enters" "enter" o.n ++ "tapped") Dot ;
+  ControlsIt p o = stat (p.s ++ verb (mkV "control") p.a ++ o.s) Dot ;
+  PlayerHas p k = stat (p.s ++ hasV p.a ++ k.s) Dot ;
+  NoMaximumHandSize = stat ("you" ++ "have" ++ "no" ++ "maximum" ++ "hand" ++ "size") Dot ;
+  PreventNext n d = same ("prevent" ++ "the" ++ "next" ++ n.s ++ "damage" ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ d.s ++ "this" ++ "turn") Dot ;
+  PreventCombatDamage = same ("prevent" ++ "all" ++ "combat" ++ "damage" ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "this" ++ "turn") Dot ;
+  PowerEqual o q = stat (o.poss ++ "power" ++ "is" ++ "equal" ++ "to" ++ q.s) Dot ;
+  PTEqual o q = same (o.poss ++ "power" ++ "and" ++ "toughness" ++ "are" ++ "each" ++ "equal" ++ "to" ++ q.s) Dot ;
+
+  Just d = d ;
+  Then a b = {s = \\g => a.s ! g ++ "," ++ "then" ++ b.s ! g ; subj = a.subj ; f = b.f} ;
+  AndDo a b = {s = \\g => a.s ! g ++ "and" ++ b.s ! g ; subj = orB a.subj b.subj ; f = b.f} ;
+
+  Draw c = deed (mkV "draw") (c.s ++ agree "card" "cards" c.n ++ c.post) ;
+  Discard o = deed (mkV "discard") o.obj ;
+  RevealHand = {s = \\a => verbF (mkV "reveal") a ++ own (agrOf a) ++ "hand" ; subj = False ; f = Dot} ;
+  Comma a b = joined a b "," | joined a b ("," ++ "and") ;
+  ForEach d k = {s = \\g => d.s ! g ++ "for" ++ "each" ++ k.s ! Sg ; subj = d.subj ; f = Dot} ;
+  AtStep d st = {s = \\g => d.s ! g ++ "at" ++ "the" ++ "beginning" ++ "of" ++ st.s ; subj = d.subj ; f = Dot} ;
+  Search o = {s = \\a => verbF (mkV "search") a ++ own (agrOf a) ++ "library" ++ "for" ++ o.obj ; subj = False ; f = Dot} ;
+  PutWithRest o a b = deed (mkV "put") (o.obj ++ a.into ++ "and" ++ "the" ++ ("rest" | "other") ++ b.into) ;
+  RevealUntil k = untilFound "reveal" "reveals" k ;
+  ExileUntil k = untilFound "exile" "exiles" k ;
+  Cycle o = deed (mkV "cycle") o.obj ;
+  AttackWith o = deed (mkV "attack") ("with" ++ o.obj) ;
+  CastAsFlash o = deed (mkV "cast") (o.obj ++ "as" ++ "though" ++ agree "it" "they" o.n ++ "had" ++ "flash") ;
+  LoseGame = deedYou (mkV "lose") ("the" ++ "game") ;
+  WinGame = deedYou (mkV "win") ("the" ++ "game") ;
+  CommitCrime = deed (mkV "commit") ("a" ++ "crime") ;
+  TapOrUntap o = deed (mkV "tap") ("or" ++ "untap" ++ o.obj) ;
+  CastOrCopy o = deed (mkV "cast") ("or" ++ "copy" ++ o.obj) ;
+  ChooseFrom o = deedYou (mkV "choose") (o.obj ++ "from" ++ "it") ;
+  ChooseSome n = deed (mkV "choose") n.word ;
+  CreateWithAbility c t a = {s = \\g => verbF (mkV "create") g ++ c.anum ++ t.s ! c.n ++ t.tail ++ c.post ++ "with" ++ "“" ++ a.s ! Dot ++ "”" ; subj = False ; f = Quote} ;
+  CreateCopyAttacking c o = deed (mkV "create") (c.anum ++ "tapped" ++ "and" ++ "attacking" ++ agree ("token" ++ "that" ++ "'s" ++ "a" ++ "copy" ++ "of")
+                                                  ("tokens" ++ "that" ++ "are" ++ "copies" ++ "of") c.n ++ o.obj ++ c.post) ;
+  AtEndOfCombat d = {s = \\g => d.s ! g ++ "at" ++ "end" ++ "of" ++ "combat" ; subj = d.subj ; f = Dot} ;
+  ExileWith o c = deed (mkV "exile") (o.obj ++ "with" ++ c.obj ++ onIt o.n) ;
+  PutOnEqual k o q = deed (mkV "put") ("a" ++ "number" ++ "of" ++ k.s ! Pl ++ "on" ++ o.obj ++ "equal" ++ "to" ++ q.s) ;
+  PutOn c o = deed (mkV "put") (c.obj ++ "on" ++ o.obj) ;
+  Remove c o = deed (mkV "remove") (c.obj ++ "from" ++ o.obj) ;
+  CastFrom o z = deed (mkV "cast") (o.obj ++ "from" ++ z.s) ;
+  DrawNth n = {s = \\a => verbF (mkV "draw") a ++ own (agrOf a) ++ n.s ++ "card" ; subj = False ; f = Dot} ;
+  Put o z = deed (mkV "put") (o.obj ++ z.into) ;
+  ReturnTo o z = deed (mkV "return") (o.obj ++ "to" ++ z.s) ;
+  CastFree o = deed (mkV "cast") (o.obj ++ "without" ++ "paying" ++ case o.n of {
+      Sg => "its" ++ "mana" ++ "cost" ; Pl => "their" ++ "mana" ++ "costs"}) ;
+  Copy o = deed (mkV "copy") o.obj ;
+  NewTargets o = deed (mkV "choose") ("new" ++ "targets" ++ "for" ++ o.obj) ;
+  CreateCopy c o = deed (mkV "create") (c.anum ++ agree ("token" ++ "that" ++ "'s" ++ "a" ++ "copy" ++ "of")
+                                                  ("tokens" ++ "that" ++ "are" ++ "copies" ++ "of") c.n ++ o.obj ++ c.post) ;
+  Mill c = deed (mkV "mill") (c.s ++ agree "card" "cards" c.n ++ c.post) ;
+  DiscardHand = owning "discard" [] "hand" | owning "discard" ("all" ++ "the" ++ "cards" ++ "in") "hand" ;
+  GainLife n = deedYou (mkV "gain") (n.s ++ "life" ++ n.post) ;
+  LoseLife n = deedYou (mkV "lose") (n.s ++ "life" ++ n.post) ;
+  PayLife n = deed (mkV "pay") (n.s ++ "life" ++ n.post) ;
+  MuchOf n = {s = n.s ; post = []} ;
+  MuchEqual q = {s = [] ; post = "equal" ++ "to" ++ q.s} ;
+  Destroy o = deed (mkV "destroy") o.obj ;
+  Exile o = deed (mkV "exile") o.obj ;
+  Tap o = deed (mkV "tap") o.obj ;
+  Untap o = deed (mkV "untap") o.obj ;
+  Sacrifice o = deed (mkV "sacrifice") o.obj ;
+  CounterSpell o = deed (mkV "counter") o.obj ;
+  Regenerate o = deed (mkV "regenerate") o.obj ;
+  Transform o = deed (mkV "transform") o.obj ;
+  Cast o = deed (mkV "cast") o.obj ;
+  Play o = deed (mkV "play") o.obj ;
+  Reveal o = deed (mkV "reveal") o.obj ;
+  GainControl o = deed (mkV "gain") ("control" ++ "of" ++ o.obj) ;
+  GainControlThisTurn o = deed (mkV "gain") ("control" ++ "of" ++ o.obj ++ endOfTurn UntilEnd) ;
+  Return o from to = deed (mkV "return") (o.obj ++ "from" ++ from.s ++ "to" ++ to.s) ;
+  ExileFrom o z = deed (mkV "exile") (o.obj ++ "from" ++ z.s) ;
+  ExileTop c p = deed (mkV "exile") (topOf c p) ;
+  LookAtTop c p = deed (mkV "look") ("at" ++ topOf c p) ;
+  Create c t = deed (mkV "create") (c.anum ++ t.s ! c.n ++ t.tail ++ c.post) ;
+  AddMana m = deed (mkV "add") m.s ;
+  PayMana m = deed (mkV "pay") m.s ;
+  Shuffle = {s = \\a => verbF (mkV "shuffle") a ; subj = False ; f = Dot} | owning "shuffle" [] "library" ;
+  BecomeMonarch = deedYou (mkV "become") ("the" ++ "monarch") ;
+  TakeInitiative = deedYou (mkV "take") ("the" ++ "initiative") ;
+  TakeExtraTurn = deed (mkV "take") ("an" ++ "extra" ++ "turn" ++ "after" ++ "this" ++ "#" ++ "1") ;
+  FlipCoin = deed (mkV "flip") ("a" ++ "coin") ;
+  TemptedByRing = {s = \\_ => "the" ++ "ring" ++ "tempts" ++ "you" ; subj = False ; f = Dot} ;
+  Skip p = {s = \\a => verbF (mkV "skip") a ++ own (agrOf a) ++ p.s ; subj = False ; f = Dot} ;
+  RevealTop c p = deed (mkV "reveal") (topOf c p) ;
+  Choosing1 c = deed (mkV "choose") c.s ;
+  ChooseTarget o = deed (mkV "choose") o.obj ;
+  PutOnto o from to = deed (mkV "put") (o.obj ++ "from" ++ from.s ++ to.into) ;
+  ExileUntilLeaves o = deed (mkV "exile") (o.obj ++ "until" ++ "~" ++ "leaves" ++ "the" ++ "battlefield") ;
+  GetEnergy e = deedYou (mkV "get") e.s ;
+  PayEnergy e = deed (mkV "pay") e.s ;
+  GainAnyLife = deedYou (mkV "gain") "life" ;
+  LoseAnyLife = deedYou (mkV "lose") "life" ;
+  Attack = deed (mkV "attack") [] ;
+  Attach a b = deed (mkV "attach") (a.obj ++ "to" ++ b.obj) ;
+  Act0 a = deed a a.part ;
+  ActN a n = deed a (a.part ++ n.s) ;
+
+oper
+  bf : Str = "the" ++ "battlefield" ;
+  evDeal : Str -> {s, past : Number => Str ; bare : Str} = \o -> ev ("deals" ++ o) ("deal" ++ o) ("dealt" ++ o) ("dealt" ++ o) ("deal" ++ o) ;
+  onIt : Number -> Str = \n -> "on" ++ agree "it" "them" n ;
+  theTop : {s, top : Str ; n : Number} -> Str = \c -> "the" ++ "top" ++ c.top ++ agree "card" "cards" c.n ;
+  -- "the top two cards of your library", or with a computed number "a number of cards from the top of your library equal to …"
+  topOf : {s, top, anum, post : Str ; n : Number ; computed : Bool} -> {poss : Str} -> Str = \c, p -> case c.computed of {
+    True => c.anum ++ "cards" ++ "from" ++ "the" ++ "top" ++ "of" ++ p.poss ++ "library" ++ c.post ;
+    False => theTop c ++ "of" ++ p.poss ++ "library"} ;
+  gets : Number -> Str = agree "gets" "get" ;
+  untilFound : Str -> Str -> {s : Number => Str} -> {s : Form => Str ; subj : Bool ; f : Final} = \v, vs, k -> {
+    s = \\a => verbF (mkV v) a ++ "cards" ++ "from" ++ "the" ++ "top" ++ "of" ++ own (agrOf a) ++ "library" ++ "until"
+        ++ (case agrOf a of {You => "you" ; _ => "they"}) ++ v ++ a_Art ++ k.s ! Sg ;
+    subj = False ; f = Dot} ;
+  agreeA : Str -> Str -> Agr -> Str = \pl, sg, a -> case a of {Third Sg => sg ; _ => pl} ;
+  sized : {s : Str} -> {s : Number => Str} -> Number -> Str = \p, k, n -> case n of {
+      Sg => a_Art ++ p.s ++ k.s ! Sg ; Pl => p.s ++ k.s ! Pl} ;
+  cant : Str -> {s : Mode => Number => Bool => Str ; d : DurWord ; after : Str ; f : Final} = \v -> prop (\\_, _ => "can't" ++ v) ThisTurn ;
+lin
+  Gets c = prop (\\_, n => gets n ++ c.s) UntilEnd ;
+  GetsForEach c k = {s = \\_, n, _ => gets n ++ c.s ; d = BeforeEach ; after = "for" ++ "each" ++ k.s ! Sg ; f = Dot} ;
+  Has k = prop (table {Lasting => \\n => agree "has" "have" n ++ k.s ; OneShot => \\n => agree "gains" "gain" n ++ k.s}) UntilEnd ;
+  HasAbility a = {
+    s = \\m, n, final => (case m of {Lasting => agree "has" "have" n ; OneShot => agree "gains" "gain" n})
+        ++ "“" ++ (case final of {True => a.s ! Dot ; False => a.s ! Quote}) ++ "”" ;
+    d = UntilEnd ; after = [] ; f = Quote} ;
+  HasBoth k a = {
+    s = \\m, n, final => (case m of {Lasting => agree "has" "have" n ; OneShot => agree "gains" "gain" n}) ++ k.s ++ "and"
+        ++ "“" ++ (case final of {True => a.s ! Dot ; False => a.s ! Quote}) ++ "”" ;
+    d = UntilEnd ; after = [] ; f = Quote} ;
+  Loses k = prop (\\_, n => agree "loses" "lose" n ++ k.s) UntilEnd ;
+  LosesAll = prop (\\_, n => agree "loses" "lose" n ++ "all" ++ "abilities") UntilEnd ;
+  Prop3 a b c = {s = \\m, n, e => a.s ! m ! n ! False ++ a.after ++ "," ++ b.s ! m ! n ! False ++ b.after ++ "," ++ "and" ++ c.s ! m ! n ! e ; d = c.d ; after = c.after ; f = c.f} ;
+  AndProp a b = {s = \\m, n, e => a.s ! m ! n ! False ++ a.after ++ (case <m, a.d, b.d> of {<OneShot, UntilEnd, ThisTurn | Inside> => endOfTurn UntilEnd | [] ; _ => []}) ++ "and" ++ b.s ! m ! n ! e ; d = b.d ; after = b.after ; f = b.f} ;
+  CantBlock = cant "block" ;
+  CantAttack = cant "attack" ;
+  CantAttackOrBlock = cant ("attack" ++ "or" ++ "block") ;
+  CantBeBlocked = cant ("be" ++ "blocked") ;
+  CantBeCountered = cant ("be" ++ "countered") ;
+  AttacksIfAble = prop (table {
+      Lasting => \\n => agree "attacks" "attack" n ++ "each" ++ "combat" ++ "if" ++ "able" ;
+      OneShot => \\n => agree "attacks" "attack" n ++ "this" ++ "turn" ++ "if" ++ "able"}) Inside ;
+  DoesntUntap = prop (\\_, n => agree "doesn't" "don't" n ++ "untap" ++ "during" ++ "your" ++ "untap" ++ "step") ThisTurn ;
+  CostsLess m = prop (\\_, n => agree "costs" "cost" n ++ m.s ++ "less" ++ "to" ++ "cast") ThisTurn ;
+  CostsMore m = prop (\\_, n => agree "costs" "cost" n ++ m.s ++ "more" ++ "to" ++ "cast") ThisTurn ;
+  CostsLessForEach m k = prop (\\_, n => agree "costs" "cost" n ++ m.s ++ "less" ++ "to" ++ "cast" ++ "for" ++ "each" ++ k.s ! Sg) ThisTurn ;
+  BasePT p = prop (\\_, n => agree "has" "have" n ++ "base" ++ "power" ++ "and" ++ "toughness" ++ p.s) UntilEnd ;
+
+  Becomes p k = prop (\\_, n => agree "becomes" "become" n ++ sized p k n) UntilEnd ;
+  BecomesBase k p = prop (\\_, n => agree ("becomes" ++ a_Art) "become" n ++ k.s ! n ++ "with" ++ "base" ++ "power" ++ "and" ++ "toughness" ++ p.s) UntilEnd ;
+  CantAttackPlayer p = cant ("attack" ++ p.obj) ;
+  BecomesWith p k w = prop (\\_, n => agree "becomes" "become" n ++ sized p k n ++ "with" ++ w.s) UntilEnd ;
+  CantBeBlockedBy k = cant ("be" ++ "blocked" ++ "by" ++ k.s ! Pl) ;
+  BlocksOnly k = prop (\\_, _ => "can" ++ "block" ++ "only" ++ k.s ! Pl) ThisTurn ;
+  MustBeBlocked = prop (table {Lasting => \\_ => "must" ++ "be" ++ "blocked" ++ "if" ++ "able" ;
+                               OneShot => \\_ => "must" ++ "be" ++ "blocked" ++ "this" ++ "turn" ++ "if" ++ "able"}) Inside ;
+  IsAlso k = prop (\\_, n => agree (("is" | "'s") ++ a_Art) "are" n ++ k.s ! n ++ "in" ++ "addition" ++ "to" ++ agree "its" "their" n ++ "other" ++ "types") UntilEnd ;
+  BecomesAlso k = prop (\\_, n => agree ("becomes" ++ a_Art) "become" n ++ k.s ! n ++ "in" ++ "addition" ++ "to" ++ agree "its" "their" n ++ "other" ++ "types") UntilEnd ;
+  AttacksDespiteDefender = prop (table {
+      Lasting => \\n => "can" ++ "attack" ++ "as" ++ "though" ++ agree "it" "they" n ++ "didn't" ++ "have" ++ "defender" ;
+      OneShot => \\n => "can" ++ "attack" ++ "this" ++ "turn" ++ "as" ++ "though" ++ agree "it" "they" n ++ "didn't" ++ "have" ++ "defender"}) Inside ;
+  CantBeBlockedByMoreThan n = cant ("be" ++ "blocked" ++ "by" ++ "more" ++ "than" ++ n.word ++ "creature") ;
+  StaysTappedNext = prop (\\_, n => agree "doesn't" "don't" n ++ "untap" ++ "during" ++ agree ("its" ++ "controller" ++ "'s" ++ "next" ++ "untap" ++ "step")
+      ("their" ++ ("controllers'" ++ "next" ++ "untap" ++ "steps" | "controller" ++ "'s" ++ "next" ++ "untap" ++ "step")) n) ThisTurn ;
+  CantBeRegenerated = cant ("be" ++ "regenerated") ;
+  StaysTapped = prop (\\_, n => agree "doesn't" "don't" n ++ "untap" ++ "during" ++ agree ("its" ++ "controller" ++ "'s" ++ "untap" ++ "step")
+      ("their" ++ "controllers'" ++ "untap" ++ "steps") n) ThisTurn ;
+  When e = {s = "when" ++ e.s} ;
+  Whenever e = {s = "whenever" ++ e.s} ;
+  AtBeginning st = {s = "at" ++ "the" ++ "beginning" ++ "of" ++ st.s} ;
+  Happens o e = {s = o.s ++ e.s ! o.n} ;
+  HappensEither o d e = {s = o.s ++ d.s ! o.n ++ "or" ++ e.s ! o.n} ;
+  Acts p d = {s = p.s ++ d.s ! Pres p.a} ;
+  -- 700.4: the same event. Only the first wording is rendered: the second is for cards that can be noncreatures,
+  -- which the sentence does not show.
+  UnlocksDoor = {s = "you" ++ "unlock" ++ "this" ++ "door"} ;
+  The = {s = "the" ; each = False} ;
+  Enters = let p : Str = "entered" ++ ([] | "the" ++ "battlefield") in ev "enters" "enter" p p "enter" ;
+  Dies = evV (mkV "die") [] | evBe ("put" ++ "into" ++ "a" ++ "graveyard" ++ "from" ++ "the" ++ "battlefield") ;
+  Attacks = evV (mkV "attack") [] ;
+  Blocks = evV (mkV "block") [] ;
+  LeavesBattlefield = ev ("leaves" ++ bf) ("leave" ++ bf) ("left" ++ bf) ("left" ++ bf) ("leave" ++ bf) ;
+  BecomesTapped = evV (mkV "become") "tapped" ;
+  BecomesBlocked = evV (mkV "become") "blocked" ;
+  TurnedFaceUp = evBe ("turned" ++ "face" ++ "up") ;
+  BecomesTarget = evV (mkV "become") ("the" ++ "target" ++ "of" ++ "a" ++ "spell" ++ "or" ++ "ability") ;
+  DealsCombatDamage d = evDeal ("combat" ++ "damage" ++ "to" ++ d.s) ;
+  DealsDamage d = evDeal ("damage" ++ "to" ++ d.s) ;
+  AttacksUnblocked = ev ("attacks" ++ "and" ++ "isn't" ++ "blocked") ("attack" ++ "and" ++ "aren't" ++ "blocked") ("attacked" ++ "and" ++ "wasn't" ++ "blocked") ("attacked" ++ "and" ++ "weren't" ++ "blocked") ("attack" ++ "and" ++ "not" ++ "be" ++ "blocked") ;
+  BecomesUntapped = evV (mkV "become") "untapped" ;
+  ToGraveyardFromAnywhere = evBe ("put" ++ "into" ++ "a" ++ "graveyard" ++ "from" ++ "anywhere") ;
+  BecomesBlockedBy o = evV (mkV "become") ("blocked" ++ "by" ++ o.obj) ;
+  IsDealtDamage = evBe ("dealt" ++ "damage") ;
+  IsCast = evBe "cast" ;
+  ToGraveyardOf p = evBe ("put" ++ "into" ++ p.poss ++ "graveyard") ;
+  UnderControl e p = let u : Str = "under" ++ p.poss ++ "control" in {s = \\n => e.s ! n ++ u ; past = \\n => e.past ! n ++ u ; bare = e.bare ++ u} ;
+  BlocksThat o = evV (mkV "block") o.obj ;
+  BecomesTargetOf p = evV (mkV "become") ("the" ++ "target" ++ "of" ++ "a" ++ "spell" ++ "or" ++ "ability" ++ p.s ++ verb (mkV "control") p.a) ;
+  OrEvent a b = {s = a.s ++ "or" ++ b.s} ;
+  EveryTurn e = {s = e.s ++ "each" ++ "turn"} ;
+  TheNext = {s = "the" ++ "next" ; each = False} ;
+  YourNext = {s = "your" ++ "next" ; each = False} ;
+  StepOf w p = {s = case <p.combat, w.each> of {<True, False> => p.s ++ "on" ++ w.s ++ "turn" ; _ => w.s ++ p.s}} ;
+  Your = {s = "your" ; each = False} ;
+  Each = {s = "each" ; each = True} ;
+  EachPlayers = {s = "each" ++ "player" ++ "'s" ; each = False} ;
+  EachOpponents = {s = "each" ++ "opponent" ++ "'s" ; each = False} ;
+  Upkeep = {s = "upkeep" ; combat = False} ;
+  EndStep = {s = "end" ++ "step" ; combat = False} ;
+  DrawStep = {s = "draw" ++ "step" ; combat = False} ;
+  FirstMain = {s = "first" ++ "main" ++ "phase" ; combat = False} ;
+  Combat = {s = "combat" ; combat = True} ;
+
+  Controls p o = {s = p.s ++ verb (mkV "control") p.a ++ o.obj ; done = False} ;
+  AndCond a b = {s = a.s ++ "and" ++ b.s ; done = False} ;
+  Did p d w = {s = p.s ++ d.s ! Past p.a ++ w.s | p.have ++ d.s ! Perf p.a ++ w.s ; done = False} ;
+  DidNot p d w = {s = p.s ++ "didn't" ++ d.s ! bare p.a ++ w.s | p.s ++ agreeA "haven't" "hasn't" p.a ++ d.s ! Perf p.a ++ w.s ; done = False} ;
+  DidEver p d = {s = p.s ++ d.s ! Past p.a | p.have ++ d.s ! Perf p.a ; done = True} ;
+  Happened o e w = {s = o.s ++ e.past ! o.n ++ w.s ; done = False} ;
+  ThisTurnW = {s = "this" ++ "turn"} ;
+  LastTurnW = {s = "last" ++ "turn"} ;
+  ThereAre o = {s = "there" ++ agree "is" "are" o.n ++ o.obj ; done = False} ;
+  HasThings p o = {s = p.s ++ hasV p.a ++ o.obj ; done = False} ;
+  HasOn o c = {s = o.s ++ hasV (Third o.n) ++ c.obj ++ onIt o.n ; done = False} ;
+  QAtLeast q n = {s = q.s ++ ("is" | "was") ++ n.s ++ "or" ++ ("greater" | "more") ; done = False} ;
+  QAtMost q n = {s = q.s ++ ("is" | "was") ++ n.s ++ "or" ++ "less" ; done = False} ;
+  LifeAtMost p n = {s = p.s ++ hasV p.a ++ n.s ++ "or" ++ "less" ++ "life" ; done = False} ;
+  LifeAtLeast p n = {s = p.s ++ hasV p.a ++ n.s ++ "or" ++ "more" ++ "life" ; done = False} ;
+  MoreLife p q = {s = p.s ++ hasV p.a ++ "more" ++ "life" ++ "than" ++ q.s ; done = False} ;
+  FlipWon = {s = "you" ++ "win" ++ "the" ++ "flip" ; done = False} ;
+  FlipLost = {s = "you" ++ "lose" ++ "the" ++ "flip" ; done = False} ;
+  RemainsExiled o = {s = o.s ++ agree "remains" "remain" o.n ++ "exiled" ; done = False} ;
+  IsA o k = {s = o.s ++ agree (("'s" | "is") ++ a_Art) ("'re" | "are") o.n ++ k.s ! o.n ; done = False} ;
+  Is o a = {s = o.s ++ agree ("is" | "'s") ("are" | "'re") o.n ++ a.s ; done = False} ;
+  WasA o k = {s = o.s ++ agree ("was" ++ a_Art) "were" o.n ++ k.s ! o.n ; done = False} ;
+  IsIn o z = {s = o.s ++ agree "is" "are" o.n ++ "in" ++ z.s ; done = False} ;
+  TargetsThat o t = {s = o.s ++ agree "targets" "target" o.n ++ t.obj ; done = False} ;
+  PlayerDoes p = {s = case p.a of {You => variants {} ; Third Sg => p.s ++ "does" ; Third Pl => p.s ++ "do"} ; done = False} ;
+  PlayerDoesnt p = {s = case p.a of {You => variants {} ; Third Sg => p.s ++ "doesn't" ; Third Pl => p.s ++ "don't"} ; done = False} ;
+  YouDo = {s = "you" ++ "do" ; done = False} ;
+  YouDont = {s = "you" ++ "don't" ; done = False} ;
+  DoneSo = {s = "you" ++ "do"} ;
+  YourTurn = {s = "it" ++ "'s" ++ "your" ++ "turn" ; done = False} ;
+  NotYourTurn = {s = "it" ++ "'s" ++ "not" ++ "your" ++ "turn" ; done = False} ;
+  Kicked o = {s = o.s ++ agree "was" "were" o.n ++ "kicked" ; done = False} ;
+  WasSpentOn m o = {s = m.s ++ "was" ++ "spent" ++ "to" ++ "cast" ++ o.obj ; done = False} ;
+  SearchedThisWay = {s = "you" ++ "search" ++ "your" ++ "library" ++ "this" ++ "way" ; done = False} ;
+  CitysBlessing = {s = "you" ++ "have" ++ "the" ++ "city" ++ "'s" ++ "blessing" ; done = False} ;
+
+  LastCost c = c ;
+  MoreCosts c cs = {s = c.s ++ "," ++ cs.s} ;
+  PayCost m = m ;
+  TapSelf = {s = "{T}"} ;
+  UntapSelf = {s = "{Q}"} ;
+  ActCost d = {s = d.s ! Pres You} ;
+  LoyaltyUp n = {s = "+" ++ n.s} ;
+  LoyaltyDown n = {s = "-" ++ n.s} ;
+  LoyaltyZero = {s = "0"} ;
+
+  Self = obj "~" Sg ;
+  SelfOr k = obj ("~" ++ "or" ++ "another" ++ k.s ! Sg) Sg ;
+  It = {s, obj = "it" ; poss = "its" ; n = Sg} ;
+  They = {s = "they" ; obj = "them" ; poss = "their" ; n = Pl} ;
+  TheChosen k = obj ("the" ++ "chosen" ++ k.s ! Sg) Sg ;
+  TheExiled k = obj ("the" ++ "exiled" ++ k.s ! Sg) Sg ;
+  TheSacrificed k = obj ("the" ++ "sacrificed" ++ k.s ! Sg) Sg ;
+  TheDiscarded k = obj ("the" ++ "discarded" ++ k.s ! Sg) Sg ;
+  TheRevealed k = obj ("the" ++ "revealed" ++ k.s ! Sg) Sg ;
+  OfChosenType k = post k ("of" ++ "the" ++ "chosen" ++ "type") ;
+  OfChosenColor k = post k ("of" ++ "the" ++ "chosen" ++ "color") ;
+  ExiledWithSelf k = post k ("exiled" ++ "with" ++ "~") ;
+  ThisWay k d = post k (d.s ++ "this" ++ "way") ;
+  DestroyedP = {s = "destroyed"} ; ExiledP = {s = "exiled"} ; SacrificedP = {s = "sacrificed"} ; DiscardedP = {s = "discarded"} ;
+  RevealedP = {s = "revealed"} ; MilledP = {s = "milled"} ; ReturnedP = {s = "returned"} ; TappedP = {s = "tapped"} ;
+  OfThem n = obj (n.word ++ "of" ++ "them") Pl ;
+  TheRest = obj ("the" ++ "rest") Pl ;
+  TheCopy = obj ("the" ++ "copy") Sg ;
+  ThatOne k = obj (("that" | "the") ++ k.s ! Sg) Sg ;
+  Those k = obj ("those" ++ k.s ! Pl) Pl ;
+  ThatPlayer = {s, cmd, obj = ("that" | "the") ++ "player" ; poss = "that" ++ "player" ++ "'s" ; have = "that" ++ "player" ++ "has" ; a = Third Sg ; many = False} ;
+  TheyPlayer = {s, cmd = "they" ; obj = "them" ; poss = "their" ; have = "they've" ; a = Third Pl ; many = False} ;
+  ControllerOf o = {s, cmd, obj = o.poss ++ "controller" ; poss = o.poss ++ "controller" ++ "'s" ; have = o.poss ++ "controller" ++ "has" ; a = Third Sg ; many = False} ;
+  OwnerOf o = {s, cmd, obj = o.poss ++ "owner" | "the" ++ "owner" ++ "of" ++ o.obj ; poss = o.poss ++ agree ("owner" ++ "'s") ("owners'" | "owner" ++ "'s") o.n ; have = o.poss ++ "owner" ++ "has" ; a = Third Sg ; many = case o.n of {Sg => False ; Pl => True}} ;
+  ThatMuch = {s = "that" ++ "much" ; word = "that" ++ "many"} ;
+  Target k = obj ("target" ++ k.s ! Sg) Sg ;
+  AnotherTarget k = obj ("another" ++ "target" ++ k.s ! Sg) Sg ;
+  UpToOneTarget k = obj ("up" ++ "to" ++ "#" ++ "1" ++ "target" ++ k.s ! Sg) Sg ;
+  A k = obj (a_Art ++ k.s ! Sg) Sg ;
+  Another k = obj ("another" ++ k.s ! Sg) Sg ;
+  EachOf k = obj ("each" ++ k.s ! Sg) Sg ;
+  All k = obj ("all" ++ k.s ! Pl) Pl ;
+  Plural k = obj (k.s ! Pl) Pl ;
+  Enchanted k = obj ("enchanted" ++ k.s ! Sg) Sg ;
+  Equipped k = obj ("equipped" ++ k.s ! Sg) Sg ;
+  No k = obj ("no" ++ k.s ! Pl) Pl ;
+  OneOrTwoTargetsOf k = obj ("#" ++ "1" ++ "or" ++ "#" ++ "2" ++ "target" ++ k.s ! Pl) Pl ;
+  AnyNumber k = obj ("any" ++ "number" ++ "of" ++ k.s ! Pl) Pl ;
+  AnyNumberTargets k = obj ("any" ++ "number" ++ "of" ++ "target" ++ k.s ! Pl) Pl ;
+  AtMost n k = obj (n.word ++ "or" ++ "fewer" ++ k.s ! Pl) Pl ;
+  Exactly n k = obj ("exactly" ++ n.word ++ k.s ! Pl) Pl ;
+  MoreThan k p = obj ("more" ++ k.s ! Pl ++ "than" ++ p.s) Pl ;
+  NthOf n p k = obj (p.poss ++ n.s ++ k.s ! Sg) Sg ;
+  First = {s = "first"} ; Second = {s = "second"} ; ThirdO = {s = "third"} ;
+  SelfAndOthers k = obj ("~" ++ "and" ++ "other" ++ k.s ! Pl) Pl ;
+  SelfAndTarget k = obj ("~" ++ "and" ++ "target" ++ k.s ! Sg) Pl ;
+  SelfAndOtherTarget k = obj ("~" ++ "and" ++ ("up" ++ "to" ++ "#" ++ "1" ++ "other" ++ "target") ++ k.s ! Sg) Pl ;
+  TargetBoth a b = obj ("target" ++ a.s ! Sg ++ "and" ++ "target" ++ b.s ! Sg) Pl ;
+  UpToOneOther k = obj ("up" ++ "to" ++ "#" ++ "1" ++ "other" ++ "target" ++ k.s ! Sg) Sg ;
+  EachOfThese o = obj ("each" ++ "of" ++ o.obj) Sg ;
+  OneOrOne a b = obj (a_Art ++ open_ a ++ "or" ++ a_Art ++ b.s ! Sg) Sg ;
+  Targets n k = obj (n.word ++ "target" ++ k.s ! Pl) Pl ;
+  UpToTargets n k = obj ("up" ++ "to" ++ n.word ++ "target" ++ k.s ! Pl) Pl ;
+  UpTo n k = obj ("up" ++ "to" ++ n.word ++ k.s ! Pl) Pl ;
+  UpToOne k = obj ("up" ++ "to" ++ "#" ++ "1" ++ k.s ! Sg) Sg ;
+  ShuffleInto o z = deed (mkV "shuffle") (o.obj ++ z.into) ;
+  PayBoth m n = deed (mkV "pay") (m.s ++ "and" ++ n.s ++ "life") ;
+  LookAtHand p = deed (mkV "look") ("at" ++ p.poss ++ "hand") ;
+  LookAt o = deed (mkV "look") ("at" ++ o.obj) ;
+  RevealFrom o z = deed (mkV "reveal") (o.obj ++ "from" ++ z.s) ;
+  Some n k = obj (n.word ++ k.s ! Pl) Pl ;
+  AtLeast n k = obj ((n.word ++ "or" ++ "more" | "at" ++ "least" ++ n.word) ++ k.s ! Pl) Pl ;
+  AnyTarget = {s = "any" ++ "target"} ;
+  PlayerOrPlaneswalker = {s = "target" ++ "player" ++ "or" ++ "planeswalker"} ;
+  OpponentOrPlaneswalker = {s = "target" ++ "opponent" ++ "or" ++ "planeswalker"} ;
+  EachAndEach k p = {s = "each" ++ k.s ! Sg ++ "and" ++ p.s} ;
+  ToObjects o = {s = o.obj} ;
+  ToPlayer p = {s = p.obj} ;
+
+  OfType t = {s = t.s} ;
+  OfSubtype t = {s = t.s} ;
+  Permanent = pred "permanent" "permanents" ;
+  OneType t = {s = t.s ; mod = \\_ => t.s ! Sg} ;
+  EitherType a b = {
+    s = table {Sg => a.s ! Sg ++ "or" ++ b.s ! Sg ; Pl => a.s ! Pl ++ ("and" | "or" | "and/or") ++ b.s ! Pl} ;
+    mod = table {Sg => a.s ! Sg ++ ("or" | "and") ++ b.s ! Sg ; Pl => a.s ! Sg ++ ("and" | "or" | "and/or") ++ b.s ! Sg}} ;
+  AnyOfThree a b c = {
+    s = table {Sg => a.s ! Sg ++ "," ++ b.s ! Sg ++ "," ++ "or" ++ c.s ! Sg ;
+               Pl => a.s ! Pl ++ "," ++ b.s ! Pl ++ "," ++ ("and" | "or" | "and/or") ++ c.s ! Pl} ;
+    mod = \\_ => a.s ! Sg ++ "," ++ b.s ! Sg ++ "," ++ "or" ++ c.s ! Sg} ;
+  Thing t = {s = t.s} ;
+  CardOf t = {s = \\n => t.mod ! n ++ agree "card" "cards" n} ;
+  SpellOf t = {s = \\n => t.mod ! n ++ agree "spell" "spells" n} ;
+  TokenOf t = {s = \\n => t.mod ! n ++ agree "token" "tokens" n} ;
+  AlsoType t k = {s = \\n => t.s ! Sg ++ k.s ! n} ;
+  AlsoSubtype t k = {s = \\n => t.s ! Sg ++ k.s ! n} ;
+  TypedNoun k = k ;
+  AnyCard = pred "card" "cards" ;
+  AnySpell = pred "spell" "spells" ;
+  AnyToken = pred "token" "tokens" ;
+  Which a k = {s = \\n => a.s ++ k.s ! n} ;
+  KindOf k = {s = k.s ; shut = False} ;
+  ControlledBy k p = post k (p.s ++ verb (mkV "control") p.a) ;
+  NotControlledBy k p = post k (p.s ++ (case p.a of {Third Sg => "doesn't" ; _ => "don't"}) ++ "control") ;
+  CastBy k p = post k (p.s ++ verb (mkV "cast") p.a) ;
+  Named k x = post k ("named" ++ x.s) ;
+  OwnedBy k p = post k (p.s ++ verb (mkV "own") p.a) ;
+  Targeting k o = postN k (\\n => "that" ++ agree "targets" "target" n ++ o.obj) True ;
+  Compared k st c q = postN k (\\_ => "with" ++ st.s ++ c.s ++ q.s) True ;
+  PowerS = {s = "power"} ; ToughnessS = {s = "toughness"} ; ManaValueS = {s = "mana" ++ "value"} ;
+  LessThan = {s = "less" ++ "than"} ; AtMostC = {s = "less" ++ "than" ++ "or" ++ "equal" ++ "to"} ; EqualTo = {s = "equal" ++ "to"} ;
+  GreaterThan = {s = "greater" ++ "than"} ; AtLeastC = {s = "greater" ++ "than" ++ "or" ++ "equal" ++ "to"} ;
+  WithOn k c = postN k (\\n => "with" ++ c.obj ++ onIt n) False ;
+  Counters c = {s = \\n => c.s ++ counters n ; shut = False} ;
+  AnyCounters = {s = \\n => counters n ; shut = False} ;
+  OnObject k o = postN k (\\_ => "on" ++ o.obj) True ;
+  InHand k = post k ("in" ++ "hand") ;
+  CardTypesAmong k = {s = \\n => "card" ++ agree "type" "types" n ++ "among" ++ k.s ! Pl ; shut = True} ;
+  BasicTypesAmong k = {s = \\n => "basic" ++ "land" ++ agree "type" "types" n ++ "among" ++ k.s ! Pl ; shut = True} ;
+  ThatDid k e w = postN k (\\n => "that" ++ e.past ! n ++ w.s) False ;
+  StatAtLeast k st n = post k ("with" ++ st.s ++ n.s ++ "or" ++ "greater") ;
+  StatAtMost k st n = post k ("with" ++ st.s ++ n.s ++ "or" ++ "less") ;
+  StatIs k st n = post k ("with" ++ st.s ++ n.s) ;
+  InPlay k = post k ("on" ++ "the" ++ "battlefield") ;
+  AttachedTo k o = post k ("attached" ++ "to" ++ o.obj) ;
+  OfTheirChoice k = post k ("of" ++ "their" ++ "choice") ;
+  With k w = post k ("with" ++ w.s) ;
+  Without k w = post k ("without" ++ w.s) ;
+  InZone k z = post k ("in" ++ z.s) ;
+
+  OfColor c = {s = c.s} ;
+  NonColor c = {s = c.non} ;
+  OrColor a b = {s = a.s ++ "or" ++ b.s} ;
+  AndColor a b = {s = a.s ++ "and" ++ b.s} ;
+  NonType t = {s = t.non} ;
+  NonSubtype t = {s = t.non} ;
+  SuperAttr t = {s = t.s} ;
+  NonSuper t = {s = t.non} ;
+  Other = {s = "other"} ;
+  Commander = {s = "commander"} ;
+  Historic = {s = "historic"} ;
+  FaceDown = {s = "face-down"} ;
+  White = ss2 "white" "nonwhite" ;
+  Blue = ss2 "blue" "nonblue" ;
+  Black = ss2 "black" "nonblack" ;
+  Red = ss2 "red" "nonred" ;
+  Green = ss2 "green" "nongreen" ;
+  Tapped = {s = "tapped"} ;
+  Untapped = {s = "untapped"} ;
+  Attacking = {s = "attacking"} ;
+  Blocking = {s = "blocking"} ;
+  AttackingOrBlocking = {s = "attacking" ++ "or" ++ "blocking"} ;
+  Nontoken = {s = "nontoken"} ;
+  Colorless = {s = "colorless"} ;
+  Multicolored = {s = "multicolored"} ;
+
+  YouP = {s, obj = "you" ; cmd = [] | "you" ; poss = "your" ; have = "you've" ; a = You ; many = False} ;
+  AllPlayers = {s, cmd, obj = "players" ; poss = "players'" ; have = "players" ++ "have" ; a = Third Pl ; many = True} ;
+  EnchantedPlayer = {s, cmd, obj = "enchanted" ++ "player" ; poss = "enchanted" ++ "player" ++ "'s" ; have = "enchanted" ++ "player" ++ "has" ; a = Third Sg ; many = False} ;
+  DefendingPlayer = {s, cmd, obj = "defending" ++ "player" ; poss = "defending" ++ "player" ++ "'s" ; have = "defending" ++ "player" ++ "has" ; a = Third Sg ; many = False} ;
+  EachOtherPlayer = {s, cmd, obj = "each" ++ "other" ++ "player" ; poss = "each" ++ "other" ++ "player" ++ "'s" ; have = "each" ++ "other" ++ "player" ++ "has" ; a = Third Sg ; many = False} ;
+  EachPlayer = {s, cmd, obj = "each" ++ "player" ; poss = "each" ++ "player" ++ "'s" ; have = "each" ++ "player" ++ "has" ; a = Third Sg ; many = False} ;
+  EachOpponent = {s, cmd, obj = "each" ++ "opponent" ; poss = "each" ++ "opponent" ++ "'s" ; have = "each" ++ "opponent" ++ "has" ; a = Third Sg ; many = False} ;
+  TargetPlayer = {s, cmd, obj = "target" ++ "player" ; poss = "target" ++ "player" ++ "'s" ; have = "target" ++ "player" ++ "has" ; a = Third Sg ; many = False} ;
+  TargetOpponent = {s, cmd, obj = "target" ++ "opponent" ; poss = "target" ++ "opponent" ++ "'s" ; have = "target" ++ "opponent" ++ "has" ; a = Third Sg ; many = False} ;
+  AnOpponent = {s, cmd, obj = "an" ++ "opponent" ; poss = "an" ++ "opponent" ++ "'s" ; have = "an" ++ "opponent" ++ "has" ; a = Third Sg ; many = False} ;
+  APlayer = {s, cmd, obj = "a" ++ "player" ; poss = "a" ++ "player" ++ "'s" ; have = "a" ++ "player" ++ "has" ; a = Third Sg ; many = False} ;
+  YourOpponents = {s, cmd, obj = "your" ++ "opponents" ; poss = "your" ++ "opponents'" ; have = "your" ++ "opponents" ++ "have" ; a = Third Pl ; many = True} ;
+
+  Lit i = {s = i.s ; word = "#" ++ i.s} ;
+  X = {s = "x" ; word = "x"} ;
+  Greatest st k = {s = "the" ++ "greatest" ++ st.s ++ "among" ++ k.s ! Pl} ;
+  Total st k = {s = "the" ++ "total" ++ st.s ++ "of" ++ k.s ! Pl} ;
+  StatOf st o = {s = o.poss ++ st.s | "the" ++ st.s ++ "of" ++ o.obj} ;
+  Value n = {s = n.s} ;
+  NumberOf k = {s = "the" ++ "number" ++ "of" ++ k.s ! Pl} ;
+  Single = {s, anum = a_Art ; top, post = [] ; n = Sg ; computed = False} ;
+  Many n = {s, top, anum = n.word ; post = [] ; n = Pl ; computed = False} ;
+  Equal q = {s, top = [] ; anum = "a" ++ "number" ++ "of" ; post = "equal" ++ "to" ++ q.s ; n = Pl ; computed = True} ;
+  Plus n = {s = "+" ++ n.s} ;
+  Minus n = {s = "-" ++ n.s} ;
+  Change a b = {s = a.s ++ "/" ++ b.s} ;
+  Size a b = {s = a.s ++ "/" ++ b.s} ;
+
+  Symbol m = m ;
+  Generic i = {s = "{" ++ i.s ++ "}"} ;
+  Symbols m ms = {s = m.s ++ ms.s} ;
+  Generics i ms = {s = "{" ++ i.s ++ "}" ++ ms.s} ;
+  Fixed m = m ;
+  EitherMana a b = {s = a.s ++ "or" ++ b.s} ;
+  ThreeMana a b c = {s = a.s ++ "," ++ b.s ++ "," ++ "or" ++ c.s} ;
+  AnyColor n = {s = n.word ++ "mana" ++ "of" ++ "any" ++ "color"} ;
+  OfTheChosenColor n = {s = n.word ++ "mana" ++ "of" ++ "the" ++ "chosen" ++ "color"} ;
+  AnyCombination n = {s = n.word ++ "mana" ++ "in" ++ "any" ++ "combination" ++ "of" ++ "colors"} ;
+  AnyOneColor n = {s = n.word ++ "mana" ++ "of" ++ "any" ++ "#" ++ "1" ++ "color"} ;
+
+  Simple k = k ;
+  KwCost k m = {s = k.s ++ m.s} ;
+  KwDash k c = {s = k.s ++ "—" ++ c.s ++ "."} ;
+  KwNum k n = {s = k.s ++ n.s} ;
+  KwNumCost k n m = {s = k.s ++ n.s ++ "—" ++ m.s} ;
+  ProtectionOfChoice = {s = "protection" ++ "from" ++ "the" ++ "color" ++ "of" ++ "your" ++ "choice"} ;
+  AffinityFor k = {s = "affinity" ++ "for" ++ k.s ! Pl} ;
+  EnchantPlayer = {s = "enchant" ++ "player"} ;
+  ProtectionFromKind k = {s = "protection" ++ "from" ++ k.s ! Pl} ;
+  Enchant k = {s = "enchant" ++ k.s ! Sg} ;
+  ProtectionFromBoth a b = {s = "protection" ++ "from" ++ a.s ++ "and" ++ "from" ++ b.s} ;
+  ProtectionFrom c = {s = "protection" ++ "from" ++ c.s} ;
+  KwOne k = k ;
+  KwTwo a b = {s = a.s ++ ("and" | ",") ++ b.s} ;
+  KwThree a b c = {s = a.s ++ "," ++ b.s ++ "," ++ "and" ++ c.s} ;
+  NamedCounter k = k ;
+  PTCounter p = p ;
+  TokenLike k = {s = k.s ; tail = [] ; named = False} ;
+  TokenSized p k = {s = \\n => p.s ++ k.s ! n ; tail = [] ; named = False} ;
+  TokenWith t w = {s = \\n => case t.named of {False => t.s ! n ; True => variants {}} ; named = False ; tail = t.tail ++ "with" ++ w.s} ;
+  TokenNamed t x = {s = \\n => t.s ! n ++ "named" ++ x.s ; tail = t.tail ; named = True} ;
+  TokenSizedTapped p k = {s = \\n => "tapped" ++ p.s ++ k.s ! n ; tail = [] ; named = False} ;
+
+  Battlefield = onto ("the" ++ "battlefield") ;
+  Under p = onto ("the" ++ "battlefield" ++ "under" ++ p.poss ++ "control") ;
+  Entering w = onto ("the" ++ "battlefield" ++ w.s) ;
+  EnteringUnder w p = onto ("the" ++ "battlefield" ++ w.s ++ "under" ++ p.poss ++ "control") ;
+  TappedIn = {s = "tapped"} ; TransformedIn = {s = "transformed"} ; TappedAttackingIn = {s = "tapped" ++ "and" ++ "attacking"} ;
+  AttachedIn o = {s = "attached" ++ "to" ++ o.obj} ;
+  OnTop = {s = "the" ++ "top" ; into = "on" ++ "top"} ;
+  BackInAnyOrder = {s = "the" ++ "top" ; into = "back" ++ "in" ++ "any" ++ "order"} ;
+  AGraveyard = into ("a" ++ "graveyard") ;
+  Exiled = into "exile" ;
+  GraveyardOf p = into (p.poss ++ (case p.many of {True => "graveyards" | "graveyard" ; False => "graveyard"})) ;
+  HandOf p = into (p.poss ++ (case p.many of {True => "hands" | "hand" ; False => "hand"})) ;
+  LibraryOf p = into (libOf p) ;
+  TopOf p = {s = "the" ++ "top" ++ "of" ++ libOf p ; into = "on" ++ "top" ++ "of" ++ libOf p} ;
+  BottomOf p = theBottom (libOf p) [] ;
+  BottomRandom p = theBottom (libOf p) ("in" ++ "a" ++ "random" ++ "order") ;
+  BottomAnyOrder p = theBottom (libOf p) ("in" ++ "any" ++ "order") ;
+
+  ChooseOneOrBoth = {s = "choose" ++ "#" ++ "1" ++ "or" ++ "both" ++ "—"} ;
+  ChooseOneOrMore = {s = "choose" ++ "#" ++ "1" ++ "or" ++ "more" ++ "—"} ;
+  Choose n = {s = "choose" ++ n.word ++ "—"} ;
+  Activate l = {s = "activate" ++ "only" ++ l.s} ;
+  ActivateBoth a b = {s = "activate" ++ "only" ++ a.s ++ "and" ++ "only" ++ b.s} ;
+  AsSorcery = {s = "as" ++ "a" ++ "sorcery"} ; OnceEachTurn = {s = "once" ++ "each" ++ "turn"} ; OnceOnly = {s = "once"} ;
+  InYourTurn = {s = "during" ++ "your" ++ "turn"} ;
+  InStep st = {s = "during" ++ st.s} ;
+  WhenTrue c = {s = "if" ++ c.s} ;
+  DoOnceEachTurn = {s = "do" ++ "this" ++ "only" ++ "once" ++ "each" ++ "turn"} ;
+  TriggersOnce = {s = "this" ++ "ability" ++ "triggers" ++ "only" ++ "once" ++ "each" ++ "turn"} ;
+  SpendOnlyOn o = {s = "spend" ++ "this" ++ "mana" ++ "only" ++ "to" ++ "cast" ++ o.obj} ;
+  AColor = {s = "a" ++ "color"} ;
+  ACardType = {s = "a" ++ "card" ++ "type"} ;
+  ACreatureType = {s = "a" ++ "creature" ++ "type"} ;
+  AnOpponentChosen = {s = "an" ++ "opponent"} ;
+  APlayerChosen = {s = "a" ++ "player"} ;
+  ACardName = {s = "a" ++ "card" ++ "name"} ;
+  OneEnergy = {s = "{E}"} ;
+  MoreEnergy e = {s = "{E}" ++ e.s} ;
+oper
+  -- Alternatives stand outside the table over forms: inside it they multiply once per form.
+  joined : {s : Form => Str ; subj : Bool ; f : Final} -> {s : Form => Str ; subj : Bool ; f : Final} -> Str -> {s : Form => Str ; subj : Bool ; f : Final} =
+    \a, b, c -> {s = \\g => a.s ! g ++ c ++ b.s ! g ; subj = a.subj ; f = b.f} ;
+  owning : Str -> Str -> Str -> {s : Form => Str ; subj : Bool ; f : Final} = \v, x, o -> {s = \\a => verbF (mkV v) a ++ x ++ own (agrOf a) ++ o ; subj = False ; f = Dot} ;
+  libs : Agr -> Str = \a -> case a of {Third Pl => "libraries" ; _ => "library"} ;
+  untapMore : Str -> {s : Form => Str ; subj : Bool ; f : Final} = \o -> {s = \\a => verbF (mkV "untap") a ++ "more" ++ "than" ++ o ++ "during" ++ own (agrOf a) ++ "untap" ++ (case agrOf a of {Third Pl => "steps" ; _ => "step"}) ; subj = False ; f = Dot} ;
+  open_ : {s : Number => Str ; shut : Bool} -> Str = \k -> case k.shut of {False => k.s ! Sg ; True => variants {}} ;   -- not "a counter on X and a ..."
+  ifHead : Subj -> Str = \j -> case j of {Inner => "provided" ++ "that" ; _ => "if"} ;   -- after a trigger the condition belongs to TriggeredIf; no card says "provided that"
+  inAddition : Number -> Str = \n -> "in" ++ "addition" ++ "to" ++ agree "its" "their" n ++ "other" ++ "types" ;
+  plainQ : Final -> Str -> {s : Final => Str ; f : Final} = \f, s -> {s = table {Dot => s ++ "." ; Quote => s} ; f = f} ;
+  ss3 : Str -> Str -> {s, pl : Str} = \s, p -> {s = s ; pl = p} ;
+  pl1 : Str -> {s, cmd, obj, poss, have : Str ; a : Agr ; many : Bool} = \p -> {s, cmd, obj = p ; poss = p ++ "'s" ; have = p ++ "has" ; a = Third Sg ; many = False} ;
+  bf_ : Str = "on" ++ "the" ++ "battlefield" ;
+  except : {s : Mode => Number => Bool => Str ; d : DurWord ; after : Str ; f : Final} -> Str = \p ->
+    "," ++ "except" ++ ("it" | "the" ++ "token" | "the" ++ "copy") ++ p.s ! Lasting ! Sg ! True ++ p.after ;
+lin
+  -- Combinations (report 6)
+  -- Relations and sets
+  BothAttr a b = {s = a.s ++ "," ++ b.s} ;
+  OtherThan k o = postN k (\\_ => "other" ++ "than" ++ o.obj) True ;
+  BlockingThat k o = postN k (\\_ => "blocking" ++ o.obj) True ;
+  BlockedBy k o = postN k (\\_ => "blocked" ++ "by" ++ o.obj) True ;
+  ThatIs k a = postN k (\\n => "that" ++ agree "'s" "are" n ++ a.s) False ;
+  WithGreatest k st j = postN k (\\_ => "with" ++ "the" ++ "greatest" ++ st.s ++ "among" ++ j.s ! Pl) True ;
+  TotalAtMost k st n = post k ("with" ++ "total" ++ st.s ++ n.s ++ "or" ++ "less") ;
+  TotalAtLeast k st n = post k ("with" ++ "total" ++ st.s ++ n.s ++ "or" ++ "greater") ;
+  Sharing k t o = postN k (\\n => "that" ++ agree "shares" "share" n ++ a_Art ++ t.s ++ "with" ++ o.obj) True ;
+  SameAs k t o = postN k (\\_ => "with" ++ "the" ++ "same" ++ t.s ++ "as" ++ o.obj) True ;
+  Differing k t = post k ("with" ++ "different" ++ t.pl) ;
+  DamagedBy k o w = postN k (\\_ => "dealt" ++ "damage" ++ "by" ++ o.obj ++ w.s) False ;
+  AtRandom k = post k ("at" ++ "random") ;
+  SingleTarget k = post k ("with" ++ "a" ++ "single" ++ "target") ;
+  OfTraitChoice k t = post k ("of" ++ "the" ++ t.s ++ "of" ++ "your" ++ "choice") ;
+  ColorsAmong k = {s = \\n => agree "color" "colors" n ++ "among" ++ k.s ! Pl ; shut = True} ;
+  DamagedP = {s = "dealt" ++ "damage"} ;
+  RemovedP = {s = "removed"} ;
+  ColorT = ss3 "color" "colors" ;
+  NameT = ss3 "name" "names" ;
+  CreatureTypeT = ss3 ("creature" ++ "type") ("creature" ++ "types") ;
+  CardTypeT = ss3 ("card" ++ "type") ("card" ++ "types") ;
+  BasicTypeT = ss3 ("basic" ++ "land" ++ "type") ("basic" ++ "land" ++ "types") ;
+  PowerT = ss3 "power" "powers" ;
+  ManaValueT = ss3 ("mana" ++ "value") ("mana" ++ "values") ;
+  ActivatedAbility = pred ("activated" ++ "ability") ("activated" ++ "abilities") ;
+  TriggeredAbility = pred ("triggered" ++ "ability") ("triggered" ++ "abilities") ;
+  AnyAbility = pred ("activated" ++ "or" ++ "triggered" ++ "ability") ("activated" ++ "or" ++ "triggered" ++ "abilities") ;
+  SpellOrAbility = pred ("spell" ++ "or" ++ "ability") ("spells" ++ "or" ++ "abilities") ;
+  SpellOrPermanent = pred ("spell" ++ "or" ++ "permanent") ("spells" ++ "or" ++ "permanents") ;
+  Source = pred "source" "sources" ;
+  PreparedA = {s = "prepared"} ;
+  EquippedA = {s = "equipped"} ;
+  EnchantedA = {s = "enchanted"} ;
+  SaddledA = {s = "saddled"} ;
+  MonstrousA = {s = "monstrous"} ;
+  -- Amounts
+  Twice q = {s = "twice" ++ q.s} ;
+  PlusQ n q = {s = (n.s | n.word) ++ "plus" ++ q.s} ;
+  Devotion c = {s = "your" ++ "devotion" ++ "to" ++ c.s} ;
+  LifeGained p w = {s = "the" ++ "amount" ++ "of" ++ "life" ++ p.s ++ "gained" ++ w.s} ;
+  LifeLost p w = {s = "the" ++ "amount" ++ "of" ++ "life" ++ p.s ++ "lost" ++ w.s} ;
+  LifeTotalOf p = {s = p.poss ++ "life" ++ "total"} ;
+  ManyOrMore n = {s, top, anum = n.word ++ "or" ++ "more" ; post = [] ; n = Pl ; computed = False} ;
+  OneMore = {s, anum = "an" ++ "additional" ; top = "additional" ; post = [] ; n = Sg ; computed = False} ;
+  -- Events
+  AttacksAlone = evV (mkV "attack") "alone" ;
+  AttacksSaddled = evV (mkV "attack") ("while" ++ "saddled") ;
+  Mutates = evV (mkV "mutate") [] ;
+  BecomesMonstrous = evV (mkV "become") "monstrous" ;
+  TappedForMana = evBe ("tapped" ++ "for" ++ "mana") ;
+  Exploits o = evV (mkV "exploit") o.obj ;
+  BecomesAttached o = evV (mkV "become") ("attached" ++ "to" ++ o.obj) ;
+  AttacksThat d = evV (mkV "attack") d.s ;
+  LeavesGraveyardOf p = let z : Str = p.poss ++ "graveyard" in ev ("leaves" ++ z) ("leave" ++ z) ("left" ++ z) ("left" ++ z) ("leave" ++ z) ;
+  ToGraveyardOfFrom p z = evBe ("put" ++ "into" ++ p.poss ++ "graveyard" ++ "from" ++ z.s) ;
+  ToGraveyardOfAnywhere p = evBe ("put" ++ "into" ++ p.poss ++ "graveyard" ++ "from" ++ "anywhere") ;
+  ArePutOn o = evBe ("put" ++ "on" ++ o.obj) ;
+  While e c = {s = e.s ++ "while" ++ c.s} ;
+  FirstTime e = {s = e.s ++ "for" ++ "the" ++ "first" ++ "time" ++ "each" ++ "turn"} ;
+  InTurnOf e p = {s = e.s ++ "during" ++ p.poss ++ "turn"} ;
+  WithinTurn e = {s = e.s ++ "this" ++ "turn"} ;
+  NextDo p d = {s = p.s ++ "next" ++ d.s ! Pres p.a ++ "this" ++ "turn"} ;
+  ControlsNone p k = {s = p.s ++ verb (mkV "control") p.a ++ "no" ++ k.s ! Pl} ;
+  TapForMana o = deed (mkV "tap") (o.obj ++ "for" ++ "mana") ;
+  CycleOrDiscard o = deed (mkV "cycle") ("or" ++ "discard" ++ o.obj) ;
+  -- Conditions
+  SharesWith o t q = {s = o.s ++ agree "shares" "share" o.n ++ a_Art ++ t.s ++ "with" ++ q.obj ; done = False} ;
+  QCompared q c r = {s = q.s ++ "is" ++ c.s ++ r.s ; done = False} ;
+  HaveTotal o st n = {s = o.s ++ agree "has" "have" o.n ++ "total" ++ st.s ++ n.s ++ "or" ++ "greater" ; done = False} ;
+  IsMonarch p = {s = p.s ++ "is" ++ "the" ++ "monarch" ; done = False} ;
+  WasCastFrom o z = {s = o.s ++ agree "was" "were" o.n ++ "cast" ++ "from" ++ z.s ; done = False} ;
+  IsntA o k = {s = o.s ++ agree ("isn't" ++ a_Art) "aren't" o.n ++ k.s ! o.n ; done = False} ;
+  Remains o a = {s = o.s ++ agree "remains" "remain" o.n ++ a.s ; done = False} ;
+  RemainsInPlay o = {s = o.s ++ agree "remains" "remain" o.n ++ bf_ ; done = False} ;
+  IsInPlay o = {s = o.s ++ agree "is" "are" o.n ++ bf_ ; done = False} ;
+  ControlsNot p o = {s = p.s ++ agreeA "don't" "doesn't" p.a ++ "control" ++ o.obj ; done = False} ;
+  HadOn o c = {s = o.s ++ "had" ++ c.obj ++ onIt o.n ; done = False} ;
+  OrCond a b = {s = a.s ++ "or" ++ ([] | "if") ++ b.s ; done = False} ;
+  Bargained o = {s = o.s ++ agree "was" "were" o.n ++ "bargained" ; done = False} ;
+  TributeUnpaid = {s = "tribute" ++ "wasn't" ++ "paid" ; done = False} ;
+  CompleteDungeon = deed (mkV "complete") ("a" ++ "dungeon") ;
+  -- Statements and clauses
+  ForEachPlayer p c = {s = \\_ => "for" ++ p.s ++ "," ++ c.s ! Elided ; f = c.f} ;
+  ForEachThing k c = {s = \\_ => "for" ++ "each" ++ k.s ! Sg ++ "," ++ c.s ! Elided ; f = c.f} ;
+  NextTime w c = {s = \\_ => "the" ++ "next" ++ "time" ++ w.s ++ "," ++ c.s ! Elided ++ "instead" ; f = Dot} ;
+  PreventThat w = {s = \\_ => "if" ++ w.s ++ "," ++ "prevent" ++ "that" ++ "damage" ; f = Dot} ;
+  NextTimePrevent w = {s = \\_ => "the" ++ "next" ++ "time" ++ w.s ++ "," ++ "prevent" ++ "that" ++ "damage" ; f = Dot} ;
+  WouldDoNow p d = {s = p.s ++ "would" ++ d.s ! bare p.a ++ "this" ++ "turn"} ;
+  DamageWould k d = {s = k.s ++ "would" ++ "be" ++ "dealt" ++ "to" ++ d.s} ;
+  ThisTurnWhenever e s = {s = \\_ => "until" ++ "end" ++ "of" ++ "turn" ++ "," ++ "whenever" ++ e.s ++ "," ++ s.s ! Inner ; f = s.f} ;
+  DuringOthersTurns c = {s = \\j => "during" ++ "turns" ++ "other" ++ "than" ++ "yours" ++ "," ++ c.s ! j ; f = c.f} ;
+  DealTwo o n d m e = same (o.s ++ agree "deals" "deal" o.n ++ n.s ++ "damage" ++ "to" ++ d.s ++ "and" ++ m.s ++ "damage" ++ "to" ++ e.s) Dot ;
+  MayHaveBe o p = same ("you" ++ "may" ++ "have" ++ o.obj ++ p.s ! OneShot ! Pl ! False ++ p.after ++ endOfTurn p.d) Dot ;
+  LifeBecomes p q = same (p.poss ++ "life" ++ "total" ++ "becomes" ++ q.s) Dot ;
+  AllMustBlock o = stat ("all" ++ "creatures" ++ "able" ++ "to" ++ "block" ++ o.obj ++ "do" ++ "so") Dot ;
+  AllMustBlockNow o = same ("all" ++ "creatures" ++ "able" ++ "to" ++ "block" ++ o.obj ++ "this" ++ "turn" ++ "do" ++ "so") Dot ;
+  MayExert o = same ("you" ++ "may" ++ "exert" ++ o.obj ++ "as" ++ "it" ++ "attacks") Dot ;
+  EnterAsCopyExcept k p = plainQ p.f ("you" ++ "may" ++ "have" ++ "~" ++ "enter" ++ "as" ++ "a" ++ "copy" ++ "of" ++ "any" ++ k.s ! Sg ++ "on" ++ "the" ++ "battlefield" ++ except p) ;
+  -- Deeds
+  CreateCopyExcept c o p = deed (mkV "create") (c.anum ++ agree ("token" ++ "that" ++ "'s" ++ "a" ++ "copy" ++ "of") ("tokens" ++ "that" ++ "are" ++ "copies" ++ "of") c.n ++ o.obj ++ c.post ++ except p) ** {f = p.f} ;
+  CopyExcept o p = deed (mkV "copy") (o.obj ++ except p) ** {f = p.f} ;
+  Amass t n = deed (mkV "amass") (t.s ! Pl ++ n.s) ;
+  ManifestDread = deed (mkV "manifest") "dread" ;
+  ManifestTop c p = deed (mkV "manifest") (topOf c p) ;
+  SearchBoth o = {s = \\a => verbF (mkV "search") a ++ own (agrOf a) ++ "library" ++ "and/or" ++ "graveyard" ++ "for" ++ o.obj ; subj = False ; f = Dot} ;
+  ExileZone z = deed (mkV "exile") z.s ;
+  ShuffleZone z y = deed (mkV "shuffle") (z.s ++ y.into) ;
+  ShuffleFrom o z y = deed (mkV "shuffle") (o.obj ++ "from" ++ z.s ++ y.into) ;
+  ChangeTarget o = deed (mkV "change") ("the" ++ "target" ++ "of" ++ o.obj) ;
+  ExchangeControl o = deed (mkV "exchange") ("control" ++ "of" ++ o.obj) ;
+  AddManaEqual m q = deed (mkV "add") ("an" ++ "amount" ++ "of" ++ m.s ++ "equal" ++ "to" ++ q.s) ;
+  OrDeed a b = {s = \\g => a.s ! g ++ "or" ++ b.s ! g ; subj = a.subj ; f = Dot} ;
+  GetCounters o = deedYou (mkV "get") o.obj ;
+  -- Properties
+  IsSized p k = prop (\\_, n => agree ("is" | "'s") "are" n ++ sized p k n) UntilEnd ;
+  NotLegendary = prop (\\_, n => agree "isn't" "aren't" n ++ "legendary") UntilEnd ;
+  BecomesCopy o = prop (\\_, n => agree ("becomes" ++ "a" ++ "copy" ++ "of") ("become" ++ "copies" ++ "of") n ++ o.obj) UntilEnd ;
+  BecomesCopyExcept o p = {s = \\_, n, _ => agree ("becomes" ++ "a" ++ "copy" ++ "of") ("become" ++ "copies" ++ "of") n ++ o.obj ; d = BeforeEach ; after = except p ; f = Dot} ;
+  BecomesAttr a = prop (\\_, n => agree "becomes" "become" n ++ a.s) UntilEnd ;
+  BecomesTrait t = prop (\\_, n => agree "becomes" "become" n ++ "the" ++ (t.s | t.s ++ "or" ++ t.pl) ++ "of" ++ "your" ++ "choice") UntilEnd ;
+  BlocksAdditional = prop (table {Lasting => \\_ => "can" ++ "block" ++ "an" ++ "additional" ++ "creature" ++ "each" ++ "combat" ; OneShot => \\_ => "can" ++ "block" ++ "an" ++ "additional" ++ "creature" ++ "this" ++ "turn"}) Inside ;
+  CantBeTarget k = cant ("be" ++ "the" ++ "target" ++ "of" ++ k.s ! Pl) ;
+  BlockedOnlyBy k = prop (table {Lasting => \\_ => "can't" ++ "be" ++ "blocked" ++ "except" ++ "by" ++ k.s ! Pl ; OneShot => \\_ => "can't" ++ "be" ++ "blocked" ++ "this" ++ "turn" ++ "except" ++ "by" ++ k.s ! Pl}) Inside ;
+  AndLocked p = {s = \\m, n, _ => p.s ! m ! n ! False ++ "," ++ "and" ++ agree "its" "their" n ++ "activated" ++ "abilities" ++ "can't" ++ "be" ++ "activated" ; d = p.d ; after = p.after ; f = Dot} ;
+  NoCombatDamage = prop (\\_, n => agree "assigns" "assign" n ++ "no" ++ "combat" ++ "damage") ThisTurn ;
+  DamageAsUnblocked = prop (\\_, n => agree "assigns" "assign" n ++ "its" ++ "combat" ++ "damage" ++ "as" ++ "though" ++ "it" ++ "weren't" ++ "blocked") Inside ;
+  DamageByToughness = prop (\\_, n => agree "assigns" "assign" n ++ "combat" ++ "damage" ++ "equal" ++ "to" ++ "its" ++ "toughness" ++ "rather" ++ "than" ++ "its" ++ "power") UntilEnd ;
+  CantAttackYouOrWalkers = cant ("attack" ++ "you" ++ "or" ++ "planeswalkers" ++ "you" ++ "control") ;
+  LessToActivate m = prop (\\_, n => agree "costs" "cost" n ++ m.s ++ "less" ++ "to" ++ "activate") ThisTurn ;
+  MoreToActivate m = prop (\\_, n => agree "costs" "cost" n ++ m.s ++ "more" ++ "to" ++ "activate") ThisTurn ;
+  LessToActivateForEach m k = prop (\\_, n => agree "costs" "cost" n ++ m.s ++ "less" ++ "to" ++ "activate" ++ "for" ++ "each" ++ k.s ! Sg) ThisTurn ;
+  -- Objects, players, places
+  ThisAbility = obj ("this" ++ "ability") Sg ;
+  AbilitiesOf k = obj ("activated" ++ "abilities" ++ "of" ++ k.s ! Pl) Pl ;
+  Additional k = obj ("an" ++ "additional" ++ k.s ! Sg) Sg ;
+  SelfAndAtLeast n k = obj ("~" ++ "and" ++ "at" ++ "least" ++ n.word ++ "other" ++ k.s ! Pl) Pl ;
+  OneAndOne a b = obj (a_Art ++ open_ a ++ "and" ++ a_Art ++ b.s ! Sg) Pl ;
+  YourChoiceOf a b = obj ("your" ++ "choice" ++ "of" ++ a_Art ++ a.s ! Sg ++ "or" ++ a_Art ++ b.s ! Sg) Sg ;
+  EachTwo a b = {s = "each" ++ a.s ! Sg ++ "and" ++ "each" ++ b.s ! Sg} ;
+  EachOfUpTo n = {s = "each" ++ "of" ++ "up" ++ "to" ++ n.word ++ "targets"} ;
+  YouAnd p = let t : Str = "you" ++ "and" ++ p.obj in {s = t ++ ([] | "each") ; cmd = t ++ ([] | "each") ; obj = t ; poss = t ++ "'s" ; have = t ++ "have" ; a = Third Pl ; many = True} ;
+  AllGraveyards = into ("all" ++ "graveyards") ;
+  SingleGraveyard = into ("a" ++ "single" ++ "graveyard") ;
+  PartyOf p = into (p.poss ++ "party") ;
+  TopAnyOrder p = {s = "the" ++ "top" ++ "of" ++ libOf p ++ "in" ++ "any" ++ "order" ; into = "on" ++ "top" ++ "of" ++ libOf p ++ "in" ++ "any" ++ "order"} ;
+  CountersIn c = {s = "with" ++ c.obj ++ "on" ++ ("it" | "them")} ;
+  UnderWith p w = onto ("the" ++ "battlefield" ++ "under" ++ p.poss ++ "control" ++ w.s) ;
+  KwChoice a b = {s = "your" ++ "choice" ++ "of" ++ a.s ++ "or" ++ b.s} ;
+  KwChoice3 a b c = {s = "your" ++ "choice" ++ "of" ++ a.s ++ "," ++ b.s ++ "," ++ "or" ++ c.s} ;
+  SpliceOnto k m = {s = "splice" ++ "onto" ++ k.s ! Sg ++ m.s} ;
+  CraftWith k m = {s = "craft" ++ "with" ++ k.s ! Sg ++ m.s} ;
+  SecondMain = {s = "second" ++ "main" ++ "phase" ; combat = False} ;
+  DeclareAttackers = {s = "declare" ++ "attackers" ++ "step" ; combat = False} ;
+  EnchantedPlayers = {s = "enchanted" ++ "player" ++ "'s" ; each = False} ;
+  StepOfPlayer h p = {s = "the" ++ h.s ++ "of" ++ p.s} ;
+  CastOnly l = {s = "cast" ++ "~" ++ "only" ++ l.s} ;
+  CastOnlyBoth a b = {s = "cast" ++ "~" ++ "only" ++ a.s ++ "and" ++ "only" ++ b.s} ;
+  BeforeAttackers = {s = "during" ++ "your" ++ "turn" ++ "," ++ "before" ++ "attackers" ++ "are" ++ "declared"} ;
+  -- Texts inside quotation marks
+  LastSentence a = a ;
+  MoreText a t = {s = \\q => a.s ! a.f ++ t.s ! q ; f = t.f} ;
+  HasTwo a b = {s = \\m, n, final => (case m of {Lasting => agree "has" "have" n ; OneShot => agree "gains" "gain" n}) ++ "“" ++ a.s ! Dot ++ "”" ++ "and" ++ "“" ++ (case final of {True => b.s ! Dot ; False => b.s ! Quote}) ++ "”" ; d = UntilEnd ; after = [] ; f = Quote} ;
+  CreateWithBoth c t k a = {s = \\g => verbF (mkV "create") g ++ c.anum ++ t.s ! c.n ++ t.tail ++ c.post ++ "with" ++ k.s ++ "and" ++ "“" ++ a.s ! Dot ++ "”" ; subj = False ; f = Quote} ;
+  -- Statements
+  IfAnd k c s = {s = \\j => ifHead j ++ k.s ++ "," ++ c.s ! Elided ++ "and" ++ s.s ! Explicit ; f = s.f} ;
+  IfThen k c s = {s = \\j => ifHead j ++ k.s ++ "," ++ c.s ! Elided ++ "," ++ "then" ++ s.s ! Explicit ; f = s.f} ;
+  AndTrigger t u = {s = t.s ++ "and" ++ u.s} ;
+  AdditionalCostMay d = plain ("as" ++ "an" ++ "additional" ++ "cost" ++ "to" ++ "cast" ++ "~" ++ "," ++ "you" ++ "may" ++ d.s ! Pres You) ;
+  EnterAsCopyOf o = plain ("you" ++ "may" ++ "have" ++ "~" ++ "enter" ++ "as" ++ "a" ++ "copy" ++ "of" ++ o.obj) ;
+  EnterAsCopyOfExcept o p = plainQ p.f ("you" ++ "may" ++ "have" ++ "~" ++ "enter" ++ "as" ++ "a" ++ "copy" ++ "of" ++ o.obj ++ except p) ;
+  MayAnd p d e = same (p.s ++ "may" ++ d.s ! bare p.a ++ "and" ++ "may" ++ e.s ! bare p.a) e.f ;
+  RedirectNext n d e = same ("the" ++ "next" ++ n.s ++ "damage" ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ d.s ++ "this" ++ "turn" ++ "is" ++ "dealt" ++ "to" ++ e.s ++ "instead") Dot ;
+  RedirectAll k d e = stat ("all" ++ k.s ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ d.s ++ "is" ++ "dealt" ++ "to" ++ e.s ++ "instead") Dot ;
+  PreventAlways k d = stat ("prevent" ++ "all" ++ k.s ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ d.s) Dot ;
+  PreventAlwaysBy k o = stat ("prevent" ++ "all" ++ k.s ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "by" ++ o.obj) Dot ;
+  PreventSome w n = {s = \\_ => "if" ++ w.s ++ "," ++ "prevent" ++ n.s ++ "of" ++ "that" ++ "damage" ; f = Dot} ;
+  DealSame o n = same (o.s ++ agree "deals" "deal" o.n ++ n.s ++ "damage") Dot ;
+  EntersWithEqual o k q = stat (o.s ++ agree "enters" "enter" o.n ++ "with" ++ "a" ++ "number" ++ "of" ++ k.s ! Pl ++ onIt o.n ++ "equal" ++ "to" ++ q.s) Dot ;
+  EscapesWith o c = stat (o.s ++ agree "escapes" "escape" o.n ++ "with" ++ c.obj ++ onIt o.n) Dot ;
+  ToughnessEqual o q = stat (o.poss ++ "toughness" ++ "is" ++ "equal" ++ "to" ++ q.s) Dot ;
+  ExtraCombat = same ("after" ++ "this" ++ ([] | "main") ++ "phase" ++ "," ++ "there" ++ "is" ++ "an" ++ "additional" ++ "combat" ++ "phase") Dot ;
+  ExtraCombatMain = same ("after" ++ "this" ++ ([] | "main") ++ "phase" ++ "," ++ "there" ++ "is" ++ "an" ++ "additional" ++ "combat" ++ "phase" ++ "followed" ++ "by" ++ "an" ++ "additional" ++ "main" ++ "phase") Dot ;
+  OnceInYourTurns = {before = "once" ++ "during" ++ "each" ++ "of" ++ "your" ++ "turns" ++ "," ; after = []} ;
+  OnEachYourTurn = {before = [] ; after = "on" ++ "each" ++ "of" ++ "your" ++ "turns"} ;
+  -- Objects, kinds, places
+  Among o = into ("among" ++ o.obj) ;
+  TheOnes k = obj ("the" ++ k.s ! Pl) Pl ;
+  TheMany d k = obj ("the" ++ d.s ++ k.s ! Pl) Pl ;
+  OfThose n k = obj (n.word ++ "of" ++ "those" ++ k.s ! Pl) Pl ;
+  MoreOf n k = obj (n.word ++ "additional" ++ k.s ! Pl) Pl ;
+  YourCommander = obj ("your" ++ "commander") Sg ;
+  CommanderN = pred "commander" "commanders" ;
+  CountersOf o = obj (o.poss ++ "counters") Pl ;
+  AnAbilityOf o = obj ("an" ++ "ability" ++ "of" ++ o.obj) Sg ;
+  TopOfGraveyard p = obj ("the" ++ "top" ++ "card" ++ "of" ++ p.poss ++ "graveyard") Sg ;
+  OfYourChoice k = post k ("of" ++ "your" ++ "choice") ;
+  OfThatType k = post k ("of" ++ "that" ++ "type") ;
+  DoneBy k p d w = post k ((p.have | p.s) ++ d.s ++ w.s) ;
+  TargetingPlayer k p = postN k (\\n => "that" ++ agree "targets" "target" n ++ p.obj) True ;
+  TargetingPlayerOr k p o = postN k (\\n => "that" ++ agree "targets" "target" n ++ p.obj ++ "or" ++ o.obj) True ;
+  ColorsSpent o = {s = \\n => agree "color" "colors" n ++ "of" ++ "mana" ++ "spent" ++ "to" ++ "cast" ++ o.obj ; shut = True} ;
+  TimesKicked o = {s = \\n => agree "time" "times" n ++ o.s ++ agree "was" "were" o.n ++ "kicked" ; shut = True} ;
+  DamagePrevented = {s = \\_ => "1" ++ "damage" ++ "prevented" ++ "this" ++ "way" ; shut = True} ;
+  DifferentlyNamed = {s = "differently" ++ "named"} ;
+  ModifiedA = {s = "modified"} ;
+  UnblockedA = {s = "unblocked"} ;
+  GoadedA = {s = "goaded"} ;
+  CastP = {s = "cast"} ;
+  DrawnP = {s = "drawn"} ;
+  CounteredP = {s = "countered"} ;
+  CreatedP = {s = "created"} ;
+  ThisWayW = {s = "this" ++ "way"} ;
+  DuringW s = {s = "during" ++ s.s} ;
+  MainPhase = {s = "main" ++ "phase" ; combat = False} ;
+  UntapStep = {s = "untap" ++ "step" ; combat = False} ;
+  TopOrBottom p = {s = "the" ++ "top" ++ "or" ++ "bottom" ++ "of" ++ libOf p ; into = "on" ++ (p.poss ++ "choice" ++ "of" ++ "the" ++ "top" ++ "or" ++ "bottom" | "the" ++ "top" ++ "or" ++ "bottom" | "either" ++ "the" ++ "top" ++ "or" ++ "bottom") ++ "of" ++ libOf p} ;
+  FromTheTop p n = {s = libOf p ++ n.s ++ "from" ++ "the" ++ "top" ; into = "into" ++ libOf p ++ n.s ++ "from" ++ "the" ++ "top"} ;
+  AnywhereBut z = into ("anywhere" ++ "other" ++ "than" ++ z.s) ;
+  OpeningHand = into ("your" ++ "opening" ++ "hand") ;
+  AnyOtherTarget = {s = "any" ++ "other" ++ "target"} ;
+  OrAPlayer o = {s = o.obj ++ "or" ++ "player"} ;
+  PlayerAnd p o = {s = p.obj ++ "and" ++ o.obj} ;
+  AnyPlayer = pl1 ("any" ++ "player") ;
+  OneOfOpponents = {s, cmd, obj = "#" ++ "1" ++ "of" ++ "your" ++ "opponents" ; poss = "#" ++ "1" ++ "of" ++ "your" ++ "opponents'" ; have = "#" ++ "1" ++ "of" ++ "your" ++ "opponents" ++ "has" ; a = Third Sg ; many = False} ;
+  YourTeam = pl1 ("your" ++ "team") ;
+  -- Amounts
+  PlusA a b = {s = a.s ++ "plus" ++ b.s ; word = a.word ++ "plus" ++ b.word} ;
+  OpponentsYouHave = {s = "the" ++ "number" ++ "of" ++ "opponents" ++ "you" ++ "have"} ;
+  OpponentsAttacked w = {s = "the" ++ "number" ++ "of" ++ "opponents" ++ "you" ++ "attacked" ++ w.s} ;
+  ManaSpent o = {s = "the" ++ "amount" ++ "of" ++ "mana" ++ "spent" ++ "to" ++ "cast" ++ o.obj} ;
+  LifeLostThisWay = {s = "the" ++ ([] | "amount" ++ "of") ++ "life" ++ "lost" ++ "this" ++ "way"} ;
+  DamageThisWay = {s = "the" ++ ([] | "amount" ++ "of") ++ "damage" ++ "dealt" ++ "this" ++ "way"} ;
+  ExtraManaOf m = {s = "an" ++ "additional" ++ m.s} ;
+  ExtraAnyColor n = {s = "an" ++ "additional" ++ n.word ++ "mana" ++ "of" ++ "any" ++ "color"} ;
+  AnyTypeFrom n o = {s = n.word ++ "mana" ++ "of" ++ "any" ++ ("type" | "color") ++ "that" ++ o.s ++ "could" ++ "produce"} ;
+  NoncombatDamage = {s = "noncombat" ++ "damage"} ;
+  RoundedUp = {s = "rounded" ++ "up"} ;
+  RoundedDown = {s = "rounded" ++ "down"} ;
+  -- Events and conditions
+  DealsAny k = evDeal k.s ;
+  DealsNoncombat d = evDeal ("noncombat" ++ "damage" ++ "to" ++ d.s) ;
+  ConnivesE = evV (mkV "connive") [] ;
+  TransformsInto o = evV (mkV "transform") ("into" ++ o.obj) ;
+  PutThereFrom z = evBe ("put" ++ "there" ++ "from" ++ z.s) ;
+  ExiledFromE z = evBe ("put" ++ "into" ++ "exile" ++ "from" ++ z.s) ;
+  ToAGraveyard = evBe ("put" ++ "into" ++ "a" ++ "graveyard") ;
+  BecomesLevel n = evV (mkV "become") ("level" ++ n.s) ;
+  Causes o p d = {s = o.s ++ agree "causes" "cause" o.n ++ p.obj ++ "to" ++ d.s ! bare p.a} ;
+  OnThisWay e = {s = e.s ++ "this" ++ "way"} ;
+  DoneNow o d = {s = o.s ++ agree "is" "are" o.n ++ d.s ++ "this" ++ "way" ; done = False} ;
+  PairedC o q = {s = o.s ++ agree "is" "are" o.n ++ "paired" ++ "with" ++ q.obj ; done = False} ;
+  AttachedC o q = {s = o.s ++ agree "is" "are" o.n ++ "attached" ++ "to" ++ q.obj ; done = False} ;
+  ResolvedNth n = {s = "this" ++ "is" ++ "the" ++ n.s ++ "time" ++ "this" ++ "ability" ++ "has" ++ "resolved" ++ "this" ++ "turn" ; done = False} ;
+  HadControl p o = {s = p.s ++ "controlled" ++ o.obj ; done = False} ;
+  CantDo p = {s = p.s ++ "can't" ; done = False} ;
+  DoesNot p d = {s = p.s ++ agreeA "don't" "doesn't" p.a ++ d.s ! bare p.a ; done = False} ;
+  OpponentsAtLeast n = {s = "you" ++ "have" ++ n.word ++ "or" ++ "more" ++ "opponents" ; done = False} ;
+  YouAreMonarch = {s = "you're" ++ "the" ++ "monarch" ; done = False} ;
+  -- Deeds
+  GainAtLeast n = deedYou (mkV "gain") (n.s ++ "or" ++ "more" ++ "life") ;
+  LoseAtLeast n = deedYou (mkV "lose") (n.s ++ "or" ++ "more" ++ "life") ;
+  LoseHalf r = {s = \\a => verbF (mkV "lose") a ++ "half" ++ own (agrOf a) ++ "life" ++ "," ++ r.s ; subj = True ; f = Dot} ;
+  MillHalf r = {s = \\a => verbF (mkV "mill") a ++ "half" ++ own (agrOf a) ++ "library" ++ "," ++ r.s ; subj = False ; f = Dot} ;
+  CreateTappedCopy c o = deed (mkV "create") (c.anum ++ "tapped" ++ agree ("token" ++ "that" ++ "'s" ++ "a" ++ "copy" ++ "of") ("tokens" ++ "that" ++ "are" ++ "copies" ++ "of") c.n ++ o.obj ++ c.post) ;
+  CreateAttacking c t = deed (mkV "create") (c.anum ++ t.s ! c.n ++ t.tail ++ c.post ++ "that" ++ agree "'s" "are" c.n ++ "tapped" ++ "and" ++ "attacking") ;
+  UntapMoreThan n k = untapMore (n.word ++ k.s ! Sg) | untapMore (n.word ++ k.s ! Pl) ;
+  CastFreeFrom o z = deed (mkV "cast") (o.obj ++ "from" ++ z.s ++ "without" ++ "paying" ++ agree ("its" ++ "mana" ++ "cost") ("their" ++ "mana" ++ "costs") o.n) ;
+  PlayFree o = deed (mkV "play") (o.obj ++ "without" ++ "paying" ++ agree ("its" ++ "mana" ++ "cost") ("their" ++ "mana" ++ "costs") o.n) ;
+  PlayFrom o z = deed (mkV "play") (o.obj ++ "from" ++ z.s) ;
+  FullyUnlock o = {s = \\a => "fully" ++ verbF (mkV "unlock") a ++ o.obj ; subj = False ; f = Dot} ;
+  DoubleNumber k = deed (mkV "double") ("the" ++ "number" ++ "of" ++ k.s ! Pl) ;
+  Expend n = deed (mkV "expend") n.s ;
+  PayEnergyN n = deed (mkV "pay") (n.word ++ "{E}") ;
+  SkipTurn = {s = \\a => verbF (mkV "skip") a ++ own (agrOf a) ++ "next" ++ "turn" ; subj = False ; f = Dot} ;
+  Goad o = deed (mkV "goad") o.obj ;
+  Connive = deed (mkV "connive") [] ;
+  Distribute c w = deed (mkV "distribute") (c.obj ++ "among" ++ w.s) ;
+  TopRevealed = {s = \\a => verbF (mkV "play") a ++ "with" ++ "the" ++ "top" ++ "card" ++ "of" ++ own (agrOf a) ++ libs (agrOf a) ++ "revealed" ; subj = False ; f = Dot} ;
+  RemoveFromCombat o = deed (mkV "remove") (o.obj ++ "from" ++ "combat") ;
+  RemoveAmong c k = deed (mkV "remove") (c.obj ++ "from" ++ "among" ++ k.s ! Pl) ;
+  ActivateAn o = deed (mkV "activate") o.obj ;
+  NewTarget o = deed (mkV "choose") ("a" ++ "new" ++ "target" ++ "for" ++ o.obj) ;
+  BeginWith o = deed (mkV "begin") ("the" ++ "game" ++ "with" ++ o.obj ++ bf_) ;
+  Descend = deed (mkV "descend") [] ;
+  -- Properties
+  IsType k = prop (\\_, n => agree (("is" | "'s") ++ a_Art) "are" n ++ k.s ! n) UntilEnd ;
+  BecomesType k = prop (\\_, n => agree ("becomes" ++ a_Art) "become" n ++ k.s ! n) UntilEnd ;
+  IsWithBase k p = prop (\\_, n => agree (("is" | "'s") ++ a_Art) "are" n ++ k.s ! n ++ "with" ++ "base" ++ "power" ++ "and" ++ "toughness" ++ p.s) UntilEnd ;
+  IsProp a = prop (\\_, n => agree ("is" | "'s") "are" n ++ a.s) UntilEnd ;
+  BecomesStill p k t = prop (\\_, n => agree "becomes" "become" n ++ sized p k n ++ "that" ++ agree ("'s" ++ "still" ++ a_Art) ("are" ++ "still") n ++ t.s ! n) UntilEnd ;
+  GetsMore c = prop (\\_, n => gets n ++ "an" ++ "additional" ++ c.s) UntilEnd ;
+  HasAbilitiesOf o = prop (\\_, n => agree "has" "have" n ++ "all" ++ "activated" ++ "abilities" ++ "of" ++ o.obj) UntilEnd ;
+  CostsMoreEachTarget m = prop (\\_, n => agree "costs" "cost" n ++ m.s ++ "more" ++ "to" ++ "cast" ++ "for" ++ "each" ++ "target" ++ "beyond" ++ "the" ++ "first") ThisTurn ;
+  CantBlockIt o = cant ("block" ++ o.obj) ;
+  CantAttackAlone = cant ("attack" ++ "alone") ;
+  CantAttackOrBlockAlone = cant ("attack" ++ "or" ++ "block" ++ "alone") ;
+  BlocksAnyNumber = prop (\\_, _ => "can" ++ "block" ++ "any" ++ "number" ++ "of" ++ "creatures") ThisTurn ;
+  -- Keywords and restrictions
+  Prototype m p = {s = "prototype" ++ m.s ++ "—" ++ p.s} ;
+  ChooseBackground = {s = "choose" ++ "a" ++ "Background"} ;
+  ProtectionChosenColor = {s = "protection" ++ "from" ++ "the" ++ "chosen" ++ "color"} ;
+  ProtectionChosenPlayer = {s = "protection" ++ "from" ++ "the" ++ "chosen" ++ "player"} ;
+  ProtectionEverything = {s = "protection" ++ "from" ++ "everything"} ;
+  HexproofFrom c = {s = "hexproof" ++ "from" ++ c.s} ;
+  ChooseNew n = {s = "choose" ++ n.word ++ "that" ++ "hasn't" ++ "been" ++ "chosen" ++ ([] | "this" ++ "turn") ++ "—"} ;
+  SameModeAgain = {s = "you" ++ "may" ++ "choose" ++ "the" ++ "same" ++ "mode" ++ "more" ++ "than" ++ "once"} ;
+  TwiceEachTurn = {s = "activate" ++ "no" ++ "more" ++ "than" ++ "twice" ++ "each" ++ "turn"} ;
+  SpendOnBoth o q = {s = "spend" ++ "this" ++ "mana" ++ "only" ++ "to" ++ "cast" ++ o.obj ++ "or" ++ "activate" ++ ("abilities" | "an" ++ "ability") ++ "of" ++ q.obj} ;
+  PutOnBoth c o d q = deed (mkV "put") (c.obj ++ "on" ++ o.obj ++ "and" ++ d.obj ++ "on" ++ q.obj) ;
+  IfWhere k c q = {s = \\j => ifHead j ++ k.s ++ "," ++ c.s ! Elided ++ "," ++ "where" ++ "x" ++ "is" ++ q.s ; f = Dot} ;
+  Occurs o e = same (o.s ++ e.s ! o.n) Dot ;
+  PreventToAndBy k o = stat ("prevent" ++ "all" ++ k.s ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ "and" ++ "dealt" ++ "by" ++ o.obj) Dot ;
+  PreventToAndByNow k o = same ("prevent" ++ "all" ++ k.s ++ "that" ++ "would" ++ "be" ++ "dealt" ++ "to" ++ "and" ++ "dealt" ++ "by" ++ o.obj ++ "this" ++ "turn") Dot ;
+  MayHaveFight a b = same ("you" ++ "may" ++ "have" ++ a.obj ++ "fight" ++ b.obj) Dot ;
+  BaseBecomes o st q = same (o.poss ++ "base" ++ st.s ++ "becomes" ++ q.s ++ endOfTurn UntilEnd | "until" ++ "end" ++ "of" ++ "turn" ++ "," ++ o.poss ++ "base" ++ st.s ++ "becomes" ++ q.s) Dot ;
+  InsteadOfPut d o z = {s = \\g => d.s ! g ++ "instead" ++ "of" ++ "putting" ++ o.obj ++ z.into ; subj = d.subj ; f = Dot} ;
+  InsteadOfAnywhere d o = {s = \\g => d.s ! g ++ "instead" ++ "of" ++ "putting" ++ o.obj ++ "anywhere" ++ "else" ; subj = d.subj ; f = Dot} ;
+  TheRestOf d = obj ("the" ++ "rest" ++ "of" ++ "the" ++ d.s ++ "cards") Pl ;
+  PutOntoRest o z a b = deed (mkV "put") (o.obj ++ "from" ++ z.s ++ a.into ++ "and" ++ "the" ++ "rest" ++ b.into) ;
+  IsSizedAlso p k = prop (\\_, n => agree ("is" | "'s") "are" n ++ sized p k n ++ inAddition n) UntilEnd ;
+  BecomesSizedAlso p k = prop (\\_, n => agree "becomes" "become" n ++ sized p k n ++ inAddition n) UntilEnd ;
+  MinusQ n q = {s = (n.s | n.word) ++ "minus" ++ q.s} ;
+  DoubleThat = {s = "double" ++ "that" ; word = "twice" ++ "that" ++ "many"} ;
+  EffectKeeps o = {s = "this" ++ "effect" ++ "doesn't" ++ "remove" ++ o.obj} ;
+  AsYouCast c = {s = c.s ++ "as" ++ "you" ++ "cast" ++ "~" ; done = False} ;
+  CastMoreThan n k = deed (mkV "cast") ("more" ++ "than" ++ n.word ++ k.s ! Sg ++ "each" ++ "turn") ;
+  AndAll o k = obj (o.obj ++ "and" ++ "all" ++ k.s ! Pl) Pl ;
+  AndEachOther o k = obj (o.obj ++ "and" ++ "each" ++ "other" ++ k.s ! Sg) Pl ;
+  CreateThose n k = deed (mkV "create") (n.word ++ "of" ++ "those" ++ k.s ! Pl) ;
+  UpToOfThose n k = obj ("up" ++ "to" ++ n.word ++ "of" ++ "those" ++ k.s ! Pl) Pl ;
+  DiscardEqual q = deed (mkV "discard") ("a" ++ "number" ++ "of" ++ "cards" ++ "equal" ++ "to" ++ q.s) ;
+  Lesser k st = post k ("with" ++ "lesser" ++ st.s) ;
+  StatCompares o st c q = {s = o.s ++ agree "has" "have" o.n ++ st.s ++ c.s ++ q.s ; done = False} ;
+  StatLow o st n = {s = o.s ++ agree "has" "have" o.n ++ st.s ++ n.s ++ "or" ++ "less" ; done = False} ;
+  StatHigh o st n = {s = o.s ++ agree "has" "have" o.n ++ st.s ++ n.s ++ "or" ++ "greater" ; done = False} ;
+  ForEachOf d o = {s = \\g => d.s ! g ++ "for" ++ "each" ++ "of" ++ o.obj ; subj = d.subj ; f = Dot} ;
+  TraitsOf t o = obj (o.poss ++ t.pl) Pl ;
+  SearchOf p o = deed (mkV "search") ((case p.a of {Third Sg => p.poss ; _ => variants {}}) ++ "library" ++ "for" ++ o.obj) ;
+  Both k = obj ("both" ++ k.s ! Pl) Pl ;
+  BlocksIfAble o = prop (table {Lasting => \\n => agree "blocks" "block" n ++ o.obj ++ "each" ++ "combat" ++ "if" ++ "able" ; OneShot => \\n => agree "blocks" "block" n ++ o.obj ++ "this" ++ "turn" ++ "if" ++ "able"}) Inside ;
+  OneToThreeTargetsOf k = obj ("#" ++ "1" ++ "," ++ "#" ++ "2" ++ "," ++ "or" ++ "#" ++ "3" ++ "target" ++ k.s ! Pl) Pl ;
+  NextTurns = {s = "the" ++ "next" ++ "turn" ++ "'s" ; each = False} ;
+  HeldBy k p = post k (p.s ++ "have") ;
+  ShuffleHandAndGraveyard = {s = \\a => verbF (mkV "shuffle") a ++ own (agrOf a) ++ "hand" ++ "and" ++ "graveyard" ++ "into" ++ own (agrOf a) ++ "library" ; subj = False ; f = Dot} ;
+  KwEither a b = {s = a.s ++ "or" ++ b.s} ;
+  DoesntUntapNext = prop (\\_, n => agree "doesn't" "don't" n ++ "untap" ++ "during" ++ "your" ++ "next" ++ "untap" ++ "step") ThisTurn ;
+  SkipNext p = {s = \\a => verbF (mkV "skip") a ++ own (agrOf a) ++ "next" ++ p.s ; subj = False ; f = Dot} ;
+  HappenedEither o d e w = {s = o.s ++ d.past ! o.n ++ "or" ++ e.past ! o.n ++ w.s ; done = False} ;
+  DidntHappen o e w = {s = o.s ++ "didn't" ++ e.bare ++ w.s ; done = False} ;
+  ActAny a = deed a a.part ;
+  PayAnyLife = deed (mkV "pay") ("any" ++ "amount" ++ "of" ++ "life") ;
+  PayAnyMana m = deed (mkV "pay") ("any" ++ "amount" ++ "of" ++ m.s) ;
+  PayAnyEnergy = deed (mkV "pay") ("any" ++ "amount" ++ "of" ++ "{E}") ;
+  KickedA = {s = "kicked"} ;
+  PlayerDealt p w = {s = p.s ++ agreeA "were" "was" p.a ++ "dealt" ++ "damage" ++ w.s ; done = False} ;
+  DamageWouldNow k d = {s = k.s ++ "would" ++ "be" ++ "dealt" ++ "to" ++ d.s ++ "this" ++ "turn"} ;
+  Champion k = {s = "champion" ++ a_Art ++ k.s ! Sg} ;
+  ControlledThen k p = post k (p.s ++ "controlled") ;
+  EntersUntapped = evV (mkV "enter") "untapped" ;
+  IsCreated = evBe "created" ;
+  PlayerOr p o = {s = p.obj ++ "or" ++ o.obj} ;
+  MaxHandReduced n = stat ("your" ++ "maximum" ++ "hand" ++ "size" ++ "is" ++ "reduced" ++ "by" ++ n.word) Dot ;
+  ManaFromSpent k o = {s = "mana" ++ "from" ++ a_Art ++ k.s ! Sg ++ "was" ++ "spent" ++ "to" ++ "cast" ++ o.obj ; done = False} ;
+
+  IdiomMayStayTapped = plain ("you" ++ "may" ++ "choose" ++ "not" ++ "to" ++ "untap" ++ "~" ++ "during" ++ "your" ++ "untap" ++ "step") ;
+  IdiomLookAtTopAnyTime = plain ("you" ++ "may" ++ "look" ++ "at" ++ "the" ++ "top" ++ "card" ++ "of" ++ "your" ++ "library" ++ "any" ++ "time") ;
+  IdiomDrawNextUpkeep = plain ("draw" ++ "a" ++ "card" ++ "at" ++ "the" ++ "beginning" ++ "of" ++ "the" ++ "next" ++ "turn" ++ "'s" ++ "upkeep") ;
+  IdiomAnyPlayerMayActivate = plain ("any" ++ "player" ++ "may" ++ "activate" ++ "this" ++ "ability") ;
+  IdiomMayBeCommander = plain ("~" ++ "can" ++ "be" ++ "your" ++ "commander") ;
+}

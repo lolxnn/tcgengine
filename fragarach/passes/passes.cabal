@@ -1,0 +1,79 @@
+cabal-version: 2.4
+name: passes
+version: 0.1.0.0
+build-type: Simple
+
+executable passes
+  main-is: Main.hs
+  hs-source-dirs: app ../build/haskell
+  other-modules: Oracle
+  build-depends: base, pgf, containers
+  default-language: Haskell2010
+  ghc-options: -O0 -Werror=incomplete-patterns
+
+executable resolve
+  main-is: Resolve.hs
+  hs-source-dirs: app
+  other-modules: Refs, Tree
+  build-depends: base, pgf, containers
+  default-language: Haskell2010
+  ghc-options: -O1 -Werror=incomplete-patterns
+
+executable compile
+  main-is: Compile.hs
+  hs-source-dirs: app
+  other-modules: Core, Elab, Face, Refs, Tree
+  build-depends: base, pgf, containers, mtl
+  default-language: Haskell2010
+  ghc-options: -O1 -Werror=incomplete-patterns
+
+executable convert
+  main-is: Convert.hs
+  hs-source-dirs: app explore ../generated
+  other-modules: Core, Elab, Engine, Face, IR, Invertible, Prism, Refs, Sexp, Tree, Typed, Wording, Names
+  build-depends: base, pgf, containers, mtl, template-haskell
+  default-language: Haskell2010
+  ghc-options: -O1 -Werror=incomplete-patterns
+
+-- exploration, not part of run.sh: census
+executable census
+  main-is: Census.hs
+  hs-source-dirs: explore app
+  other-modules: Core, Elab, Face, Refs, Tree
+  build-depends: base, pgf, containers, mtl
+  default-language: Haskell2010
+  ghc-options: -O1
+
+executable say
+  main-is: Say.hs
+  hs-source-dirs: explore app ../generated
+  other-modules: Back, Core, Elab, Face, IR, Invertible, Mutate, Par, Prism, Refs, Sexp, Tree, Typed, Wording, Names
+  build-depends: base, pgf, containers, mtl, template-haskell
+  default-language: Haskell2010
+  ghc-options: -O1 -threaded -rtsopts "-with-rtsopts=-N -qg"
+
+executable types
+  main-is: Types.hs
+  hs-source-dirs: explore app ../generated
+  other-modules: Core, Elab, Face, IR, Invertible, Prism, Refs, Tree, Typed, Wording, Wrongs, Names
+  build-depends: base, pgf, containers, mtl, template-haskell
+  default-language: Haskell2010
+  ghc-options: -O0 -Wincomplete-patterns
+
+executable ir
+  main-is: IrFile.hs
+  hs-source-dirs: explore app ../generated
+  other-modules: Core, Elab, Engine, Face, IR, IrCheck, Invertible, Prism, Refs, Sexp, Tree, Typed, Wording, Names
+  build-depends: base, pgf, containers, mtl, template-haskell
+  default-language: Haskell2010
+  ghc-options: -O1 -Wincomplete-patterns
+
+-- laws that need no card data: run by `cabal test`, by run.sh and on a clean machine
+test-suite laws
+  type: exitcode-stdio-1.0
+  main-is: Laws.hs
+  hs-source-dirs: explore app ../generated
+  other-modules: Core, IR, IrCheck, Invertible, Prism, Sexp, Tree, Typed, Wording, Wrongs, Names
+  build-depends: base, pgf, containers, mtl, template-haskell, QuickCheck
+  default-language: Haskell2010
+  ghc-options: -O0 -Wincomplete-patterns

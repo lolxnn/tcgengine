@@ -1,0 +1,14 @@
+#!/bin/bash
+# Compile the grammar to build/gf/Oracle.pgf and the Haskell abstract syntax to build/haskell/Oracle.hs.
+# No -optimize-pgf: with it the C runtime rejects most sentences the grammar covers (GF 3.12, pgf 1.1).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+rm -f build/gf/*.pgf build/haskell/Oracle.*; mkdir -p build/gf build/haskell
+bin/gf -make -s -j=4 --gfo-dir=build/gf -D build/gf --path=grammar:generated/gf \
+  grammar/OracleEng.gf
+bin/gf -make -s --gfo-dir=build/gf -D build/haskell --output-format=haskell build/gf/Oracle.pgf
+# Each function's rule with every helper expanded, to tell which sentences a change can affect (harness/grammar_diff.py).
+# GF writes it to canonical/ in the folder it runs in, whatever -D says.
+rm -rf build/gf/canonical
+(cd build/gf && ../../bin/gf -make -s --gfo-dir=. -D . --output-format=canonical_gf --path=../../grammar:../../generated/gf \
+  ../../grammar/OracleEng.gf)

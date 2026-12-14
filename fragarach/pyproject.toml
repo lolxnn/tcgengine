@@ -1,0 +1,9 @@
+# Python dependencies of harness/, locked in uv.lock. The scripts are run in place, not installed as a package.
+[project]
+name = "fragarach"
+version = "0"
+requires-python = "==3.14.*"
+dependencies = [
+    "duckdb==2.0.1",
+    "pgf==1.1",
+]

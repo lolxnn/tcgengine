@@ -1,0 +1,6 @@
+#!/bin/bash
+# Compile the Haskell passes into build/cabal. Needs build/haskell/Oracle.hs, which bin/build-grammar writes.
+set -euo pipefail
+source "$(dirname "$0")/../env.sh"
+cd "$ROOT/passes"
+cabal build -v1 --builddir="$CABAL_BUILD" exe:passes exe:resolve exe:compile exe:convert exe:ir exe:types exe:say test:laws
