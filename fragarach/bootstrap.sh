@@ -2,7 +2,8 @@
 # Install the pinned toolchain inside the repository (../.toolchain/, its venv/ included); env.sh says what goes where.
 # Linux x86_64 and macOS arm64. Safe to run again: what is already there is kept.
 # Needs from the system: curl, tar, a C compiler and make; on Linux also ar, zstd and the gmp and ncurses libraries.
-# The bulk file is not downloaded: put it at the path in inputs/manifest.json.
+# No card data is downloaded here: the input is our corpus's cache (scripts/corpus.py downloads it once), or the
+# pinned file of split.json for FRAGARACH_INPUT=pinned.
 set -euo pipefail
 cd "$(dirname "$0")"
 source ./env.sh
@@ -72,5 +73,4 @@ uv sync --locked --python 3.14.10
 "$PY" -c 'import pgf'
 
 step done
-BULK="$("$PY" -c 'import json; print(json.load(open("inputs/manifest.json"))["bulk"]["path"])')"
-[ -f "$BULK" ] || echo "still missing: the bulk file $BULK (see inputs/manifest.json); ./run.sh needs it"
+ls ../target/scryfall/oracle_cards-*.jsonl.gz > /dev/null 2>&1 || echo "still missing: the corpus's bulk files; run scripts/corpus.py once"

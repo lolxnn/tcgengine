@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compile the Haskell passes into build/cabal. Needs build/haskell/Oracle.hs, which bin/build-grammar writes.
+# Compile the Haskell passes into $BUILD/cabal. Needs $BUILD/haskell/Oracle.hs, which bin/build-grammar writes.
 set -euo pipefail
 source "$(dirname "$0")/../env.sh"
 cd "$ROOT/passes"

@@ -9,12 +9,15 @@ import sys
 
 import pgf
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../harness'))
+from common import BUILD  # noqa: E402
+
 lang = None
 
 
 def init():
     global lang
-    lang = pgf.readPGF(os.path.join('build', 'gf/Oracle.pgf')).languages['OracleEng']
+    lang = pgf.readPGF(os.path.join(BUILD, 'gf/Oracle.pgf')).languages['OracleEng']
 
 
 def parse(text):

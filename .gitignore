@@ -5,10 +5,9 @@
 /tools/zed-card/grammars
 /tools/zed-card/extension.wasm
 # fragarach's toolchain (GHC, cabal, GF, uv and the venv: `tcg fragarach setup`, about 6 GB), kept outside target/ so
-# that `cargo clean` does not delete it; its build products, its results, and the bulk file it reads (arch: fragarach.layout).
+# that `cargo clean` does not delete it; the pinned bulk file of fragarach/split.json (arch: fragarach.layout). Its
+# outputs go to target/fragarach/.
 /.toolchain/
-/fragarach/build/
-/fragarach/results/
 /fragarach/inputs/*.jsonl.gz
 # Scryfall bulk downloads are cached in target/scryfall/ (scripts/scryfall_bulk.py).
 /data

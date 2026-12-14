@@ -7,14 +7,18 @@ the only thing missing. Then how far the commonest words would get, and random e
     python3 -I passes/explore/missing.py [words to show, default 60] [examples each, default 0]
 """
 import collections
+import os
 import random
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../harness"))
+from common import BUILD  # noqa: E402
 
 show = int(sys.argv[1]) if len(sys.argv) > 1 else 60
 each = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 
 why, text = collections.defaultdict(list), collections.defaultdict(list)
-for line in open("build/refused.tsv"):
+for line in open(os.path.join(BUILD, "refused.tsv")):
     card, reason, ability = line.rstrip("\n").split("\t")
     why[card].append(reason)
     if reason:
@@ -22,7 +26,7 @@ for line in open("build/refused.tsv"):
 fits = {c for c, rs in why.items() if not any(rs)}
 
 words = collections.defaultdict(set)
-for line in open("build/uses.tsv"):
+for line in open(os.path.join(BUILD, "uses.tsv")):
     card, place, word = line.rstrip("\n").split("\t")
     if word[0] not in "#{\"" and card in why:
         words[card].add(word)

@@ -1,18 +1,22 @@
 # The project's environment: sourced by bootstrap.sh, run.sh and bin/*, or by hand with `source env.sh`.
 # The only place that says where tools, caches and build products live. All of it is inside the repository:
-#   ../.toolchain/  installed tools, their caches and the Python packages (venv/), at the top of the tcgengine
-#   repository, outside target/ so that `cargo clean` keeps them (arch: fragarach.layout)     build/  everything derived
+#   ../.toolchain/        installed tools, their caches and the Python packages (venv/), at the top of the tcgengine
+#                         repository, outside target/ so that `cargo clean` keeps them (arch: fragarach.layout)
+#   ../target/fragarach/  everything derived: build/ (large, intermediate) and results/ (the numbers)
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TOOLS="$(cd "$ROOT/.." && pwd)/.toolchain"
+TOP="$(cd "$ROOT/.." && pwd)"
+TOOLS="$TOP/.toolchain"
+BUILD="$TOP/target/fragarach/build" RESULTS="$TOP/target/fragarach/results"
+mkdir -p "$BUILD" "$RESULTS"
 
 # Haskell: ghcup installs into $TOOLS/.ghcup; packages and cabal's configuration go to $TOOLS/cabal.
 export GHCUP_INSTALL_BASE_PREFIX="$TOOLS" CABAL_DIR="$TOOLS/cabal"
-CABAL_BUILD="$ROOT/build/cabal"
+CABAL_BUILD="$BUILD/cabal"
 
 # Python: uv's own interpreter and cache, never the system's or the user's.
 export UV_CACHE_DIR="$TOOLS/uv-cache" UV_PYTHON_INSTALL_DIR="$TOOLS/python" UV_PYTHON_PREFERENCE=only-managed
 export UV_PYTHON_INSTALL_BIN=0 UV_NO_CONFIG=1 UV_PROJECT_ENVIRONMENT="$TOOLS/venv"
-export PYTHONHASHSEED=0 PYTHONPYCACHEPREFIX="$ROOT/build/pycache"
+export PYTHONHASHSEED=0 PYTHONPYCACHEPREFIX="$BUILD/pycache"
 PY="$TOOLS/venv/bin/python"
 
 export PATH="$TOOLS/bin:$TOOLS/.ghcup/bin:$PATH"

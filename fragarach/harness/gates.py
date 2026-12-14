@@ -16,8 +16,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-SNAP = Path("build/snap")
-QUICK = Path("build/quick")
+from common import BUILD, RESULTS
+
+SNAP = Path(BUILD, "snap")
+QUICK = Path(BUILD, "quick")
 
 
 def passes_hash():
@@ -31,7 +33,7 @@ def passes_hash():
 def ir_files(dest: Path, ir: str):
     dest.mkdir(parents=True, exist_ok=True)
     for s in ("work", "dev"):
-        with open(f"build/cards_{s}.tsv") as i, open(dest / f"{s}.ir", "w") as o:
+        with open(Path(BUILD, f"cards_{s}.tsv")) as i, open(dest / f"{s}.ir", "w") as o:
             subprocess.run([ir, "write"], stdin=i, stdout=o, stderr=subprocess.DEVNULL, check=True)
 
 
@@ -39,18 +41,18 @@ def save(name: str, ir: str):
     d = SNAP / name
     shutil.rmtree(d, ignore_errors=True)
     ir_files(d, ir)
-    shutil.copytree("results", d / "results")
-    if Path("build/gen_work.txt").exists():
-        shutil.copy("build/gen_work.txt", d / "gen_work.txt")
+    shutil.copytree(RESULTS, d / "results")
+    if Path(BUILD, "gen_work.txt").exists():
+        shutil.copy(Path(BUILD, "gen_work.txt"), d / "gen_work.txt")
     (d / "passes.sha").write_text(passes_hash())
     print(f"saved {d}")
 
 
 def quick_cards(name: str):
-    rows = Path("build/cards_work.tsv").read_text(encoding="utf-8").splitlines(keepends=True)
+    rows = Path(BUILD, "cards_work.tsv").read_text(encoding="utf-8").splitlines(keepends=True)
     same = (SNAP / name / "passes.sha").exists() and (SNAP / name / "passes.sha").read_text() == passes_hash()
     if same:
-        now = set(Path("build/parsed_now_work.txt").read_text(encoding="utf-8").splitlines())
+        now = set(Path(BUILD, "parsed_now_work.txt").read_text(encoding="utf-8").splitlines())
         ids = {r.split("\t")[0] for r in rows if r.rstrip("\n").split("\t")[8] in now}
         rows = [r for r in rows if r.split("\t")[0] in ids]
     sys.stdout.writelines(rows)
@@ -126,7 +128,7 @@ def check(name: str, ir: str):
     for f in sorted((d / "results").glob("*")):
         if quick and f.name != "measure_work.json":  # the quick run writes no other result
             continue
-        old, new = numbers(f), numbers(Path("results") / f.name)
+        old, new = numbers(f), numbers(Path(RESULTS) / f.name)
         gone = [k for k in old if k not in new]
         if gone:  # a step that did not finish leaves its file empty or short (bin/gates stops there): never a pass
             gate(False, f"{f.name}: every number is measured again", f"{len(gone)} of {len(old)} missing, such as {gone[0]}")
@@ -157,7 +159,7 @@ def check(name: str, ir: str):
                 out[sort] = (n + 1, m + ok)
         return out
 
-    co, cn = cells(d / "gen_work.txt"), cells(QUICK / "gen_work.txt" if quick else Path("build/gen_work.txt"))
+    co, cn = cells(d / "gen_work.txt"), cells(QUICK / "gen_work.txt" if quick else Path(BUILD, "gen_work.txt"))
     both = set(co) & set(cn)
     old, new = by_sort(co, both), by_sort(cn, both)
     if quick:

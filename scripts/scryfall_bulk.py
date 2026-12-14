@@ -38,8 +38,18 @@ def bulk_path(kind):
     return path
 
 
-def records(kind):
-    with gzip.open(bulk_path(kind), 'rt') as f:
+def cached_path(kind):
+    """The newest bulk file of `kind` already in the cache, without any request; an error naming the script that
+    downloads it if there is none (for tools that must not reach the network, such as fragarach's harness)."""
+    have = sorted(f for f in os.listdir(CACHE) if f.startswith(kind + '-')) if os.path.isdir(CACHE) else []
+    if not have:
+        raise SystemExit(f'no {kind} bulk file in {CACHE}: run scripts/corpus.py once to download it')
+    return os.path.join(CACHE, have[-1])
+
+
+def records(kind, fetch=True):
+    """The records of a bulk file; `fetch=False` reads the cached one and never makes a request."""
+    with gzip.open(bulk_path(kind) if fetch else cached_path(kind), 'rt') as f:
         for line in f:
             if line.strip():
                 yield json.loads(line)

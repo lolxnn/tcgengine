@@ -454,14 +454,20 @@ Cards are divided so grammar work cannot fit what it is measured on:
 | dev | of the rest, the same rule with the second salt and 15 | numbers only; every tool prints counts, no text |
 | work | the remaining | grammar work reads it |
 
-`inputs/manifest.json` today pins the bulk file (path, sha256, byte count, Scryfall `oracle_cards` of 2026-11-30), the
-scope (`legalities.vintage` in legal or restricted: fragarach's own, not ours), and both salts; `inputs/split.tsv`
-(32,495 rows) is a never-changing cache of the rule. **Will be** `fragarach/split.json`: the two salts and rules; the
-table is dropped and a test pins the counts. The input becomes `scripts/corpus.py` (our scope, `cards.corpus`), but
-**the split is not redrawn** (owner, 2026-12-14): the final held-out measurement (D4) is taken on the split as drawn,
-over the pinned bulk file, and the split is then retired; after that the scope change moves no blind number.
+Built 2026-12-14 (merge step 3): `fragarach/split.json` holds the two salts and rules, and the pinned bulk file (path,
+sha256, Scryfall `oracle_cards` of 2026-11-30, 32,495 cards, 6,469 held out). `common.side(oracle_id)` applies the rules;
+the old table `inputs/split.tsv` matched it on all 32,495 rows and is dropped. The input is our corpus
+(`common.bulk()` reads `scryfall_bulk.cached_path('oracle_cards')`, never fetching; `common.in_scope` is
+`corpus.in_scope`, our scope, `cards.corpus`), or with `FRAGARACH_INPUT=pinned` the pinned file, checked by its sha256.
+On the pinned file our scope and fragarach's old one (`legalities.vintage` legal or restricted) select the same 32,495
+cards. Pending: a gate test that pins the counts on the pinned file (step 5).
 
-Blindness is mechanical, not honour: `common.bulk()` refuses an input that is not the pinned file; every dev/held-out
+**The split is not redrawn** (owner, 2026-12-14): the rule is the split, so a card new to the corpus falls on its side by
+the same salts and no card ever changes side. The final held-out measurement (D4) is taken on the split as drawn, over the
+pinned bulk file (`FRAGARACH_INPUT=pinned`), and the split is then retired; after that the scope change moves no blind
+number.
+
+Blindness is mechanical, not honour: the pinned input is checked by its sha256; every dev/held-out
 script prints numbers; `harness/convert.py` deletes the dev drafts and headers after counting; `tracker/build.py` writes
 work cards only. **Subtlety to keep in mind**: the lexicon is read from the text of work *and* dev (`train`), and from the
 structured fields of all three; held-out text never enters it. **Decided** (owner, 2026-12-14): before the final
@@ -525,7 +531,8 @@ downloaded by it.
 Built 2026-12-14 (merge step 2): `.toolchain/` is at the top of this repository, the venv inside it (`venv/`,
 `UV_PROJECT_ENVIRONMENT`), and `tcg fragarach setup` runs the bootstrap (a fresh install without HLS: 3.8 GB, about
 3 minutes, then about 6 minutes to build the Haskell dependencies on the first `build`). Will change: the build products
-move to `target/fragarach/` (step 3); the `duckdb` Python package is dropped (`tcg query` uses the DuckDB
+moved to `target/fragarach/build` and `target/fragarach/results` (step 3; `env.sh` sets `BUILD` and `RESULTS`,
+`harness/common.py` the same for Python, `passes.cabal` reads the generated Haskell from there); the `duckdb` Python package is dropped (`tcg query` uses the DuckDB
 binary, D8); the new-machine setup (`tools.*`) lists GHC, cabal, GF and the venv as optional, the way the XMage clone is.
 
 ## The entry and the harness {#fragarach.entry}

@@ -5,7 +5,7 @@ all in-scope cards: closed lists, not rules text. What needs Oracle text to find
 counter kinds, irregular plurals, symbols) is read from training cards only.
 """
 import collections, json, os, re, sys
-from common import GENERATED, SPLIT, bulk, in_scope, oracle_id, write_json
+from common import GENERATED, bulk, in_scope, oracle_id, side, write_json
 from oracle_text import strip_reminder
 
 SUPERTYPES = {'Basic', 'Legendary', 'Snow', 'World', 'Ongoing', 'Host', 'Elite'}
@@ -35,7 +35,6 @@ def plural_candidates(s):
 
 
 def build():
-    split = dict(l.rstrip('\n').split('\t') for l in open(SPLIT))
     types, supers, subs, names = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
     train = []
     for c in bulk():
@@ -52,7 +51,7 @@ def build():
                 (supers if w in SUPERTYPES else types)[w] += 1
             right = right.replace('Time Lord', 'Time_Lord')
             subs.update(w.replace('_', ' ') for w in right.split())
-        if split[oracle_id(c)] == 'train':
+        if side(oracle_id(c)) != 'heldout':   # train: work and dev
             train += [strip_reminder(t) for _, _, t in faces(c) if t]
     text = '\n'.join(train)
     # Keyword names by how training text uses them. An ability word is followed by a spaced dash; a

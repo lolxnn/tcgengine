@@ -4,13 +4,13 @@
 #                               is written, an ability a stage refused as `(unread stage (reasons) text)`
 #   bin/oracle say [TYPES] < IR an IR file back to the grammar's words, an ability a line; `;` lines for what is not said.
 #                               TYPES: oracle id, face from 1, type line (tab-separated), for "equipped creature"
-# Both need the compiled grammar, build/gf/Oracle.pgf (bin/build-grammar).
+# Both need the compiled grammar, $BUILD/gf/Oracle.pgf (bin/build-grammar).
 set -euo pipefail
 TYPES="${2:+$(cd "$(dirname "$2")" && pwd)/$(basename "$2")}"   # before the cd: a path given from the caller's folder
 cd "$(dirname "$0")/.."
 source ./env.sh
 P=passes
-PGF=build/gf/Oracle.pgf
+PGF=$BUILD/gf/Oracle.pgf
 [ -f "$PGF" ] || { echo "no $PGF: run bin/build-grammar" >&2; exit 2; }
 exe() { (cd "$P" && cabal build -v0 --builddir="$CABAL_BUILD" "exe:$1" >&2 && cabal list-bin -v0 --builddir="$CABAL_BUILD" "exe:$1"); }
 case "${1:-}" in

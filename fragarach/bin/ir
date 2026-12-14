@@ -1,7 +1,7 @@
 #!/bin/bash
 # The typed IR as files:
-#   bin/ir write < build/cards_work.tsv > FILE      bin/ir check < FILE      bin/ir test < build/cards_work.tsv
-#   bin/ir engine build/engine/headers_work.tsv < FILE      each card in the engine's card language
+#   bin/ir write < $BUILD/cards_work.tsv > FILE      bin/ir check < FILE      bin/ir test < $BUILD/cards_work.tsv
+#   bin/ir engine $BUILD/engine/headers_work.tsv < FILE      each card in the engine's card language
 source "$(dirname "$0")/../env.sh"
 P="$(cd "$(dirname "$0")/../passes" && pwd)"
 (cd "$P" && cabal build -v0 --builddir="$CABAL_BUILD" exe:ir >&2) || exit 1

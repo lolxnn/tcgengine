@@ -47,9 +47,10 @@ ERAS = [(2003, '1993-2002'), (2010, '2003-2009'), (2015, '2010-2014'), (2020, '2
 SCOPE = 'game:paper (legal:vintage OR restricted:vintage)'
 
 
-def paper_ids():
-    """Oracle ids with at least one paper printing (Scryfall's `game:paper`)."""
-    return {oracle_id(p) for p in scryfall_bulk.records('default_cards') if 'paper' in (p.get('games') or [])}
+def paper_ids(fetch=True):
+    """Oracle ids with at least one paper printing (Scryfall's `game:paper`); `fetch=False`: from the cached
+    printings, with no request."""
+    return {oracle_id(p) for p in scryfall_bulk.records('default_cards', fetch) if 'paper' in (p.get('games') or [])}
 
 
 def in_scope(c, paper):
