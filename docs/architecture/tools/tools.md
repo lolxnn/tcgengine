@@ -257,10 +257,12 @@ what needs judgement, and what a tool can generate it generates (`language.tools
 
 Status: **Built**: `.claude/tcg-plugins/plugins/tcg-lsp/.lsp.json` (a local plugin enabled in `settings.json`), `crates/tcg-lsp`.
 
-The agent's LSP tool is deferred and loaded once per session (`ToolSearch select:LSP`). Servers: rust-analyzer (`.rs`),
-typescript-language-server (`.ts`, `.mjs`, the `.svelte.ts` stores; no `.svelte` support: `rg`), pyright
-(`scripts/*.py`), and `tcg-lsp` for `.card` and `.sx`, a project binary at `target/release/tcg-lsp` (build it with
-`cargo build --release -p tcg-lsp`; it replaces itself with a rebuilt binary before the next message). The language
+The agent's LSP tool is deferred and loaded once per session (`ToolSearch select:LSP`). The repository's plugin
+(`.lsp.json`) defines one server: `tcg-lsp` for `.card` and `.sx`, a project binary at `target/release/tcg-lsp` (build it
+with `cargo build --release -p tcg-lsp`; it replaces itself with a rebuilt binary before the next message). The others
+come from the machine's own Claude Code setup, not from this repository (`tools.machine` lists what must be installed):
+rust-analyzer (`.rs`), typescript-language-server (`.ts`, `.mjs`, the `.svelte.ts` stores; no `.svelte` support: `rg`),
+pyright (`scripts/*.py`). The language
 server's requests are in `language.tools.lsp`.
 
 Trap: the hook's start message and the skills must stay true to each other; a change to what the hook allows is a change

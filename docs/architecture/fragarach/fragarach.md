@@ -406,7 +406,7 @@ file. The two must give the same card (measured at 15,272 of 15,272 work cards o
 harness comparison.
 
 **Output protocol.** For each card: a line `>> OID<TAB>ok` or `>> OID<TAB><reason of the refusal>`, then the card
-(`render`: S-expression, flat when under 100 characters, else broken). Refusal reasons are the backend's gap names.
+(`render`: S-expression, flat when up to 100 characters (`Engine.hs` line 33), else broken). Refusal reasons are the backend's gap names.
 
 #### Independence {#fragarach.engine.independence}
 

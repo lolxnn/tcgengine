@@ -66,8 +66,9 @@ Status: **Built**: `scripts/scryfall-import.py`; read by `crates/tcg-harness/src
 |---|---|---|
 | `cards/raw/<slug>--<oracle_id>.txt` | the Oracle fields of a card: name, layout, per face: mana cost, type line, P/T, loyalty, color indicator, Oracle text; keywords | the importer |
 | `cards/rulings/<same stem>.txt` | Scryfall's rulings, when there are any | the importer |
-| `cards/sets/<set>.tsv` | collector number, Oracle id, name, per set | the importer (and `corpus.py` for the store) |
-| `cards/images.tsv`, `cards/token-images.tsv` | image URLs for the web simulator | `scripts/scryfall-images.py`, `scripts/scryfall-token-images.py` |
+| `cards/sets/<set>.tsv` | collector number, Oracle id, name, per set | the importer (`corpus.py` writes the same format, but to `target/corpus/sets/`) |
+| `cards/images.tsv` | Oracle id, name, image URL for the web simulator | the importer (a set's printing), `scripts/scryfall-images.py` |
+| `cards/token-images.tsv` | token image URLs, keyed as the session knows them | `scripts/scryfall-token-images.py` |
 
 The raw file is the **input** of conversion: an author reads Oracle text and rulings from it, never from memory or a
 card file. It is also what `tcg check` compares a card file's printed fields against, and it is the card definition itself
@@ -125,7 +126,7 @@ Columns (`scripts/gaps.py`, `COLUMNS`; a row with a lost tab is an error):
 
 | Column | Meaning |
 |---|---|
-| `id` | stable: `layout/NAME`, `keyword/NAME`, `cost/SYMBOL`, `type/NAME` (**certain** gaps, generated from card data), `prose/NAME` (curated: a sentence or construct), `quarantine/NAME` |
+| `id` | stable: `layout/NAME`, `keyword/NAME`, `cost/SYMBOL`, `type/NAME` (**certain** gaps, generated from card data), `prose/NAME` (curated: a sentence or construct), `quarantine/NAME`. Curated rows also exist under other prefixes (`ability/`, `pattern/`, `pred/`, and `cost/` or `keyword/` rows not found from card data); the prefix is a convention, the id is what counts |
 | `status` | `open`, `built`, `quarantine` |
 | `rule` | the CR rule(s), checked with `cargo cr` |
 | `cost` | what building it takes: `prelude`, `ir-form`, `kernel`, `card-model`, or empty until classed |
@@ -145,7 +146,7 @@ How a gap is **opened**:
    (`CARD NAME`, `GAP_ID`, `CR RULES`, `SENTENCE`), with an existing id or `NEW:kind/name` named after the rules concept.
    Every missing construct of the card is listed, not only the first.
 2. The coordinator runs `python3 -I scripts/gaps.py register FILE`: each card's Oracle id joins the row's `blocked`
-   column, a `NEW:` id becomes a row (the rule number is checked with `cargo cr`). Without this step blocked cards exist
+   column, a `NEW:` id becomes a row with the report's rule number and sentence (the script does not check the rule: the author does, with `cargo cr`). Without this step blocked cards exist
    only in a report and the ranking undercounts them. The converter does not edit `gaps.tsv` (other agents work in parallel).
 3. Probe and census reports add rows through `gaps.py merge`, under canonical ids (`gap-aliases.tsv` records each merge
    decision), then `sync`.
@@ -160,7 +161,7 @@ built, so it classifies nothing until repaired (`gaps.py loose`). General or one
 recurring, 1 a one-off (skill `card-conversion`, section 13).
 
 How a gap is **closed**: build the construct (the ladder, `principles.composition`), convert the cards it was blocking, run
-`gaps.py sync`. A certain gap that no card has any more becomes `built` automatically; a curated row's status is set by hand.
+`gaps.py sync`. A certain-kind row that no card has any more becomes `built` automatically only when the language has the keyword (or models the layout); otherwise `sync` leaves it as it is, and a curated row's status is set by hand.
 `status: quarantine` rows stay (`cards.quarantine`). Rows are never deleted: a `built` row keeps its id so that a report,
 a commit message or a card's record that names it still resolves.
 
@@ -279,7 +280,7 @@ Traps:
 ## Scenarios as card evidence {#cards.scenarios}
 
 Status: **Built**: `cards/scenarios/*.sx`, `cards/scenarios/README.md` (the format, with its actions and assertions),
-`crates/tcg-harness/src/xmage.rs` (`run`, `parse_assert`, `Dialect::Scenario`), `scenarios::card_scenarios_pass` (the gate).
+`crates/tcg-harness/src/xmage.rs` (`run`, `parse_assert`, `Dialect::Scenario`), the test `card_scenarios_pass` in `crates/tcg-harness/tests/it/scenarios.rs` (run by the gate's tests).
 
 A scenario is a small scripted game with exact expected results, written for a card from **outside**: the author sees the
 Oracle text (`cards/raw`), the rulings (`cards/rulings`) and the rules (`cargo cr`), and **not the `.card` files**.

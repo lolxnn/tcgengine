@@ -113,8 +113,9 @@ once the answer is drawn: computing it for every option of every view was 58% of
 
 Status: **Built**: `web/src/lib/engine.ts`, `play.ts`, `game.svelte.ts` (`init`).
 
-- One engine per tab, loaded once, the first time a page under `/play` shows (`startPlay`, called from the layout
-  component, never from a `load`: a link's preload would run a `load`, and navigating must not start a download).
+- One engine per tab, loaded once, the first time a page under `/play` or `/decks` shows (`startPlay`, called from
+  those two layout components, never from a `load`: a link's preload would run a `load`, and navigating must not start
+  a download). The deck editor needs it because the card pool is the engine's.
 - `engineVersion()` is the first 8 bytes of SHA-256 over the wasm and the bundle. It is **the build id**: stored on every
   saved game, sent when joining a room. A change to a rule or a card changes it, which is the point (answers are indices
   into `legal()`, so another engine would not fail on an old answer, it would play another game).
@@ -221,9 +222,10 @@ Status: **Built**: `web/vite.config.ts`, `web/server.mjs`, `web/relay.mjs`, `web
 - **Environment**: `PORT`, `HOST`, `REPORTS_DIR`, `COMMIT`, `TURN_URLS`, `TURN_SECRET` (or `TURN_USERNAME` and
   `TURN_CREDENTIAL`), `NET_LOG_DIR`, `NET_LOG_DAYS`, and adapter-node's `ADDRESS_HEADER` and `XFF_DEPTH`. The Docker
   image's last stage runs `node server.mjs`; `compose.yaml` adds coturn.
-- **Scripts**: `scripts/web.sh` (dev, `build`, `preview`, `serve`). The gate, when `web/src` changed, runs
-  `svelte-check` and the simulated-peers test (`npm run test:net`), and `scripts/check.sh page` measures the table's
-  performance when a Chrome is present (`scripts/page-baseline.txt`).
+- **Scripts**: `scripts/web.sh` (dev, `build`, `preview`, `serve`). The gate, when the working tree has changes under `web/src`, `web/messages`, `web/vite.config.ts` or
+  `web/package.json` (and `svelte-check` is installed), runs `svelte-check` and the simulated-peers test
+  (`npm run test:net`); with the same condition and a Chrome (`$CHROME`, default `chromium`) it also runs the `page`
+  step, which measures the table's performance against `scripts/page-baseline.txt` (`scripts/check.sh page`).
 - **Messages**: Paraglide JS compiles `web/messages/en.json` into typed functions (`m.name({...})`), so a missing key is
   a type error `svelte-check` catches. The locale strategy is `localStorage`, browser preference, base locale: never the
   URL or a cookie. English only; new screens write their words as messages, and the game's own text (labels, the log)
@@ -236,7 +238,7 @@ Status: **Built**: `web/src/routes/`.
 | Route | Is | Engine |
 |---|---|---|
 | `/` | Landing: games to resume, links | not loaded |
-| `/decks`, `/decks/[id]` | The deck library and the editor | not loaded |
+| `/decks`, `/decks/[id]` | The deck library and the editor | starts loading (layout; the card pool is the engine's) |
 | `/play` | Resume, start a game (the setup), join a room | starts loading (layout) |
 | `/play/g/[id]` | A saved local game, reopened at its last answer | waits for it |
 | `/play/room#room=ID` | An online room: lobby, then the game | waits for it |
@@ -247,7 +249,8 @@ Status: **Built**: `web/src/routes/`.
 
 Rules that shape the routes (each is a trap if broken):
 
-- **The engine runs only under `/play`**, and nothing that navigates may start it (`load` functions read only route
+- **The engine runs only under `/play` and `/decks`** (the landing page and `/coverage` never load it), and nothing that
+  navigates may start it (`load` functions read only route
   parameters and write nothing; creating a game is a click handler). SvelteKit preloads a link's `load` when the
   pointer rests on it.
 - **Secrets stay in the fragment.** A room's id is what lets anyone join it, and a replay holds every deck and answer;

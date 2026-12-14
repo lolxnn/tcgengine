@@ -164,8 +164,8 @@ Status: **Built**: `db.rs` (`color_identity`, computed at database build; `CardD
 `cast/permissions.rs` (`commander_identity`).
 
 903.4. A card's identity is a bit set (W U B R G) computed **once per card when the database is built**. It is the colors
-of: every mana cost anywhere in the definition (mana cost, ability costs, keyword costs, mana it adds), hybrid and
-Phyrexian symbols (both colors), "one of" mana choices of fewer than five colors, `(mana-spent X COLOR)` symbols printed in
+of: every mana cost anywhere in the definition (mana cost, ability costs, keyword costs, mana it adds), hybrid
+symbols (both colors; a Phyrexian or two-brid symbol gives its one color), "one of" mana choices of fewer than five colors, `(mana-spent X COLOR)` symbols printed in
 its text, a color indicator or stated colors, and every other face (back face, Adventure, split halves: 903.4d-e).
 Not counted: tokens the card creates (their text is reminder text, 903.4c) and "one mana of any color" (no symbol).
 Recorded bound: a choice among fewer than five colors counts its colors.
@@ -396,7 +396,7 @@ Status: **Built** (as tests); the document is a **frozen record**, `docs/archite
 What it is: 41 hard interaction cases (C1 to C41), written before the kernel as paper traces from rulings, each with a verdict
 (needs only vocabulary, or a missing mechanism), and 15 findings (S1 to S15) that changed the design. It was the exit test of
 the design phase: with the findings applied, no catalog card needed a new mechanism. Its Oracle cards are listed in
-`cards/sets/stress.tsv` (oracle ids; two are invented test cards, no Oracle id).
+`cards/sets/stress.tsv` (oracle ids; C41's cards are invented and have no row).
 
 What the code has of it: **the catalog's traces are tests.** `tests/it/k3.rs` (projection, legality, costs, `Forbid`) and
 `k4.rs`, `k4_auras.rs`, `k4_counters.rs`, `k4_enters.rs`, `k4_lifetimes.rs`, `k4_rest.rs`, `k4_triggers.rs` (replacement,

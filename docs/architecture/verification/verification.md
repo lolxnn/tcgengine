@@ -93,9 +93,10 @@ itself), and says so in a comment. The rules leave a loop to the players (no loo
 `engine.api.limits`), so the agent is what stops it. `play_out` plays to the end and panics past `MAX_DECISIONS`
 (100,000) so that a loop fails at once naming its last decisions.
 
-`random_setup[_n]`: 40-card decks, 17 basic lands and 23 playable non-generated cards drawn at random from the whole
-pool; `random_commander_setup`: each player a random legendary creature and 99 cards (decks not checked: the pool can't
-build singleton decks of every identity). Setup data takes the player count and options: games with 2 to 6 players, under
+`random_setup[_n]`: 40-card decks, 17 lands and 23 spells (any land of the pool, not only basics) drawn at random from the
+playable, non-generated cards of the whole pool; `random_commander_setup`: each player a random legendary creature as
+commander and 99 cards made by repeating that player's random 40-card deck (decks not checked: the pool can't build
+singleton decks of every identity). Setup data takes the player count and options: games with 2 to 6 players, under
 each attack option (`Multiple`, `Left`, `Right`), with players conceding at random moments.
 
 What the property tests assert, per seed:
@@ -109,7 +110,8 @@ What the property tests assert, per seed:
 | `invalid_responses_change_nothing` | a wrong response or decision id errors and leaves `full_hash` unchanged |
 | `spectators_never_see_hidden_cards` | a spectator's view has no hand card; the player's own are visible |
 
-All of them run checked (`set_checked(true)`), so a random game also exercises every runtime invariant. A panic from
+The three random-game tests (`random_games_*`, `replays_round_trip_*`) run checked (`set_checked(true)`), so a random game
+also exercises every runtime invariant; the snapshot, invalid-response and spectator tests do not. A panic from
 inside a kernel check doesn't know its seed; `par_seeds` adds it.
 
 ### `par_seeds` and `TCG_SEEDS` {#verification.random.seeds}
@@ -126,7 +128,8 @@ The number of games is the test file's own `seeds(default)`: 30 (a few for the m
 default. Iterate at the default.
 
 Trap: a test that plays random games must set its own limits and never read a deadline from the clock. Determinism is
-the point: a failure is reproduced by its seed alone (`tcg run --seed N --checked`; `tcg stuck --seed N` replays a game
+the point: a failure is reproduced by its seed alone (`tcg run --seed N --stream 3 --checked`: the property tests use
+agent stream 3, the replay test 5, `tcg run` defaults to 1; `tcg stuck --seed N` replays a game
 that doesn't end and prints its last decisions; `tcg fired` reports which triggered abilities random games ever fired).
 
 ## Scenarios {#verification.scenarios}
@@ -228,7 +231,7 @@ with `(unsupported "why")` so the runner counts it instead of guessing. The clon
 committed): **without `tests.sx` the gate skips the ratchet silently** (`verification.gate`), as it skips a step whose
 toolchain is missing. A fresh machine needs the clone (`tools.*`).
 
-**Run.** `./target/release/tcg xmage` (about a third of a second). `--only S` (names containing S), `--show` (reasons, the
+**Run.** `./target/release/tcg xmage` (about 4 s: `time` on 2026-12-14, 1,960 tests run). `--only S` (names containing S), `--show` (reasons, the
 decision log of a failure, `UNUSED` answers), `--file F` (ours, Scenario dialect, no report). `scripts/xmage-pass.txt`
 (about 1,900 tests) is the ratchet's memory.
 
@@ -239,7 +242,7 @@ decision log of a failure, `UNUSED` answers), `--file F` (ours, Scenario dialect
 3. prints each known failure with its reason on every run, and a known failure that now passes (delete its line);
 4. if neither failed, rewrites `xmage-pass.txt` with every test that passes now (it only grows). **Commit it with the change.**
 
-Files, each `TEST<TAB>REASON` with `#` comments: `xmage-pass.txt` (names only); `xmage-known.txt` (45 lines: our bug
+Files, each `TEST<TAB>REASON` with `#` comments: `xmage-pass.txt` (names only); `xmage-known.txt` (42 entries: our bug
 not yet fixed, the reason says engine or runner); `xmage-disputed.txt` (the rule that XMage contradicts).
 
 ### How a failure is judged {#verification.xmage.judging}
@@ -256,7 +259,7 @@ decisions (`tcg xmage --only NAME --show`). Then exactly one of:
 | our bug, not fixed now | `xmage-known.txt`: `TEST<TAB>reason`. Allowed, listed on every run; delete the line when it passes |
 | XMage is wrong, or tolerates something illegal | `xmage-disputed.txt`: `TEST<TAB>rule and reason` (the rule number from `cargo cr`, and the ruling when there is one) |
 
-Never special-case the engine to pass a test. The disputed list is short on purpose (10 lines): each entry is a claim
+Never special-case the engine to pass a test. The disputed list is short on purpose (8 entries): each entry is a claim
 about the rules the owner can read. Examples of what it holds: XMage caps a player's tokens at 500 (701.7a sets no
 limit); XMage expects an older token name (111.4).
 
@@ -330,6 +333,8 @@ Status: **Designed**, owner, 2026-12-14 (review of this folder). Not built.
 - **The bench gets a step limit** (about 120 s), like every other step.
 - **CI runs the cheap steps too**: card lint, the code map and language reference checks, the card layout and the
   verification record, beside what it runs now (fmt as a check, clippy, tests, `cargo cr check`, golden wasm).
+- **Skips are loud**: a skipped step prints `SKIPPED: reason` and is counted in the summary (the XMage ratchet, the page
+  steps, and the agreement ratchet when it exists).
 
 ## The lint {#verification.lint}
 
@@ -381,7 +386,8 @@ random agent (seed 2026). Its `full_hash` must be the same on x86-64, aarch64 an
   hash must come back when the new field is removed. An unintended change is a determinism bug.
 - The gate step builds `tcg-golden` for `wasm32-unknown-unknown`, runs it native (`cargo run -p tcg-golden`) and under
   node (`scripts/golden-wasm.mjs` instantiates the module and reads `golden_word(0..4)`), and compares the two strings.
-- CI repeats both on each OS.
+- CI: the pin runs in `cargo test` on both OSes (x86-64 and aarch64); the wasm32 build and native == wasm comparison run
+  once, in the `wasm32` job on Linux.
 
 The pin is the whole state hash: any rules-visible change to `Core` shows here. That is its purpose and its cost, so a
 change to hashed state is always a re-pin plus a sentence in the commit.

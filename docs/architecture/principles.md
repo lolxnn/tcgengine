@@ -253,7 +253,9 @@ Scryfall importer sends a generic client name, requests the bulk files once, and
 ## How work is ordered {#principles.ordering}
 
 Status: **Built** as policy. The plan of record is `docs/MASTER_PLAN.md`; the ordering rules that outlive plans are in
-`docs/ROADMAP.md` ("How work is ordered"). Not restated here beyond the reasons.
+`docs/ROADMAP.md` ("How work is ordered" has the plan first, a missing piece built when cards need it, XMage, the gate). Items 3 (classify first) and 4
+(the calibration slot) are the owner's ordering decision of 2026-11-23 and are **not written in `docs/ROADMAP.md` or
+`docs/MASTER_PLAN.md` today** (the plan has "Step 7. Classify the gaps", done, and the stop rule, not a per-session slot).
 
 1. **The master plan sets the order.** Currently: the final leg, converting the corpus by Commander play rank
    (`edhrec_rank`), in batches, each with a blind check and a stop rule.

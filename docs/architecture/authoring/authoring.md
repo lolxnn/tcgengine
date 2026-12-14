@@ -307,7 +307,7 @@ by the rules. Skipped without the toolchain, as the XMage ratchet is, and the sk
 Why: it turns every future change of the compiler or of a card into a check against the other, so that neither drifts
 unnoticed; a difference not yet judged is a gate failure, which is a work item and not a mood.
 
-Judging the first set of differences (about 490 cards, steps 7 of the plan) is where old escapes are found. A difference
+Judging the first set of differences (about 490 cards, step 7 of the plan) is where old escapes are found. A difference
 that is **our** card wrong is an escape: it is fixed and counts against the escape rule. A difference that is
 fragarach wrong becomes a backend or core fix **by class**, never by card (`principles`).
 
