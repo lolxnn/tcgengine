@@ -1,6 +1,6 @@
 // Trystero's signalling relay at /relay on an existing HTTP server (server.mjs in production, the
 // Vite dev and preview servers in development): it introduces the browsers of a room to each other,
-// keeps nothing and sees no game (docs/architectures/multiplayer.md). Only upgrades to /relay are
+// keeps nothing and sees no game (arch: web.online.server). Only upgrades to /relay are
 // taken: a `ws` server attached with `server` answers every other path's upgrade with a 400, which
 // would cut Vite's own hot-reload socket.
 import { createWsRelayServer } from '@trystero-p2p/ws-relay/server';

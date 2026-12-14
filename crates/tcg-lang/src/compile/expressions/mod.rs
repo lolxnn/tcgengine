@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §7): Atoms.
+//! Expressions (arch: language.ir.families): Atoms.
 //!
 //! Here the atoms (`this`, `x`, `it`, `you`, …), bindings and selectors, and the dispatcher of a list form
 //! to its subfamily, one file each (the headings of the language reference); predicates are in

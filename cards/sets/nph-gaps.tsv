@@ -1,4 +1,4 @@
-# oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (all of Magic)	class
+# oracle_id	name	vocabulary gap (arch: cards.gaps)	Oracle pattern (regex)	cards with it (all of Magic)	class
 0ca233f4-1b7f-4807-ab6e-2b1f5439b3db	Karn Liberated	very problematic: restarts the game (docs/corpus/problematic-cards.md)	restart the game	1	one-off
 ea393815-0202-4edc-aa1e-6885fe9b20ab	Apostle's Blessing	a resolution choice between a color and a card type (protection from artifacts or a color)	protection from artifacts or from the color of your choice	3	recurring
 0297eeb2-47ec-4f9a-b1ad-4e7286994f00	Cathedral Membrane	the creatures it blocked this combat (509.1)	it blocked this combat	1	one-off

@@ -1,9 +1,9 @@
-//! Deterministic foundations of the engine (v0.5 B.2 P4, P12; §9.1 Crates).
+//! Deterministic foundations of the engine (arch: principles.determinism, engine.foundations).
 //!
 //! - [`Pcg64`]: PCG XSL-RR 128/64 (pcg-c `setseq`), with Lemire's unbiased bounded sampling and a
 //!   Fisher–Yates shuffle. Pinned by the pcg-c reference output and by vectors from an
 //!   independent reference implementation.
-//! - [`SipHasher128`]: SipHash-2-4 with 128-bit output (v0.5 Q18), pinned by the reference
+//! - [`SipHasher128`]: SipHash-2-4 with 128-bit output (arch: engine.foundations.siphash), pinned by the reference
 //!   implementation's vectors.
 //! - [`Sink`] / [`Canon`]: canonical encoding (fixed little-endian widths, no `usize`), the input
 //!   of every hash.

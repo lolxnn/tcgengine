@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): Abilities: layer 6 (613.1f).
+//! Modifications (arch: language.ir.families): Abilities: layer 6 (613.1f).
 
 use super::*;
 
@@ -42,7 +42,7 @@ pub(super) fn modification_abilities(head: &str, x: &Sx, l: &[Sx], cx: &mut Cx) 
             } else {
                 // An inline quoted ability: hoisted into a definition of this card, closed
                 // over `granter` (this effect's source) and every binding in scope, which
-                // become its parameters (docs/architectures/granting-abilities.md).
+                // become its parameters (arch: variants.grants.args).
                 let mut params: Vec<(String, Ty)> = vec![("granter".to_string(), Ty::Object)];
                 let mut args: Vec<Expr> = vec![Expr::This];
                 let mut seen: Vec<&str> = Vec::new();

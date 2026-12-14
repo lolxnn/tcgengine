@@ -1,7 +1,6 @@
-//! IR v2 card definitions (`docs/architectures/ir-v2.md`).
+//! IR v2 card definitions (arch: language.ir-and-compiler).
 //!
-//! Characteristics (ir-v2 §4) and, from K2, programs ([`prog`]): spell and activated abilities.
-//! Triggered, static and keyword abilities arrive in K3–K4.
+//! Characteristics (arch: language.ir.card-file) and programs ([`prog`]): spell, activated, triggered, static and keyword abilities.
 
 #![no_std]
 #![forbid(unsafe_code)]
@@ -304,7 +303,7 @@ impl ManaCost {
     }
 }
 
-/// One card (ir-v2 §4); a double-faced card's back face is `back` (712).
+/// One card (arch: language.ir.card-file); a double-faced card's back face is `back` (712).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub struct CardDef {
     pub name: String,

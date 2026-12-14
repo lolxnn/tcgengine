@@ -362,6 +362,93 @@ rediscover:
 - **Played** (`Played.svelte`): what came and went from the stack without the player seeing it there is shown for a
   moment in the stack's place, from `recent` (`kind`, `name`, `who`, `targets`), never repeated if still on the stack.
 
+### Layout principles {#web.table.layout}
+
+Status: **Built**: `web/src/lib/kit/tokens.css`, `web/src/app.css`, `web/src/components/table/Table.svelte`.
+
+How every screen sizes itself; no screen gets a rule of its own for "small".
+
+- **The container decides, not the device.** A part is as big as its content needs within what its container gives it;
+  where it changes shape it asks its own container (`container-type`, `@container`, `cqi`/`cqb`): the game (`game`), the
+  board, a pane, the hand row, a dialog's body, a page's column. The viewport is asked only for what is placed against
+  it (dialogs, sheets) and for the device (`pointer`, `hover`, reduced motion). The Dialog's own width query is the only
+  width query of the kit.
+- **One scale.** Space, type, control heights (`--control-h`, bigger under `pointer: coarse`) and radii are tokens in
+  `tokens.css`; no length in a component that is not a token or derived from its container.
+- **The card is the table's unit**: a width and `--card-ratio`; piles, the stack, zone thumbnails and menus are sized in
+  cards, and a card's width comes from its pane.
+- **CSS is in layers** (`reset, tokens, kit, game, page`), and `app.css`'s global classes are in a `legacy` layer, so a
+  component's rule wins over them without `!important`.
+
+### The table's regions {#web.table.regions}
+
+Status: **Built**: `web/src/components/table/Table.svelte`, `Seat.svelte`, `PlayerHeader.svelte`, `StackPanel.svelte`,
+`AskBar.svelte`, `web/src/lib/kit/Split.svelte`, `Scroller.svelte`, `cssValue.svelte.ts`, `web/src/lib/table.svelte.ts`.
+
+One grid: the top bar; the board and, when open, a docked side panel (log, settings); the hand row; the history or
+watching bar. A region costs what its content needs and the player chooses the rest (shares: `web.table`).
+
+- **The side panel** docks beside the table and the board gives it room; a game container under 66rem opens it as a bottom
+  sheet instead (one component, two placements: `Panel`).
+- **The top bar** is a container; its parts drop in order as it narrows: the last event, then the phases down to the
+  current one, then the buttons to icons. The online state is a dot on the room button; the online bar under it exists
+  only when there is something to do.
+- **A pane is a size container.** The player's header has two forms of one markup, chosen by the pane's shape in CSS
+  (Seat sets `--ph-axis`, PlayerHeader follows it with `cssValue`, never `:has()`): the **strip** at the start edge
+  (avatar, life, zones, counted mana, marks) when the pane is wide and tall enough, the **line** at the outer edge
+  otherwise. The line never scrolls; what does not fit wraps, the mana first. Under 30rem of pane it is one line.
+- **The opponents' row** scrolls one pane per view, with snapping, when they do not fit at a usable card size, with scroll
+  markers shown only while it scrolls (`scroll-state(scrollable: inline)`).
+- **The stack is a region of the board**, never over it: a column at the board's end edge, or a one-line band under the
+  players on a board under 36rem; always there, empty it says so.
+- **One surface**: every region is `--surface-1`, the boundaries are the handles' lines.
+- **One scroll policy**: every region that scrolls uses `Scroller` (thin scrollbar in its own gutter, edge fade while more
+  continues); none hides its scrollbar.
+
+### Phones {#web.table.phones}
+
+Status: **Built**: `web/src/components/table/Table.svelte`, `PlayerHeader.svelte`, `StackPanel.svelte`, `AskBar.svelte`,
+`OnlineBar.svelte`, `TopBar.svelte`.
+
+The rule: what is always the same costs a line at most; what needs reading or a decision gets the room when it is there;
+what is given back goes to the cards. All by container queries on `game`, `board`, `handrow` and `pane`.
+
+- **Upright** (game under 36rem wide): your header moves under your hand (`--me-header: foot`, read by Table with
+  `cssValue`), so your pane is all battlefield; the stack is a band of 2.25rem (the top object as a thumbnail, its name and
+  target, then the rest), its default share nothing past its floor; the ask bar is the question on one line, its
+  explanation only when it is not the usual one, and the answers in one row (no key names on touch).
+- **Sideways** (game under 30rem tall): the ask bar beside the hand is one line plus one row of answers, so the hand row
+  is small and the board takes the rest.
+- **Open**: a sideways pane still spends its header's line (the strip needs 13rem of height).
+
+### What floats and the motion layer {#web.table.floats}
+
+Status: **Built**: `web/src/components/Overlays.svelte`, `CardPreview.svelte`, `RuleChip.svelte`, `web/src/lib/kit/Menu.svelte`,
+`Dialog.svelte`, `Panel.svelte`, `web/src/lib/zoom.ts`, `web/src/lib/fx.ts`, `web/src/app.css`.
+
+- **Menus, the side preview, the rule chip, the coverage tips and search results are popovers anchored to what opened
+  them** (`anchor-name`, `position-area`, `position-try-fallbacks: flip-*`); CSS places them and keeps them on screen,
+  not script. A dialog is a `<dialog>`, centred on a wide window and a bottom sheet on a narrow one; its body is a
+  container, so a choice of cards lays out by the dialog's size. Toasts are manual popovers.
+- **The card zoom** keeps its placement in script, because it is the game's motion (rises out of the card, glides
+  between cards). On touch a tap opens the card sheet and a long press shows the zoom until the finger lifts (`zoom.ts`).
+- **The motion layer** (`#fx`, `fx.ts`): ghosts of cards, a blow's flyer and sparks, floating numbers, targeting arrows
+  and a dragged card share one fixed box over the game and under the top layer, with their own small stacking order, so a
+  dialog always covers it. All motion scales by the animation setting and stops for reduced motion.
+
+### Pages outside the game and how layout is checked {#web.table.pages}
+
+Status: **Built**: `web/src/lib/kit/Page.svelte`, `web/src/routes/dev/sizes/+page.svelte`, `web/src/routes/dev/table/+page.svelte`.
+
+- **`Page`** is a centred column (a container named `page`, `max-inline-size` in `ch`, safe-area padding); lists and
+  galleries are `auto-fill` grids of `minmax(min(100%, …), 1fr)`, and headers wrap their actions under the title. The
+  setup, decks and coverage pages use only this. Kit controls take their height from `--control-h`, an icon-only button
+  is square, and a group of controls wraps.
+- **`/dev/sizes`** shows any page at many window sizes at once (each frame its own viewport, from a small phone upright
+  and sideways to an ultrawide); "Find overflow" lists what sticks out of a window, is cut off or squeezed. With
+  `/dev/table` (the real table on a made-up state of up to six seats) it is where a layout change is looked at before it
+  is committed.
+
 ## Bug reports {#web.reports}
 
 Status: **Built**: `web/src/components/Report.svelte`, `web/src/routes/api/report/+server.ts`, `scripts/reports.py`,
@@ -566,7 +653,7 @@ Status: **Built**: `web/src/net/sim/`, `scripts/online-e2e.mjs`.
 
 ## What is designed and not built {#web.designed}
 
-Status: **Deferred** (owner, 2026-12-14: no current need). Decided 2026-11-26 in `docs/architectures/web.md` (the
+Status: **Deferred** (owner, 2026-12-14: no current need). Decided 2026-11-26 in `docs/archive/architectures/web.md` (the
 record); none of these exists in the code, checked 2026-12-14. **Peer-to-peer play with a shared history
 (`web.online`) is the final form of online play**; the authoritative server below is deferred with the rest, and
 `engine.api.views` stays its contract should it ever be built.

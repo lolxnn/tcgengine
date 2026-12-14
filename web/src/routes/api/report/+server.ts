@@ -1,5 +1,5 @@
 // Bug reports from the page (the Report button): POST /api/report with a JSON body is saved as
-// <time>-<words>.json, with the commit the server runs from (docs/architectures/web.md §2).
+// <time>-<words>.json, with the commit the server runs from (arch: web.reports).
 //   - `vite dev`: in reports/ at the repository root, as always.
 //   - A deployed server: only when REPORTS_DIR names a directory, within a size and a rate limit.
 //     Otherwise it answers 501 and the page downloads the report as a file instead.

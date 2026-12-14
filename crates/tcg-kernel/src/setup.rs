@@ -1,4 +1,4 @@
-//! Game setup and limits (v0.5 §5.12).
+//! Game setup and limits (arch: engine.api.setup, engine.api.limits).
 
 use alloc::vec::Vec;
 
@@ -25,7 +25,7 @@ pub struct Limits {
 }
 
 impl Default for Limits {
-    /// v0.5 §5.12 starting defaults.
+    /// arch: engine.api.limits starting defaults.
     fn default() -> Self {
         Limits { max_objects: 65_536, max_magnitude: (1 << 31) - 1, max_batches_per_turn: 100_000, max_turns: 1_000 }
     }
@@ -93,7 +93,7 @@ pub struct Options {
     pub scenario: bool,
 }
 
-/// 903: the Commander variant's settings (docs/architectures/commander.md).
+/// 903: the Commander variant's settings (arch: variants.commander).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct CommanderOptions {
     /// 903.7: each player's starting life total.
@@ -126,7 +126,7 @@ pub enum SetupError {
     /// Fewer than two or more than 64 players.
     PlayerCount,
     UnknownCard(CardId),
-    /// The card uses rules the engine doesn't implement (capability gate, v0.5 B.12).
+    /// The card uses rules the engine doesn't implement (capability gate, arch: engine.db.gate).
     Unsupported(CardId),
     /// A scenario permanent that isn't a permanent card.
     NotAPermanent(CardId),

@@ -2,7 +2,7 @@
 import type { Effects } from './animate';
 import type { Chance } from './types';
 
-/** The game's motion layer (web.md §6.4): one box over the game, under the top layer (a dialog
+/** The game's motion layer (arch: web.table.floats): one box over the game, under the top layer (a dialog
  * covers it), holding everything the animations draw over the table: ghosts of cards, a blow's
  * flyer and sparks, the arrows, the banner, floating numbers, a dragged card. Their order inside
  * it is app.css's (`#fx > …`), small numbers in their own stacking context, not a contest with the

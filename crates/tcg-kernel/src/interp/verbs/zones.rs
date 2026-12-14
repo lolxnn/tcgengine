@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3), zones: moving objects, and what an entering permanent is given (400, 614.1c).
+//! Verbs (arch: engine.interp.verbs), zones: moving objects, and what an entering permanent is given (400, 614.1c).
 
 use super::*;
 

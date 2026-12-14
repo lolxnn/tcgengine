@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): Power and toughness: layer 7 (613.4).
+//! Modifications (arch: language.ir.families): Power and toughness: layer 7 (613.4).
 
 use super::*;
 

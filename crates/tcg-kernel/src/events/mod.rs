@@ -1,5 +1,5 @@
-//! Events: the only way the game changes (v0.5 §5.3). Each kind has a CR-defined unit
-//! (§5.3.1). Proposed events are wrapped in an [`EventEnv`] and applied in batches by the
+//! Events: the only way the game changes (arch: engine.events). Each kind has a CR-defined unit
+//! (arch: engine.events.kinds). Proposed events are wrapped in an [`EventEnv`] and applied in batches by the
 //! `Propose` frame.
 
 use alloc::boxed::Box;
@@ -40,8 +40,8 @@ impl Position {
     }
 }
 
-/// Why an event happens (v0.5 §5.3.3; S10). Keyword actions are moves with their cause
-/// (v0.5 §5.3.1).
+/// Why an event happens (arch: engine.events.envelope; S10). Keyword actions are moves with their cause
+/// (arch: engine.events.kinds).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Cause {
     /// A turn-based action or rules procedure.
@@ -306,7 +306,7 @@ pub enum Event {
         slot: u16,
         target: TargetChoice,
     },
-    /// A header binding of a spell or ability on the stack (a cost's result, ir-v2 §6.2).
+    /// A header binding of a spell or ability on the stack (a cost's result, arch: language.ir.bindings).
     Bound {
         object: ObjectId,
         slot: u16,
@@ -780,7 +780,7 @@ pub enum Event {
         card: ObjectId,
         on: ObjectId,
     },
-    /// 613.1b, v0.5 §5.3.5: the projected controller changed (from the projection diff; not
+    /// 613.1b, arch: engine.events.pipeline: the projected controller changed (from the projection diff; not
     /// replaceable).
     ControlChanged {
         object: ObjectId,
@@ -819,11 +819,11 @@ pub enum Event {
     },
 }
 
-/// The envelope of every proposed and applied event (v0.5 §5.3.3).
+/// The envelope of every proposed and applied event (arch: engine.events.envelope).
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct EventEnv {
     pub id: EventId,
-    /// Simultaneity (v0.5 §5.3.1).
+    /// Simultaneity (arch: engine.events.kinds).
     pub batch: BatchId,
     /// The originally proposed event this one descends from (614.5); itself while nothing is
     /// replaced (replacement arrives in K4).

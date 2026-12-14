@@ -1,4 +1,4 @@
-//! Procedures as frames on the one continuation stack (v0.5 §5.2).
+//! Procedures as frames on the one continuation stack (arch: engine.turn.frames).
 //!
 //! A frame changes the game only by proposing events (a `Propose` child frame) and asks players
 //! only through a decision. `step` advances the top frame; `handle` feeds a response to the frame
@@ -79,7 +79,7 @@ pub(crate) enum Frame {
     CommandReturn {
         object: ObjectId,
     },
-    /// v0.5 §5.3.2: one batch of simultaneous events through the replacement step.
+    /// arch: engine.events.propose: one batch of simultaneous events through the replacement step.
     Propose(Box<ProposeFrame>),
     /// 508.1
     Attackers {
@@ -139,7 +139,7 @@ pub(crate) enum Frame {
         /// The log's length as it began to resolve: what it did "this way" comes after.
         began: usize,
     },
-    /// A program running (v0.5 §5.7.4).
+    /// A program running (arch: engine.interpreter).
     Program(Box<ProgFrame>),
     /// 603.3: put pending triggered abilities on the stack; `choices`: a pending order decision.
     Triggers {
@@ -830,7 +830,7 @@ pub(crate) fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
 }
 
 // -------------------------------------------------------------------------------------------
-// After a batch (v0.5 §5.3.2 steps 4 and 6)
+// After a batch (arch: engine.events.pipeline, steps 4 and 6)
 
 /// The one-way conditions in a program's `effect` statements (S4).
 pub(crate) fn whiles(stmts: &[tcg_ir::Stmt], out: &mut Vec<tcg_ir::Expr>) {

@@ -96,7 +96,7 @@ export interface Room {
   connected(): ReadonlySet<string>;
   /** Caught up with the peers since joining (sync.ts): until then, this page writes no entry. */
   ready(): boolean;
-  /** How each peer is connected, and what failed (multiplayer.md §1). */
+  /** How each peer is connected, and what failed (arch: web.online.rooms). */
   net(): Promise<Net>;
   /** Writes an entry of this player's (signed, saved, then sent); its id at once. */
   write(e: Omit<Entry, 'id' | 'author'>): string;
@@ -104,7 +104,7 @@ export interface Room {
   settled(): Promise<void>;
   setMember(m: Member): void;
   onChange(f: () => void): void;
-  /** A record refused: forged, or not its writer's (multiplayer.md section 2). */
+  /** A record refused: forged, or not its writer's (arch: web.online.history). */
   onRefused(f: (r: Refusal) => void): void;
   leave(): Promise<void>;
 }
@@ -119,7 +119,7 @@ export const newId = (): string => {
 
 interface Ice {
   iceServers: { urls: string | string[]; username?: string; credential?: string }[];
-  /** The server keeps the connection log (multiplayer.md): the page reports to /api/net. */
+  /** The server keeps the connection log (arch: web.online.server): the page reports to /api/net. */
   log: boolean;
   ip: string;
 }

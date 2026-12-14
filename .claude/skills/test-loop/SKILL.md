@@ -57,7 +57,8 @@ let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
   run.
 - The default is a quarter of the hardware threads, which keeps the reading steady (about 1.5%
   spread). More threads lower the boost clock and add noise.
-- Kernel counters per decision go to stderr.
+- Kernel counters per decision go to stderr, only when nonzero (they are counted in a `TCG_TRACE`
+  build, `crates/tcg-cli/src/main.rs`).
 - `scripts/check.sh bench [--save]` compares against `scripts/bench-baseline.txt`. The check
   fails below 85% of the baseline. Only `--save` with a reason recorded in the file's comments.
 - The bench builds its own binary without incremental codegen (`target/bench/release/tcg`). The
@@ -69,7 +70,8 @@ let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
 ## The gate (before every commit)
 
 `scripts/check.sh commit` runs, in this order: the code map check, the language
-reference check, the card lint (`scripts/card-lint.py`), fmt (it formats the code), the card
+reference check, the card lint (`scripts/card-lint.py`), the file sizes (a warning only), the card
+images (`scripts/scryfall-images.py --check`), fmt (it formats the code), the card
 layout, the verification record (`tcg verify gate --check`: every card's current hash has a gate
 row in `cards/verify/`; after changing a card, the prelude or the IR, run
 `./target/release/tcg verify gate --write` and commit the new file; `cards/verify/README.md`),
@@ -91,10 +93,11 @@ independently of us. They are a strong outside check, **not the specification**.
   `magefree/mage` in `target/xmage/repo` (only
   `Mage.Tests/src/test/java/org/mage/test/cards`) into `target/xmage/tests.sx`. Without that
   file the gate skips the ratchet step.
-- **Run.** `./target/release/tcg xmage` takes about 0.3 s and writes `target/xmage/report.tsv`.
+- **Run.** `./target/release/tcg xmage` takes about 4 s and writes `target/xmage/report.tsv`.
   Each test is one of: pass, fail, error (a panic, with its message), ambiguous (the runner
-  guessed a target), disputed, missing (a card isn't playable yet), unsupported (the translator
-  can't express the test).
+  guessed a target), missing (a card isn't playable yet), unsupported (the translator
+  can't express the test). "Disputed" is not a runner outcome: `tcg xmage` applies it to a Fail
+  whose test is listed in `scripts/xmage-disputed.txt` (`arch: verification.xmage.outcomes`).
 - **One test.** `./target/release/tcg xmage --only NAME --show` prints why it failed and its
   decisions (`asked: turn step player label -> answer`), and for every test the answers it
   scripted that were never asked for (`UNUSED`; the run summary counts them; reported, not

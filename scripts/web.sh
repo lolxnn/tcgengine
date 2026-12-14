@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build and run the simulator (web/, SvelteKit: docs/architectures/web.md). The engine as wasm, the
+# Build and run the simulator (web/, SvelteKit: arch: web). The engine as wasm, the
 # card pool bundle and the rules text go to web/src/lib/assets/ (the page imports them, so their
 # names carry a hash); the messages are compiled; then the dev server (hot reload, the relay at
 # /relay, reports kept in reports/).

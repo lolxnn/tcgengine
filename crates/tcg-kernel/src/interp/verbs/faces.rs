@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3), faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
+//! Verbs (arch: engine.interp.verbs), faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
 
 use super::*;
 

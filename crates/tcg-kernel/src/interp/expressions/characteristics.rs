@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §7): Characteristics and counters: power, mana value, colors, types, names, devotion.
+//! Expressions (arch: engine.interp.expressions): Characteristics and counters: power, mana value, colors, types, names, devotion.
 
 use super::*;
 

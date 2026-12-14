@@ -1,4 +1,4 @@
-// The game on the board, kept in the game store (docs/architectures/web.md §5.2): created when a game
+// The game on the board, kept in the game store (arch: web.store): created when a game
 // starts here, written after every answer, reopened by /play/g/[id]. One tab at a time holds a game
 // (a Web Lock); the write itself is guarded, so two tabs can never fork it.
 //

@@ -1,4 +1,4 @@
-//! K4 exit scenarios, part 1: the replacement step (v0.5 §5.3.2). Expected results are the
+//! K4 exit scenarios, part 1: the replacement step (arch: engine.events.propose). Expected results are the
 //! stress catalog's traces, confirmed by rulings.
 
 use tcg_harness::{Driver, P0, P1, Spec, scenario};

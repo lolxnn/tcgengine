@@ -1,4 +1,4 @@
-//! K4 exit scenarios, part 3a: durations and links (v0.5 §5.5.4). Expected results are the stress
+//! K4 exit scenarios, part 3a: durations and links (arch: engine.events.pipeline). Expected results are the stress
 //! catalog's traces, confirmed by rulings.
 
 use tcg_harness::{Driver, P0, P1, Spec, scenario};

@@ -50,7 +50,7 @@
 
 <style>
   /* A container (`topbar`): as it narrows, it drops what matters least, in order, each by its own
-     width (web.md §6.4): the last event (it is in the log), then the phases other than the current
+     width (arch: web.table.regions): the last event (it is in the log), then the phases other than the current
      one (PhaseBar.svelte), then the buttons' words. As tall as its buttons and its padding. */
   .bar {
     container: topbar / inline-size;

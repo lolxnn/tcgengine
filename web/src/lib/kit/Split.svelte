@@ -1,6 +1,6 @@
 <script lang="ts" generics="Id extends string">
   // Regions side by side (or one under another), a handle between each two: how every region of the
-  // game screen is laid out and resized (docs/architectures/web.md §6.4, "The table's regions").
+  // game screen is laid out and resized (arch: web.table.regions).
   //
   // - Each region is a grid track `minmax(FLOOR, SHARE fr)`. The FLOOR is CSS: `--floor-<id>` (else
   //   `--floor`, else 0), set by the parent from what the region's content needs at least. The SHARE is

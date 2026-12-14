@@ -1,4 +1,4 @@
-//! Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events
+//! Event patterns (arch: language.ir.families): what a triggered ability, a replacement or a count of events
 //! looks for.
 
 use super::*;
@@ -16,7 +16,7 @@ pub(super) fn head_is(x: &Sx, h: &str) -> bool {
 //: (permanents (and creature (supertype legendary) attacking other))))`; "during your untap step"
 //: is `:when (and (your-turn) (during untap))`. Triggered, delayed triggered abilities and trigger
 //: modifiers only: a replacement, a prohibition or a count of past events refuses it.
-/// An event pattern (ir-v2 §9). Names it binds are visible to the rest of the rule. Positional
+/// An event pattern (arch: language.ir.families). Names it binds are visible to the rest of the rule. Positional
 /// arguments: `(draws [NAME] PLAYERS)`, `(moves NAME [PRED] :from Z :to Z)`,
 /// `(dealt-damage [:source (NAME PRED)] [:to-player (NAME PLAYERS)] [:to-object (NAME PRED)] [:amount NAME])`.
 pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {

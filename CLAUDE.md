@@ -10,9 +10,7 @@ the rules but no card.
 |---|---|
 | What is being worked on now: the plan of record and its status | `docs/MASTER_PLAN.md` (the final leg; read it first) |
 | Where the project is, open items outside the plan, how work is ordered | `docs/ROADMAP.md` |
-| What is implemented, with evidence (2026-12-01) | `docs/reports/2026-12-01-implementation-facts.md` |
-| How the engine is designed (cited from code by section: "v0.5 §5.3.2") | `docs/architectures/v0.5.md` |
-| How the card language is designed (cited as "ir-v2 §6") | `docs/architectures/ir-v2.md` |
+| How everything is designed and why: engine, language, cards, authoring, fragarach, verification, tools, web, variants, principles | `docs/architecture/` (start at its `README.md`; cited from code by section id: `arch: engine.events.batch`) |
 | Where a piece of code lives | `docs/code-map.md` (generated: `python3 -I scripts/code-map.py`) |
 | How to convert a card, and how to choose between forms | skill `card-conversion` |
 | What one form of the card language means, its options, a card using it | `python3 -I scripts/lang-ref.py NAME`; all documented forms: `docs/language-reference.md` (generated) |
@@ -20,16 +18,14 @@ the rules but no card.
 | How to build, test, bench and pass the commit gate; the XMage ratchet | skill `test-loop` |
 | How to find and change code (LSP, ast-grep, rg as the fallback) | skill `code-search` |
 | What blocks which cards | `cards/gaps.tsv` (`scripts/gaps.py`) |
-| Cards left out on purpose | `docs/corpus/problematic-cards.md` |
-| Granted abilities, the Commander variant, the stress catalog | `docs/architectures/granting-abilities.md`, `commander.md`, `stress-catalog.md` |
-| The simulator as a web app (routes, data, the component kit); online play | `docs/architectures/web.md`, `multiplayer.md` |
+| Cards left out on purpose | `docs/corpus/problematic-cards.md` (policy: `arch: cards.quarantine`) |
 | What happened in a past session | `docs/reports/` (dated records) |
 
-`docs/archive/` holds superseded plans, drafts, opinions and old reports. They are records:
-don't follow them and don't update them.
-
-Section numbers of `v0.5.md` and `ir-v2.md` are cited from about 270 places in code. Never
-renumber or delete a section; add to it or mark it.
+`docs/archive/` holds superseded designs (`v0.5.md`, `ir-v2.md`, `web.md`, ...), plans, drafts, opinions and old
+reports. They are records: don't read them for how things work, don't follow them, don't update them. The code is the
+source of truth; `docs/architecture/` is its compression and follows its own rules (`docs/architecture/README.md`):
+every section has an id that is never renumbered or deleted, a design change adds a section or marks one superseded,
+with the owner's approval.
 
 ## Standing rules
 
@@ -86,8 +82,11 @@ renumber or delete a section; add to it or mark it.
 ## Writing documents
 
 - A plan, an opinion or a report is dated and becomes a record once acted on: move it to
-  `docs/archive/` then, and carry what still holds into `docs/MASTER_PLAN.md`, `docs/ROADMAP.md` or the
-  design docs. Session reports stay in `docs/reports/` as dated records.
+  `docs/archive/` then, and carry what still holds into `docs/MASTER_PLAN.md`, `docs/ROADMAP.md` or
+  `docs/architecture/`. Session reports stay in `docs/reports/` as dated records.
+- A change to the code that changes what an architecture section says updates that section in the same commit
+  (a correction to match the code needs no approval; a design change does: `docs/architecture/README.md`). Code cites
+  the section it follows as `arch: ID`.
 - The plan is in one place: `docs/MASTER_PLAN.md` says what is being worked on; `docs/ROADMAP.md` says
   where the project is and what is open outside it, and points to the plan. Don't add a third place.
 - A form of the card language is documented where it is compiled: `//:` lines above its arm in

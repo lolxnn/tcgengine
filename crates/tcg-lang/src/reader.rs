@@ -1,4 +1,4 @@
-//! S-expression reader (ir-v2 §2): text → generic tree with byte spans. No knowledge of forms.
+//! S-expression reader (arch: language.compiler.organization): text → generic tree with byte spans. No knowledge of forms.
 //!
 //! Atoms: symbols, `:keywords`, integers, strings in double quotes, and mana literals: a run of
 //! `{…}` groups (`{2}{G}{G}`) is one atom. Comments run from `;` to the end of the line.

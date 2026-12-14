@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Every kit component in every state (docs/architectures/web.md §6): where a new component, or a
+  // Every kit component in every state (arch: web.kit): where a new component, or a
   // change to one, is looked at, in the dark theme and at phone width. Development only (a built
   // server answers 404: hooks.server.ts); its labels are for developers and stay English.
   import Button from '#lib/kit/Button.svelte';

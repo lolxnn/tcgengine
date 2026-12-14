@@ -226,7 +226,7 @@ fn scenario_pool(sides: &[Spec], extra: &[CardDef]) -> Vec<CardDef> {
     cards
 }
 
-/// The prelude's keyword definitions (v0.5 §5.9).
+/// The prelude's keyword definitions (arch: language.prelude.keywords).
 pub fn keywords(root: &Path) -> Vec<(String, Vec<tcg_ir::Ability>)> {
     let src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("cards/prelude.card");
     tcg_lang::load_prelude(&src).expect("prelude compiles").keywords().expect("keywords compile")
@@ -334,7 +334,7 @@ pub fn random_setup_among(
 /// When passing priority is legal, the agent passes half the time and otherwise picks uniformly
 /// among the other responses. A player eventually stops acting: an agent choosing uniformly
 /// would activate a free repeatable ability ("{0}: …", Hyalopterous Lemure) forever, a loop the
-/// rules leave to the players (no loop detection, v0.5 §5.12).
+/// rules leave to the players (no loop detection, arch: engine.api.limits).
 pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Option<Response> {
     g.pending()?;
     g.legal(buf);
@@ -689,7 +689,7 @@ pub fn scenario_n(sides: Vec<Spec>, options: Options) -> Driver {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Set status (v0.5 §9.5 K6)
+// Set status
 
 /// One card of a set and where it stands.
 pub struct SetCard {

@@ -1,4 +1,4 @@
-//! Cost parts (118, ir-v2 §7): `(cost …)` and its parts, mana costs.
+//! Cost parts (118, arch: language.ir.families): `(cost …)` and its parts, mana costs.
 
 use super::*;
 

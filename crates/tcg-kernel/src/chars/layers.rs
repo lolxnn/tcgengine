@@ -449,7 +449,7 @@ impl Game {
     }
 
     // ---------------------------------------------------------------------------------------
-    // Legality and cost reads (v0.5 §5.4.3)
+    // Legality and cost reads (arch: engine.chars.layers)
 }
 
 pub(super) fn layer_of(m: &Mod) -> Option<Layer> {

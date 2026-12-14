@@ -9,7 +9,7 @@
   import { inFx } from '../lib/fx';
 
   // The menu is a popover (the top layer, light dismiss by the browser) anchored to the point it
-  // was opened at; CSS places it and keeps it on screen (web.md §6.4).
+  // was opened at; CSS places it and keeps it on screen (arch: web.table.floats).
   function popover(el: HTMLElement) {
     el.showPopover();
     // Closed by the browser (a click outside, Escape): this menu, if it is still the one asked for

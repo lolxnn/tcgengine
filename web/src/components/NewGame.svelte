@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A new game (docs/architectures/web.md §4.3): the seats in turn order, two to six, each with who
+  // A new game (arch: web.routes): the seats in turn order, two to six, each with who
   // plays it and a deck from the library (yours or a preset) or a random one. Decks are built on
   // /decks; pasting a list is that page's Import, never a text area here. Folded away: the seed.
   import { resolve } from '$app/paths';

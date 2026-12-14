@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3), mana (106).
+//! Verbs (arch: engine.interp.verbs), mana (106).
 
 use super::*;
 

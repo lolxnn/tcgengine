@@ -1,4 +1,4 @@
-// The simulator: SvelteKit, client-rendered (docs/architectures/web.md §2), built for adapter-node and
+// The simulator: SvelteKit, client-rendered (arch: web.platform), built for adapter-node and
 // run by server.mjs. The engine's files (tcg_play.wasm, pool.bundle, …) are written into
 // src/lib/assets/ by scripts/web.sh and imported with `?url`, so they get hashed names.
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
@@ -33,7 +33,7 @@ export default defineConfig({
     paraglideVitePlugin({
       project: './project.inlang',
       outdir: './src/lib/paraglide',
-      // Never `url` or `cookie`: the locale is not in the URL (web.md §11).
+      // Never `url` or `cookie`: the locale is not in the URL (arch: web.designed).
       strategy: ['localStorage', 'preferredLanguage', 'baseLocale'],
       emitTsDeclarations: true,
     }),

@@ -1,5 +1,5 @@
 //! Canonical encoding: the byte form every hash and every cross-platform comparison is computed
-//! over (v0.5 B.7). Fixed little-endian widths; lengths as `u32`; no `usize`; collections in their
+//! over (arch: engine.foundations.canon). Fixed little-endian widths; lengths as `u32`; no `usize`; collections in their
 //! stored order (callers keep them in a canonical order).
 
 use alloc::boxed::Box;
@@ -34,7 +34,7 @@ pub trait Sink {
     fn bool(&mut self, x: bool) {
         self.u8(u8::from(x));
     }
-    /// A collection length. Lengths beyond `u32` are a bug at engine sizes (v0.5 `Limits`).
+    /// A collection length. Lengths beyond `u32` are a bug at engine sizes (arch: engine.api.limits).
     fn len(&mut self, n: usize) {
         self.u32(u32::try_from(n).expect("canonical length exceeds u32"));
     }

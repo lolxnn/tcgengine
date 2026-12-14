@@ -1,4 +1,4 @@
-//! K6 integration gate (v0.5 §9.5): every M12 card is playable, or rejected with a named
+//! K6 integration gate: every M12 card is playable, or rejected with a named
 //! vocabulary gap. The playable count only goes up.
 
 use tcg_harness::{repo_root, set_status};

@@ -3,7 +3,7 @@
   // below it and dropped toward the ends. Cards are as tall as the pane allows; side by side while
   // they fit, overlapping more as the hand grows (never wrapping). What you can play now is raised
   // and outlined; what you can't is dimmed (hover says why). Hovering a card lifts it out of the fan.
-  // Choosing cards of the hand (a discard, a mulligan's bottom, a cost: web.md §6.5), what can be
+  // Choosing cards of the hand (a discard, a mulligan's bottom, a cost: arch: web.decisions), what can be
   // chosen is raised and ringed, what is chosen raised higher, the rest dimmed.
   // Cards are dragged from here onto the battlefield to play them.
   // After the hand, as ghosts (as MTG Arena shows them): cards you may play now from another zone

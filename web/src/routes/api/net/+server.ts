@@ -1,4 +1,4 @@
-// A page's report of its connections while in a room (docs/architectures/multiplayer.md §10): POST /api/net
+// A page's report of its connections while in a room (arch: web.online.server): POST /api/net
 // with a JSON body, sent when the routes or the failures change and every two minutes.
 // Only the fields below are kept, cut to size, with the address it came from, in the day's log
 // (lib/server/netlog.ts). The room's id isn't sent (it opens the game): a hash of it groups a room's pages.

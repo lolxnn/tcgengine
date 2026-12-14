@@ -1,4 +1,4 @@
-//! Rules of a static ability or an effect (ir-v2 §10): `affect`, `replace`, `prevent`, cost changes
+//! Rules of a static ability or an effect (arch: language.ir.families): `affect`, `replace`, `prevent`, cost changes
 //! and the rest.
 
 use super::*;
@@ -27,7 +27,7 @@ pub(super) fn spells_have_rules(rules: Vec<Rule>) -> Vec<Rule> {
     }
     out
 }
-/// A rule template (ir-v2 §8). An `affect` records what it affects in `cx.affected`.
+/// A rule template (arch: language.ir.families). An `affect` records what it affects in `cx.affected`.
 pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
     let l = list(x, "a rule")?;
     super::signature::check("rules", x)?;

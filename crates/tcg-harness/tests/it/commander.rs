@@ -1,4 +1,4 @@
-//! The Commander variant (903; docs/architectures/commander.md), phase by phase.
+//! The Commander variant (903; arch: variants.commander), phase by phase.
 
 use tcg_harness::{Driver, P0, P1, Spec};
 use tcg_kernel::*;

@@ -1,8 +1,8 @@
-//! Expressions (ir-v2 §8): values computed from the game.
+//! Expressions (arch: language.ir.families): values computed from the game.
 
 use super::*;
 
-/// An expression (ir-v2 §7). Typing is checked by the compiler.
+/// An expression (arch: language.ir.families). Typing is checked by the compiler.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Expr {
     /// A predicate as a value: only as a keyword's argument (`Pred::Param` reads it).
@@ -16,7 +16,7 @@ pub enum Expr {
     CostLit(Box<Cost>),
     Int(i64),
     Bool(bool),
-    /// The object the ability belongs to (ir-v2 §7.1).
+    /// The object the ability belongs to (arch: language.ir.families).
     This,
     /// The ability's controller.
     You,
@@ -74,9 +74,9 @@ pub enum Expr {
     And(Vec<Expr>),
     Or(Vec<Expr>),
     Not(Box<Expr>),
-    /// Union of object sets (ir-v2 §6.1 `collect`).
+    /// Union of object sets (arch: language.ir.program `collect`).
     Union(Vec<Expr>),
-    /// Inside a rule's `affect`: the object or player being affected (ir-v2 §7.1).
+    /// Inside a rule's `affect`: the object or player being affected (arch: language.ir.families).
     It,
     /// 107.3: the value of X of `this` spell (0 elsewhere).
     X,
@@ -290,7 +290,7 @@ pub enum TotalOf {
     ManaValue,
     Power,
 }
-/// Domains of `choose-value` (v0.5 §5.10).
+/// Domains of `choose-value` (arch: engine.api.atomic).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum ValueDomain {
     /// W U B R G = 0..5 (105.1).

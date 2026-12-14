@@ -69,8 +69,8 @@ export interface Remote {
   /** Back from history mode. */
   back(): void;
   panicked(): void;
-  /** Why this page can't answer now: it is catching up with the room (multiplayer.md section 5), or
-   * the game is in trouble, where only a rewind goes on (section 7); '' when it can. */
+  /** Why this page can't answer now: it is catching up with the room (arch: web.online.sync), or
+   * the game is in trouble, where only a rewind goes on (arch: web.online.ladder); '' when it can. */
   held(): '' | 'catching-up' | 'trouble';
 }
 

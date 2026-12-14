@@ -1,4 +1,4 @@
-//! Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13):
+//! Forms → IR v2 (arch: language.ir.card-file, language.ir.families), with prelude expansion and static checks (arch: language.compiler.checks):
 //! types, binding scope, totality (no recursive prelude definitions).
 
 use std::collections::{HashMap, HashSet};
@@ -119,7 +119,7 @@ fn err<T>(at: &Sx, message: impl Into<String>) -> Result<T, Error> {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Prelude (ir-v2 §1, §12)
+// Prelude (arch: language.prelude)
 
 #[derive(Clone, Debug)]
 struct Macro {
@@ -327,7 +327,7 @@ pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
 pub(super) const KERNEL_READS_ARGS: [&str; 7] =
     ["kicker", "multikicker", "morph", "megamorph", "disguise", "foretell", "deck-up-to"];
 
-/// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
+/// Keywords a kernel procedure reads (arch: language.prelude.keywords).
 const INTRINSIC: [&str; 10] = [
     "first-strike",
     "double-strike",

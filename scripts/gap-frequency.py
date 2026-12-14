@@ -57,7 +57,7 @@ def main():
     print(f'{len(texts)} Oracle cards', file=sys.stderr)
     for path in sorted(glob.glob(os.path.join(ROOT, 'cards/sets/*-gaps.tsv'))):
         lines = open(path).read().splitlines()
-        header = '# oracle_id\tname\tvocabulary gap (v0.5 §7)\tOracle pattern (regex)\tcards with it (all of Magic)\tclass'
+        header = '# oracle_id\tname\tvocabulary gap (arch: cards.gaps)\tOracle pattern (regex)\tcards with it (all of Magic)\tclass'
         out = [header]
         rows = []
         for l in lines:

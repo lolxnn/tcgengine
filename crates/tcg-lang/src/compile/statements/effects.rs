@@ -1,4 +1,4 @@
-//! Statements (ir-v2 §6): Effects and later abilities: continuous effects, delayed and reflexive triggers.
+//! Statements (arch: language.ir.program): Effects and later abilities: continuous effects, delayed and reflexive triggers.
 
 use super::*;
 

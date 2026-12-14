@@ -1,4 +1,4 @@
-// What the deck screens show of a deck (docs/architectures/web.md §4.2): its cards grouped (by mana
+// What the deck screens show of a deck (arch: web.routes): its cards grouped (by mana
 // value, type, color, or not), its counts and colored symbols, what the editor can tell is wrong
 // with it, its face (the art that stands for it). Pure functions of a deck and the card pool.
 import type { Deck } from './store/types';

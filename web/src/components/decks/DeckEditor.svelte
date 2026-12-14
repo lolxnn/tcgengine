@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The deck editor (docs/architectures/web.md §4.2): the deck is the screen. Cards come in through
+  // The deck editor (arch: web.routes): the deck is the screen. Cards come in through
   // the add bar ("4 Lightning Bolt": only what's searched shows, never the whole pool), into the main
   // deck or the sideboard; the commanders sit above the rest. The deck shows as stacks, a grid or a
   // list, grouped by mana value, type or color, at the card size chosen. A card opens its sheet (its

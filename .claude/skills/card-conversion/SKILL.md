@@ -7,7 +7,7 @@ description: CORE skill for converting Magic cards (Oracle text in cards/raw) in
 
 A card's behaviour is **data**: a `.card` file in the card language (S-expressions), compiled
 with `cards/prelude.card` into IR that the kernel interprets. There is **no per-card code**:
-never a card name, Oracle id or special case in Rust (see v0.5 §7, the authoring decision).
+never a card name, Oracle id or special case in Rust (arch: principles.composition).
 
 This skill is organized by topic. Sections 1–3 are the rules and the procedure; sections 4–12 are
 the forms of the language, by what they express; sections 13–15 are for blocked cards and batches.
@@ -37,8 +37,8 @@ first rung that works:
    - a one-off verb only for an effect that is truly one of a kind (coin flip, ending the
      turn): judgement, but the default answer is "compose".
 
-   `docs/corpus/effects.md` states this rule and the kernel's primitive families. Read it before
-   proposing any verb.
+   The rule is stated at length in `arch: language.prelude.composition` and
+   `arch: principles.composition`. Read them before proposing any verb.
 4. **Never approximate (P1).** If a card can't be expressed exactly, don't write it: report it
    as blocked with the missing construct (section 13).
 
@@ -67,13 +67,13 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
    `; TODO: write this ability (said so by: CARDS)`: the converted cards that say it, or `(nearest:
    CARDS)`, or that none does (the language server's search, done for you: start from those cards,
    but nothing is filled in from a single example). Copy it to `cards/oracle/`, write every TODO, and read the filled-in
-   lines against the card's own text and rulings like any other: a draft is right about 99.8% of the
-   time (`--line-selftest`), not always. Never leave a TODO in a card: it would compile as a smaller
+   lines against the card's own text and rulings like any other: a draft is not always right. Never leave a TODO in a card: it would compile as a smaller
    card.
 3. **Output** `cards/oracle/<same stem>.card`, one card per file, header first, then the Oracle
    text as comments, each followed by its code (as in the examples of section 4). Reminder text
-   (in parentheses) is ignored; rules come from the Oracle text. Vanilla cards and basic lands
-   need no `.card` file (they are read from `cards/raw`).
+   (in parentheses) is ignored; rules come from the Oracle text. A card with no rules text (a vanilla
+   creature, a basic land) needs no `.card` file (it is read from `cards/raw`); any card with rules
+   text does (`arch: cards.files`).
 4. **Check**: `./target/release/tcg check cards/oracle/<file>.card` (build first with
    `cargo build --release -p tcg-cli`). It compiles the file, checks the oracle id and the
    printed fields against the raw file, and reports `playable` or the capability gap
@@ -126,7 +126,7 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
   `statements/` (bindings, choices, control flow, effects), `verbs/` (one file per subfamily: zones, mana, counters, …), `costs.rs`, `expressions/` (one file per subfamily), `predicates.rs`, `modifications/` (by layer, then rules),
   `patterns.rs` (event patterns). Search
   with `rg -n '"form-name"' crates/tcg-lang/src/compile/` (not every form is a `=>` arm).
-- `docs/architectures/ir-v2.md` describes the design of the language and its semantics;
+- `docs/architecture/language/` describes the design of the language and its semantics (`arch: language.compiler.checks`, `arch: language.prelude`);
   `docs/code-map.md` says where everything else is (the kernel procedure behind a verb,
   castability, the mana math).
 
@@ -287,7 +287,7 @@ cost: `(remove-counters-from SET N [:one])`; "pay A or B" in an activation cost:
 
 ## 6. Abilities
 
-**Every name you bind must be read** (ir-v2 §13, check 8; the compiler refuses the card otherwise).
+**Every name you bind must be read** (`arch: language.compiler.unread`; the compiler refuses the card otherwise).
 Where a form can't be written without a name and nothing reads it, write `_`: a pattern's object
 (`(dies _ (is this))`), a cost's (`(sacrifice _ …)`), `for-each _ 3`, a pair option
 (`:source (_ creature)`). Where the name is optional, leave it out: `(gains-life you)`, not
@@ -597,7 +597,7 @@ Keywords that are partly written on the card (gap round 2):
 
 ## 12. Granting abilities
 
-See `docs/architectures/granting-abilities.md`.
+See `arch: variants.grants` (`docs/architecture/variants/variants.md`).
 
 - a keyword: `(add-ability (keyword flying))`; with arguments: `(keyword flashback {2}{U})`,
   `(add-ability (keyword flashback (mana-cost-of it)))`;
@@ -632,7 +632,7 @@ no file and reports the card. It doesn't rebuild the `tcg` binary.
 
 ### The lean protocol (phase 2, from batch 2)
 
-The compiler's checks, the gate, the 15% blind check and the stop rule guard correctness, so a
+The compiler's checks, the gate, the 15% blind check and the escape rate (`docs/MASTER_PLAN.md`, "Two measures") guard correctness, so a
 converter works from a packet, not from research (owner, 2026-12-02; batch 1's converters spent ≈8k
 tokens and often hundreds of commands per card).
 

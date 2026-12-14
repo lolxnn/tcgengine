@@ -302,7 +302,7 @@ local gate's (`verification.gate`).
 
 ## `tcg query` {#tools.query}
 
-Status: **Designed**: decided 2026-12-14, owner's decision D8 in `docs/opinions/2026-12-14-fragarach-merge.md`. Not built.
+Status: **Designed**: decided 2026-12-14, owner's decision D8 in `docs/archive/opinions/2026-12-14-fragarach-merge.md`. Not built.
 
 SQL over all the project's data, for the whole project (not only fragarach): the corpus, `cards/gaps.tsv`, the
 verification record (`cards/verify/*.tsv`), the XMage report (`target/xmage/report.tsv`), batch lists (`cards/sets/`),
@@ -327,7 +327,7 @@ view follows the file it reads.
 
 ## `tcg fragarach` {#tools.fragarach}
 
-Status: **Designed**: decided 2026-12-14, owner's decision D3 in `docs/opinions/2026-12-14-fragarach-merge.md`. Not built.
+Status: **Designed**: decided 2026-12-14, owner's decision D3 in `docs/archive/opinions/2026-12-14-fragarach-merge.md`. Not built.
 
 The one entry to the Oracle-text compiler once it lives in this repository (`fragarach/`, D1; design in `fragarach.*`):
 a `tcg` subcommand with `setup`, `build`, `draft`, `measure` and `say`, which runs the Haskell binary and the Python

@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): Rules on objects: casting, costs, protection and what can be done to them.
+//! Modifications (arch: language.ir.families): Rules on objects: casting, costs, protection and what can be done to them.
 
 use super::*;
 

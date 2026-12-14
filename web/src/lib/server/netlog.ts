@@ -1,4 +1,4 @@
-// The connection log of online play (docs/architectures/multiplayer.md §10): what
+// The connection log of online play (arch: web.online.server): what
 // /api/ice handed out and what the pages report about their connections (/api/net), one JSON line each,
 // in NET_LOG_DIR/net_<day>.jsonl (UTC days). coturn writes its own turn_<day>.log in the same directory
 // (compose.yaml). Both are deleted after NET_LOG_DAYS days (30). NET_LOG_DIR unset: nothing is kept.

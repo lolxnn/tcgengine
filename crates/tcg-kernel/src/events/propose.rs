@@ -1,5 +1,5 @@
 //! The `Propose` frame: one batch of simultaneous events through the replacement step
-//! (v0.5 §5.3.2 step 1), then applied.
+//! (arch: engine.events.propose, step 1), then applied.
 //!
 //! For each proposed event, in order:
 //! - `Forbid` rules (101.2) drop it, before the first replacement and after each one (D2);
@@ -18,7 +18,7 @@
 //! An `instead` program's move of the object whose move it replaces joins the replaced event's
 //! batch, and the program goes on once that batch is applied (`join_replaced`). Deviation,
 //! recorded: the other events it proposes are applied as their own batches, before the rest of
-//! the replaced event's batch (v0.5 §5.3.2 keeps them in it).
+//! the replaced event's batch (arch: engine.events.batch keeps them in it).
 
 use crate::chars::{EventRule, RuleKey};
 use crate::events::{Cause, DamageTarget, Event, Position};

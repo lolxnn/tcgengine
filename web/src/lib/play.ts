@@ -1,5 +1,5 @@
 // The engine starts once per tab, the first time a page under /play is shown (never from a `load`
-// function, which a link's preload would run: docs/architectures/web.md §1.3), and lives as long as
+// function, which a link's preload would run: arch: web.routes), and lives as long as
 // the tab: leaving /play and coming back finds the same session. The game on the board is kept in
 // the game store as it is played (store/saved.svelte.ts).
 import { game } from './game.svelte';

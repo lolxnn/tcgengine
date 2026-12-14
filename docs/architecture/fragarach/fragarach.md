@@ -1,6 +1,6 @@
 # fragarach: the Oracle-text compiler {#fragarach}
 
-Status: **Designed**, 2026-12-14 (the owner's decisions D1-D9 in `docs/opinions/2026-12-14-fragarach-merge.md`). Nothing
+Status: **Designed**, 2026-12-14 (the owner's decisions D1-D9 in `docs/archive/opinions/2026-12-14-fragarach-merge.md`). Nothing
 here is in this repository yet. It is written from fragarach's code at `7575e55` (branch `typed-ir` of
 `~/Documents/projects/fragarach`; that repository's `HEAD` is `65e3bd0`, which adds only a reply document). "Today" in a
 section means that code; "will" means the decided layout. Paths without a prefix are fragarach's own.

@@ -21,7 +21,7 @@ impl Game {
         })
     }
 
-    /// Whether some rule or ability changes how much mana is produced (v0.5 §5.8.3: Unknown): a
+    /// Whether some rule or ability changes how much mana is produced (arch: engine.mana.afford: Unknown): a
     /// replacement of adding mana, or a trigger on tapping or adding mana whose effect can add mana or
     /// untap something (Overgrowth, Dionus's Elves). Not one that does neither: City of Brass's "deals 1
     /// damage to you" made every source usable again and again in the bound, on either side of the
@@ -486,7 +486,7 @@ impl Game {
     }
 
     /// An upper bound on one activation of a mana ability, for a cost `afford` can't settle exactly
-    /// (v0.5 §5.8.3): every color any of its `add-mana` statements could add, wherever they are (in an
+    /// (arch: engine.mana.afford): every color any of its `add-mana` statements could add, wherever they are (in an
     /// `if`, a `for each`, a `may`), and the most units it could add (`None`: not known before it
     /// is activated, as "{C} for each charge counter on the sacrificed artifact"). A color or amount
     /// that reads a binding (a color chosen while it resolves) is any color, any amount; a statement

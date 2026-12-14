@@ -6,7 +6,7 @@
 //   TURN_URLS, TURN_SECRET: the TURN server offered to the page (src/routes/api/ice/+server.ts).
 //   NET_LOG_DIR, NET_LOG_DAYS: the connection log (src/lib/server/netlog.ts); ADDRESS_HEADER and XFF_DEPTH
 //     (adapter-node's) for the client's address behind the proxy.
-//   Docs: docs/architectures/web.md §2.
+//   Docs: arch: web.platform.
 import { createServer } from 'node:http';
 import { attachRelay } from './relay.mjs';
 

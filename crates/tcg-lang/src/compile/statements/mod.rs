@@ -1,4 +1,4 @@
-//! Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that
+//! Programs (arch: language.ir.program) and costs (arch: language.ir.families): blocks, statements, targets, and the forms that
 //! nest them.
 
 use super::*;

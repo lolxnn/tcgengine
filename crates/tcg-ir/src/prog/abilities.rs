@@ -1,4 +1,4 @@
-//! Abilities (ir-v2 §5): spell, activated, triggered, static and the rest, with their options.
+//! Abilities (arch: language.ir.families): spell, activated, triggered, static and the rest, with their options.
 
 use super::*;
 
@@ -12,7 +12,7 @@ impl Ability {
     }
 }
 
-/// Activation options (ir-v2 §5.2).
+/// Activation options (arch: language.ir.families).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Canon)]
 pub struct ActivationOpts {
     /// Activate only as a sorcery (602.5d).
@@ -64,7 +64,7 @@ impl core::fmt::Debug for ActivationOpts {
     }
 }
 
-/// ir-v2 §5: K2 kinds.
+/// Ability kinds (arch: language.ir.families).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Ability {
     Spell(Program),
@@ -99,7 +99,7 @@ pub enum Ability {
         program: Program,
     },
     /// 702: identity only; behavior comes from the prelude's definition at instantiation
-    /// (v0.5 §5.9), or from a kernel procedure for intrinsic keywords.
+    /// (arch: language.prelude.keywords), or from a kernel procedure for intrinsic keywords.
     /// A keyword ability, with its arguments (`(keyword flashback {2}{U})`).
     Keyword(alloc::string::String, Vec<Expr>),
 }
@@ -111,7 +111,7 @@ pub enum AbilityKind {
     Static,
     All,
 }
-/// Options of a triggered ability (ir-v2 §9; v0.5 §5.6).
+/// Options of a triggered ability (arch: language.ir.families, engine.triggers.model).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Canon)]
 pub struct TriggerOpts {
     /// "Whenever one or more …": once per batch with a match (`PerBatch`).

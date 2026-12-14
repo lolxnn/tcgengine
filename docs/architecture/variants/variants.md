@@ -391,7 +391,7 @@ Status: **Built** (guidance).
 
 ## The stress catalog {#variants.stress}
 
-Status: **Built** (as tests); the document is a **frozen record**, `docs/architectures/stress-catalog.md`.
+Status: **Built** (as tests); the document is a **frozen record**, `docs/archive/architectures/stress-catalog.md`.
 
 What it is: 41 hard interaction cases (C1 to C41), written before the kernel as paper traces from rulings, each with a verdict
 (needs only vocabulary, or a missing mechanism), and 15 findings (S1 to S15) that changed the design. It was the exit test of

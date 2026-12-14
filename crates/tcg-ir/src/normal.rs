@@ -75,7 +75,7 @@ fn scope<T: Walk + Clone + PartialEq>(x: &mut T) {
 }
 
 /// 613.1: the layer a modification applies in (`None`: not a layered one: legality, costs and
-/// permissions, read after the layers, v0.5 §5.4.3; copy effects' riders).
+/// permissions, read after the layers, arch: engine.chars.layers; copy effects' riders).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Layer {
     /// 613.1a

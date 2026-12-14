@@ -1,4 +1,4 @@
-// Simulated peers (multiplayer.md section 8: the history's rules are tested in Node over simulated
+// Simulated peers (arch: web.online.tests: the history's rules are tested in Node over simulated
 // peers). Each peer is the page's own `Sync` over a store in memory; between them a network that
 // loses, repeats, delays and reorders, splits, and peers that reload, lose their storage, race
 // rewinds and answer for their seat. Seeded and on a virtual clock, so a failing seed replays. With
@@ -75,7 +75,7 @@ export interface Outcome {
   why: string;
   entries: number;
   answers: number;
-  /** Answers written twice at one place in one epoch (multiplayer.md section 7, double writer). */
+  /** Answers written twice at one place in one epoch (arch: web.online.ladder, double writer). */
   doubleWriters: number;
   /** Answers that were on a peer's current branch and lost to another at the same place, same epoch. */
   undone: number;

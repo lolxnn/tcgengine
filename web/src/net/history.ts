@@ -1,4 +1,4 @@
-// The shared history (docs/architectures/multiplayer.md, section 4): what an entry is, and which
+// The shared history (arch: web.online.history): what an entry is, and which
 // branch of them is the game now. Pure: no network, no storage, no engine.
 
 export interface Entry {
@@ -90,7 +90,7 @@ const order = (a: Entry, b: Entry) => b.epoch - a.epoch || text(b.author, a.auth
 /** The branch that is the game now. Starts and rewinds begin an epoch; the greatest (epoch, author,
  * id) of those that count and whose history is complete wins, so every peer with the same entries
  * picks the same one. Then its answers, in order: only those written by the player of their seat.
- * Of two at one place (section 7, double writer), the one more answers follow wins, then the smaller
+ * Of two at one place (arch: web.online.ladder, double writer), the one more answers follow wins, then the smaller
  * id: an answer a page forgot and wrote again, reaching the table late, doesn't undo what was played
  * after the second. */
 export function current(all: ReadonlyMap<string, Entry>): Branch | null {

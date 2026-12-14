@@ -6,7 +6,7 @@
   "imports": {
     "#lib/*": "./src/lib/*"
   },
-  "description": "The tcg-engine simulator: SvelteKit, client-rendered; the engine runs in the page (wasm). Design: docs/architectures/web.md.",
+  "description": "The tcg-engine simulator: SvelteKit, client-rendered; the engine runs in the page (wasm). Design: docs/architecture/web/web.md.",
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",

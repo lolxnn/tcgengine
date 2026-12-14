@@ -304,7 +304,7 @@ Changes how events matching PATTERN (`any`: whatever the event) make abilities t
 
 Compiled in `crates/tcg-lang/src/compile/statements/`: one file per subfamily below (`fn stmt_…`), dispatched by `fn stmt`.
 
-### Bindings: naming results and values
+### language.ir.bindings): Bindings: naming results and values
 
 #### `as`
 
@@ -342,13 +342,13 @@ Bind NAME to the value the expression has now.
 
 In a `for-each` bound by `as`: add these objects to the set that `as` binds. Anywhere else it is refused (a `for-each` a prelude definition writes counts as bound: it may be where the definition is used).
 
-### Choices: players choose objects, modes, numbers, colors, names
+### language.ir.program): Choices: players choose objects, modes, numbers, colors, names
 
 #### `choose`
 
 `(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:distinct EXPR] [:same EXPR] [:different-names] [:hidden] [:in-order])`
 
-The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`). Relations among the chosen objects, each judged as an object is chosen against those chosen before it (601.2c), for a choice of several: `:distinct EXPR`, EXPR read on each object as `it` differs for any two ("with different mana values" is `:distinct (mana-value it)`); `:same EXPR`, it is the same for all ("from a single graveyard" is `:same (owner-of it)`); `:different-names`, each has a name and no two have one in common (201.2b; a split card has two, 201.2a). With a relation, an exact count is as many as can be chosen; a search for cards related so states a quality (701.23b).
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (arch: web.online.hidden). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`). Relations among the chosen objects, each judged as an object is chosen against those chosen before it (601.2c), for a choice of several: `:distinct EXPR`, EXPR read on each object as `it` differs for any two ("with different mana values" is `:distinct (mana-value it)`); `:same EXPR`, it is the same for all ("from a single graveyard" is `:same (owner-of it)`); `:different-names`, each has a name and no two have one in common (201.2b; a split card has two, 201.2a). With a relation, an exact count is as many as can be chosen; a search for cards related so states a quality (701.23b).
 
 #### `choose-card-name`
 
@@ -410,7 +410,7 @@ N of the objects (default one) chosen at random, bound to NAME: "discards a card
 
 One of the players chosen at random, bound to NAME.
 
-### Control flow: optional actions, conditions, repetition, simultaneous actions, payments
+### language.ir.program): Control flow: optional actions, conditions, repetition, simultaneous actions, payments
 
 #### `cascade-actions`
 
@@ -448,7 +448,7 @@ The player pays the cost during resolution (118.12). `:optional`: they may pay; 
 
 The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved. `exile-linked` and `exile-until` are refused inside it (their links would be lost): collect the objects first, then exile them at once. So is `pay`, which would be paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards are drawn after the rest, one at a time (121.2). One inside another is part of its event.
 
-### Effects and later abilities: continuous effects, delayed and reflexive triggers
+### language.ir.program): Effects and later abilities: continuous effects, delayed and reflexive triggers
 
 #### `delayed`
 
@@ -472,7 +472,7 @@ A reflexive triggered ability, "when you do" (603.12): it triggers as this state
 
 Compiled in `crates/tcg-lang/src/compile/verbs/`: one file per subfamily below (`fn verb_…`), dispatched by `fn verb`.
 
-### Zones: moving objects, and what an entering permanent is given (400, 614.1c)
+### language.ir.families): Zones: moving objects, and what an entering permanent is given (400, 614.1c)
 
 #### `destroy`
 
@@ -564,7 +564,7 @@ The player shuffles their library (701.24a).
 
 The exiled cards become warped (702.185a-b): from a later turn, their owner may cast each for as long as it remains exiled, at its normal timing and cost.
 
-### Mana (106)
+### language.ir.families): Mana (106)
 
 #### `add-mana`
 
@@ -572,7 +572,7 @@ The exiled cards become warped (702.185a-b): from a later turn, their owner may 
 
 Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(one-of-colors OBJECTS)`: of a color one of those objects has ("any color among legendary creatures you control", "any of the exiled card's colors"; none if they're colorless, read as they last existed if gone), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4). `:when-spent (PRED BODY…)`: "when that mana is spent to cast a [PRED] spell, BODY": a triggered ability of the mana ability's source (603.7a), which triggers as that mana is spent on a spell matching PRED; in BODY, `it` is that spell and the program's other names keep their values. MANA is then one mana, without `:times`. Mana spent on an ability, or lost, triggers nothing (106.6).
 
-### Faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors
+### language.ir.families): Faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors
 
 #### `cloak`
 
@@ -640,7 +640,7 @@ They become unprepared (723.3b).
 
 Untap them (701.26b).
 
-### Counters (122)
+### language.ir.families): Counters (122)
 
 #### `add-counter-of-each-kind`
 
@@ -672,7 +672,7 @@ Put onto Y as many counters of each kind as X had, X read as it last was if it l
 
 Remove N counters of that kind from each, or as many as it has (122.1).
 
-### The stack: countering, retargeting, casting and playing (601, 701.6, 115.7)
+### language.ir.families): The stack: countering, retargeting, casting and playing (601, 701.6, 115.7)
 
 #### `cast-paying`
 
@@ -698,7 +698,7 @@ Play it now without paying its mana cost: as a land (305.1; on your turn with a 
 
 Change a target of the spell or ability to that object, if it's another legal target; you choose which one, if several can be changed (115.7a-b). `:all`: every target that can be ("the copy targets that creature").
 
-### Tokens and copies (111, 707)
+### language.ir.families): Tokens and copies (111, 707)
 
 #### `copy-card`
 
@@ -730,7 +730,7 @@ Create tokens that are copies of the object (707.2: as modified by copy effects 
 
 Create N tokens of that definition (111.1), under P's control (default: you). `:pt` gives a power and toughness computed by the effect (111.3). `:with-counters`: each enters with AMOUNT counters of KIND, fixed as it's created (122.6: "a token with N +1/+1 counters on it"; replacement effects on counters apply). The token may have a `(back-face …)`: a double-faced token, which transforms (701.27a, 111.10i). `as` binds the tokens.
 
-### Damage and life (120, 119, 104)
+### language.ir.families): Damage and life (120, 119, 104)
 
 #### `damage`
 
@@ -768,7 +768,7 @@ Remove all damage marked on them (a part of regeneration, 701.19a).
 
 The player wins the game (104.2b), also if an opponent can't lose.
 
-### Control and attachment (701.3, 702.95, 724)
+### language.ir.families): Control and attachment (701.3, 702.95, 724)
 
 #### `attach`
 
@@ -794,7 +794,7 @@ Pair two creatures (soulbond, 702.95a): A and B are one object each.
 
 They become unattached and stay on the battlefield (701.3d).
 
-### Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice
+### language.ir.families): Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice
 
 #### `become-day`
 
@@ -850,7 +850,7 @@ The player rolls an N-sided die (706.2); `as` binds the number rolled.
 
 They lose the designation NAME.
 
-### Turns, phases and combat (500, 506)
+### language.ir.families): Turns, phases and combat (500, 506)
 
 #### `additional-phases`
 
@@ -1016,7 +1016,7 @@ Tap N untapped permanents (default 1) the payer chooses from SET. It isn't {T}: 
 
 Compiled in `crates/tcg-lang/src/compile/expressions/`: one file per subfamily below (`fn expr_…`), dispatched by `fn expr`.
 
-### Atoms
+### language.ir.families): Atoms
 
 #### `false`
 
@@ -1054,7 +1054,7 @@ Atom: the value of X announced for this spell or ability, or for the spell this 
 
 Atom: the ability's controller (109.5). Yields a player.
 
-### Values and arithmetic: literals, bindings, numbers, comparisons, connectives
+### language.ir.families): Values and arithmetic: literals, bindings, numbers, comparisons, connectives
 
 #### `and`
 
@@ -1104,7 +1104,7 @@ The sum of EXPR over a set of players or objects, each bound to NAME in turn. Yi
 
 SET (objects or players) if COND holds, else nothing: a set that exists only under a condition ("search target opponent's library", only if you can search: 701.23a). Yields SET's kind.
 
-### Players: who, their life, whose turn it is
+### language.ir.families): Players: who, their life, whose turn it is
 
 #### `active-player`
 
@@ -1226,7 +1226,7 @@ The player's starting life total (103.4): 20, or the variant's (40 in Commander,
 
 Whether you are the active player, "during your turn" (102.1). Yields yes/no.
 
-### Objects and sets: which objects, whether they exist, how they were, what they are linked to
+### language.ir.families): Objects and sets: which objects, whether they exist, how they were, what they are linked to
 
 #### `abilities`
 
@@ -1378,7 +1378,7 @@ The objects of every set, in the order given, each once (an object in several se
 
 Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h): "if the sacrificed creature was legendary". An `in-zone` inside is refused (an object that left is in no zone): use `holds`. Yields yes/no.
 
-### Characteristics and counters: power, mana value, colors, types, names, devotion
+### language.ir.families): Characteristics and counters: power, mana value, colors, types, names, devotion
 
 #### `card-types-among`
 
@@ -1458,7 +1458,7 @@ The object's toughness (208.1), as it last existed if it has left (608.2h); 0 if
 
 The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a number.
 
-### History: what happened this turn and this game
+### language.ir.families): History: what happened this turn and this game
 
 #### `action-times`
 
@@ -1532,7 +1532,7 @@ The number of this turn's events matching the event pattern, written as a trigge
 
 In a resolving ability: how many times this ability of this object has resolved this turn, this resolution included (608.2): "if this is the second time this ability has resolved this turn" is `(= (times-resolved-this-turn) 2)`. An ability that didn't resolve (countered, its targets illegal, 608.2b; its intervening "if" false, 603.4) isn't counted, and the object a permanent becomes after a zone change counts from none (400.7). Yields a number.
 
-### Casting and payment: the mana spent, the costs paid, kicker
+### language.ir.families): Casting and payment: the mana spent, the costs paid, kicker
 
 #### `colors-spent`
 
@@ -1576,7 +1576,7 @@ How many times this spell, or the spell this permanent was, was kicked (702.33c,
 
 How many times the optional cost NAME (`:repeatable`) was paid for the spell, or the spell the permanent was (702.157a); 0 if it wasn't. Yields a number.
 
-### Votes and designations: votes, the monarch, the city's blessing, day and night
+### language.ir.families): Votes and designations: votes, the monarch, the city's blessing, day and night
 
 #### `designation-value`
 
@@ -2078,7 +2078,7 @@ Atom: an object with {X} in its mana cost (107.3, 202.1); a spell's X chosen as 
 
 Compiled in `crates/tcg-lang/src/compile/modifications/`: one file per subfamily below (`fn modification_…`), dispatched by `fn modification`.
 
-### Copy and control: layers 1 and 2 (613.1a-b)
+### language.ir.families): Copy and control: layers 1 and 2 (613.1a-b)
 
 #### `control`
 
@@ -2098,7 +2098,7 @@ Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except
 
 Objects: each becomes a copy of OBJECT, taking its copiable values (707.2), in layer 1 (613.1a). The exceptions become part of the copiable values (707.9b): only add-types, add-subtypes, remove-supertypes, grant-own, set-base-pt with literal numbers, and add-ability of a keyword with literal arguments.
 
-### Types and colors: layers 4 and 5 (613.1d-e)
+### language.ir.families): Types and colors: layers 4 and 5 (613.1d-e)
 
 #### `add-colors`
 
@@ -2172,7 +2172,7 @@ Objects: these subtypes replace the ones they have of the same set (creature typ
 
 Objects: their card types become these, replacing the others; instant and sorcery are kept (205.1a). Layer 4 (613.1d).
 
-### Abilities: layer 6 (613.1f)
+### language.ir.families): Abilities: layer 6 (613.1f)
 
 #### `abilities-of`
 
@@ -2216,7 +2216,7 @@ Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f).
 
 Objects: they lose all abilities they have so far in layer 6 (613.1f); one granted by a later effect stays.
 
-### Power and toughness: layer 7 (613.4)
+### language.ir.families): Power and toughness: layer 7 (613.4)
 
 #### `cda-pt`
 
@@ -2254,7 +2254,7 @@ Objects: their base toughness becomes T, the power unchanged: the toughness side
 
 Objects: their power and toughness are switched. Layer 7d (613.4d).
 
-### Combat rules: attacking and blocking (508, 509)
+### language.ir.families): Combat rules: attacking and blocking (508, 509)
 
 #### `assign-as-though-unblocked`
 
@@ -2364,7 +2364,7 @@ Objects: these creatures block ATTACKER (an object, or several) if able; without
 
 Objects: these attackers can't be blocked (509.1b).
 
-### Rules on objects: casting, costs, protection and what can be done to them
+### language.ir.families): Rules on objects: casting, costs, protection and what can be done to them
 
 #### `cant-activate`
 
@@ -2474,7 +2474,7 @@ Objects: a toxic ability's N (702.164a): combat damage a creature deals to a pla
 
 Objects: these permanents untap during each other player's untap step too, with that player's (502.3).
 
-### Rules on players
+### language.ir.families): Rules on players
 
 #### `alternative-cost`
 

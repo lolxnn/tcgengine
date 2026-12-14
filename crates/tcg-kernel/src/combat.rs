@@ -1,4 +1,4 @@
-//! Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
+//! Combat declarations validated as a whole (arch: engine.turn.attack, engine.turn.blocks; 509.1b–c).
 //!
 //! The atomic protocol stays: the defending player declares (blocker, attacker) pairs one at a
 //! time, then `Done`. Restrictions that only a whole declaration can break (menace: "can't be

@@ -1,4 +1,4 @@
-//! Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and
+//! Abilities (arch: language.ir.families) and static rules (arch: language.ir.families): a card's abilities, their parameters, and
 //! the rules a static ability makes.
 
 use super::*;

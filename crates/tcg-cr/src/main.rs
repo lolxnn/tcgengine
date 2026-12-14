@@ -26,7 +26,7 @@ annotating
   check                         notes on unknown or changed rules; test citations not in the CR
   rehash ID...                  accept the current text of reviewed rules
   reset                         every note back to status `needed`, code links dropped, rehashed
-                                (done once at K1 of the v0.5 rewrite)
+                                (done once at the start of the rewrite)
 
 ID: rule number (613.6, 613.8a), section (613) or chapter (6). PREFIX: number prefix (6, 61, 613.).
 S: needed | implemented | partial | gated | out-of-scope.

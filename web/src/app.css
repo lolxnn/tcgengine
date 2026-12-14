@@ -2,7 +2,7 @@
    copies of card markup outside any component), overlays. Colors and sizes come from the kit's
    tokens (lib/kit/tokens.css, loaded first); layout lives in the components.
 
-   All in the `legacy` layer (web.md §6.4): any component's rule wins over these globals without
+   All in the `legacy` layer (arch: web.table.layout): any component's rule wins over these globals without
    `!important`, until they become components themselves. */
 @layer legacy {
 /* A card is a width and the card's shape (--card-ratio). This width is for a card nothing sizes

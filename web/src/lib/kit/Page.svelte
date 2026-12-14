@@ -39,7 +39,7 @@
     overflow-y: auto;
   }
   /* A centered column, padded more as the window grows and never into a device's unsafe edges; a
-     container (`page`), so what it holds lays out by the column's width (web.md §6.4). */
+     container (`page`), so what it holds lays out by the column's width (arch: web.table.pages). */
   .page {
     container: page / inline-size;
     max-inline-size: 54rem;

@@ -1,4 +1,4 @@
-//! Costs (118, ir-v2 §7): mana and the other cost parts.
+//! Costs (118, arch: language.ir.families): mana and the other cost parts.
 
 use super::*;
 
@@ -58,7 +58,7 @@ pub fn binds_of(parts: &[CostPart]) -> impl Iterator<Item = Bind> + '_ {
         _ => None,
     })
 }
-/// One component of a cost (ir-v2 §10).
+/// One component of a cost (arch: language.ir.families).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum CostPart {
     /// {T} (107.5)

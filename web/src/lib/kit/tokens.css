@@ -1,6 +1,6 @@
-/* The design tokens (docs/architectures/web.md §6): every color, size and duration the kit uses,
+/* The design tokens (arch: web.kit): every color, size and duration the kit uses,
    and the only place a color value is written. Style: flat surfaces, lines before shadows, a shadow
-   only on what floats over the page, color only with a meaning (§6.1). */
+   only on what floats over the page, color only with a meaning (arch: web.kit). */
 :root {
   color-scheme: dark;
 
@@ -62,7 +62,7 @@
   --radius-m: 10px;
   --radius-l: 14px;
 
-  /* Controls (web.md §6.4): one height per size, bigger under a finger (below), never by the
+  /* Controls (arch: web.table.layout): one height per size, bigger under a finger (below), never by the
      window's width. Every control, bar and row of controls takes its height from these. */
   --control-h-s: 1.75rem;
   --control-h: 2.125rem;

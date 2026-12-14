@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3), the stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
+//! Verbs (arch: engine.interp.verbs), the stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
 
 use super::*;
 

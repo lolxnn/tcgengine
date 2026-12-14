@@ -1,4 +1,4 @@
-// Online play (docs/architectures/multiplayer.md): keeps this page's engine at the shared history,
+// Online play (arch: web.online): keeps this page's engine at the shared history,
 // and writes to it what this player does. The history is the game; the engine can be thrown away
 // and rebuilt from it at any time. Two to six seats: the players in the order they joined (those
 // who chose to watch, and any past the sixth, watch); the room leader starts the game.
@@ -25,7 +25,7 @@ const UNREACHABLE = {
   turn: m.online_unreachable_turn,
   signalling: m.online_unreachable_signalling,
 };
-/** Seats at most (multiplayer.md section 1: up to six in the protocol). */
+/** Seats at most (arch: web.online.rooms: up to six in the protocol). */
 const MAX_SEATS = 6;
 
 class Online {
@@ -43,7 +43,7 @@ class Online {
   trouble = $state('');
   /** Caught up with the room since joining (sync.ts): until then this page writes nothing. */
   ready = $state(false);
-  /** A record was refused (forged, or not its writer's): said once, quietly (multiplayer.md §2). */
+  /** A record was refused (forged, or not its writer's): said once, quietly (arch: web.online.history). */
   forgery = $state('');
   /** The room the last join found in the old format ('' if none): the page offers to delete it. */
   oldRoom = $state('');
@@ -134,7 +134,7 @@ class Online {
     if (n.log) void this.#ping(n);
   }
 
-  /** The server's connection log (multiplayer.md): how this page's peers are connected and what failed,
+  /** The server's connection log (arch: web.online.server): how this page's peers are connected and what failed,
    * when that changes (at most every ten seconds) and every two minutes. */
   async #ping(n: Net): Promise<void> {
     const sig = JSON.stringify([this.stage, n.peers.map((p) => [p.user, p.state, p.route]), n.failures.map((f) => [f.code, f.peer])]);

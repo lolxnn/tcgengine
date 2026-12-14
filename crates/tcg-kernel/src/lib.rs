@@ -1,14 +1,11 @@
-//! The rules kernel (`docs/architectures/v0.5.md` §5).
+//! The rules kernel (`docs/architecture/engine/`).
 //!
-//! K1 scope (§9.5): game start with the London mulligan (103), turn structure (500–514), priority
-//! (117), playing lands (305, 116.2a), combat with creatures placed by the setup (506–511), the
-//! K1 state-based actions (704.5a, b, f, g), game end (104), limits (§5.12), one continuation
-//! stack (§5.2) with every change proposed as an event batch (§5.3), decisions (§5.10), views
-//! (§6), replays and snapshots.
-//!
-//! Not in K1, and therefore absent (P1), never approximated: casting and the stack's contents,
-//! mana and mana abilities, abilities of any kind (the capability gate rejects every card that has
-//! one), replacement and prevention, triggers, continuous effects. They arrive in K2–K5.
+//! It covers game start with the London mulligan (103), turn structure (500–514), priority (117),
+//! casting and the stack, combat (506–511), state-based actions, game end (104), limits (arch:
+//! engine.api.limits), one continuation stack (arch: engine.turn.frames) with every change proposed
+//! as an event batch (arch: engine.events), decisions (arch: engine.api.protocol), views (arch:
+//! engine.api.views), replays and snapshots. Whatever the capability gate (arch: engine.db.gate)
+//! does not accept is rejected, never approximated (arch: principles.never-approximate).
 
 #![no_std]
 #![forbid(unsafe_code)]

@@ -1,4 +1,4 @@
-//! Per-audience views (P8, v0.5 §6): what an audience may know, and nothing more.
+//! Per-audience views (P8, arch: engine.api.views): what an audience may know, and nothing more.
 
 use alloc::vec::Vec;
 

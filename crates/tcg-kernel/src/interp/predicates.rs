@@ -1,4 +1,4 @@
-//! Predicates (ir-v2 §8): whether an object or player matches a `Pred`, now or through a given view
+//! Predicates (arch: engine.interp.predicates): whether an object or player matches a `Pred`, now or through a given view
 //! of characteristics; and turn-history patterns counted against the log (`this-turn`, 608.2i).
 
 use super::expressions::names_of;

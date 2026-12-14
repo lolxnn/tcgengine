@@ -40,7 +40,7 @@
     {/each}
   {/if}
   {#if points.length > 1}
-    <!-- Flat fills (no gradient: web.md §6.1). -->
+    <!-- Flat fills (no gradient: arch: web.kit). -->
     <!-- Each seat in its color: the areas only with two (more would cover each other). -->
     {#each seats as i (i)}
       {#if seats.length === 2}<path d={area(i)} fill="var(--seat-{i})" fill-opacity="0.14" />{/if}

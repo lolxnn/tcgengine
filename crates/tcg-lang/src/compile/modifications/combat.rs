@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): Combat rules: attacking and blocking (508, 509).
+//! Modifications (arch: language.ir.families): Combat rules: attacking and blocking (508, 509).
 
 use super::*;
 

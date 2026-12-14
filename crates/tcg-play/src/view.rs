@@ -55,7 +55,7 @@ impl Session {
     }
 
     /// The engine panel: the continuation stack (top first), the events since the mark grouped
-    /// by batch with their envelopes (id, lineage, cause; v0.5 §5.3.3), and the state hash.
+    /// by batch with their envelopes (id, lineage, cause; arch: engine.events.envelope), and the state hash.
     /// Omniscient by design: it is a debugger.
     pub(super) fn debug_json(&self) -> Result<String, String> {
         let g = self.game()?;
@@ -207,7 +207,7 @@ impl Session {
     /// What a decision that the page shows as a dialog needs, or `null`: arranging cards in
     /// order (401.4), choosing modes (700.2), ordering triggered abilities (603.3b).
     fn frame_json(&self, g: &Game, kind: &DecisionKind) -> String {
-        // A choice made where its subject is (web.md §6.5): on the table, no dialog.
+        // A choice made where its subject is (arch: web.decisions): on the table, no dialog.
         if self.select_json(g, kind) != "null" || !self.about_on_table(g, kind).is_empty() {
             return "null".into();
         }
@@ -221,7 +221,7 @@ impl Session {
     }
 
     /// Whether `o` is shown on the table to the decider: a permanent, a spell or ability on the
-    /// stack, a card in the command zone, or a card in the decider's own hand (web.md §6.5).
+    /// stack, a card in the command zone, or a card in the decider's own hand (arch: web.decisions).
     fn on_table(&self, g: &Game, o: ObjectId) -> bool {
         let decider = g.pending().map_or(PlayerId(0), |p| p.decider);
         let v = g.view(Audience::Player(decider));
@@ -229,7 +229,7 @@ impl Session {
             || v.players[decider.0 as usize].hand.iter().any(|x| x.id == o && x.card.is_some())
     }
 
-    /// A choice of objects all shown on the table is made there (web.md §6.5): how many, whether
+    /// A choice of objects all shown on the table is made there (arch: web.decisions): how many, whether
     /// fewer may be chosen, the order's place for an arrangement (401.4), the prompt. `null`
     /// otherwise (a dialog: cards in a library, a graveyard, exile; counters for a cost).
     fn select_json(&self, g: &Game, kind: &DecisionKind) -> String {
@@ -259,7 +259,7 @@ impl Session {
     }
 
     /// A yes or no about objects all shown on the table (keep this hand, exert this creature): they
-    /// are outlined there and the answers are the decision box's buttons (web.md §6.5).
+    /// are outlined there and the answers are the decision box's buttons (arch: web.decisions).
     fn about_on_table(&self, g: &Game, kind: &DecisionKind) -> Vec<ObjectId> {
         let DecisionKind::YesNo { reason } = kind else { return Vec::new() };
         let decider = g.pending().map_or(PlayerId(0), |p| p.decider);

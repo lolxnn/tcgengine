@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A deck as a row of the library (docs/architectures/web.md §4.2): the art that stands for it, its
+  // A deck as a row of the library (arch: web.routes): the art that stands for it, its
   // name, format and colors, its size, when it was edited; the whole row opens it; its actions
   // (`items`, the ⋯ menu) or one button (`action`) at the end don't. On a phone the facts go under
   // the name.

@@ -1,9 +1,9 @@
-//! Base game state (v0.5 §5.1) and its only writer, [`State::apply`] (P6). Fields are private
+//! Base game state (arch: engine.state-and-events) and its only writer, [`State::apply`] (P6). Fields are private
 //! to this module; everything else reads through accessors.
 //!
-//! The undo journal (v0.5 §5.2) keeps, per open scope, a copy of the rules state; rolling back
-//! restores it exactly. This is the coarse form v0.5 Q3 asks for first. 734 doesn't un-reveal
-//! (v0.5 §6, Q12): cards that entered a public zone inside a scope stay known to everyone after a
+//! The undo journal (arch: engine.state.scopes) keeps, per open scope, a copy of the rules state; rolling back
+//! restores it exactly. This is the coarse form. 734 doesn't un-reveal
+//! (arch: engine.state.scopes): cards that entered a public zone inside a scope stay known to everyone after a
 //! rollback, tracked by physical card (`instance`).
 
 use alloc::string::String;
@@ -150,7 +150,7 @@ pub(crate) struct Object {
     pub attached_player: Option<PlayerId>,
 }
 
-/// What a spell or ability on the stack carries besides its card (v0.5 §5.7.2, S14).
+/// What a spell or ability on the stack carries besides its card (arch: language.ir.bindings, S14).
 #[derive(Clone, PartialEq, Eq, Debug, Default)]
 pub(crate) struct StackData {
     /// For an activated ability: (source object, ability index). `None` for a spell.

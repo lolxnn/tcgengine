@@ -1,4 +1,4 @@
-// The deck library (docs/architectures/web.md §4.2, §5.1): the player's decks in the browser's
+// The deck library (arch: web.routes, web.store): the player's decks in the browser's
 // database, the presets beside them (in the code, read-only: "Copy" makes one the player's). A deck
 // is edited at /decks/[id] and saved as it changes; a game's setup picks from here.
 import { commandersOf, deckSize, formatDeck, parseDeck, sideboardOf } from '../decks.svelte';

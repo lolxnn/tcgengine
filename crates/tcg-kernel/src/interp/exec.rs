@@ -1,4 +1,4 @@
-//! Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments,
+//! Running a program (arch: engine.interp.statements): statements one at a time, the questions they ask (choices, payments,
 //! new targets 115.7), and the answers; what an action did is captured for `as`/`if paid`.
 
 use super::*;

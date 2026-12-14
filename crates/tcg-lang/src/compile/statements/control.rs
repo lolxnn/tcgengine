@@ -1,4 +1,4 @@
-//! Statements (ir-v2 §6): Control flow: optional actions, conditions, repetition, simultaneous actions, payments.
+//! Statements (arch: language.ir.program): Control flow: optional actions, conditions, repetition, simultaneous actions, payments.
 
 use super::*;
 

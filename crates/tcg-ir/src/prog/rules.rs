@@ -1,4 +1,4 @@
-//! Rules of a static ability or an effect (ir-v2 §10): what they do and how long they last.
+//! Rules of a static ability or an effect (arch: language.ir.families): what they do and how long they last.
 
 use super::*;
 
@@ -17,7 +17,7 @@ pub enum ReplaceAction {
     /// then happens, and what `this` remembers or is affected by carries to the new object.
     AsEnters(alloc::sync::Arc<Program>),
 }
-/// A rule template (ir-v2 §8; v0.5 §5.5.1).
+/// A rule template (arch: language.ir.families, engine.chars.rules).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Rule {
     /// Apply each mod to every object or player in the set (`It` names each one).
@@ -47,7 +47,7 @@ pub enum Rule {
     },
     /// 101.2: matching events can't happen.
     Forbid(EventPattern),
-    /// 614, 615 (ir-v2 §8.3). `cond` must hold when the event would happen; with `optional`, that
+    /// 614, 615 (arch: language.ir.families). `cond` must hold when the event would happen; with `optional`, that
     /// player chooses whether to apply it ("you may"). `binds`: the environment the pattern and
     /// the action need.
     Replace { pattern: EventPattern, cond: Option<Expr>, optional: Option<Expr>, action: ReplaceAction, binds: u16 },
@@ -56,7 +56,7 @@ pub enum Rule {
     /// `pattern` `None`: whatever makes them trigger.
     TriggerMod { pattern: Option<EventPattern>, sources: Option<Expr>, action: TriggerAction },
 }
-/// Durations of recorded effects (ir-v2 §8.6). K3: end of turn and forever.
+/// Durations of recorded effects (arch: language.ir.families).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Duration {
     EndOfTurn,

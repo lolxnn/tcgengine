@@ -33,7 +33,7 @@ function side(el: HTMLElement): { left: boolean; top: number; x?: number } {
   return { left: false, top: r.top, x };
 }
 
-/** What the side preview is anchored to (web.md §6.4): the dialog the card is in, so the preview
+/** What the side preview is anchored to (arch: web.table.floats): the dialog the card is in, so the preview
  * sits beside the dialog rather than over it, else the card itself. CSS places it and flips it to
  * the side with room (CardPreview.svelte); `side()` is the fallback where anchor positioning isn't. */
 let anchored: HTMLElement | null = null;

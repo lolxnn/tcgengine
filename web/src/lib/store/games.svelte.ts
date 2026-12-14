@@ -1,4 +1,4 @@
-// The saved games (docs/architectures/web.md §5.2): headers and answers in the browser's database.
+// The saved games (arch: web.store): headers and answers in the browser's database.
 // Every change is told to the other tabs, so their lists follow.
 import { db } from './db';
 import type { AnswerRecord, GameHeader, StoreMessage } from './types';

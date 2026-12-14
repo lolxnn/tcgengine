@@ -1,10 +1,10 @@
 <script lang="ts">
-  // The game screen (docs/architectures/web.md §6): the whole window is the table. The top bar; the
+  // The game screen (arch: web.table): the whole window is the table. The top bar; the
   // opponents across the top in panes side by side; you below; the stack beside you all while it isn't
   // empty; your hand and what is asked at the bottom; the log or the menu docked beside it all.
   //
   // Every region is a region of a `Split` (kit): a handle between each two, the shares kept in this
-  // browser (lib/table), the floors below in CSS (web.md §6.4, "The table's regions"). One surface.
+  // browser (lib/table), the floors below in CSS (arch: web.table.regions). One surface.
   //
   // The animations and effects find things by data attributes: `[data-board]` around the table,
   // `[data-key]`/`[data-id]` on cards, `[data-zone]` on zones, `[data-life]` on life totals.
@@ -183,7 +183,7 @@
   }
   /* A wrapper of one region is a block whose content takes its whole (definite) height, never a grid
      of `auto` tracks: those measure their content, and a size container measured at a trial size
-     restyles every card in it (web.md §6.4, "What layout must never measure"). Here, the board, the
+     restyles every card in it (arch: web.table). Here, the board, the
      hand row, the hand and the question too. */
   .main {
     --side: docked;
@@ -191,7 +191,7 @@
     display: block;
     min-block-size: 0;
   }
-  /* A phone held upright: your header under your hand (web.md §6.4, "Phones"). */
+  /* A phone held upright: your header under your hand (arch: web.table.phones). */
   @container game (inline-size < 36rem) {
     .main {
       --me-header: foot;
@@ -230,7 +230,7 @@
     block-size: 100%;
   }
 
-  /* The floors: what each region needs at least (web.md §6.4, "The table's regions"). */
+  /* The floors: what each region needs at least (arch: web.table.regions). */
   /* The table: a pane's worth beside the panel (never more than the game: alone, it is all of it);
      the panel: its controls and a column of the log. */
   .main :global(.cols) {
@@ -247,7 +247,7 @@
     --floor-board: calc(2 * var(--pane-floor) + var(--handle));
     --floor-hand: calc(2 * var(--control-h-l) + 6rem);
   }
-  /* A narrow row's two floors (web.md §6.4, "Phones"): the hand, cards about 3.75rem wide (their strip
+  /* A narrow row's two floors (arch: web.table.phones): the hand, cards about 3.75rem wide (their strip
      7.5rem with its padding), and your header's line (2rem); the ask bar, the question's line (1.25rem)
      and one row of answers, the gap and the padding. */
   .game {

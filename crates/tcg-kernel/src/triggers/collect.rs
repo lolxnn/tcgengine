@@ -78,7 +78,7 @@ pub(super) fn monarch_steal() -> tcg_ir::Program {
         binds: alloc::vec![BindKind::Live],
     }
 }
-/// Kernel-only events never cause triggers (v0.5 §5.3.1).
+/// Kernel-only events never cause triggers (arch: engine.events.kinds).
 pub(super) fn kernel_only(e: &Event) -> bool {
     matches!(
         e,
@@ -147,7 +147,7 @@ impl Game {
         Before { listeners, projection }
     }
 
-    /// Step 8 of v0.5 §5.3.2: match the events applied since `from` (in the log) against the
+    /// Step 8 of arch: engine.events.pipeline: match the events applied since `from` (in the log) against the
     /// listeners; record each instance as an `AbilityTriggered` event.
     pub(crate) fn match_triggers(&mut self, from: usize, batch: crate::ids::BatchId, before: Before) {
         // Only this batch's events: batches applied meanwhile (nested) were matched themselves.

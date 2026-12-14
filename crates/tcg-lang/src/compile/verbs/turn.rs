@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3): Turns, phases and combat (500, 506).
+//! Verbs (arch: language.ir.families): Turns, phases and combat (500, 506).
 
 use super::*;
 

@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// A characteristic or legality modification (ir-v2 §8.2, §8.4). The layer is derived from the
+/// A characteristic or legality modification (arch: language.ir.layers). The layer is derived from the
 /// variant (613.1), never authored.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Mod {
@@ -70,7 +70,7 @@ pub enum Mod {
     SetBaseToughness(Expr),
     /// Layer 7b: sets base power only (208.4, 613.4b).
     SetBasePower(Expr),
-    /// Legality (ir-v2 §8.4), read by procedures, not layered.
+    /// Legality (arch: language.ir.families), read by procedures, not layered.
     CantAttack,
     /// 702.3b: defender ("can't attack"), which an effect may let it ignore.
     CantAttackDefender,

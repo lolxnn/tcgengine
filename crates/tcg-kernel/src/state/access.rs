@@ -731,7 +731,7 @@ impl State {
     }
 
     /// The id of an event that is replaced and never happens: the lineage of its descendants
-    /// (614.5, v0.5 §5.3.3).
+    /// (614.5, arch: engine.events.envelope).
     pub fn new_lineage(&mut self) -> EventId {
         self.core.next_event += 1;
         EventId(self.core.next_event)
@@ -826,7 +826,7 @@ impl State {
     }
 
     /// 734: restore the rules state as it was when the scope opened, keeping what players saw.
-    /// The log is append-only (v0.5 §6, Q12): a `RolledBack` record is appended.
+    /// The log is append-only (arch: engine.api.replay): a `RolledBack` record is appended.
     pub fn rollback_scope(&mut self) {
         let Some((saved, from)) = self.scopes.pop() else { return };
         self.core = saved;

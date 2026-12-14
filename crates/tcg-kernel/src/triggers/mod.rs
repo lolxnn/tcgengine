@@ -1,11 +1,11 @@
-//! Triggered abilities (v0.5 §5.6; 603).
+//! Triggered abilities (arch: engine.triggers.model; 603).
 //!
 //! - Listeners are the triggered abilities in the *projected* abilities of permanents (a removed
 //!   ability doesn't listen; a granted one does).
 //! - After a batch is applied, each event is matched against the listeners: leaves-the-battlefield
 //!   events against the listeners and characteristics from before the batch (look-back, 603.10a),
 //!   every other event against those after it.
-//! - Granularity: once per matching event (603.2c), or once per batch for "one or more" (v0.5 §5.6).
+//! - Granularity: once per matching event (603.2c), or once per batch for "one or more" (arch: engine.triggers.model).
 //! - Trigger modifiers (603.2d, S1): suppression first, then each instance triggers 1 + Σ
 //!   additional times. Each instance is an `AbilityTriggered` event (S13), recorded in the turn
 //!   history ("only once each turn").

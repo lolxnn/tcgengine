@@ -1,4 +1,4 @@
-//! The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with
+//! The prelude (arch: language.prelude): macros (defverb, defselector, defkeyword), their expansion with
 //! hygiene, and the checks on them (no cycles, known parameters).
 
 use super::*;
@@ -64,7 +64,7 @@ impl Prelude {
         Ok(p)
     }
 
-    /// Compile every `defkeyword` to its abilities (v0.5 §5.9: expanded when the projection
+    /// Compile every `defkeyword` to its abilities (arch: language.prelude.keywords: expanded when the projection
     /// instantiates an object's abilities, never in the card itself). Sorted by name.
     pub fn keywords(&self) -> Result<Vec<(String, Vec<Ability>)>, Error> {
         let mut out = Vec::new();

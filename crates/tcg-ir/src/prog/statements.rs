@@ -1,4 +1,4 @@
-//! Statements (ir-v2 §6): programs, their headers and targets, and control flow.
+//! Statements (arch: language.ir.program): programs, their headers and targets, and control flow.
 
 use super::*;
 
@@ -10,7 +10,7 @@ pub enum Count {
     /// Up to n.
     UpTo(Expr),
 }
-/// ir-v2 §6.1
+/// arch: language.ir.program
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Stmt {
     Let {
@@ -247,7 +247,7 @@ pub struct WhenSpent {
     pub spell: Bind,
     pub program: alloc::sync::Arc<Program>,
 }
-/// What is chosen as the ability is put on the stack (ir-v2 §5.1).
+/// What is chosen as the ability is put on the stack (arch: language.ir.program).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Canon)]
 pub struct Header {
     pub targets: Vec<Target>,

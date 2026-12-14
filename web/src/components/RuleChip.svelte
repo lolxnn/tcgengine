@@ -1,7 +1,7 @@
 <script lang="ts">
   // A rule reference ("§601.2i"): click for the rule's text, in a popover the button invokes (the
   // top layer: nothing scrolling clips it; light dismiss by the browser), anchored to the button
-  // (its implicit anchor) and flipped to stay on screen (web.md §6.4).
+  // (its implicit anchor) and flipped to stay on screen (arch: web.table.floats).
   import { ruleText } from '../lib/rules';
 
   let { rule }: { rule: string } = $props();

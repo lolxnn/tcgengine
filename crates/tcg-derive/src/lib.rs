@@ -12,7 +12,7 @@
 //! - every struct and every variant ends with `0u8`, which keeps the encoding prefix-free however
 //!   many added fields appear (and lets a type gain its first added field later).
 //!
-//! The encoding is `Canon`'s (v0.5 B.7): fixed little-endian widths, lengths as `u32`.
+//! The encoding is `Canon`'s (arch: engine.foundations.canon): fixed little-endian widths, lengths as `u32`.
 
 use proc_macro::TokenStream;
 use proc_macro2::{Span, TokenStream as Tokens};

@@ -4,7 +4,7 @@ Status: **Built** (part 1, by hand) and **Designed** (part 2, decided 2026-12-14
 (`next-batch.py`, `template-cards.py`, `batch-packets.py`, `batch-check.py`, `card-lint.py`, `gaps.py`,
 `sample-unchecked.py`, `blind-workspace.py`, `census-blind.py`, `coverage-map.py`), `crates/tcg-cli/` (`tcg check`, `tcg fmt`,
 `tcg ir`, `tcg verify`), `crates/tcg-lsp/`, `cards/scenarios/`, `cards/verify/`, `cards/gaps.tsv`. Designed: the owner's
-decisions in `docs/opinions/2026-12-14-fragarach-merge.md`.
+decisions in `docs/archive/opinions/2026-12-14-fragarach-merge.md`.
 
 How a card gets from its Oracle text (`cards/raw/`) to a file in `cards/oracle/` that the project trusts. The card
 language and its forms are `language.*`; the files and their record are `cards.*`; how a draft is made by the compiler
@@ -228,7 +228,7 @@ Status: **Built**.
 
 ## Part 2: the pipeline decided 2026-12-14 {#authoring.designed}
 
-Status: **Designed**: decided by the owner on 2026-12-14 (`docs/opinions/2026-12-14-fragarach-merge.md`, "The authoring
+Status: **Designed**: decided by the owner on 2026-12-14 (`docs/archive/opinions/2026-12-14-fragarach-merge.md`, "The authoring
 pipeline" and "The merge"). Nothing in this part is built; the order of the work is in that document (steps 1-9). Card
 conversion waits until it is.
 

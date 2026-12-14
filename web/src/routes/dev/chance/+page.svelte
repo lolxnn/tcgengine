@@ -1,6 +1,5 @@
 <script lang="ts">
-  // What chance decides, played on a mock table with the real code (lib/fx.ts `chance`, web.md
-  // §6.5): a d20 and a d6 rolled, a coin won and lost, who chooses who goes first and who does.
+  // What chance decides, played on a mock table with the real code (lib/fx.ts `chance`, arch: web.decisions): a d20 and a d6 rolled, a coin won and lost, who chooses who goes first and who does.
   // Development only (a built server answers 404: hooks.server.ts); its labels stay English.
   import { chances } from '../../../lib/animate';
   import { inFx, makeFx } from '../../../lib/fx';

@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+//! Expressions (arch: engine.interp.expressions): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
 
 use super::*;
 

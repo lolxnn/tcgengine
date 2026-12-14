@@ -1,7 +1,7 @@
 // A value CSS decides, followed by script: a custom property that a container query sets on an element
 // (`--split-axis: y` on a narrow board, `--side: sheet` on a narrow game), read whenever the element's
 // size changes (a container query's answer changes only with a size). Script never measures content to
-// make such a decision; it reads the one CSS made (docs/architectures/web.md §6.4, "The table's regions").
+// make such a decision; it reads the one CSS made (arch: web.table.regions).
 //
 //   let box = $state<HTMLElement>();
 //   const axis = cssValue(() => box, '--split-axis', 'x');   // axis.value: 'x' or 'y'

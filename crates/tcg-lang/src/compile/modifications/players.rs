@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): Rules on players.
+//! Modifications (arch: language.ir.families): Rules on players.
 
 use super::*;
 

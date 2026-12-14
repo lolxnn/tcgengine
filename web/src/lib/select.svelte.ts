@@ -1,4 +1,4 @@
-// A choice of objects (web.md §6.5): the ones chosen so far, in the order chosen, and sending them.
+// A choice of objects (arch: web.decisions): the ones chosen so far, in the order chosen, and sending them.
 // The engine asks for one object at a time; the page gathers the choice and answers them in a row
 // (game.answerSequence), so a choice is one step to undo. Shared by the table (cards chosen where
 // they are: the hand, the battlefield) and the choice dialog (cards the table doesn't show).

@@ -1,4 +1,4 @@
-; IR v2 prelude (docs/architectures/ir-v2.md §1, §12): definitions in the core language.
+; IR v2 prelude (arch: language.prelude): definitions in the core language.
 ; defselector expands in expression position, defverb in statement position.
 ; A last parameter &rest takes the remaining arguments. No recursion (R5).
 
@@ -57,7 +57,7 @@
 
 ; ---------------------------------------------------------------------------------------------
 ; Keywords (702). (defkeyword NAME () ABILITY…): the card keeps the keyword's identity; these
-; abilities are instantiated from it when the projection reads the object's abilities (v0.5 §5.9).
+; abilities are instantiated from it when the projection reads the object's abilities (arch: language.prelude.keywords).
 ; Intrinsic keywords (first-strike, double-strike, trample, deathtouch, lifelink, haste, infect)
 ; are read by kernel procedures and have no definition here.
 

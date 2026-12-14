@@ -199,7 +199,7 @@ impl Game {
         out
     }
 
-    /// 614.12 (v0.5 §5.4.5): the projection with `object` on the battlefield under `controller`.
+    /// 614.12 (arch: engine.chars.projection): the projection with `object` on the battlefield under `controller`.
     /// Never cached, never applied.
     pub(crate) fn project_hypothetical(&self, object: ObjectId, controller: PlayerId) -> Projection {
         self.hypothetical.set(Some(object));
@@ -389,7 +389,7 @@ impl Game {
                 }
             }
         }
-        // Rules from the final abilities (v0.5 §5.4.3).
+        // Rules from the final abilities (arch: engine.chars.layers).
         let mut proj = Projection { chars: partial.clone(), ..Projection::default() };
         for (mut inst, rule) in self.instantiate(&partial, Pass::Final, hyp, &[]).into_iter().chain(recorded) {
             // 611.2c: only an effect changing characteristics or control fixes its set; a rule

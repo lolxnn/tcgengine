@@ -41,7 +41,7 @@
     shownName = n;
   });
   const opts = $derived(game.byObj[o.id] ?? []);
-  // A choice of cards made on the table (lib/select, web.md §6.5): whether this one can be chosen,
+  // A choice of cards made on the table (lib/select, arch: web.decisions): whether this one can be chosen,
   // and its place among those chosen (a number for an arrangement, a check mark otherwise).
   const choice = $derived(tableChoice());
   const choosable = $derived(!!choice && opts.some((x) => x.cat === 'pick'));

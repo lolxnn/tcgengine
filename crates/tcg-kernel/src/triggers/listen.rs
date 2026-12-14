@@ -21,7 +21,7 @@ pub(crate) struct Listener {
     pub(super) instance: u32,
 }
 impl Game {
-    /// The triggered abilities of permanents, from the projection (v0.5 §5.6).
+    /// The triggered abilities of permanents, from the projection (arch: engine.triggers.model).
     pub(super) fn listeners(&self, p: &crate::chars::Projection) -> Vec<Listener> {
         // 113.6: triggered abilities function on the battlefield, or in the zone they name.
         // 114.4: an emblem's abilities function in the command zone.

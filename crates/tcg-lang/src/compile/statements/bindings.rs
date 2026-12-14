@@ -1,4 +1,4 @@
-//! Statements (ir-v2 §6): Bindings: naming results and values.
+//! Statements (arch: language.ir.bindings): Bindings: naming results and values.
 
 use super::*;
 

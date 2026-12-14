@@ -1,7 +1,7 @@
-//! IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+//! IR v2 programs (arch: language.ir.families).
 //!
 //! Bindings are positional ([`Bind`]): the compiler alpha-normalizes names (R6). A binding's
-//! kind (Live, Moved, Result, ir-v2 §6.2) follows from what produced it and is recorded in
+//! kind (Live, Moved, Result, arch: language.ir.bindings) follows from what produced it and is recorded in
 //! [`Program::binds`].
 
 use alloc::boxed::Box;
@@ -42,7 +42,7 @@ impl Bind {
     pub const ALT: Bind = Bind(u16::MAX - 1);
 }
 
-/// ir-v2 §6.2
+/// arch: language.ir.bindings
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum BindKind {
     /// Targets, choices, selections: object references subject to 400.7, read through LKI after

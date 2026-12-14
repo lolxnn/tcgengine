@@ -1,4 +1,4 @@
-//! K5 exit scenarios: combat in full (v0.5 §5.8.4). Whole-declaration validation with restrictions
+//! K5 exit scenarios: combat in full (arch: engine.turn.attack, engine.turn.blocks). Whole-declaration validation with restrictions
 //! and requirements; intrinsic keywords.
 
 use tcg_harness::{Driver, P0, P1, Spec, scenario};

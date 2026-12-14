@@ -1,4 +1,4 @@
-// The new-game setup's choices (docs/architectures/web.md §4.3): the seats in turn order, each who
+// The new-game setup's choices (arch: web.routes): the seats in turn order, each who
 // plays it and its deck (a library deck's id, a preset's, or a random one). Kept in this browser as
 // a convenience: the next setup starts from the last one.
 import type { Who } from './game.svelte';

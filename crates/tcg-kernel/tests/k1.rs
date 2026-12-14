@@ -313,7 +313,7 @@ fn replays_and_snapshots_reproduce_the_game() {
     }
 }
 
-/// v0.5 §5.12: a limit ends the game in a draw.
+/// arch: engine.api.limits: a limit ends the game in a draw.
 #[test]
 fn reaching_the_turn_limit_is_a_draw() {
     let mut s = setup(8, vec![], vec![]);

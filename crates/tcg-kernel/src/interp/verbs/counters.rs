@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3), counters (122).
+//! Verbs (arch: engine.interp.verbs), counters (122).
 
 use super::*;
 

@@ -1,4 +1,4 @@
-//! The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
+//! The card language (arch: language.ir-and-compiler): S-expression surface → IR v2.
 
 mod compile;
 pub mod format;

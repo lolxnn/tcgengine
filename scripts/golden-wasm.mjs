@@ -1,4 +1,4 @@
-// Runs the golden game compiled to wasm32 and prints its hash in hex (v0.5 B.7).
+// Runs the golden game compiled to wasm32 and prints its hash in hex (arch: verification.golden).
 // usage: node scripts/golden-wasm.mjs target/wasm32-unknown-unknown/release/tcg_golden.wasm
 import { readFileSync } from "node:fs";
 

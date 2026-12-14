@@ -1,4 +1,4 @@
-//! Statements (ir-v2 §6): Choices: players choose objects, modes, numbers, colors, names.
+//! Statements (arch: language.ir.program): Choices: players choose objects, modes, numbers, colors, names.
 
 use super::*;
 
@@ -18,7 +18,7 @@ pub(super) fn stmt_choices(
         //: order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order
         //: chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the
         //: other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the
-        //: engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`).
+        //: engine, since hidden information is the page's job (arch: web.online.hidden).
         //: `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a
         //: negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards
         //: with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`).

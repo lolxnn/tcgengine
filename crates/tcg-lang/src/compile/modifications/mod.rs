@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+//! Modifications (arch: language.ir.families): what a continuous effect does to the objects it affects, and colors.
 
 use super::*;
 
@@ -72,7 +72,7 @@ pub(super) fn colors(items: &[Sx]) -> Result<Vec<ColorIndex>, Error> {
         .collect()
 }
 
-/// ir-v2 §8.2, §8.4
+/// arch: language.ir.layers
 pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
     let l = list(x, "a modification")?;
     super::signature::check("modifications", x)?;

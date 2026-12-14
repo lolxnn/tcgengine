@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §7): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
+//! Expressions (arch: engine.interp.expressions): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
 
 use super::*;
 

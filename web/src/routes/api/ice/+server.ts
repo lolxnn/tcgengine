@@ -1,4 +1,4 @@
-// The ICE servers the page connects through (docs/architectures/multiplayer.md §1, "TURN"): GET /api/ice
+// The ICE servers the page connects through (arch: web.online.server): GET /api/ice
 // answers `{ iceServers }`, which the room adds to Trystero's STUN servers. Without TURN, two players behind
 // NATs that can't be punched through (a mobile carrier, CGNAT, a symmetric NAT, an office network) never
 // connect; with it, their data goes through the TURN server.

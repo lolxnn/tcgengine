@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3): Damage and life (120, 119, 104).
+//! Verbs (arch: language.ir.families): Damage and life (120, 119, 104).
 
 use super::*;
 

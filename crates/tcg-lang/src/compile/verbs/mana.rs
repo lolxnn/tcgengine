@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3): Mana (106).
+//! Verbs (arch: language.ir.families): Mana (106).
 
 use super::*;
 

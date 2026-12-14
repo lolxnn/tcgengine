@@ -1,4 +1,4 @@
-//! K3 exit scenarios (v0.5 §9.5, Q20): the projection, legality, costs, `Forbid`, first strike.
+//! K3 exit scenarios: the projection, legality, costs, `Forbid`, first strike.
 //! Expected results are the stress catalog's traces, confirmed by rulings.
 
 use tcg_harness::{Driver, P0, P1, P2, Spec, scenario, scenario_n, scenario_start_n};

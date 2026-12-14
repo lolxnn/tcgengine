@@ -122,7 +122,7 @@ export interface Pending {
   from: Record<string, [string, string[], string]>;
   options: Option[];
   frame: Frame | null;
-  /** A choice of objects all on the table, made there (web.md §6.5): how many, whether fewer may
+  /** A choice of objects all on the table, made there (arch: web.decisions): how many, whether fewer may
    * be chosen, the order's place (401.4; `null`: the order doesn't matter), the prompt. */
   select: { count: number; upto: boolean; place: 'top' | 'bottom' | '' | null; prompt: string } | null;
   /** A yes or no about these objects on the table (keep this hand): outlined there. */

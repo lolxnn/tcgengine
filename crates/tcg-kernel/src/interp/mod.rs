@@ -1,6 +1,6 @@
-//! The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation
+//! The program interpreter (arch: engine.interpreter): IR v2 run directly, with an explicit continuation
 //! (a work stack of blocks, loops and `together` buffers) and an environment of bindings. A
-//! `Program` frame suspends only by asking a decision or by proposing a batch (v0.5 §5.2).
+//! `Program` frame suspends only by asking a decision or by proposing a batch (arch: engine.turn.frames).
 
 use alloc::boxed::Box;
 use alloc::vec;
@@ -31,13 +31,13 @@ pub(crate) struct ProgKey {
     pub ability: u16,
 }
 
-/// Who and what a program is about (ir-v2 §7.1).
+/// Who and what a program is about (arch: engine.interp.context).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) struct Ctx {
     /// `this`: the spell, or the source of an ability.
     pub this: ObjectId,
     pub you: PlayerId,
-    /// Inside a rule's `affect`: the object being affected (ir-v2 §7.1 `it`).
+    /// Inside a rule's `affect`: the object being affected (arch: engine.interp.context, `it`).
     pub it: Option<ObjectId>,
 }
 

@@ -295,7 +295,7 @@
 
   {#if tip}
     <!-- The cursor's point: the tip is anchored to it, below and right, flipped to stay on screen
-         (web.md §6.4); without anchor positioning, moved back inside the window by its own size. -->
+         (arch: web.table.floats); without anchor positioning, moved back inside the window by its own size. -->
     <div class="tipat" style:--x="{tip.x}px" style:--y="{tip.y}px"></div>
     <div class="tip" class:withimg={tip.img} style:--x="{tip.x}px" style:--y="{tip.y}px">
       {#if tip.img}<img src={tip.img} alt={tip.title} />{/if}
@@ -330,7 +330,7 @@
     overflow-y: auto;
     box-sizing: border-box;
     padding: clamp(20px, 4vi, 32px) 16px clamp(48px, 6vi, 64px);
-    /* A container (`coverage`): its tables lay out by the page's width (web.md §6.4). */
+    /* A container (`coverage`): its tables lay out by the page's width (arch: web.table.layout). */
     container: coverage / inline-size;
   }
   .page > * {

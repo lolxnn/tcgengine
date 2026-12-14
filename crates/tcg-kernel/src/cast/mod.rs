@@ -1,5 +1,5 @@
 //! Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118),
-//! resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
+//! resolving (608), and what `legal()` offers at priority (117.1a, arch: engine.mana.afford).
 
 use alloc::boxed::Box;
 use alloc::vec;
@@ -76,7 +76,7 @@ pub(crate) fn mode_applies(slot: Option<u32>, chosen: Option<u32>, any: bool) ->
     }
 }
 
-/// Three-valued affordability (v0.5 §5.8.3).
+/// Three-valued affordability (arch: engine.mana.afford).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum Afford {
     Payable,

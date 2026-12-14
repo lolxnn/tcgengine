@@ -1,4 +1,4 @@
-//! K4 exit scenarios, part 2: triggered abilities (v0.5 §5.6). Expected results are the stress
+//! K4 exit scenarios, part 2: triggered abilities (arch: engine.triggers.model). Expected results are the stress
 //! catalog's traces, confirmed by rulings.
 
 use tcg_harness::{Driver, P0, P1, Spec, scenario};

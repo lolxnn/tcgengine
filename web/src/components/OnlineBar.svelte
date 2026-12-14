@@ -1,6 +1,6 @@
 <script lang="ts">
   // In a room, when there is something to do: someone disconnected, or the room out of step. (That
-  // all is well is a dot on the top bar's room button: TopBar.svelte; web.md §6.4, "Phones".)
+  // all is well is a dot on the top bar's room button: TopBar.svelte; arch: web.table.phones.)
   import { ui } from '../lib/ui.svelte';
   import { online } from '../net/online.svelte';
 
@@ -9,7 +9,7 @@
 </script>
 
 {#if online.stage === 'playing' && online.forgery}
-  <!-- Said once, quietly: a forged record was refused and nothing of it was played (multiplayer.md §2). -->
+  <!-- Said once, quietly: a forged record was refused and nothing of it was played (arch: web.online.history). -->
   <div class="bar">
     <span>{online.forgery}</span>
     <button onclick={() => (online.forgery = '')}>OK</button>

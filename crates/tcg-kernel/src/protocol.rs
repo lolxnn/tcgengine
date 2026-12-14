@@ -1,4 +1,4 @@
-//! The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of
+//! The decision protocol (arch: engine.api.protocol): one pending decision at a time, a small closed set of
 //! kinds, atomic choices (combinatorial choices are sequences of small ones).
 
 use alloc::vec::Vec;
@@ -34,7 +34,7 @@ pub enum Reason {
     DiscardToHandSize,
     /// 510.1c: damage the attacker assigns to this blocker.
     CombatDamageTo(ObjectId),
-    /// A choice an effect asks for (ir-v2 `choose`, `search`).
+    /// A choice an effect asks for (`choose`, `search`; arch: language.ir.families).
     Effect,
     /// The same, of objects the effect then does this with ("discard two cards", "sacrifice a
     /// creature"): for the question's words.
@@ -81,7 +81,7 @@ pub enum Reason {
     /// How many of this object's counters of this kind (122.1).
     CounterAmount { object: ObjectId, kind: alloc::string::String },
     /// A choice among options an effect names in words ("a +1/+1 counter or two charge counters"),
-    /// answered with the index into `labels` (ir-v2 `choose-number :options`).
+    /// answered with the index into `labels` (`choose-number :options`; arch: language.ir.families).
     Options { labels: alloc::vec::Vec<alloc::string::String> },
     /// 118.3: an object to remove one of the counters a cost needs from (`one`: all from the same one).
     CounterCost { one: bool },
@@ -267,7 +267,7 @@ pub enum Outcome {
     Win(PlayerId),
     /// 104.4a
     Draw,
-    /// A declared limit was reached (v0.5 §5.12): the game is a draw.
+    /// A declared limit was reached (arch: engine.api.limits): the game is a draw.
     LimitDraw { limit: Limit, turn: u32 },
 }
 

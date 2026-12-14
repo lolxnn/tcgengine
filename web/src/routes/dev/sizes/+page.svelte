@@ -1,5 +1,5 @@
 <script lang="ts">
-  // One page of the app at many window sizes at once (docs/architectures/web.md §6.4): each in a
+  // One page of the app at many window sizes at once (arch: web.table.pages): each in a
   // frame of exactly that size (its media queries answer to the frame), scaled down to fit here.
   // `?path=/play/watch` picks the page, `&sizes=390x844,844x390` the sizes; "Find overflow" lists
   // what sticks out of each frame's window. Development only (a

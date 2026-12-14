@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §7): Votes and designations: votes, the monarch, the city's blessing, day and night.
+//! Expressions (arch: engine.interp.expressions): Votes and designations: votes, the monarch, the city's blessing, day and night.
 
 use super::*;
 

@@ -85,7 +85,7 @@ it. A face-down object entering is a 2/2 unless the effect lists characteristics
 **Deferred** (the owner, 2026-12-14, as an early optimization). A footprint-based reuse (keep the previous
 projection when what a batch wrote cannot change anything the projection read) was designed and decided on
 2026-12-13, after measuring that about 85% of recomputes give an unchanged projection, and is not built. Its design:
-`docs/opinions/2026-12-13-projection.md` (to be carried into this section if it is taken up).
+`docs/archive/opinions/2026-12-13-projection.md` (to be carried into this section if it is taken up).
 
 ## Layers, dependencies and timestamps {#engine.chars.layers}
 

@@ -1,4 +1,4 @@
-//! What `legal()` offers against what can be paid (v0.5 §5.8.3): `Unpayable` must be proven.
+//! What `legal()` offers against what can be paid (arch: engine.mana.afford): `Unpayable` must be proven.
 
 use tcg_harness::{Driver, P0, Spec, scenario_with};
 use tcg_kernel::*;

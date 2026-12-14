@@ -1,8 +1,7 @@
 <script lang="ts">
   // A player: who they are, their life, their zones (buttons that show the cards; where cards fly to
   // and from, `data-zone`), their mana and what marks them (commander damage taken, poison, other
-  // counters). It costs what its content needs, never a band (docs/architectures/web.md §6.4, "The
-  // table's regions"): one markup, two forms, as the pane's shape says (`--ph-axis`, decided by Seat.svelte):
+  // counters). It costs what its content needs, never a band (arch: web.table.regions): one markup, two forms, as the pane's shape says (`--ph-axis`, decided by Seat.svelte):
   // - the line (most panes): the name and a second line (the commander, the marks, what the computer
   //   is doing), the life, the zones, the mana, side by side; the name gives way first, then what
   //   doesn't fit goes to a second line (a line never scrolls: a bar under every header was clutter);
@@ -260,7 +259,7 @@
     cursor: pointer;
   }
 
-  /* A narrow pane (a phone's): one line, about 2rem (web.md §6.4, "Phones"). The second line goes (the
+  /* A narrow pane (a phone's): one line, about 2rem (arch: web.table.phones). The second line goes (the
      commander's name in the tooltip, what the computer does in the ask bar), the marks become short
      badges, the name is cut short; only the mana, while there is some, may take a second line. */
   @container pane (inline-size < 30rem) {

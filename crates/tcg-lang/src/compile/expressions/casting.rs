@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §7): Casting and payment: the mana spent, the costs paid, kicker.
+//! Expressions (arch: language.ir.families): Casting and payment: the mana spent, the costs paid, kicker.
 
 use super::*;
 

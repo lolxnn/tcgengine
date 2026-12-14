@@ -38,13 +38,13 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-base
 
-- **`src/arena.rs`** (169 lines): Generational arena (v0.5 §9.1, B.11 ADR 009).
+- **`src/arena.rs`** (169 lines): Generational arena (arch: engine.foundations.arena).
   - types: `Id`, `Slot`, `Arena`
   - fns: `canon`, `default`, `new`, `len`, `is_empty`, `insert`, `get`, `get_mut`, `contains`, `remove`, `iter`, `ids_are_never_reused`, `free_slots_are_reused_last_freed_first_and_iteration_is_in_slot_order`, `exhausted_generation_retires_the_slot`
-- **`src/canon.rs`** (159 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (v0.5 B.7).
+- **`src/canon.rs`** (159 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (arch: engine.foundations.canon).
   - types: `Sink`, `Canon`
   - fns: `bytes`, `u8`, `u16`, `u32`, `u64`, `u128`, `i32`, `i64`, `bool`, `len`, `canon`, `enc`, `fixed_little_endian_widths`
-- **`src/lib.rs`** (28 lines): Deterministic foundations of the engine (v0.5 B.2 P4, P12; §9.1 Crates).
+- **`src/lib.rs`** (28 lines): Deterministic foundations of the engine (arch: principles.determinism, engine.foundations).
 - **`src/rng.rs`** (128 lines): PCG64: the PCG XSL-RR 128/64 generator of pcg-c (`pcg_setseq_128_xsl_rr_64`).
   - types: `Pcg64`
   - fns: `new`, `step`, `next_u64`, `below`, `shuffle`, `parts`, `from_parts`, `pcg_c_reference_output`, `below_reference_sequence`, `shuffle_reference_vectors`, `below_one_is_zero_and_parts_round_trip`
@@ -94,35 +94,35 @@ concern with `scripts/split-module.py` (a checked pure move).
 ### tcg-ir
 
 - **`src/creature_types.rs`** (373 lines): 205.3m: every creature type, in the card language's spelling (lowercase, a two-word type hyphenated: `time-lord`), sorted.
-- **`src/lib.rs`** (430 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
+- **`src/lib.rs`** (429 lines): IR v2 card definitions (arch: language.ir-and-compiler).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `fmt`, `reduced_by`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `mana_costs`, `reduced_by_mana`, `type_names`
 - **`src/normal.rs`** (1335 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
   - types: `Layer`, `Pass`, `Names`, `Fix`, `Find`, `Erase`, `Sort`, `Collect`, `Apply`, `Walk`
   - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `bind`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `keywords_named`, `faces`, `with_values`, `pred_reads`, `renumber`, `walk`
-- **`src/prog/abilities.rs`** (226 lines): Abilities (ir-v2 §5): spell, activated, triggered, static and the rest, with their options.
+- **`src/prog/abilities.rs`** (226 lines): Abilities (arch: language.ir.families): spell, activated, triggered, static and the rest, with their options.
   - types: `ActivationOpts`, `Ability`, `AbilityKind`, `TriggerOpts`, `TriggerAction`, `StaticOpts`
   - fns: `unhidden`, `fmt`
-- **`src/prog/costs.rs`** (187 lines): Costs (118, ir-v2 §7): mana and the other cost parts.
+- **`src/prog/costs.rs`** (187 lines): Costs (118, arch: language.ir.families): mana and the other cost parts.
   - types: `CostPart`, `Cost`
   - fns: `alt_bound`, `unbound`, `binds_of`
-- **`src/prog/expressions.rs`** (305 lines): Expressions (ir-v2 §8): values computed from the game.
+- **`src/prog/expressions.rs`** (305 lines): Expressions (arch: language.ir.families): values computed from the game.
   - types: `Expr`, `Among`, `TotalOf`, `ValueDomain`
-- **`src/prog/mod.rs`** (82 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog/mod.rs`** (82 lines): IR v2 programs (arch: language.ir.families).
   - types: `Bind`, `BindKind`, `ZoneName`, `ColorIndex`
 - **`src/prog/modifications.rs`** (329 lines): Modifications (613): what an `affect` or an effect changes.
   - types: `Mod`
-- **`src/prog/patterns.rs`** (249 lines): Event patterns (ir-v2 §9): what triggers and replacements match.
+- **`src/prog/patterns.rs`** (249 lines): Event patterns (arch: language.ir.families): what triggers and replacements match.
   - types: `EventKind`, `PhaseName`, `StepName`, `PatCause`, `EventPattern`, `ZoneSet`, `Change`
   - fns: `new`
-- **`src/prog/predicates.rs`** (151 lines): Predicates (ir-v2 §8): conditions on objects and players.
+- **`src/prog/predicates.rs`** (151 lines): Predicates (arch: language.ir.families): conditions on objects and players.
   - types: `Cmp`, `Pred`
-- **`src/prog/rules.rs`** (89 lines): Rules of a static ability or an effect (ir-v2 §10): what they do and how long they last.
+- **`src/prog/rules.rs`** (89 lines): Rules of a static ability or an effect (arch: language.ir.families): what they do and how long they last.
   - types: `ReplaceAction`, `Rule`, `Duration`
-- **`src/prog/statements.rs`** (361 lines): Statements (ir-v2 §6): programs, their headers and targets, and control flow.
+- **`src/prog/statements.rs`** (361 lines): Statements (arch: language.ir.program): programs, their headers and targets, and control flow.
   - types: `Count`, `Stmt`, `Target`, `Purpose`, `WhenSpent`, `Header`, `Program`
   - fns: `fmt`
-- **`src/prog/verbs.rs`** (354 lines): Verbs (ir-v2 §6.3): the statements that change the game.
+- **`src/prog/verbs.rs`** (354 lines): Verbs (arch: language.ir.families): the statements that change the game.
   - types: `Place`, `MoveCause`, `ManaSpec`, `Verb`, `ManaLasts`
 - **`src/stable.rs`** (165 lines): The hashes of the per-card verification record (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md` §2, decided 2026-12-02).
   - fns: `hash64`, `keywords_named`, `card_hash`, `hex`, `empty`, `card`, `kw`, `pinned`, `keywords_followed`, `keywords_in_tokens`, `normal_form_hashed`
@@ -146,7 +146,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/cast/mana/mod.rs`** (11 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
 - **`src/cast/mana/sources.rs`** (815 lines): What mana can be made (106, 605): mana abilities and their sources, what each can produce, and the bounds used to judge an ability's output without running it.
   - fns: `sources_matter`, `spend_only_from`, `mana_potential`, `mana_on_hand`, `colors_on_hand`, `symbols_in`, `mana_abilities`, `could_produce`, `types_of`, `types_added`, `identity_only`, `amount_reads_cost`, `only_adds_mana`, `adds_only_mana_nested`, `fixed_mana`, `mana_growth`, `exact_units`, `wild_mana`, `wild_for`, `mana_bound_of`, `mana_bound_in`
-- **`src/cast/mod.rs`** (608 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
+- **`src/cast/mod.rs`** (608 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, arch: engine.mana.afford).
   - types: `Unplayable`, `Afford`, `Dividing`, `CastFrame`, `CastMode`, `Limits`, `CastFace`, `PayFrame`
   - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `way_costs`, `owed`, `parts`, `env_of`, `source`, `new`, `hybrid_masks`, `plain_masks`, `unit_code`, `accepts`, `flexible_fit`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `library`, `adds`, `matching_not_greedy`, `snow`, `twobrid`
 - **`src/cast/pay.rs`** (1223 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
@@ -166,40 +166,40 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/chars/layers.rs`** (512 lines): What each modification does in its layer (613.1-613.4), and counters' effects on power, toughness and keywords (122.1a, 613.4c).
   - types: `Find`
   - fns: `pt_reader`, `pt_amounts`, `counters_give_statics`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `layer_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `pt_counter`
-- **`src/chars/mod.rs`** (477 lines): Characteristics and the projection (P5; v0.5 §5.4).
+- **`src/chars/mod.rs`** (477 lines): Characteristics and the projection (P5; arch: engine.chars.projection, engine.chars.layers).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `AbilityCostRule`, `Activation`, `RuleKey`, `EventRule`, `Pass`, `Inst`, `Partial`, `CharsMap`, `Hyp`
   - fns: `printed`, `ident`, `is_keyword`, `is`, `intrinsic_mana`, `has`, `effect`, `mana_source`, `chars`, `chars_as_cast`, `creatures`, `with_projection`, `projection_now`, `chars_or_lki`, `zones_in`
 - **`src/chars/project.rs`** (527 lines): Computing the projection (613): the continuous effects instantiated from static abilities and recorded effects, ordered by dependency and timestamp, and applied layer by layer.
   - fns: `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `project_now`, `depends`
 - **`src/chars/rules.rs`** (182 lines): The projection's rule objects other than characteristics: legality (101.2), the counter rules, cost changes of spells (601.2f), event rules, winning and losing.
   - fns: `spells_have`, `counter_rules`, `legal_mods`, `top_and_ascend`, `lands_from_top`, `legal_mods_env`, `cost_change`, `cost_additions`, `cost_change_of`, `cost_delta`, `event_rules`, `cant_lose`, `cant_win`
-- **`src/combat.rs`** (252 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
+- **`src/combat.rs`** (252 lines): Combat declarations validated as a whole (arch: engine.turn.attack, engine.turn.blocks; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `subsets`, `choose`, `enumerate`
 - **`src/daynight.rs`** (125 lines): Day and night (732), and the daybound and nightbound keywords that change it (702.145).
   - fns: `day_night_events`, `day_night_bound`, `day_night_now`, `transform_barred`, `enters_at_night`, `day_night_check`
-- **`src/db.rs`** (1270 lines): The card database and the capability gate (v0.5 B.12).
+- **`src/db.rs`** (1270 lines): The card database and the capability gate (arch: engine.db.gate).
   - types: `CardId`, `DbError`, `CardDb`
   - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `day_night_card`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `nameable`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `ability_resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `is_keyword_holder`, `holds_keyword_kind`, `blank`, `keyword_holder`, `draw_abilities`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `unfolded`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `unwrap_counters`, `token_defs`, `strip_tokens`, `list`, `grows_mana`, `kinds_looked_back_at`
 - **`src/events/damage.rs`** (99 lines): The results of damage (120.3): the events a damage event adds to its batch.
   - fns: `damage_results`
-- **`src/events/mod.rs`** (888 lines): Events: the only way the game changes (v0.5 §5.3).
+- **`src/events/mod.rs`** (888 lines): Events: the only way the game changes (arch: engine.events).
   - types: `Position`, `Cause`, `LossReason`, `DamageTarget`, `CopyOrigin`, `CopyExcept`, `Event`, `EventEnv`, `Visibility`, `LogEntry`
   - fns: `of`, `is_discard`, `is_destruction`, `token_count`, `canon`, `visible_to`
 - **`src/events/modify.rs`** (455 lines): Applying a replacement to an event: rewriting it, a shield's use (615.7), an `instead` program and the events that join the replaced one's batch (614.1a, 614.5).
   - fns: `replace_first`, `apply_shield`, `enters_attacking`, `join_attack`, `join_replaced`, `additional_effect`
-- **`src/events/propose.rs`** (906 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
+- **`src/events/propose.rs`** (906 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (arch: engine.events.propose, step 1), then applied.
   - types: `Inherit`, `Replaced`, `Pend`, `Wait`, `ProposeFrame`, `Additional`
   - fns: `new`, `mixed`, `additional`, `enter_tapped`, `drop_companions`, `only_this`, `replaces_destruction`, `enters_as_copy`, `copies`, `drop_first`, `propose`, `impossible`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `counters_barred`, `entering_counters_barred`, `source_matches`, `draw_watched`, `enter_with_counters`, `end_unentered`, `step_propose`, `handle_propose`, `ask_may`, `token_group`
 - **`src/events/replace.rs`** (181 lines): Finding the replacement and prevention rules that apply to a proposed event (614, 615), and the `Forbid` rules that drop it (101.2).
   - fns: `rule_applies`, `protected`, `forbidden`, `replacements`, `matching_replacements`, `pattern_env`, `pattern_env_in`, `affected`
 - **`src/frames/attack.rs`** (493 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
   - fns: `attack_candidates`, `cant_attack`, `may_attack`, `attack_cost`, `attack_options`, `pay_to_attack`, `exert_events`, `finish_attackers`, `defending_players`, `attackable`, `defender_of`, `own_blocks`, `attacked_players`, `block_options`, `block_capacity`, `finish_blockers`, `step_damage`, `combat_damage_of`, `controller`, `attack_target`
-- **`src/frames/events.rs`** (480 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
+- **`src/frames/events.rs`** (480 lines): Applying events (arch: engine.events.pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
   - fns: `apply_events`, `apply_events_after`, `controllers`, `after_batch`, `reconfigured`
 - **`src/frames/leave.rs`** (110 lines): Leaving the game (800.4): unlike a two-player game, a multiplayer game goes on after a player leaves it (104.5: a player who loses leaves the game).
   - fns: `departing`, `leave_game`, `turn_would_have_begun`
-- **`src/frames/mod.rs`** (916 lines): Procedures as frames on the one continuation stack (v0.5 §5.2).
+- **`src/frames/mod.rs`** (916 lines): Procedures as frames on the one continuation stack (arch: engine.turn.frames).
   - types: `Frame`, `Mulligan`, `Damage`, `Next`
   - fns: `step_frame`, `handle`, `legal_into`, `playable_lands`, `land_forbidden`, `playable_elsewhere`, `land_back`, `playable_land_backs`, `land_play_left`, `land_check`, `move_to`, `whiles`, `turn_face_up`, `unlock_door`
 - **`src/frames/sba.rs`** (239 lines): State-based actions (704) and the end of the game (104).
@@ -208,68 +208,68 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `hand`, `opponents`, `step_start`, `step_opening_hand`, `counted_mulligans`, `step_mulligan`
 - **`src/frames/turn.rs`** (408 lines): Turns and steps (500–514): the turn order, each step's turn-based actions, priority, and the cleanup step (514).
   - fns: `step_turns`, `step_turn`, `skips_step`, `step_step`, `kept_mana`, `step_cleanup`
-- **`src/game.rs`** (899 lines): The public game API (v0.5 §5.10, §6, B.8): sans-I/O, host-driven (P2).
+- **`src/game.rs`** (899 lines): The public game API (arch: engine.api.protocol, engine.api.views): sans-I/O, host-driven (P2).
   - types: `Command`, `Replay`, `ReplayError`, `DecisionContext`, `Game`, `CommanderInfo`
   - fns: `setup`, `new`, `run`, `push`, `pending`, `outcome`, `legal`, `respond`, `commands_len`, `concede`, `db`, `players`, `monarch`, `day_night`, `turn_number`, `active_player`, `step`, `life`, `battlefield_len`, `stack_len`, `stack_top`, `library`, `pool`, `mana_units`, `paying`, `payments`, `paying_mana_paid`, `paying_hybrid`, `way_costs`, `decision_context`, `battlefield`, `card_count`, `events`, `debug_frames`, `log`, `unplayable`, `viewer`, `state_hash`, `full_hash`, `replay`, `from_replay`, `state_mut`, `is_background`, `commanders`, `commander_deck`, `enters_with_counters`, `rollback_restores_the_rules_state`
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/exec.rs`** (1293 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
+- **`src/interp/exec.rs`** (1293 lines): Running a program (arch: engine.interp.statements): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did …
   - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `choosable`, `among_ok`, `among_alone`, `name_or_last`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `effect_event`, `grant_args_now`
-- **`src/interp/expressions/casting.rs`** (51 lines): Expressions (ir-v2 §7): Casting and payment: the mana spent, the costs paid, kicker.
+- **`src/interp/expressions/casting.rs`** (51 lines): Expressions (arch: engine.interp.expressions): Casting and payment: the mana spent, the costs paid, kicker.
   - fns: `eval_casting`
-- **`src/interp/expressions/characteristics.rs`** (169 lines): Expressions (ir-v2 §7): Characteristics and counters: power, mana value, colors, types, names, devotion.
+- **`src/interp/expressions/characteristics.rs`** (169 lines): Expressions (arch: engine.interp.expressions): Characteristics and counters: power, mana value, colors, types, names, devotion.
   - fns: `eval_characteristics`
-- **`src/interp/expressions/history.rs`** (160 lines): Expressions (ir-v2 §7): History: what happened this turn and this game.
+- **`src/interp/expressions/history.rs`** (160 lines): Expressions (arch: engine.interp.expressions): History: what happened this turn and this game.
   - fns: `eval_history`
-- **`src/interp/expressions/mod.rs`** (338 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
+- **`src/interp/expressions/mod.rs`** (338 lines): Evaluating expressions and predicates (arch: engine.interp.expressions): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and …
   - types: `Departed`
   - fns: `vote_matches`, `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `dealt_this_way_from`, `times_resolved_this_turn`, `stack_data_or_lki`, `power_or_lki`, `controller_or_lki`, `with_departed`, `players_now`, `drop`, `names_of`
-- **`src/interp/expressions/objects.rs`** (261 lines): Expressions (ir-v2 §7): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
+- **`src/interp/expressions/objects.rs`** (261 lines): Expressions (arch: engine.interp.expressions): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
   - fns: `eval_objects`
-- **`src/interp/expressions/players.rs`** (131 lines): Expressions (ir-v2 §7): Players: who, their life, whose turn it is.
+- **`src/interp/expressions/players.rs`** (131 lines): Expressions (arch: engine.interp.expressions): Players: who, their life, whose turn it is.
   - fns: `eval_players`
-- **`src/interp/expressions/values.rs`** (165 lines): Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+- **`src/interp/expressions/values.rs`** (165 lines): Expressions (arch: engine.interp.expressions): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
   - fns: `eval_values`
-- **`src/interp/expressions/votes.rs`** (77 lines): Expressions (ir-v2 §7): Votes and designations: votes, the monarch, the city's blessing, day and night.
+- **`src/interp/expressions/votes.rs`** (77 lines): Expressions (arch: engine.interp.expressions): Votes and designations: votes, the monarch, the city's blessing, day and night.
   - fns: `eval_votes`
-- **`src/interp/mod.rs`** (528 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
+- **`src/interp/mod.rs`** (528 lines): The program interpreter (arch: engine.interpreter): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment …
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `gathered`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
-- **`src/interp/predicates.rs`** (518 lines): Predicates (ir-v2 §8): whether an object or player matches a `Pred`, now or through a given view of characteristics; and turn-history patterns counted against the log …
+- **`src/interp/predicates.rs`** (518 lines): Predicates (arch: engine.interp.predicates): whether an object or player matches a `Pred`, now or through a given view of characteristics; and turn-history patterns counted …
   - fns: `matches`, `matches_in`, `count_turn_matches`, `turn_matches`
-- **`src/interp/verbs/control.rs`** (94 lines): Verbs (ir-v2 §6.3), control and attachment (701.3, 702.95, 724).
+- **`src/interp/verbs/control.rs`** (94 lines): Verbs (arch: engine.interp.verbs), control and attachment (701.3, 702.95, 724).
   - fns: `verb_control`
-- **`src/interp/verbs/counters.rs`** (153 lines): Verbs (ir-v2 §6.3), counters (122).
+- **`src/interp/verbs/counters.rs`** (153 lines): Verbs (arch: engine.interp.verbs), counters (122).
   - fns: `verb_counters`
-- **`src/interp/verbs/damage.rs`** (101 lines): Verbs (ir-v2 §6.3), damage and life (120, 119, 104).
+- **`src/interp/verbs/damage.rs`** (101 lines): Verbs (arch: engine.interp.verbs), damage and life (120, 119, 104).
   - fns: `verb_damage`
-- **`src/interp/verbs/designations.rs`** (79 lines): Verbs (ir-v2 §6.3), designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
+- **`src/interp/verbs/designations.rs`** (79 lines): Verbs (arch: engine.interp.verbs), designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
   - fns: `verb_designations`
-- **`src/interp/verbs/faces.rs`** (221 lines): Verbs (ir-v2 §6.3), faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
+- **`src/interp/verbs/faces.rs`** (221 lines): Verbs (arch: engine.interp.verbs), faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
   - fns: `verb_faces`
-- **`src/interp/verbs/mana.rs`** (144 lines): Verbs (ir-v2 §6.3), mana (106).
+- **`src/interp/verbs/mana.rs`** (144 lines): Verbs (arch: engine.interp.verbs), mana (106).
   - fns: `verb_mana`
 - **`src/interp/verbs/mod.rs`** (340 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
   - fns: `turn_down_to_enter`, `verb`, `verb_events`, `land_faces`, `play_land`, `cast_free`, `face_name`, `tapped_for`
-- **`src/interp/verbs/stack.rs`** (155 lines): Verbs (ir-v2 §6.3), the stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
+- **`src/interp/verbs/stack.rs`** (155 lines): Verbs (arch: engine.interp.verbs), the stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
   - fns: `verb_stack`
-- **`src/interp/verbs/tokens.rs`** (144 lines): Verbs (ir-v2 §6.3), tokens and copies (111, 707).
+- **`src/interp/verbs/tokens.rs`** (144 lines): Verbs (arch: engine.interp.verbs), tokens and copies (111, 707).
   - fns: `verb_tokens`
-- **`src/interp/verbs/turn.rs`** (71 lines): Verbs (ir-v2 §6.3), turns, phases and combat (500, 506).
+- **`src/interp/verbs/turn.rs`** (71 lines): Verbs (arch: engine.interp.verbs), turns, phases and combat (500, 506).
   - fns: `verb_turn`
-- **`src/interp/verbs/zones.rs`** (324 lines): Verbs (ir-v2 §6.3), zones: moving objects, and what an entering permanent is given (400, 614.1c).
+- **`src/interp/verbs/zones.rs`** (324 lines): Verbs (arch: engine.interp.verbs), zones: moving objects, and what an entering permanent is given (400, 614.1c).
   - fns: `verb_zones`
 - **`src/invariants.rs`** (419 lines): Runtime invariants (master plan, step 6; `docs/reports/2026-12-02-step-6-invariants.md`).
   - types: `Violation`, `Why`, `Batch`
   - fns: `fmt`, `violation`, `set_checked`, `checked`, `take_capture_flags`, `check_invariants`, `after_action`, `fail`, `sba_pass`, `sba_done`, `check_targets_dropped`, `check_players`, `check_turn_start`, `check_combat`, `check_priority`, `check_sba_conditions`, `check_attachments`
-- **`src/lib.rs`** (54 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
-- **`src/patterns.rs`** (615 lines): Event patterns (ir-v2 §9): whether an event matches a pattern, binding the pattern's names.
+- **`src/lib.rs`** (51 lines): The rules kernel (`docs/architecture/engine/`).
+- **`src/patterns.rs`** (615 lines): Event patterns (arch: engine.triggers.patterns): whether an event matches a pattern, binding the pattern's names.
   - types: `View`
   - fns: `zone_in_set`, `pattern_matches`
-- **`src/protocol.rs`** (290 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
+- **`src/protocol.rs`** (290 lines): The decision protocol (arch: engine.api.protocol): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/setup.rs`** (166 lines): Game setup and limits (v0.5 §5.12).
+- **`src/setup.rs`** (166 lines): Game setup and limits (arch: engine.api.setup, engine.api.limits).
   - types: `Limit`, `Limits`, `PlayerSetup`, `AttackOption`, `Options`, `CommanderOptions`, `Setup`, `SetupError`
   - fns: `default`, `deck`, `canon`
 - **`src/state/access.rs`** (864 lines): Reading the state: zones, objects, players, the stack, last known information (608.2h), and scopes (a batch's changes, committed or rolled back as one).
@@ -292,7 +292,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `apply_game`
 - **`src/state/apply/mana.rs`** (44 lines): Applying events: Mana: adding, spending, emptying pools.
   - fns: `apply_mana`
-- **`src/state/apply/mod.rs`** (398 lines): Applying one event to the state (v0.5 §5.3.4: every write is an event): every event kind's effect on objects, zones, players and the stack, within the limits (a limit reached …
+- **`src/state/apply/mod.rs`** (398 lines): Applying one event to the state (arch: engine.events.writer: every write is an event): every event kind's effect on objects, zones, players and the stack, within the limits (a …
   - types: `Applied`
   - fns: `without_card`, `count_batch`, `remove_from_combat`, `apply`, `end_on_limit`, `object_mut`, `stack_data_mut`, `relocate`
 - **`src/state/apply/stack.rs`** (179 lines): Applying events: The stack: abilities and spells, targets, choices made while casting.
@@ -308,7 +308,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `seal_setup`, `set_checked`, `checked`, `found`, `take_found`, `take_capture_flags`, `new_turn_seen`, `sba_pass`, `sba_reset`, `tokens_elsewhere`, `follow`, `batch_of`, `move_batch`, `follow_hop`, `verify_entering`, `note_capture`, `verify_follow`, `check_zones`, `check_player_refs`
 - **`src/state/encode.rs`** (665 lines): The canonical encoding of the state (P3, P4): what the state hash and snapshots are computed from; every field that matters is in it, in a fixed order.
   - fns: `encode`, `spent_from_canon`
-- **`src/state/mod.rs`** (640 lines): Base game state (v0.5 §5.1) and its only writer, [`State::apply`] (P6).
+- **`src/state/mod.rs`** (640 lines): Base game state (arch: engine.state-and-events) and its only writer, [`State::apply`] (P6).
   - types: `Zone`, `DayNight`, `Step`, `Object`, `StackData`, `FaceDown`, `PendingTrigger`, `DelayedTrigger`, `RecordedEffect`, `CopySource`, `Restriction`, `ManaSource`, `ManaUnit`, `Lki`, `Player`, `Combat`, `Core`, `Witness`, `State`
   - fns: `is_public`, `starts_phase`, `is_main`, `ward`, `by_mana_cost`, `entering`, `code`, `event_object`, `pool`
 - **`src/stats.rs`** (41 lines): Work counters for instrumentation: how often the expensive operations run.
@@ -328,113 +328,113 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/triggers/matching.rs`** (262 lines): A trigger's event pattern against an event that happened (603.2): its `:when`, and what the shared matcher (`crate::patterns`) reads for triggers: keyword actions, the zone a …
   - types: `ActionEvent`
   - fns: `irradiated`, `paired_with`, `paired_with_by`, `first_in_draw_step`, `cast_zone`, `action_event`, `trigger_matches`, `nth_of_turn`, `event_amount`
-- **`src/triggers/mod.rs`** (284 lines): Triggered abilities (v0.5 §5.6; 603).
+- **`src/triggers/mod.rs`** (284 lines): Triggered abilities (arch: engine.triggers.model; 603).
   - fns: `triggerable`, `every_triggerable_kind_can_match`
 - **`src/triggers/stack.rs`** (85 lines): Putting pending triggered abilities on the stack (603.3): APNAP order, each player ordering their own (603.3b).
   - fns: `step_name`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`
-- **`src/value.rs`** (174 lines): Runtime values of program bindings (ir-v2 §6.2).
+- **`src/value.rs`** (174 lines): Runtime values of program bindings (arch: language.ir.bindings).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`
-- **`src/view.rs`** (172 lines): Per-audience views (P8, v0.5 §6): what an audience may know, and nothing more.
+- **`src/view.rs`** (172 lines): Per-audience views (P8, arch: engine.api.views): what an audience may know, and nothing more.
   - types: `ObjectView`, `PlayerView`, `View`
   - fns: `view`
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (688 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (688 lines): Abilities (arch: language.ir.families) and static rules (arch: language.ir.families): a card's abilities, their parameters, and the rules a static ability makes.
   - types: `PatternUse`
   - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `craft`, `is_this`, `pattern_used`
-- **`src/compile/costs.rs`** (312 lines): Cost parts (118, ir-v2 §7): `(cost …)` and its parts, mana costs.
+- **`src/compile/costs.rs`** (312 lines): Cost parts (118, arch: language.ir.families): `(cost …)` and its parts, mana costs.
   - fns: `mana`, `constant_cost`, `cost`
-- **`src/compile/expressions/casting.rs`** (72 lines): Expressions (ir-v2 §7): Casting and payment: the mana spent, the costs paid, kicker.
+- **`src/compile/expressions/casting.rs`** (72 lines): Expressions (arch: language.ir.families): Casting and payment: the mana spent, the costs paid, kicker.
   - fns: `expr_casting`
-- **`src/compile/expressions/characteristics.rs`** (82 lines): Expressions (ir-v2 §7): Characteristics and counters: power, mana value, colors, types, names, devotion.
+- **`src/compile/expressions/characteristics.rs`** (82 lines): Expressions (arch: language.ir.families): Characteristics and counters: power, mana value, colors, types, names, devotion.
   - fns: `expr_characteristics`
-- **`src/compile/expressions/history.rs`** (106 lines): Expressions (ir-v2 §7): History: what happened this turn and this game.
+- **`src/compile/expressions/history.rs`** (106 lines): Expressions (arch: language.ir.families): History: what happened this turn and this game.
   - fns: `expr_history`
-- **`src/compile/expressions/mod.rs`** (152 lines): Expressions (ir-v2 §7): Atoms.
+- **`src/compile/expressions/mod.rs`** (152 lines): Expressions (arch: language.ir.families): Atoms.
   - types: `Subfamily`
   - fns: `expr`, `selector_call`, `vote_named`, `step_named`
-- **`src/compile/expressions/objects.rs`** (228 lines): Expressions (ir-v2 §7): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
+- **`src/compile/expressions/objects.rs`** (228 lines): Expressions (arch: language.ir.families): Objects and sets: which objects, whether they exist, how they were, what they are linked to.
   - fns: `expr_objects`
-- **`src/compile/expressions/players.rs`** (152 lines): Expressions (ir-v2 §7): Players: who, their life, whose turn it is.
+- **`src/compile/expressions/players.rs`** (152 lines): Expressions (arch: language.ir.families): Players: who, their life, whose turn it is.
   - fns: `expr_players`
-- **`src/compile/expressions/values.rs`** (110 lines): Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+- **`src/compile/expressions/values.rs`** (110 lines): Expressions (arch: language.ir.families): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
   - fns: `expr_values`
-- **`src/compile/expressions/votes.rs`** (86 lines): Expressions (ir-v2 §7): Votes and designations: votes, the monarch, the city's blessing, day and night.
+- **`src/compile/expressions/votes.rs`** (86 lines): Expressions (arch: language.ir.families): Votes and designations: votes, the monarch, the city's blessing, day and night.
   - fns: `expr_votes`
-- **`src/compile/mod.rs`** (1220 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (1220 lines): Forms → IR v2 (arch: language.ir.card-file, language.ir.families), with prelude expansion and static checks (arch: language.compiler.checks): types, binding scope, totality (no …
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
-- **`src/compile/modifications/abilities.rs`** (124 lines): Modifications (ir-v2 §8): Abilities: layer 6 (613.1f).
+- **`src/compile/modifications/abilities.rs`** (124 lines): Modifications (arch: language.ir.families): Abilities: layer 6 (613.1f).
   - fns: `modification_abilities`
-- **`src/compile/modifications/combat.rs`** (152 lines): Modifications (ir-v2 §8): Combat rules: attacking and blocking (508, 509).
+- **`src/compile/modifications/combat.rs`** (152 lines): Modifications (arch: language.ir.families): Combat rules: attacking and blocking (508, 509).
   - fns: `modification_combat`
-- **`src/compile/modifications/copy.rs`** (77 lines): Modifications (ir-v2 §8): Copy and control: layers 1 and 2 (613.1a-b).
+- **`src/compile/modifications/copy.rs`** (77 lines): Modifications (arch: language.ir.families): Copy and control: layers 1 and 2 (613.1a-b).
   - fns: `modification_copy`
-- **`src/compile/modifications/mod.rs`** (117 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/modifications/mod.rs`** (117 lines): Modifications (arch: language.ir.families): what a continuous effect does to the objects it affects, and colors.
   - types: `Subfamily`
   - fns: `colors`, `modification`
-- **`src/compile/modifications/permissions.rs`** (255 lines): Modifications (ir-v2 §8): Rules on objects: casting, costs, protection and what can be done to them.
+- **`src/compile/modifications/permissions.rs`** (255 lines): Modifications (arch: language.ir.families): Rules on objects: casting, costs, protection and what can be done to them.
   - fns: `modification_permissions`
-- **`src/compile/modifications/players.rs`** (272 lines): Modifications (ir-v2 §8): Rules on players.
+- **`src/compile/modifications/players.rs`** (272 lines): Modifications (arch: language.ir.families): Rules on players.
   - fns: `modification_players`
-- **`src/compile/modifications/pt.rs`** (34 lines): Modifications (ir-v2 §8): Power and toughness: layer 7 (613.4).
+- **`src/compile/modifications/pt.rs`** (34 lines): Modifications (arch: language.ir.families): Power and toughness: layer 7 (613.4).
   - fns: `modification_pt`
-- **`src/compile/modifications/types.rs`** (70 lines): Modifications (ir-v2 §8): Types and colors: layers 4 and 5 (613.1d-e).
+- **`src/compile/modifications/types.rs`** (70 lines): Modifications (arch: language.ir.families): Types and colors: layers 4 and 5 (613.1d-e).
   - fns: `modification_types`
-- **`src/compile/patterns.rs`** (831 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
+- **`src/compile/patterns.rs`** (831 lines): Event patterns (arch: language.ir.families): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
-- **`src/compile/predicates.rs`** (428 lines): Predicates (ir-v2 §8): conditions on objects and players.
+- **`src/compile/predicates.rs`** (428 lines): Predicates (arch: language.ir.families): conditions on objects and players.
   - fns: `zoned`, `has_pred`, `cmp`, `pred_opt`, `pred`, `source_pred`, `ok`
-- **`src/compile/prelude.rs`** (324 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
+- **`src/compile/prelude.rs`** (324 lines): The prelude (arch: language.prelude): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `version`, `is_keyword`, `keyword_params`, `keyword_cost_activated_only`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
-- **`src/compile/rules.rs`** (587 lines): Rules of a static ability or an effect (ir-v2 §10): `affect`, `replace`, `prevent`, cost changes and the rest.
+- **`src/compile/rules.rs`** (587 lines): Rules of a static ability or an effect (arch: language.ir.families): `affect`, `replace`, `prevent`, cost changes and the rest.
   - fns: `spells_have_rules`, `rule`, `cause_checked`
 - **`src/compile/signature.rs`** (478 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `canon`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
 - **`src/compile/signatures.rs`** (678 lines)
-- **`src/compile/statements/bindings.rs`** (101 lines): Statements (ir-v2 §6): Bindings: naming results and values.
+- **`src/compile/statements/bindings.rs`** (101 lines): Statements (arch: language.ir.bindings): Bindings: naming results and values.
   - fns: `stmt_bindings`
-- **`src/compile/statements/choices.rs`** (473 lines): Statements (ir-v2 §6): Choices: players choose objects, modes, numbers, colors, names.
+- **`src/compile/statements/choices.rs`** (473 lines): Statements (arch: language.ir.program): Choices: players choose objects, modes, numbers, colors, names.
   - fns: `stmt_choices`
-- **`src/compile/statements/control.rs`** (117 lines): Statements (ir-v2 §6): Control flow: optional actions, conditions, repetition, simultaneous actions, payments.
+- **`src/compile/statements/control.rs`** (117 lines): Statements (arch: language.ir.program): Control flow: optional actions, conditions, repetition, simultaneous actions, payments.
   - fns: `stmt_control`
-- **`src/compile/statements/effects.rs`** (204 lines): Statements (ir-v2 §6): Effects and later abilities: continuous effects, delayed and reflexive triggers.
+- **`src/compile/statements/effects.rs`** (204 lines): Statements (arch: language.ir.program): Effects and later abilities: continuous effects, delayed and reflexive triggers.
   - fns: `stmt_effects`
-- **`src/compile/statements/mod.rs`** (629 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/statements/mod.rs`** (629 lines): Programs (arch: language.ir.program) and costs (arch: language.ir.families): blocks, statements, targets, and the forms that nest them.
   - types: `Subfamily`
   - fns: `program`, `target_form`, `program_in`, `block`, `nested`, `expect`, `pays`, `stmt`, `each_may`, `vote`, `named_expr`, `zone`, `total_option`, `among_options`
-- **`src/compile/verbs/control.rs`** (31 lines): Verbs (ir-v2 §6.3): Control and attachment (701.3, 702.95, 724).
+- **`src/compile/verbs/control.rs`** (31 lines): Verbs (arch: language.ir.families): Control and attachment (701.3, 702.95, 724).
   - fns: `verb_control`
-- **`src/compile/verbs/counters.rs`** (89 lines): Verbs (ir-v2 §6.3): Counters (122).
+- **`src/compile/verbs/counters.rs`** (89 lines): Verbs (arch: language.ir.families): Counters (122).
   - fns: `verb_counters`
-- **`src/compile/verbs/damage.rs`** (38 lines): Verbs (ir-v2 §6.3): Damage and life (120, 119, 104).
+- **`src/compile/verbs/damage.rs`** (38 lines): Verbs (arch: language.ir.families): Damage and life (120, 119, 104).
   - fns: `verb_damage`
-- **`src/compile/verbs/designations.rs`** (75 lines): Verbs (ir-v2 §6.3): Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
+- **`src/compile/verbs/designations.rs`** (75 lines): Verbs (arch: language.ir.families): Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
   - fns: `verb_designations`
-- **`src/compile/verbs/faces.rs`** (48 lines): Verbs (ir-v2 §6.3): Faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
+- **`src/compile/verbs/faces.rs`** (48 lines): Verbs (arch: language.ir.families): Faces and status: transforming, turning face up or down, phasing, tapping, preparing, doors.
   - fns: `verb_faces`
-- **`src/compile/verbs/mana.rs`** (201 lines): Verbs (ir-v2 §6.3): Mana (106).
+- **`src/compile/verbs/mana.rs`** (201 lines): Verbs (arch: language.ir.families): Mana (106).
   - fns: `verb_mana`
-- **`src/compile/verbs/mod.rs`** (139 lines): The verbs (ir-v2 §6): each verb form and its options, one file per subfamily (the headings of the language reference); here the dispatcher and what the subfamilies share.
+- **`src/compile/verbs/mod.rs`** (139 lines): The verbs (arch: language.ir.program): each verb form and its options, one file per subfamily (the headings of the language reference); here the dispatcher and what the …
   - types: `Subfamily`
   - fns: `attacks_opt`, `as_spell_opt`, `entering_as`, `listed`, `verb`
-- **`src/compile/verbs/stack.rs`** (45 lines): Verbs (ir-v2 §6.3): The stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
+- **`src/compile/verbs/stack.rs`** (45 lines): Verbs (arch: language.ir.families): The stack: countering, retargeting, casting and playing (601, 701.6, 115.7).
   - fns: `verb_stack`
-- **`src/compile/verbs/tokens.rs`** (161 lines): Verbs (ir-v2 §6.3): Tokens and copies (111, 707).
+- **`src/compile/verbs/tokens.rs`** (161 lines): Verbs (arch: language.ir.families): Tokens and copies (111, 707).
   - fns: `verb_tokens`
-- **`src/compile/verbs/turn.rs`** (55 lines): Verbs (ir-v2 §6.3): Turns, phases and combat (500, 506).
+- **`src/compile/verbs/turn.rs`** (55 lines): Verbs (arch: language.ir.families): Turns, phases and combat (500, 506).
   - fns: `verb_turn`
-- **`src/compile/verbs/zones.rs`** (237 lines): Verbs (ir-v2 §6.3): Zones: moving objects, and what an entering permanent is given (400, 614.1c).
+- **`src/compile/verbs/zones.rs`** (237 lines): Verbs (arch: language.ir.families): Zones: moving objects, and what an entering permanent is given (400, 614.1c).
   - fns: `verb_zones`
 - **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
   - types: `Printer`
   - fns: `key`, `is_option`, `has_value`, `text`, `blank`, `led`, `start`, `flat`, `comments`, `lead`, `form`, `format`
-- **`src/lib.rs`** (57 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
+- **`src/lib.rs`** (57 lines): The card language (arch: language.ir-and-compiler): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`
-- **`src/reader.rs`** (288 lines): S-expression reader (ir-v2 §2): text → generic tree with byte spans.
+- **`src/reader.rs`** (288 lines): S-expression reader (arch: language.compiler.organization): text → generic tree with byte spans.
   - types: `Span`, `Sx`, `ReadError`, `Comment`, `Owner`
   - fns: `span`, `atom`, `list`, `head`, `fmt`, `read`, `read_with_comments`, `attach`, `starting_at`, `closing`, `read_inner`, `reads_forms_atoms_strings_mana`, `comments_lead_the_form_after_them`, `errors_have_spans`
 

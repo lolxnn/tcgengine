@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): Copy and control: layers 1 and 2 (613.1a-b).
+//! Modifications (arch: language.ir.families): Copy and control: layers 1 and 2 (613.1a-b).
 
 use super::*;
 

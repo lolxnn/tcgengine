@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3): Control and attachment (701.3, 702.95, 724).
+//! Verbs (arch: language.ir.families): Control and attachment (701.3, 702.95, 724).
 
 use super::*;
 

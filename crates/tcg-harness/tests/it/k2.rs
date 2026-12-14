@@ -1,4 +1,4 @@
-//! K2 exit scenarios (v0.5 §9.5): cards cast normally, played only through the public protocol.
+//! K2 exit scenarios: cards cast normally, played only through the public protocol.
 
 use tcg_harness::{Driver, db};
 use tcg_kernel::*;

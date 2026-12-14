@@ -1,10 +1,10 @@
-//! Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2),
+//! Applying events (arch: engine.events.pipeline): a batch through the state, then what follows it: triggers (603.2),
 //! control changes, and the checks that run after every batch.
 
 use super::*;
 
 impl Game {
-    /// Steps 2–5 of v0.5 §5.3.2 for the final events of a batch (with their lineage).
+    /// Steps 2–5 of arch: engine.events.pipeline for the final events of a batch (with their lineage).
     pub(crate) fn apply_events(&mut self, events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
         self.apply_events_after(events, None);
     }
@@ -231,7 +231,7 @@ impl Game {
                 }
             }
         }
-        // Step 6, v0.5 §5.3.5: control changes from the projection diff.
+        // Step 6, arch: engine.events.pipeline: control changes from the projection diff.
         let after = self.controllers();
         let mut back = false;
         for &(id, from) in &before {

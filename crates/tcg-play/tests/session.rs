@@ -808,7 +808,7 @@ fn casting_ways_are_named() {
     panic!("Goblin Heelcutter's ways were never asked");
 }
 
-/// A choice made where its subject is (web.md §6.5): the mulligan is a yes or no about the hand
+/// A choice made where its subject is (arch: web.decisions): the mulligan is a yes or no about the hand
 /// (`about`, no dialog); a discard of two from the hand and Brainstorm's two cards put back on top
 /// (in order) are chosen in the hand (`select`), not in a dialog (`frame` null).
 #[test]

@@ -22,7 +22,7 @@
   const p = $derived(a.p);
   const passing = $derived(game.passTurn?.until === 'mine' ? 'Passing to your next turn' : 'Passing to the end of the turn');
   const who = (seat: number) => (game.remote ? online.nameOf(seat) : `Player ${seat + 1}`);
-  // A choice of cards made on the table (lib/select, web.md §6.5).
+  // A choice of cards made on the table (lib/select, arch: web.decisions).
   const choice = $derived(tableChoice());
   const chosen = $derived(selection.ids.length);
   // A yes or no about cards on the table (keep this hand): its usual answer is the main button.
@@ -164,8 +164,7 @@
   .btns > :global(.primary) {
     flex: 2 1 max-content;
   }
-  /* A phone (a narrow hand row, or a short game): the question is a line and the answers a row (web.md
-     §6.4, "Phones"). The usual explanation goes (priority's "nothing to play, pass"; passing's "stops
+  /* A phone (a narrow hand row, or a short game): the question is a line and the answers a row (arch: web.table.phones). The usual explanation goes (priority's "nothing to play, pass"; passing's "stops
      if…"); another one follows the question on its line. No key's name: a phone has no Space. */
   @container handrow (inline-size < 36rem) {
     p {

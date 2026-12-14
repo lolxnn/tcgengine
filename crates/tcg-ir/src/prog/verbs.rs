@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3): the statements that change the game.
+//! Verbs (arch: language.ir.families): the statements that change the game.
 
 use super::*;
 
@@ -10,7 +10,7 @@ pub enum Place {
     /// 401: Nth from the top of a library (N >= 2); on the bottom if it has fewer than N - 1 cards.
     FromTop(u8),
 }
-/// Why a move happens, when the CR distinguishes it (v0.5 §5.3.1: keyword actions are lowered to
+/// Why a move happens, when the CR distinguishes it (arch: engine.events.kinds: keyword actions are lowered to
 /// moves with their cause).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum MoveCause {
@@ -43,7 +43,7 @@ pub enum ManaSpec {
     /// of these objects has (202.2, 105.2); none when they have no color (no mana is added).
     ColorsOf(Expr),
 }
-/// ir-v2 §6.3: core verbs, one event kind each.
+/// arch: language.ir.families: core verbs, one event kind each.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Verb {
     Move {

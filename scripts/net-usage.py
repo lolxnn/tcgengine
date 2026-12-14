@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The connection log of online play, per day (docs/architectures/multiplayer.md §10).
+"""The connection log of online play, per day (arch: web.online.server).
 
     python3 -I scripts/net-usage.py DIR [--days N] [--top N]
 

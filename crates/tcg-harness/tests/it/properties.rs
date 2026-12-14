@@ -1,4 +1,4 @@
-//! K1 exit properties (v0.5 §9.4, §9.5) over the real K1 pool from `cards/raw/`.
+//! K1 exit properties (arch: verification.principle) over the real K1 pool from `cards/raw/`.
 
 use tcg_base::Pcg64;
 use tcg_harness::{db, play_out, random_response, random_setup, random_setup_n, repo_root, vanilla_pool};
@@ -195,7 +195,7 @@ fn replays_round_trip_and_detect_tampering() {
     });
 }
 
-/// Invalid responses are rejected and change nothing (v0.5 B.5).
+/// Invalid responses are rejected and change nothing (arch: engine.api.protocol).
 #[test]
 fn invalid_responses_change_nothing() {
     let db = db();
@@ -240,7 +240,7 @@ fn spectators_never_see_hidden_cards() {
     }
 }
 
-/// v0.5 B.7, B.9: the golden game's hash is pinned; CI also checks wasm32 produces the same.
+/// (arch: verification.golden) The golden game's hash is pinned; CI also checks wasm32 produces the same.
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();

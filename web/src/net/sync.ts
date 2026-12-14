@@ -1,5 +1,4 @@
-// The room's shared record and how peers keep it the same (docs/architectures/multiplayer.md, "What we
-// don't write" and sections 2, 4, 5): signed append-only streams, a store and a wire, with no network
+// The room's shared record and how peers keep it the same (arch: web.online.sync, web.online.history): signed append-only streams, a store and a wire, with no network
 // or storage of its own. The browser gives it IndexedDB and Trystero (room.ts); the simulator gives it
 // memory and a simulated network (sim/). Imports nothing at run time, so Node runs it as it is.
 //
@@ -293,7 +292,7 @@ export class Sync {
   #entryListeners: ((ids: string[]) => void)[] = [];
   #listeners: (() => void)[] = [];
   #refusalListeners: ((r: Refusal) => void)[] = [];
-  /** Caught up (section 5: a peer answers nothing until it has synchronized); then for good. */
+  /** Caught up (arch: web.online.sync: a peer answers nothing until it has synchronized); then for good. */
   #ready = false;
   /** Peers connected whose answer to this page's first question hasn't come. */
   #waiting = new Set<string>();
@@ -638,7 +637,7 @@ export class Sync {
   }
 
   /** A peer connected: what it has that this page misses is asked for. While catching up, of one
-   * peer at a time (section 5): the others are asked once its answer is in, for only what it
+   * peer at a time (arch: web.online.sync): the others are asked once its answer is in, for only what it
    * lacked, instead of each sending the whole game. */
   joined(peer: string): void {
     this.#links.add(peer);

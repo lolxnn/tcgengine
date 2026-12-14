@@ -1,4 +1,4 @@
-// A room's records saved in this browser (multiplayer.md section 7, "Reload, crash"): one database
+// A room's records saved in this browser (arch: web.online.ladder): one database
 // per room, each record (and proof) under an increasing key; `save` resolves once it is written.
 // Rooms saved before the signed streams (2026-11-30: Yjs, `tcg-room-<id>`) don't open: `oldRoom`.
 import type { Store } from './sync';

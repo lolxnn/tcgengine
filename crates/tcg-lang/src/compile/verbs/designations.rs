@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3): Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
+//! Verbs (arch: language.ir.families): Designations and chance: the monarch, the city's blessing, day and night, keyword actions, coins and dice.
 
 use super::*;
 

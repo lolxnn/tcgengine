@@ -1,4 +1,4 @@
-//! Event patterns (ir-v2 §9): whether an event matches a pattern, binding the pattern's names. One matcher for
+//! Event patterns (arch: engine.triggers.patterns): whether an event matches a pattern, binding the pattern's names. One matcher for
 //! both sides: a trigger's pattern against an event that happened (603.2) and a replacement's or prohibition's
 //! against one about to happen (614.1). What a pattern means is the same on both sides; the [`View`] says what
 //! objects are read through. Options that only one side reads are refused on the other by the compiler

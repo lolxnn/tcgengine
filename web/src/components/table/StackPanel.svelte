@@ -76,7 +76,7 @@
 
 <style>
   /* A block, its scroller the whole height (a grid of `auto` tracks would measure the stack's cards on
-     every layout: web.md §6.4, "What layout must never measure"). */
+     every layout: arch: web.table). */
   .stack {
     display: block;
     min-inline-size: 0;
@@ -165,7 +165,7 @@
     font-size: var(--fs-s);
   }
 
-  /* The band: one line, 2.25rem with its padding (web.md §6.4, "Phones"): thumbnails, top first (a long
+  /* The band: one line, 2.25rem with its padding (arch: web.table.phones): thumbnails, top first (a long
      press shows one large), then the order; it scrolls sideways. */
   .band > :global(.in) {
     --small-w: 1.25rem;

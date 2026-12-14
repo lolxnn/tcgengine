@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A saved game (docs/architectures/web.md §4.4, §5.2): opened from the game store, at its last
+  // A saved game (arch: web.routes, web.store): opened from the game store, at its last
   // answer, in any tab (one at a time: another tab holding it is asked to give it up). A game of
   // an engine that is gone is shown, not played.
   import { untrack } from 'svelte';

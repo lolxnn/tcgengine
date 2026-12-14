@@ -1,4 +1,4 @@
-//! Generational arena (v0.5 §9.1, B.11 ADR 009).
+//! Generational arena (arch: engine.foundations.arena).
 //!
 //! - An [`Id`] is `(slot, generation)`. Removing an entry bumps the slot's generation, so an id is
 //!   never reused and a stale id is detected in O(1).

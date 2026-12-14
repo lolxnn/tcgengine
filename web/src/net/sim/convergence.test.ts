@@ -1,4 +1,4 @@
-// The convergence test (ROADMAP, netcode review 1; multiplayer.md phase B): simulated peers through
+// The convergence test (ROADMAP, netcode review 1; arch: web.online.tests): simulated peers through
 // every fault end on the same branch, holding the same entries, none that another peer had
 // received is lost, and no answer is written twice at one place. A failure names its scenario and seed: `SEED=… SCENARIO=… npm run test:net`.
 import assert from 'node:assert/strict';

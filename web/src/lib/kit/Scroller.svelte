@@ -1,6 +1,5 @@
 <script lang="ts">
-  // A region that scrolls: the one way anything on the game screen scrolls (docs/architectures/web.md
-  // §6.4, "The table's regions"). A thin scrollbar outside the content, never hidden; the edge fades
+  // A region that scrolls: the one way anything on the game screen scrolls (arch: web.table.regions). A thin scrollbar outside the content, never hidden; the edge fades
   // where more content continues: a scroll-driven animation of its own scroll moves two fade lengths
   // (none at the start, none at the end, both between). Content that fits has no active timeline, so no
   // fade; a browser without scroll-driven animations shows the bar alone. It fills what its parent

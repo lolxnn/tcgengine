@@ -1,6 +1,6 @@
 // The table's regions (components/table/, kit/Split.svelte): each split's shares, changed by its handles
 // and kept in this browser. A share is the player's; how small a region may get is CSS (its floor), never
-// a number here (docs/architectures/web.md §6.4, "The table's regions"). The opponents' row keeps a split
+// a number here (arch: web.table.regions). The opponents' row keeps a split
 // per number of opponents, so a two-player layout and a Commander one each keep theirs.
 
 const KEY = 'tcg-table';
@@ -25,7 +25,7 @@ const DEFAULTS: Record<string, Shares> = {
   players: { opps: 0.46, mine: 0.54 },
   // Your hand and the ask bar.
   handrow: { hand: 0.68, ask: 0.32 },
-  // On a narrow game (a phone held upright: web.md §6.4, "Phones") the same splits turn to rows, and
+  // On a narrow game (a phone held upright: arch: web.table.phones) the same splits turn to rows, and
   // keep shares of their own: the stack's band and the ask bar take their floors (a line; a line and a
   // row of answers), whatever the board and the hand row get goes to the players and the hand.
   boardY: { players: 1, stack: 0 },

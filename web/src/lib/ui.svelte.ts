@@ -13,7 +13,7 @@ export interface MenuState {
 }
 
 /** A finger, not a mouse: a tap opens the card's sheet instead of a menu, hints say "tap". What
- * the device is, not how big its window is: the layout adapts by itself (web.md §6.4). */
+ * the device is, not how big its window is: the layout adapts by itself (arch: web.table.layout). */
 const COMPACT = '(pointer: coarse)';
 
 export type Sheet = 'menu' | 'log' | 'card' | null;

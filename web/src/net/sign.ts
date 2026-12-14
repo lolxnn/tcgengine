@@ -1,4 +1,4 @@
-// Keys and signatures for the room's records (netcode review 6; multiplayer.md section 2). A player's
+// Keys and signatures for the room's records (netcode review 6; arch: web.online.history). A player's
 // key is the one Trystero already keeps for them (its user identity: ECDSA P-256, in IndexedDB, the
 // private key not extractable), so their user id stays what it was. Their user id is a hash of the
 // public key, so a record signed by a key proves which user wrote it without asking anyone.

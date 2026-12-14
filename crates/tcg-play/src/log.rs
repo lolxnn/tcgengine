@@ -531,7 +531,7 @@ impl Session {
 
     /// The notable public actions since the mark, newest last: text and the objects involved. A cast,
     /// an activation or a trigger also says so (`kind`), with its card's name and its controller's seat
-    /// (`who`, -1 if none), so the page can show it after it has left the stack (web.md §6.3, "Played").
+    /// (`who`, -1 if none), so the page can show it after it has left the stack (arch: web.table, "Played").
     pub(super) fn recent(&self, g: &Game, events: &[Event]) -> Vec<String> {
         let mut out: Vec<(String, Vec<String>)> = Vec::new();
         // For each entry of `out` that is a cast, an activation or a trigger: its index, kind, name, seat.

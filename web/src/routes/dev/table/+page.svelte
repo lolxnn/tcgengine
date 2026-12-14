@@ -1,7 +1,7 @@
 <script lang="ts">
   // The real table (components/table/) on a made-up state, for any number of seats and any size of
   // board, without the engine: where a layout is checked for what the page can't start yet (a
-  // Commander table of four or six; docs/architectures/web.md §6.4). Open it in /dev/sizes:
+  // Commander table of four or six; arch: web.table.pages). Open it in /dev/sizes:
   // /dev/sizes?path=/dev/table?seats=4%26perms=6. Development only (a built server answers 404:
   // hooks.server.ts); clicking a card does nothing (no engine). Labels stay English.
   import { page } from '$app/state';

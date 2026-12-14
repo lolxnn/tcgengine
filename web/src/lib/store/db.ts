@@ -1,7 +1,7 @@
 // The browser's database (IndexedDB, on the `idb` library): the only module that knows it
-// (docs/architectures/web.md §5.4).
+// (arch: web.store).
 //
-// Two builds share it (the current one and the previous one, §5.6), so its schema only ever adds:
+// Two builds share it (the current one and the previous one: arch: web.store), so its schema only ever adds:
 // new stores, new indexes, new optional fields; nothing is renamed or removed. A build opens it
 // without asking for a version (an older build asking for its own lower one would fail with
 // VersionError), and only when a store or index it needs is missing does it reopen with the next

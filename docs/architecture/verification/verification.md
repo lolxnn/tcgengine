@@ -421,7 +421,7 @@ Kernel counters per decision go to stderr when counting is on (`TCG_TRACE` build
 
 ## Designed: the agreement ratchet {#verification.agreement}
 
-Status: **Designed**, decided 2026-12-14 in `docs/opinions/2026-12-14-fragarach-merge.md` ("The authoring pipeline: the
+Status: **Designed**, decided 2026-12-14 in `docs/archive/opinions/2026-12-14-fragarach-merge.md` ("The authoring pipeline: the
 owner's decisions", item 3; D5; the critique's adopted points). **Not built.** Depends on `fragarach.*` and `authoring.*`.
 
 Decided:

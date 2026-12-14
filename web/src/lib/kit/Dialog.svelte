@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A modal dialog (docs/architectures/web.md §6.2): the browser's own <dialog>, opened as modal when
+  // A modal dialog (arch: web.kit): the browser's own <dialog>, opened as modal when
   // this mounts, so the page behind is inert, focus stays inside, and dialogs stack in the top layer.
   // Escape, the backdrop and the close button call `onclose`; the owner unmounts it. While it is
   // open the page's keys wait (kit/keys.svelte.ts); `onkey` gets the keys first.
@@ -210,7 +210,7 @@
     border-color: var(--line);
   }
   /* The body is a container (`dialog`): what a dialog holds lays itself out by the dialog's width
-     (web.md §6.4), never by the window's. */
+     (arch: web.table.layout), never by the window's. */
   .body {
     container: dialog / inline-size;
     flex: 1;
@@ -233,7 +233,7 @@
 
   /* A dialog is placed against the window (the top layer), so the window is what it asks: one
      narrower than a phone held sideways, or shorter than a small laptop's, gets a bottom sheet (or
-     the whole screen) instead of a box. The only width query of the kit (web.md §6.4). */
+     the whole screen) instead of a box. The only width query of the kit (arch: web.table.layout). */
   @media (width < 47.5rem), (height < 32.5rem) {
     .dialog,
     .dialog.center {

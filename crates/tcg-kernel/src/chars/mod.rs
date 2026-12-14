@@ -1,7 +1,7 @@
-//! Characteristics and the projection (P5; v0.5 §5.4).
+//! Characteristics and the projection (P5; arch: engine.chars.projection, engine.chars.layers).
 //!
 //! Every object's characteristics come from [`Game::chars`], which reads the projection: the
-//! copiable values (613.1) with every continuous effect applied by the layer loop of v0.5 §5.4.2:
+//! copiable values (613.1) with every continuous effect applied by the layer loop of arch: engine.chars.layers:
 //! - at each layer, the candidate effects are the latched ones (613.6), the static abilities
 //!   instantiated from the *partial* projection's abilities, and the recorded effects (611.2);
 //! - they are re-instantiated after every application, so an effect whose ability was removed
@@ -9,8 +9,8 @@
 //! - order: dependencies first (613.8a–c, decided by trial application), then timestamps (613.7);
 //! - an effect that starts applying is latched with its affected set for later layers (613.6).
 //!
-//! Legality, cost and `Forbid` rules are instantiated from the final abilities (v0.5 §5.4.3).
-//! The projection is recomputed at most once per batch of events (epoch, v0.5 §5.11, Q3: coarse
+//! Legality, cost and `Forbid` rules are instantiated from the final abilities (arch: engine.chars.layers).
+//! The projection is recomputed at most once per batch of events (epoch, arch: engine.chars.projection: coarse
 //! first); `checked` builds compare the cache with a fresh computation (P11).
 
 use alloc::collections::BTreeMap;
@@ -49,7 +49,7 @@ pub enum AbilityRef {
     Keyword(String),
 }
 
-/// One ability an object has (docs/architectures/granting-abilities.md): a definition, the values
+/// One ability an object has (arch: variants.grants): a definition, the values
 /// of its parameters (captured referents included), and where it came from. Its identity
 /// is (object, definition, provenance), never the arguments.
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -183,7 +183,7 @@ pub(crate) struct Projection {
     /// 101.2: players who can't lose / can't win.
     pub cant_lose: Vec<PlayerId>,
     pub cant_win: Vec<PlayerId>,
-    /// `Forbid` and replacement rules (v0.5 §5.3.2 step 1), in canonical key order.
+    /// `Forbid` and replacement rules (arch: engine.events.replace), in canonical key order.
     pub events: Vec<EventRule>,
 }
 
@@ -213,7 +213,7 @@ pub(crate) struct Activation {
     pub object: Option<ObjectId>,
 }
 
-/// Stable identity of a rule object (v0.5 §5.5.2): (0 static | 1 recorded effect, source object or
+/// Stable identity of a rule object (arch: engine.chars.rules): (0 static | 1 recorded effect, source object or
 /// effect id, ability, rule).
 pub(crate) type RuleKey = (u8, u64, u32, u32);
 
@@ -245,14 +245,14 @@ enum Pass {
     Exists,
     /// Rules with a modification in this layer.
     Layer(Layer),
-    /// Rules read after the layers: legality, costs, `Forbid` (v0.5 §5.4.3).
+    /// Rules read after the layers: legality, costs, `Forbid` (arch: engine.chars.layers).
     Final,
 }
 
 /// One continuous effect: from a static ability (re-instantiated) or a recorded effect.
 #[derive(Clone, Debug)]
 struct Inst {
-    /// Stable identity (v0.5 §5.5.2): source, ability, rule.
+    /// Stable identity (arch: engine.chars.rules): source, ability, rule.
     key: (u8, u64, u32, u32),
     timestamp: u64,
     ctx: Ctx,
@@ -469,7 +469,7 @@ impl Game {
     }
 }
 
-/// Zones named in an expression, to decide what to project (v0.5 §5.4.6).
+/// Zones named in an expression, to decide what to project (arch: engine.chars.projection).
 #[allow(dead_code)]
 pub(crate) fn zones_in(_e: &tcg_ir::Expr) -> Vec<ZoneName> {
     Vec::new()

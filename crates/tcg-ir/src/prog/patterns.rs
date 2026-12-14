@@ -1,8 +1,8 @@
-//! Event patterns (ir-v2 §9): what triggers and replacements match.
+//! Event patterns (arch: language.ir.families): what triggers and replacements match.
 
 use super::*;
 
-/// The event kinds a pattern can name (v0.5 §5.3.1). K4: the replaceable kinds so far.
+/// The event kinds a pattern can name (arch: engine.events.kinds).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum EventKind {
     Draw,
@@ -53,7 +53,7 @@ pub enum EventKind {
     /// 701.22d, 701.25d: a player performed a keyword action ("whenever you scry", "surveil";
     /// `action` names it; triggers only).
     KeywordAction,
-    /// 613.1b, v0.5 §5.3.5: a projected control change (triggers only).
+    /// 613.1b, arch: engine.events.pipeline: a projected control change (triggers only).
     ControlChanged,
     PutCounters,
     /// 122.1: counters put on a player (energy, poison; `counter` names the kind).
@@ -88,7 +88,7 @@ pub enum StepName {
     End,
     Cleanup,
 }
-/// The cause a `Move` pattern requires (keyword actions lowered to moves, v0.5 §5.3.1).
+/// The cause a `Move` pattern requires (keyword actions lowered to moves, arch: engine.events.kinds).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum PatCause {
     /// 508.3b: an attack on a player's planeswalkers counts as attacking that player too ("attacks
@@ -128,7 +128,7 @@ pub enum PatCause {
     /// writes it: it is of the kernel's rule for shield counters.
     DestroyByEffect,
 }
-/// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.
+/// An event pattern (arch: language.ir.families): a kind, the participants it binds and what they must match.
 /// Unset parts match anything.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub struct EventPattern {

@@ -1,4 +1,4 @@
-//! Expressions (ir-v2 §7): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
+//! Expressions (arch: language.ir.families): Values and arithmetic: literals, bindings, numbers, comparisons, connectives.
 
 use super::*;
 

@@ -1,4 +1,4 @@
-// The keyboard (docs/architectures/web.md §6.2): one listener for the whole app, and a stack of
+// The keyboard (arch: web.kit): one listener for the whole app, and a stack of
 // layers. A page pushes its layer while it is shown; a dialog pushes a modal one, and the keys of
 // every layer under it wait until it closes. A key goes to the topmost layer first; a layer that
 // uses it (returns true) ends it there. Keys typed into a text field aren't offered to layers

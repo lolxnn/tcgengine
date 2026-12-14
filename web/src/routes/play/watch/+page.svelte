@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Watch mode (docs/architectures/web.md §3): the computer plays every seat, game after game. A
+  // Watch mode (arch: web.routes): the computer plays every seat, game after game. A
   // reload finds the last watched game, paused at its next decision; only that one is kept, unless
   // the player keeps it. Leaving the page stops watching.
   import { onDestroy, onMount } from 'svelte';

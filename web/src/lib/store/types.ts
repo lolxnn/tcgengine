@@ -1,5 +1,5 @@
-// What the game store keeps (docs/architectures/web.md §5.2): a header per game, small and read by
-// every list, and one record per answer. Only optional fields are ever added (§5.4).
+// What the game store keeps (arch: web.store): a header per game, small and read by
+// every list, and one record per answer. Only optional fields are ever added (arch: web.store).
 
 export type GameMode = 'hotseat' | 'computer' | 'watch' | 'replay';
 
@@ -25,7 +25,7 @@ export interface GameHeader {
   /** The replay text's head: everything before its `answers` line (seed and decks), as the engine
    * wrote it, so the game is rebuilt from exactly what it was started with. */
   head: string;
-  /** The build (§5.6): the hash of the engine and the card pool it is played with. */
+  /** The build (arch: web.store): the hash of the engine and the card pool it is played with. */
   build: string;
   /** How many answers it has: the guard of every write (an answer i is written only at i). */
   answers: number;
@@ -43,7 +43,7 @@ export interface GameHeader {
   kept?: true;
 }
 
-/** A deck of the library (docs/architectures/web.md §5.1). The text list ("4 Shock",
+/** A deck of the library (arch: web.store). The text list ("4 Shock",
  * "Commander: Name") stays the format for import, export and the engine; presets are decks in the
  * code (lib/presets.ts), never stored. */
 export interface Deck {

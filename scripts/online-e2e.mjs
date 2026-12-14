@@ -1,14 +1,14 @@
 // Two browsers (SEATS=4: four) play a game over WebRTC on this machine (a local relay, nothing outside), with faults
 // injected: a reload, a killed browser, racing rewinds, engine traps, wrong hashes. Not in the gate.
 //   scripts/web.sh build && timeout 290 node scripts/online-e2e.mjs      (SHOTS=DIR: screenshots; URL=http://127.0.0.1:8080/play/room: a running server)
-// The network paths (multiplayer.md §1): the browsers are on one machine, so they connect on its own addresses unless told
+// The network paths (arch: web.online.rooms): the browsers are on one machine, so they connect on its own addresses unless told
 // otherwise. ICE=relay: the same game with every connection through a TURN server here (coturn: below), the only path two
 // symmetric NATs leave. ICE=none: TURN only and no TURN server, so no path at all: both
 // pages must say why no one joins.
 import { spawn, spawnSync } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
 const ROOT=path.resolve(import.meta.dirname,'../web'), S=fs.mkdtempSync(path.join(os.tmpdir(),'tcg-online-')), CHROME=process.env.CHROME||'/usr/bin/chromium'
 const ICE=process.env.ICE||'', TURN_PORT=9873, TURN_SECRET='e2e-'+process.pid
-// The connection log of this run (multiplayer.md): the server's pings and coturn's sessions, read back by scripts/net-usage.py.
+// The connection log of this run (arch: web.online.server): the server's pings and coturn's sessions, read back by scripts/net-usage.py.
 const NETLOG=path.join(S,'netlog'); fs.mkdirSync(NETLOG,{mode:0o777}); fs.chmodSync(NETLOG,0o777)
 if(!['','relay','none'].includes(ICE)){ console.log('ICE is relay or none'); process.exit(2) }
 const { createWsRelayServer } = await import(ROOT+'/node_modules/@trystero-p2p/ws-relay/dist/server.mjs')
@@ -118,7 +118,7 @@ const main=async()=>{
  await A.ev('window.__corrupt=0'); await A.ev('tcg.online.rewindBy(2)'); await sleep(1500); await same('after the rewind, both agree'); const ee=(await A.info()).entries; console.log('moves',await play(30)); ok((await A.info()).entries>ee+5,'and play on'); await same('end')
  console.log('errors',(await A.info()).errs,(await B.info()).errs, 'ui',(await A.info()).uierr,(await B.info()).uierr)
 }
-// SEATS=4: four browsers in one room (multiplayer.md section 1): four seats in join order, the
+// SEATS=4: four browsers in one room (arch: web.online.rooms): four seats in join order, the
 // leader alone starts, all four engines stay identical through random play from every seat, one
 // page answers at a time, no page sees another's hand, and a player who chooses to watch has no seat.
 const C=new Page('C',9883), D=new Page('D',9884)

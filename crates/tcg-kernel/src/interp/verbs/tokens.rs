@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3), tokens and copies (111, 707).
+//! Verbs (arch: engine.interp.verbs), tokens and copies (111, 707).
 
 use super::*;
 

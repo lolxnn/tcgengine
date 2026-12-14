@@ -52,7 +52,7 @@ The numbers to read are the percentages in each heading. Grey means "not looked 
   ([opinion](docs/archive/opinions/2026-11-30-card-language-toolchain.md)), since built. The work now
   is the [final leg](docs/MASTER_PLAN.md): the rest of the corpus, behind a gate of compiler checks.
   [0.1.0](https://github.com/lolxnn/tcgengine/releases/tag/v0.1.0) was the from-scratch rewrite
-  following the [v0.5 architecture](docs/architectures/v0.5.md), merged from the `rewrite` branch
+  following the [architecture](docs/architecture/README.md), merged from the `rewrite` branch
   into `master`, where work continues. `v0.0.1` was the rewrite's first release (Magic 2012
   complete); the code from before the rewrite is tagged `v0.3-final`.
 - **Cards**: the Progress table above counts the playable cards of the whole corpus. Five sets
@@ -101,7 +101,7 @@ Player 2. Press `?` in the page for the keyboard shortcuts. Highlights:
   (the dev server listens on the local network: open the Network URL it prints).
 
 The page's code is a Svelte 5 app in [`web/`](web/); its design is described in the
-[Simulator section of v0.5](docs/architectures/v0.5.md#simulator-2026-11-17-for-testing-quality-by-hand).
+[web architecture](docs/architecture/web/web.md).
 
 ### Command line
 
@@ -204,21 +204,20 @@ samples), `images.tsv` and `prelude.card` (shared definitions such as keywords).
 - [Master plan](docs/MASTER_PLAN.md): what is being worked on now (the final leg) and its status.
   Start here.
 - [Roadmap](docs/ROADMAP.md): where the project is, how work is ordered, what is open outside the
-  plan. [What is implemented](docs/reports/2026-12-01-implementation-facts.md), with evidence.
-- [Architecture v0.5](docs/architectures/v0.5.md): the design of the engine and its decisions.
-  Start here for how it works.
-- [IR v2](docs/architectures/ir-v2.md): the design of the card language and the representation
-  the kernel interprets.
+  plan.
+- [Architecture](docs/architecture/README.md): how everything is built and why (engine, card language, cards,
+  authoring, verification, tools, web, variants), written from the code. Start here for how it works.
+- [Language architecture](docs/architecture/language/ir-and-compiler.md): the design of the card language
+  and the representation the kernel interprets.
 - [Card language reference](docs/language-reference.md): each form's shape, meaning and rules,
   generated from doc lines in the compiler (`scripts/lang-ref.py NAME` looks one up with a real
   card using it). The commit gate fails when a form has no doc line.
 - [Code map](docs/code-map.md): where each piece of code lives (generated).
-- Design notes: [granting abilities](docs/architectures/granting-abilities.md), the
-  [Commander variant](docs/architectures/commander.md), the
-  [stress catalog](docs/architectures/stress-catalog.md) of hard interactions the tests are
-  built on, and the [test vectors](docs/architectures/test-vectors.md) the random generator
+- Design notes: [granting abilities and the Commander variant](docs/architecture/variants/variants.md), the
+  [stress catalog](docs/archive/architectures/stress-catalog.md) of hard interactions the tests are
+  built on, and the [test vectors](docs/archive/architectures/test-vectors.md) the random generator
   must reproduce.
-- [Effects: primitive or composed](docs/corpus/effects.md): the rule for what becomes kernel
+- [Composition over vocabulary](docs/architecture/principles.md): the rule for what becomes kernel
   code, and where to look up the vocabulary. [Cards left out on purpose](docs/corpus/problematic-cards.md).
 - Working guides (written for agents, readable by people):
   [card conversion](.claude/skills/card-conversion/SKILL.md),

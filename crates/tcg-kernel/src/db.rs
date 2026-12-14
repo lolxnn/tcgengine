@@ -1,4 +1,4 @@
-//! The card database and the capability gate (v0.5 B.12).
+//! The card database and the capability gate (arch: engine.db.gate).
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -27,7 +27,7 @@ pub struct CardDb {
     day_night: Vec<bool>,
     cards: Vec<CardDef>,
     supported: Vec<Result<(), String>>,
-    /// Prelude keyword definitions (v0.5 §5.9), by name.
+    /// Prelude keyword definitions (arch: language.prelude.keywords), by name.
     keywords: Vec<(String, Vec<tcg_ir::Ability>)>,
     hash: Hash128,
     /// Cards from index `generated` on are back faces, token and emblem definitions (712,
@@ -626,7 +626,7 @@ impl CardDb {
     }
 }
 
-/// Keywords kernel procedures read (v0.5 §5.9, D1) that K3 implements.
+/// Keywords kernel procedures read (arch: language.prelude.keywords) that are implemented.
 pub(crate) const INTRINSIC: [&str; 10] = [
     "first-strike",
     "double-strike",

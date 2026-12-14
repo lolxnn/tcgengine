@@ -31,7 +31,7 @@ impl Game {
                 c.stage = 0;
                 Next::Call(Frame::Cast(c), propose(Cause::Procedure, vec![Event::TriggerStacked { index }]))
             }
-            // The bindings its pattern made (ir-v2 §9).
+            // The bindings its pattern made (arch: engine.triggers.patterns).
             11 => {
                 c.stage = 2;
                 let object = c.object.expect("on the stack");
@@ -601,7 +601,7 @@ impl Game {
                 }
                 let targets = self.frame_targets(&c);
                 if let Some(t) = targets.get(c.slot as usize) {
-                    // An ability's `this` is its source (ir-v2 §7.1).
+                    // An ability's `this` is its source (arch: engine.interp.context).
                     let this = if c.ability.is_some() { c.from } else { object };
                     let ctx = Ctx { this, you: c.player, it: None };
                     // The set may name what the trigger's pattern bound ("target creature that

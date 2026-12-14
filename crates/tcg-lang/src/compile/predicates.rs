@@ -1,4 +1,4 @@
-//! Predicates (ir-v2 §8): conditions on objects and players.
+//! Predicates (arch: language.ir.families): conditions on objects and players.
 
 use super::*;
 
@@ -29,7 +29,7 @@ pub(super) fn pred_opt(x: Option<&Sx>, cx: &mut Cx) -> Result<Pred, Error> {
         Some(p) => pred(p, cx),
     }
 }
-/// ir-v2 §7.4
+/// arch: language.ir.families
 pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
     super::signature::check("predicates", x)?;
     if let Some(a) = x.atom() {

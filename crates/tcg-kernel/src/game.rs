@@ -1,4 +1,4 @@
-//! The public game API (v0.5 §5.10, §6, B.8): sans-I/O, host-driven (P2). The host reads
+//! The public game API (arch: engine.api.protocol, engine.api.views): sans-I/O, host-driven (P2). The host reads
 //! the pending decision, submits a response, and reads views and events.
 
 use alloc::sync::Arc;
@@ -85,7 +85,7 @@ pub struct Game {
     /// What its cost parts bound (118.12: "sacrifice a creature. If you do, … that card"), when
     /// no object on the stack holds the cost's bindings.
     pub(crate) last_bound: Vec<(u16, crate::value::Value)>,
-    /// The projection, cached for one epoch (log length; v0.5 §5.11). Not part of the state.
+    /// The projection, cached for one epoch (log length; arch: engine.chars.projection). Not part of the state.
     pub(crate) projection: RefCell<Option<(usize, Arc<Projection>)>>,
     /// While the projection is being computed: a nested request (turn history read by a static's
     /// condition) gets no projection, and characteristics fall back to the printed ones, instead
@@ -136,7 +136,7 @@ pub struct Game {
     pub(crate) x_probe: core::cell::Cell<Option<(ObjectId, u32)>>,
     /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
-    /// Step 4 of v0.5 §5.3.2: events proposed right after a batch (610.3 returns).
+    /// Step 4 of arch: engine.events.pipeline: events proposed right after a batch (610.3 returns).
     pub(crate) follow_up: Vec<Event>,
     /// 605.4a: triggered mana abilities waiting to resolve where they triggered.
     pub(crate) immediate: Vec<crate::interp::ProgFrame>,
@@ -322,7 +322,7 @@ impl Game {
         self.state.outcome()
     }
 
-    /// Every acceptable response to the pending decision, in a canonical order (v0.5 B.5).
+    /// Every acceptable response to the pending decision, in a canonical order (arch: engine.api.legal).
     pub fn legal(&self, out: &mut Vec<Response>) {
         crate::stats::LEGAL.bump();
         out.clear();
@@ -548,7 +548,7 @@ impl Game {
         visible_to(self.state.log(), self.viewer(a))
     }
 
-    /// The continuation stack, bottom first, as debug text (v0.5 §5.1), for host debuggers.
+    /// The continuation stack, bottom first, as debug text (arch: engine.state-and-events), for host debuggers.
     /// Omniscient: it shows what every frame holds, hidden information included.
     pub fn debug_frames(&self) -> Vec<alloc::string::String> {
         self.frames.iter().map(|f| alloc::format!("{f:?}")).collect()
@@ -579,7 +579,7 @@ impl Game {
         }
     }
 
-    /// Hash of the rules state: what rollback restores exactly (v0.5 §6, Q12).
+    /// Hash of the rules state: what rollback restores exactly (arch: engine.api.replay).
     pub fn state_hash(&self) -> Hash128 {
         let mut h = SipHasher128::default();
         self.state.encode(&mut h, false);
@@ -622,7 +622,7 @@ impl Game {
         Ok(g)
     }
 
-    /// Test support: open, commit and roll back a journal scope (v0.5 §5.2).
+    /// Test support: open, commit and roll back a journal scope (arch: engine.state.scopes).
     #[cfg(test)]
     pub(crate) fn state_mut(&mut self) -> &mut State {
         &mut self.state
@@ -831,7 +831,7 @@ mod tests {
     use crate::setup::{Limits, Options, PlayerSetup};
     use tcg_ir::{CardDef, CardType, Supertype};
 
-    /// v0.5 §5.2: rolling back a journal scope restores the rules-state hash exactly.
+    /// arch: engine.state.scopes: rolling back a journal scope restores the rules-state hash exactly.
     #[test]
     fn rollback_restores_the_rules_state() {
         let forest = CardDef {

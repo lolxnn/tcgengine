@@ -1,6 +1,5 @@
 <script lang="ts">
-  // A choice whose subject the table doesn't show, as a dialog in the middle of the window (web.md
-  // §6.5): cards in a library, a graveyard or exile (a search, cards looked at), yes or no about
+  // A choice whose subject the table doesn't show, as a dialog in the middle of the window (arch: web.decisions): cards in a library, a graveyard or exile (a search, cards looked at), yes or no about
   // them, a number, a color, a name, a mode, the order of triggered abilities (603.3b), counters.
   // A choice of cards on the table (a discard, a sacrifice, the mulligan's bottom) is made there,
   // and a yes or no about them in the decision box. The engine asks one pick at a time; the choice

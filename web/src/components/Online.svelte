@@ -1,6 +1,5 @@
 <script lang="ts">
-  // The online lobby: your name and deck, the room's link, who is here, Start. (Its deck choice
-  // becomes the setup's in docs/architectures/web.md phase 5.)
+  // The online lobby: your name and deck, the room's link, who is here, Start.
   import { renderSVG } from 'uqr';
   import Button from '#lib/kit/Button.svelte';
   import Checkbox from '#lib/kit/Checkbox.svelte';
@@ -20,7 +19,7 @@
 
   const invited = $derived(/^#room=([\w-]+)$/.exec(location.hash)?.[1] ?? '');
   // The deck: the library's newest of yours, else the first preset; another picked from the library
-  // (docs/architectures/web.md §4.2), or random, or typed.
+  // (arch: web.routes), or random, or typed.
   let deck = $state(textOf(PRESET_DECKS[0]));
   void library.refresh().then(() => {
     if (library.list[0] && deck === textOf(PRESET_DECKS[0])) deck = textOf(library.list[0]);
@@ -81,7 +80,7 @@
     </Button>
     <Button variant="quiet" onclick={close}>{m.common_cancel()}</Button>
   {:else}
-    <!-- Only the room leader starts (multiplayer.md section 1); the others are told whom they wait for. -->
+    <!-- Only the room leader starts (arch: web.online.rooms); the others are told whom they wait for. -->
     {#if online.leader === online.me}
       <Button id="online-start" variant="primary" disabled={!!online.blocked} onclick={() => online.start()}>
         {online.stage === 'playing' ? m.online_start_another() : m.online_start()}

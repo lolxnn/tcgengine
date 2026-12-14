@@ -1,4 +1,4 @@
-//! Predicates (ir-v2 §8): conditions on objects and players.
+//! Predicates (arch: language.ir.families): conditions on objects and players.
 
 use super::*;
 
@@ -10,7 +10,7 @@ pub enum Cmp {
     Ge,
     Gt,
 }
-/// A predicate over one object, with an implicit subject (ir-v2 §7.4).
+/// A predicate over one object, with an implicit subject (arch: language.ir.families).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Pred {
     Any,
@@ -54,21 +54,21 @@ pub enum Pred {
     /// Not `this`.
     Other,
     Is(Box<Expr>),
-    /// Same name as the object (ir-v2 §7.4 `same-name-as`).
+    /// Same name as the object (arch: language.ir.families `same-name-as`).
     SameNameAs(Box<Expr>),
     Power(Cmp, Box<Expr>),
     Toughness(Cmp, Box<Expr>),
     ManaValue(Cmp, Box<Expr>),
     /// 202.1: its mana cost is exactly this one (an object with no mana cost has none).
     ManaCostIs(Box<ManaCost>),
-    /// Has a keyword ability (ir-v2 §7.4 `has`), by keyword identity.
+    /// Has a keyword ability (arch: language.ir.families `has`), by keyword identity.
     Has(alloc::string::String),
     /// A color (105).
     Color(ColorIndex),
     /// 105.2: its number of colors is within [lo, hi]: colorless (0, 0, 105.2c), monocolored
     /// (1, 1, 105.2a), multicolored (2, 5, 105.2b).
     ColorCount(u8, u8),
-    /// A card drawn this turn (turn history, ir-v2 §7.7; Sylvan Library, S8).
+    /// A card drawn this turn (turn history, arch: language.ir.families; Sylvan Library, S8).
     DrawnThisTurn,
     /// Has the color given by a value (W U B R G = 0..5), e.g. a chosen color.
     ColorIs(Box<Expr>),

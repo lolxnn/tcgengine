@@ -50,7 +50,7 @@ automatically: FNV-1a 64 of the entry text, so a changed rule shows as STALE).
 ```sh
 cargo cr annotate 616.1 --status implemented \
   --reasoning "…why, design decision, pitfall…" \
-  --code crates/<crate>/src/<file>.rs --design "docs/architectures/v0.5.md §5.3.2" --tag events
+  --code crates/<crate>/src/<file>.rs --design "arch: engine.events.propose" --tag events
 cargo cr annotate 616.1 --code new/path.rs --replace   # lists append unless --replace
 cargo cr annotate 616.1 --clear
 cargo cr status [--status needed] [--in 6] [--tests]   # --tests: tested entries without notes too

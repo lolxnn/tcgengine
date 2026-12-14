@@ -1,7 +1,7 @@
 <script lang="ts">
   // A panel docked beside the page, not modal: the page stays live beside it (the log, the
   // settings, an inspector). Its parent places it (a column of a grid: it fills it); its
-  // container, if too narrow to share, makes it a bottom sheet over it (web.md §6.4). Escape
+  // container, if too narrow to share, makes it a bottom sheet over it (arch: web.table.floats). Escape
   // closes it when no dialog is open.
   //
   //   <Panel title={m.engine_title()} side="right" onclose={() => (ui.engineOpen = false)}>…</Panel>
@@ -61,7 +61,7 @@
 </aside>
 
 <style>
-  /* Docked: it fills the area its parent gives it (web.md §6.4: a region of a Split, its width the
+  /* Docked: it fills the area its parent gives it (arch: web.table.regions: a region of a Split, its width the
      player's), a line on the board's side; `width` only where nothing gives it one (/dev/kit). */
   .panel {
     inline-size: var(--w, 100%);

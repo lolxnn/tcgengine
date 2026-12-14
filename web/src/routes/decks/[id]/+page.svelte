@@ -1,5 +1,5 @@
 <script lang="ts">
-  // One deck in the editor (docs/architectures/web.md §4.2): its header (the art that stands for it,
+  // One deck in the editor (arch: web.routes): its header (the art that stands for it,
   // its name edited in place, its format, what's wrong with it, its size, whether it's saved), the
   // Import / Export menu (its list as text, to edit, copy or download; a copy; delete), and the
   // editor. It saves as it changes (half a second after the last change, and when leaving). A preset

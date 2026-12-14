@@ -4,7 +4,7 @@
 //! - helpers that only answer decisions the way a player could (pass until something happens,
 //!   pay with available mana, a random agent);
 //! - a replay file: the seed, both decks and each answer as its index into `legal()` (canonical
-//!   order, v0.5 B.5), so a bug seen in the UI can be replayed exactly (`tcg replay FILE`).
+//!   order, arch: engine.api.replay), so a bug seen in the UI can be replayed exactly (`tcg replay FILE`).
 //!
 //! The interface is text commands answered with JSON, so the same session runs natively and as a
 //! dependency-free wasm module (`wasm` below).
@@ -413,7 +413,7 @@ impl Session {
             "pass-step" => self.pass_until(false).and_then(|_| self.state("")),
             "pass-turn" => self.pass_until(true).and_then(|_| self.state("")),
             "auto-pay" => self.auto_pay().and_then(|_| self.state("")),
-            // Online play (docs/architectures/multiplayer.md): apply an answer without drawing
+            // Online play (arch: web.online): apply an answer without drawing
             // the state (`1`: a person's, for undo), the answers so far from index N, the state hash.
             "answer" => {
                 let mut f = rest.split_whitespace();

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The games (docs/architectures/web.md §4.3): the saved ones to resume, a new one, watch mode,
+  // The games (arch: web.routes): the saved ones to resume, a new one, watch mode,
   // online, a replay file to import. (The one-screen setup comes in phase 5; New game is still the
   // dialog.) Links from before the routes (/play#room=…, /play#replay=…) go to their pages.
   import { goto } from '$app/navigation';

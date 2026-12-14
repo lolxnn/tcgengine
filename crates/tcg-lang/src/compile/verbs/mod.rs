@@ -1,4 +1,4 @@
-//! The verbs (ir-v2 §6): each verb form and its options, one file per subfamily (the headings of the
+//! The verbs (arch: language.ir.program): each verb form and its options, one file per subfamily (the headings of the
 //! language reference); here the dispatcher and what the subfamilies share.
 
 use super::*;

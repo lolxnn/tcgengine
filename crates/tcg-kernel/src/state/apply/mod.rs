@@ -1,4 +1,4 @@
-//! Applying one event to the state (v0.5 §5.3.4: every write is an event): every event kind's effect on objects, zones, players
+//! Applying one event to the state (arch: engine.events.writer: every write is an event): every event kind's effect on objects, zones, players
 //! and the stack, within the limits (a limit reached ends the game in a draw).
 
 use super::*;

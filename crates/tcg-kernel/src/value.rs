@@ -1,4 +1,4 @@
-//! Runtime values of program bindings (ir-v2 §6.2).
+//! Runtime values of program bindings (arch: language.ir.bindings).
 
 use alloc::vec::Vec;
 

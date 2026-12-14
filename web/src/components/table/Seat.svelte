@@ -2,7 +2,7 @@
   // One player's pane: their header and battlefield. An opponent's header is at the top of the
   // pane (their lands behind their creatures); yours is at the bottom, next to your hand. A wide
   // pane (your seat on a desktop, a phone held sideways) has the header as a strip beside the
-  // battlefield instead, so the cards keep the pane's height (web.md §6.4, "The table's regions").
+  // battlefield instead, so the cards keep the pane's height (arch: web.table.regions).
   import Battlefield from './Battlefield.svelte';
   import PlayerHeader from './PlayerHeader.svelte';
   import { game } from '../../lib/game.svelte';

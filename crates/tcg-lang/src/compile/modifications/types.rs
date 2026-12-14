@@ -1,4 +1,4 @@
-//! Modifications (ir-v2 §8): Types and colors: layers 4 and 5 (613.1d-e).
+//! Modifications (arch: language.ir.families): Types and colors: layers 4 and 5 (613.1d-e).
 
 use super::*;
 

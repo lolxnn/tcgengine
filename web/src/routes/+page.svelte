@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The landing (docs/architectures/web.md §4.1): what this is, Play, the coverage, and the last
+  // The landing (arch: web.routes): what this is, Play, the coverage, and the last
   // games to continue. It never loads the engine: the games come from the game store alone.
   import { resolve } from '$app/paths';
   import { m } from '#lib/paraglide/messages.js';

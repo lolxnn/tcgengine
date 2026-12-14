@@ -1,7 +1,7 @@
 <script lang="ts">
   // A shared replay link (/play/replay#r=…): saved as a game of mode "replay", or found again if it
   // was opened before (by its hash), then shown at its start in history mode on the game's page.
-  // The one place navigation creates something (docs/architectures/web.md §1.3): links from
+  // The one place navigation creates something (arch: web.routes): links from
   // outside aren't preloaded, and opening the same link twice finds the same game.
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';

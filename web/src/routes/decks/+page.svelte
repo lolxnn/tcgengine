@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The deck library (docs/architectures/web.md §4.2): your decks as a list (art, name, format and
+  // The deck library (arch: web.routes): your decks as a list (art, name, format and
   // colors, size, last edited; ⋯ for the rest), searched by name or by a card in them, sorted by last
   // edited or name; the presets under them (Copy makes one yours). New deck opens an empty deck;
   // Import is its shortcut with a list: it asks for the list, then opens the new deck.

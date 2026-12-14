@@ -1,4 +1,4 @@
-//! Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics
+//! Evaluating expressions and predicates (arch: engine.interp.expressions): values, object sets, counts, characteristics
 //! (projected, or last known information, 608.2h), and whether an object matches a predicate.
 
 use super::*;
@@ -28,7 +28,7 @@ impl Game {
     }
 
     /// Evaluate against a characteristics view: the projection, or inside the layer loop the
-    /// partial projection (v0.5 §5.4.4).
+    /// partial projection (arch: engine.interp.expressions).
     pub(crate) fn eval_in(
         &self,
         cv: &dyn Fn(ObjectId) -> Option<alloc::sync::Arc<Chars>>,

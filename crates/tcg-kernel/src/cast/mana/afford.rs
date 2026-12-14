@@ -4,7 +4,7 @@
 use super::*;
 
 impl Game {
-    /// v0.5 §5.8.3: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
+    /// arch: engine.mana.afford: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
     /// while every mana source gives one unit of one of a set of colors; `Unknown` otherwise.
     /// `spell_or_ability`: the cost is a spell's or an activated ability's, which rules forbidding
     /// costs restrict (118.3; `cant_pay_life`), not a special action's or one

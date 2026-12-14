@@ -1,4 +1,4 @@
-//! Verbs (ir-v2 §6.3): Counters (122).
+//! Verbs (arch: language.ir.families): Counters (122).
 
 use super::*;
 
