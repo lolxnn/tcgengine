@@ -192,8 +192,8 @@ Traps:
 - `Core` is cloned, so a new field is rolled back automatically. A field that must **not** be rolled back (what players
   saw, what the host knows) has to live in `State`, outside `Core`, like `revealed` and `checks`.
 - The generator is in `Core`, so a rolled-back shuffle or die roll is *undone*, and the same call after rollback
-  gives the same result. 734.1 forbids reversing a mana ability that shuffled a library; the engine's rollback
-  reverses it (a known difference, for the owner's decision).
+  gives the same result. 734.1 says an action that shuffled a library can't be reversed; the code reverses it. Decided
+  to follow the rule: `engine.state.designed`.
 
 ### Limits {#engine.state.limits}
 
@@ -546,3 +546,25 @@ Status: **Built** (guidance).
 | reading an object that may have moved | `follow` with a `Why`; for one that left, `lki`; never the "latest object with that card" |
 | needing a random number | an event whose `apply` draws it and logs it |
 | changing a `Debug` derive of an IR or `Chars` type | expect every hash that includes it to change; re-baseline the golden hashes on purpose |
+
+## Decided changes {#engine.state.designed}
+
+Status: **Designed** 2026-12-14 by the owner, from the review of this slice; not built. Each item is built in the code
+and then folded into the section it changes, which loses its trap.
+
+- **No meaning read from `Debug` text.** Everything that matches or hashes on the printed IR becomes a structural walk
+  over the IR (`Walk`, `language.normal.bindings`): the state hash's compound values (`engine.state.encoding`), the
+  database's derived facts (`engine.db.model`), `mentions_x` (`language.compiler.unset-x`), the hygiene leak check
+  (`language.prelude.hygiene`), the interpreter's reads of it (`engine.interp.*`), the color identity
+  (`variants.commander.identity`), the hashed `grant_args`, and the forms `tcg verify stale` finds a card uses
+  (`cards.verify`). After it, a `Debug` change moves nothing.
+- **Rollback follows 734.1.** A rolled-back action that shuffled a library, moved cards to one, or moved cards from one to a
+  zone other than the stack, keeps the
+  generator's state and the library's order (and what was revealed, as now).
+- **The hashes are completed once.** `Setup::canon` writes every field (exile, scenario) with tags unique at their place;
+  `Zone`, `Step`, `LossReason` get explicit tags; `enter_transformed` and `turn_marks` are encoded or stated derivable.
+  The golden hashes are re-baselined once, in that commit.
+- **"Every write of a rules fact is an event."** The principle as written in `engine.events.writer` stands: deterministic
+  bookkeeping may write `Core` directly, and its list is closed. The `State::apply` doc comment is corrected to say so.
+- **One computation of a spell's total cost** (601.2f), shared by the offer check and casting (`engine.casting.*`).
+- Unchanged by decision: the free first mulligan reads the player count (103.5c is worded on it, `engine.turn.start`).

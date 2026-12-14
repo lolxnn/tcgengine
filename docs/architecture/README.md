@@ -4,7 +4,7 @@ The one design document of the project. The code is the source of truth; these f
 how it works, why it is so, and the rules it follows. What is being worked on is in `docs/MASTER_PLAN.md`; what is open,
 in `docs/ROADMAP.md`. Everything else under `docs/` that isn't generated is a record in `docs/archive/`, not read.
 
-Status: **slice 1 (engine, language) being written, 2026-12-14**. Not yet authoritative; the documents it replaces are
+Status: **every area written 2026-12-14 (slice 1 reviewed; slice 2 first draft)**. Not yet authoritative; the documents it replaces are
 still in place until the folder is complete and the owner approves it.
 
 ## The rules of this folder
@@ -36,13 +36,13 @@ still in place until the folder is complete and the owner approves it.
 
 | File | Id prefix | What it covers | Status |
 |---|---|---|---|
-| `principles.md` | `principles` | The standing rules: never approximate, composition over vocabulary, fix classes, n players, determinism, calibration | to write |
-| `engine/` | `engine` | The kernel: state and events, frames and the turn, casting and mana, characteristics and layers, triggers and replacements, the interpreter, the card database, the game API, invariants | slice 1 |
-| `language/` | `language` | The card language: the reader, the compiler and its checks, the IR, the prelude, the normal form and hashes, signatures, the language server and formatter | slice 1 |
-| `cards/` | `cards` | The corpus and its scope, card files, gaps, quarantine, the verification record | to write |
-| `authoring/` | `authoring` | The pipeline from Oracle text to a committed card: fragarach drafts, tiers, review, blind checks, scenarios, batches, gaps closed after each | to write (designed) |
-| `fragarach/` | `fragarach` | The Oracle-text compiler: grammar, references, core language, typed IR, saying back, the engine backend | to write (designed) |
-| `verification/` | `verification` | Tests, scenarios, the gate, runtime invariants, the XMage ratchet, the agreement ratchet, golden hashes, the bench | to write |
-| `tools/` | `tools` | `tcg` and its subcommands, `tcg query`, `cargo cr`, scripts, the toolchain and a new machine | to write |
-| `web/` | `web` | The simulator, online play | to write |
-| `variants/` | `variants` | Commander and other variants, granted abilities, the stress catalog | to write |
+| `principles.md` | `principles` | The standing rules: never approximate, composition over vocabulary, fix classes, n players, determinism, calibration | first draft |
+| `engine/` | `engine` | The kernel: state and events, frames and the turn, casting and mana, characteristics and layers, triggers and replacements, the interpreter, the card database, the game API, invariants | reviewed |
+| `language/` | `language` | The card language: the reader, the compiler and its checks, the IR, the prelude, the normal form and hashes, signatures, the language server and formatter | reviewed |
+| `cards/` | `cards` | The corpus and its scope, card files, gaps, quarantine, the verification record | first draft |
+| `authoring/` | `authoring` | The pipeline from Oracle text to a committed card: fragarach drafts, tiers, review, blind checks, scenarios, batches, gaps closed after each | first draft (partly Designed) |
+| `fragarach/` | `fragarach` | The Oracle-text compiler: grammar, references, core language, typed IR, saying back, the engine backend | first draft (Designed) |
+| `verification/` | `verification` | Tests, scenarios, the gate, runtime invariants, the XMage ratchet, the agreement ratchet, golden hashes, the bench | first draft |
+| `tools/` | `tools` | `tcg` and its subcommands, `tcg query`, `cargo cr`, scripts, the toolchain and a new machine | first draft |
+| `web/` | `web` | The simulator, online play | first draft |
+| `variants/` | `variants` | Commander and other variants, granted abilities, the stress catalog | first draft |
