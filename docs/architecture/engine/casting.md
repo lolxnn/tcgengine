@@ -490,10 +490,13 @@ Status: **Built** (a list of invariants the code relies on).
    `afford_bound` tests and the auto-pay audit.
 7. **`spell_or_ability`** decides whether 119.8 and sacrifice bans apply; special actions and resolution payments
    are false.
-8. **Debug-text sniffing.** `targets_possible`, `some_mode_possible`, `mode_targets_possible`, `mana_bound_in` and
-   `types_added` decide "reads a binding / X / an earlier target" by searching the `Debug` output of IR expressions
-   for `Var(`. It is a shortcut that breaks if the printed form of those nodes changes; a new `Expr` shape that
-   reads a binding must still print `Var(`.
+8. **What is known before the program runs.** `targets_possible`, `some_mode_possible`, `mode_targets_possible`,
+   `mana_bound_in`, `types_added` and `amount_reads_cost` decide "reads a binding / an earlier target" by the
+   expressions of the IR (`tcg_ir::reads_binding`: an `Expr::Var` anywhere in it, the definitions it carries aside);
+   `part_filter_reads_x` by an `Expr::X` (`tcg_ir::any_expr`); `is_mana_ability` by a library named in what it moves
+   (an `Objects` over a library, the top or bottom of one, `LibraryUntil`, or `InZone`/`CastFrom`/`ArrivedThisTurn` of
+   one). A new way of reading a binding must be an `Expr::Var`, or these miss it. (Until 2026-12-18 they searched the
+   `Debug` text; `engine.state.designed`.)
 9. **Summoning sickness / {T}.** A creature's `{T}` cost needs it untapped and not summoning sick (302.6) unless it
    has haste, checked in `mana_abilities`, `afford_env` and `mana_on_hand` separately.
 10. **Slot sets.** `frame_targets` filters slots by the chosen mode; resolution and cast must use the same

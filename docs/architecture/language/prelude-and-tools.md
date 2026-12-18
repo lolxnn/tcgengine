@@ -271,8 +271,9 @@ The impls match without a wildcard, so the compiler refuses to build if one is m
 
 The same walk reads (2026-12-18): one macro in `walk.rs` defines it once and instantiates it twice, `Walk`/`Pass` over
 `&mut` for the normal form and the public `Visit`/`Visitor` over `&`, so the two cannot differ. A question about what a
-card says (the database's derived facts, `mentions_x`, the color identity) is a `Visitor`, never a search of its `Debug`
-text (`engine.state.designed`). Hooks beyond the normal form's: `verb`, `pattern`, `mana_cost` (every mana cost: a
+card says (the database's derived facts, `mentions_x`, the color identity, the casting checks, `together`'s refusal of
+linked exiles) is a `Visitor`, never a search of its `Debug` text (`engine.state.designed`); `any_expr`, `any_verb` and
+`reads_binding` are the common ones. Hooks beyond the normal form's: `verb`, `pattern`, `mana_cost` (every mana cost: a
 cost's, a spec's, an expression's, a predicate's; `visit_card` adds the card's own), and `token` (the definition inside
 `CreateTokens`, as `card` unless a visitor tells them apart: the color identity skips it, 903.4c). The walk doesn't
 enter a carried definition by itself: a visitor that wants it calls `visit_card` from `card`.

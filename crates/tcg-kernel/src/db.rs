@@ -20,9 +20,20 @@ pub enum DbError {
     TooManyCards,
 }
 
+/// 608.2, 608.2i: what the game's cards look back at.
+#[derive(Debug, Default)]
+struct LooksBack {
+    /// The kinds of events (`kinds_looked_back_at`).
+    kinds: alloc::collections::BTreeSet<tcg_ir::EventKind>,
+    /// A spell's resolution (`CardDb::resolution_recorded`).
+    resolution: bool,
+    /// An ability's resolution (`CardDb::ability_resolution_recorded`).
+    ability_resolution: bool,
+}
+
 #[derive(Debug)]
 pub struct CardDb {
-    looks_back: alloc::collections::BTreeSet<String>,
+    looks_back: LooksBack,
     /// By card: whether it has or gives daybound or nightbound (702.145).
     day_night: Vec<bool>,
     cards: Vec<CardDef>,
@@ -475,7 +486,7 @@ impl CardDb {
         let day_night =
             says.iter().map(|s| s.keywords.contains("daybound") || s.keywords.contains("nightbound")).collect();
         // 608.2i: the kinds of events some card looks back at.
-        let mut looks_back = alloc::collections::BTreeSet::new();
+        let mut looks_back = LooksBack::default();
         for c in &cards {
             kinds_looked_back_at(&c.abilities, &mut looks_back);
         }
@@ -509,21 +520,21 @@ impl CardDb {
     }
 
     /// 608.2i: the kinds of events some card looks back at (`kinds_looked_back_at`).
-    pub(crate) fn looks_back(&self) -> &alloc::collections::BTreeSet<String> {
-        &self.looks_back
+    pub(crate) fn looks_back(&self) -> &alloc::collections::BTreeSet<tcg_ir::EventKind> {
+        &self.looks_back.kinds
     }
 
     /// 608.2: whether a spell's resolution is recorded (a `KeywordAction` "resolve" by its
     /// controller, on the spell): only when some card's pattern reads it, so other games' event
     /// counts (and state hashes) are unchanged.
     pub(crate) fn resolution_recorded(&self) -> bool {
-        self.looks_back.contains("Resolve")
+        self.looks_back.resolution
     }
 
     /// 608.2: whether an ability's resolution is recorded (`cast::ABILITY_RESOLVED`): only when
     /// some card asks how many times its ability has resolved this turn.
     pub(crate) fn ability_resolution_recorded(&self) -> bool {
-        self.looks_back.contains("ResolveAbility")
+        self.looks_back.ability_resolution
     }
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
@@ -1117,24 +1128,19 @@ fn grows_mana(stmts: &[tcg_ir::Stmt]) -> bool {
     says.grows_mana
 }
 
-/// 608.2i: the kinds of events these abilities look back at (`this-turn`, `last-turn`, `:nth`), by
-/// the name of their event kind.
-fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collections::BTreeSet<String>) {
+/// 608.2i: the kinds of events these abilities look back at (`this-turn`, `last-turn`, `:nth`).
+fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut LooksBack) {
     let mut says = Says::default();
     abilities.iter().for_each(|a| a.visit(&mut says));
-    out.extend(core::mem::take(&mut says.looked_back));
+    out.kinds.extend(core::mem::take(&mut says.looked_back));
     // 608.2: a pattern on spells resolving (`:action resolve`): the resolution is then recorded
     // (`resolution_recorded`), as an event only games with such a card have.
-    if says.resolving {
-        out.insert(String::from("Resolve"));
-    }
-    if says.times_resolved {
-        out.insert(String::from("ResolveAbility"));
-    }
+    out.resolution |= says.resolving;
+    out.ability_resolution |= says.times_resolved;
     // 732.2: once a card can make it day or night, the untap step looks back at the spells cast during
     // the previous turn.
     if says.day_night() {
-        out.insert(String::from("Cast"));
+        out.kinds.insert(tcg_ir::EventKind::Cast);
     }
 }
 
@@ -1149,7 +1155,7 @@ struct Says {
     as_it_happens: bool,
     /// 608.2i: the kinds of events it looks back at: a pattern this turn, last turn or this game,
     /// and the pattern of an `:nth` trigger (the Nth event of the turn).
-    looked_back: alloc::collections::BTreeSet<String>,
+    looked_back: alloc::collections::BTreeSet<tcg_ir::EventKind>,
     /// 608.2: a pattern on spells resolving (`:action resolve`).
     resolving: bool,
     /// `Expr::TimesResolvedThisTurn`.
@@ -1201,7 +1207,7 @@ impl tcg_ir::Visitor for Says {
                     tcg_ir::EventKind::ControlLost => tcg_ir::EventKind::ControlChanged,
                     k => k,
                 };
-                self.looked_back.insert(alloc::format!("{kind:?}"));
+                self.looked_back.insert(kind);
             }
             Expr::TimesResolvedThisTurn => self.times_resolved = true,
             Expr::IsDayNight(_) => self.reads_day_night = true,
@@ -1262,7 +1268,7 @@ impl tcg_ir::Visitor for Says {
             tcg_ir::Ability::Triggered { pattern, opts, .. } => {
                 self.as_it_happens |= opts.as_it_happens;
                 if opts.nth.is_some() {
-                    self.looked_back.insert(alloc::format!("{:?}", pattern.kind));
+                    self.looked_back.insert(pattern.kind);
                 }
             }
             _ => {}

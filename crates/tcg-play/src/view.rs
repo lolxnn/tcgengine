@@ -581,7 +581,7 @@ impl Session {
             "{{\"turn\":{},\"active\":{},\"step\":{},\"outcome\":{},\"daynight\":{},\"players\":[",
             v.turn,
             v.active.0,
-            esc(&v.step.map_or(String::new(), |s| format!("{s:?}"))),
+            esc(v.step.map_or("", |s| s.name())),
             v.outcome.map_or("null".into(), |x| esc(&format!("{x:?}"))),
             // 732.1: "day", "night", or null (neither).
             v.day_night.map_or("null".into(), |d| esc(if d == tcg_kernel::DayNight::Night { "night" } else { "day" }))

@@ -315,8 +315,7 @@ fn esc(s: &str) -> String {
 }
 
 fn oid(o: ObjectId) -> String {
-    let s = format!("{o:?}");
-    s.chars().filter(|c| c.is_ascii_digit() || *c == ',').collect::<String>().replace(',', ".")
+    format!("{}.{}", o.0.slot, o.0.generation)
 }
 
 const COLORS: [&str; 6] = ["W", "U", "B", "R", "G", "C"];
@@ -450,7 +449,7 @@ impl Session {
                     .next()
                     .unwrap_or("")
                     .split(',')
-                    .filter_map(|n| Step::TURN.iter().copied().find(|s| format!("{s:?}") == n))
+                    .filter_map(|n| Step::TURN.iter().copied().find(|s| s.name() == n))
                     .collect();
                 let seat = f.next().and_then(|x| x.parse::<u8>().ok()).map(PlayerId);
                 self.auto(pay, pass, &stops, seat).and_then(|_| self.state(""))

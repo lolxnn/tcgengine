@@ -17,7 +17,7 @@ pub mod stable;
 mod walk;
 pub use normal::{LAYERS, Layer};
 pub use prog::*;
-pub use walk::{Visit, Visitor, visit_card};
+pub use walk::{Visit, Visitor, any_expr, any_verb, reads_binding, visit_card};
 
 use alloc::string::String;
 use alloc::vec::Vec;

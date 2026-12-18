@@ -369,27 +369,35 @@ impl Game {
             if t.min == 0 || t.mode.is_some() {
                 return true;
             }
-            let from = alloc::format!("{:?}", t.from);
+            // The names it reads (`Expr::Var`).
+            struct Reads(Vec<tcg_ir::Bind>);
+            impl tcg_ir::Visitor for Reads {
+                fn expr(&mut self, e: &tcg_ir::Expr) {
+                    if let tcg_ir::Expr::Var(b) = e {
+                        self.0.push(*b);
+                    }
+                }
+            }
+            let mut reads = Reads(Vec::new());
+            tcg_ir::Visit::visit(&t.from, &mut reads);
+            let reads = reads.0;
             // Every name it reads has its value already (a keyword's arguments, its predicate among them):
             // judged now. A name still unknown (an earlier target, a cost's choice) is judged below or later.
-            let known = from.split("Var(Bind(").skip(1).all(|r| {
-                r.split(')').next().and_then(|n| n.parse::<usize>().ok()).is_some_and(|b| {
-                    !slots[..i].iter().any(|e| usize::from(e.bind.0) == b)
-                        && env.get(b).is_some_and(|v| !matches!(v, Value::None))
-                })
+            let known = reads.iter().all(|b| {
+                !slots[..i].iter().any(|e| e.bind == *b)
+                    && env.get(usize::from(b.0)).is_some_and(|v| !matches!(v, Value::None))
             });
             if known {
                 return !target_candidates(self, ctx, env, &t.from).is_empty();
             }
             // Goblin Welder: an artifact whose controller has an artifact card in their graveyard.
             let earlier = slots[..i].iter().find(|e| {
-                let var = alloc::format!("Var({:?})", e.bind);
                 e.min == 1
                     && e.max == 1
                     && e.count.is_none()
                     && e.mode.is_none()
-                    && from.contains(&var)
-                    && !from.replace(&var, "").contains("Var(")
+                    && reads.contains(&e.bind)
+                    && reads.iter().all(|b| *b == e.bind)
             });
             let Some(e) = earlier else { return true };
             let bind = usize::from(e.bind.0);
@@ -415,7 +423,7 @@ impl Game {
             .filter(|&m| {
                 h.targets.iter().filter(|t| t.mode == Some(m)).all(|t| {
                     t.min == 0
-                        || alloc::format!("{:?}", t.from).contains("Var(")
+                        || tcg_ir::reads_binding(&t.from)
                         || !target_candidates(self, ctx, &[], &t.from).is_empty()
                 })
             })
@@ -578,9 +586,7 @@ impl Game {
         let ctx = Ctx { this: c.object.unwrap_or(c.from), you: c.player, it: None };
         let possible = || {
             all.iter().filter(|t| t.mode.is_some() && super::mode_applies(t.mode, Some(m), h.modes_any)).all(|t| {
-                t.min == 0
-                    || alloc::format!("{:?}", t.from).contains("Var(")
-                    || !target_candidates(self, ctx, &[], &t.from).is_empty()
+                t.min == 0 || tcg_ir::reads_binding(&t.from) || !target_candidates(self, ctx, &[], &t.from).is_empty()
             })
         };
         // 601.2b: X is announced after the mode: with an X to announce, some X the player could

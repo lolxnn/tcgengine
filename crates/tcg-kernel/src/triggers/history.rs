@@ -2,30 +2,31 @@
 
 use super::*;
 
-/// The kind of an event, as `CardDb::looks_back` names the patterns that look back at it.
-pub(crate) fn history_kind(e: &Event) -> &'static str {
-    match e {
-        Event::Move { .. } | Event::LeftGame { .. } => "Move",
-        Event::Damage { .. } => "Damage",
-        Event::Cast { .. } => "Cast",
-        Event::AttackerDeclared { .. } => "AttackerDeclared",
-        Event::BlockerDeclared { .. } => "BlockerDeclared",
-        Event::Blocks { .. } => "Blocks",
-        Event::AttackerBlocked { .. } => "AttackerBlocked",
-        Event::AttackerUnblocked { .. } => "AttackerUnblocked",
-        Event::Tap { .. } => "Tap",
-        Event::Untap { .. } => "Untap",
-        Event::BecameTarget { .. } => "BecomesTarget",
-        Event::PutCounters { .. } => "PutCounters",
-        Event::RemoveCounters { .. } => "RemoveCounters",
-        Event::ControlChanged { .. } => "ControlChanged",
-        Event::Plot { .. } => "Plotted",
-        Event::TurnFace { .. } => "TurnedFaceUp",
-        Event::Unlock { .. } => "DoorUnlocked",
-        Event::KeywordAction { .. } => "KeywordAction",
-        Event::Attach { .. } | Event::Unattach { .. } => "Unattached",
-        _ => "",
-    }
+/// The kind of the patterns that look back at an event (`CardDb::looks_back`), if any can.
+pub(crate) fn history_kind(e: &Event) -> Option<tcg_ir::EventKind> {
+    use tcg_ir::EventKind as K;
+    Some(match e {
+        Event::Move { .. } | Event::LeftGame { .. } => K::Move,
+        Event::Damage { .. } => K::Damage,
+        Event::Cast { .. } => K::Cast,
+        Event::AttackerDeclared { .. } => K::AttackerDeclared,
+        Event::BlockerDeclared { .. } => K::BlockerDeclared,
+        Event::Blocks { .. } => K::Blocks,
+        Event::AttackerBlocked { .. } => K::AttackerBlocked,
+        Event::AttackerUnblocked { .. } => K::AttackerUnblocked,
+        Event::Tap { .. } => K::Tap,
+        Event::Untap { .. } => K::Untap,
+        Event::BecameTarget { .. } => K::BecomesTarget,
+        Event::PutCounters { .. } => K::PutCounters,
+        Event::RemoveCounters { .. } => K::RemoveCounters,
+        Event::ControlChanged { .. } => K::ControlChanged,
+        Event::Plot { .. } => K::Plotted,
+        Event::TurnFace { .. } => K::TurnedFaceUp,
+        Event::Unlock { .. } => K::DoorUnlocked,
+        Event::KeywordAction { .. } => K::KeywordAction,
+        Event::Attach { .. } | Event::Unattach { .. } => K::Unattached,
+        _ => return None,
+    })
 }
 /// The objects an event is about, as its patterns name them.
 pub(super) fn history_objects(e: &Event) -> Vec<ObjectId> {
@@ -68,7 +69,9 @@ impl Game {
         }
         let events: Vec<(u64, Event)> = self.state.log()[from..]
             .iter()
-            .filter(|e| e.env.batch == batch && self.db.looks_back().contains(history_kind(&e.env.event)))
+            .filter(|e| {
+                e.env.batch == batch && history_kind(&e.env.event).is_some_and(|k| self.db.looks_back().contains(&k))
+            })
             .map(|e| (e.env.id.0, e.env.event.clone()))
             .collect();
         for (id, e) in events {

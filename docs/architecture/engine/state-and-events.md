@@ -569,7 +569,10 @@ and then folded into the section it changes, which loses its trap.
   folded into their sections; then for the interpreter's read (`exec.rs` `per_object`, a `Visitor`: the text search
   missed an `It` printed last in a struct, `It }`), `tcg verify stale` (`Sink::tag`, `Sink::ty`) and the prelude hash's
   parameter types; then for the state hash's compound values, the hashed `grant_args` and a granted ability's identity
-  (`AbilityInst::ident`, which hashed its provenance's `Debug` text), with the next item. **Built** in full.
+  (`AbilityInst::ident`, which hashed its provenance's `Debug` text), with the next item; then the casting checks
+  (`engine.casting`, trap 8), the database's looked-back kinds (typed `EventKind`s), `together`'s check in the compiler,
+  and in `tcg-play` auto-pay's "sources alike", object ids and step names. **Built** in full: what is left formats
+  `Debug` only to show it (labels, logs, errors).
 - **Rollback follows 734.1.** A rolled-back action that shuffled a library, moved cards to one, or moved cards from one to a
   zone other than the stack, keeps the
   generator's state and the library's order (and what was revealed, as now).

@@ -72,8 +72,7 @@ pub(super) fn stmt_control(
             let body = nested(&l[1..], cx);
             cx.together = outer;
             let body = body?;
-            let text = format!("{body:?}");
-            if text.contains("ExileLinked {") || text.contains("ExileUntil(") {
+            if tcg_ir::any_verb(&body, |v| matches!(v, Verb::ExileLinked { .. } | Verb::ExileUntil(_))) {
                 return err(x, "exile-linked and exile-until inside together would lose their links");
             }
             // 101.4: every choice comes before the actions; a payment would be paid at once.

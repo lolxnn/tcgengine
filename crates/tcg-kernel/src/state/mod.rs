@@ -135,6 +135,24 @@ impl Step {
     pub fn is_main(self) -> bool {
         matches!(self, Step::PrecombatMain | Step::PostcombatMain)
     }
+
+    /// Its name, as clients write it (`Upkeep`, `End`, …).
+    pub fn name(self) -> &'static str {
+        match self {
+            Step::Untap => "Untap",
+            Step::Upkeep => "Upkeep",
+            Step::Draw => "Draw",
+            Step::PrecombatMain => "PrecombatMain",
+            Step::BeginningOfCombat => "BeginningOfCombat",
+            Step::DeclareAttackers => "DeclareAttackers",
+            Step::DeclareBlockers => "DeclareBlockers",
+            Step::CombatDamage => "CombatDamage",
+            Step::EndOfCombat => "EndOfCombat",
+            Step::PostcombatMain => "PostcombatMain",
+            Step::End => "End",
+            Step::Cleanup => "Cleanup",
+        }
+    }
 }
 
 /// Physical-card identity of abilities on the stack (they aren't cards).

@@ -15,8 +15,7 @@ pub(super) fn part_filter_reads_x(part: &CostPart) -> bool {
     else {
         return false;
     };
-    // (As the IR prints: the expression `X`, a word of its own.)
-    alloc::format!("{from:?}").split(|c: char| !c.is_alphanumeric()).any(|w| w == "X")
+    tcg_ir::any_expr(from, |e| matches!(e, tcg_ir::Expr::X))
 }
 impl Game {
     /// Whether activating non-mana (or, with `mana`, mana) abilities of `o` is forbidden for `p`.

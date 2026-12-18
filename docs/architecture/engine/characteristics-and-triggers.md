@@ -347,8 +347,10 @@ queries. For these, `remember_history` stores a `Witness` per object of a matchi
 set, computed at build from the cards that use `this-turn`, `last-turn`, `this-game` and `:nth`, wherever they are: an
 `:nth` trigger an ability grants adds its own pattern's kind too). **If no card in the
 game reads history, nothing is recorded** (`looks_back().is_empty()`): game hashes and event counts of games without
-such cards are unchanged, so the cost and the golden hashes are paid only where the feature exists. `history_kind` and
-`history_objects` name the kind and the objects of an event; the matcher reads them as `Seen::History`.
+such cards are unchanged, so the cost and the golden hashes are paid only where the feature exists. `history_kind` (the
+`EventKind` of the patterns that look back at an event, if any) and `history_objects` name the kind and the objects of
+an event; the matcher reads them as `Seen::History`. The set holds `EventKind`s; whether resolutions are recorded (next
+paragraph) are two flags beside it (`LooksBack`).
 
 A related recording: a spell's resolution is logged as a keyword action only when some card asks (`resolution_recorded`,
 `ability_resolution_recorded`), for the same reason.

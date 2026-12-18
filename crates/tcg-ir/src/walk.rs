@@ -99,6 +99,39 @@ pub fn visit_card<V: Visitor>(c: &CardDef, v: &mut V) {
     c.abilities.visit(v);
 }
 
+/// Whether some expression in `x` is one `f` accepts (the definitions it carries aside: their
+/// expressions are their own).
+pub fn any_expr<T: Visit + ?Sized>(x: &T, f: impl Fn(&Expr) -> bool) -> bool {
+    struct Any<F>(F, bool);
+    impl<F: Fn(&Expr) -> bool> Visitor for Any<F> {
+        fn expr(&mut self, e: &Expr) {
+            self.1 = self.1 || (self.0)(e);
+        }
+    }
+    let mut a = Any(f, false);
+    x.visit(&mut a);
+    a.1
+}
+
+/// Whether some verb in `x` is one `f` accepts.
+pub fn any_verb<T: Visit + ?Sized>(x: &T, f: impl Fn(&Verb) -> bool) -> bool {
+    struct Any<F>(F, bool);
+    impl<F: Fn(&Verb) -> bool> Visitor for Any<F> {
+        fn verb(&mut self, v: &Verb) {
+            self.1 = self.1 || (self.0)(v);
+        }
+    }
+    let mut a = Any(f, false);
+    x.visit(&mut a);
+    a.1
+}
+
+/// Whether `x` reads a binding (`Expr::Var`): what the program bound as it ran (a target, a cost's
+/// result, a chosen value), unknown before it runs.
+pub fn reads_binding<T: Visit + ?Sized>(x: &T) -> bool {
+    any_expr(x, |e| matches!(e, Expr::Var(_)))
+}
+
 impl<T: Walk + Clone> Walk for Arc<T> {
     fn walk<P: Pass>(&mut self, p: &mut P) {
         Arc::make_mut(self).walk(p);

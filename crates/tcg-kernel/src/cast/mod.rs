@@ -530,14 +530,38 @@ pub(crate) fn is_mana_ability(p: &Program) -> bool {
     fn library(stmts: &[Stmt]) -> bool {
         stmts.iter().any(|s| match s {
             Stmt::Verb(Verb::Draw { .. }) => true,
-            Stmt::Verb(Verb::Move { objs, to, .. }) => {
-                *to == tcg_ir::ZoneName::Library || alloc::format!("{objs:?}").contains("Library")
-            }
+            Stmt::Verb(Verb::Move { objs, to, .. }) => *to == tcg_ir::ZoneName::Library || names_library(objs),
             Stmt::As { stmt, .. } => library(core::slice::from_ref(stmt)),
             Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => library(body),
             Stmt::If { then, otherwise, .. } => library(then) || library(otherwise),
             _ => false,
         })
+    }
+    // The objects it moves name a library: a library's cards, or a predicate on one.
+    fn names_library(objs: &tcg_ir::Expr) -> bool {
+        use tcg_ir::{Expr, Pred, ZoneName::Library};
+        struct Names(bool);
+        impl tcg_ir::Visitor for Names {
+            fn expr(&mut self, e: &Expr) {
+                self.0 |= match e {
+                    Expr::Objects { zones, .. } => zones.contains(&Library),
+                    Expr::TopOfLibrary(..)
+                    | Expr::BottomOfLibrary(..)
+                    | Expr::LibraryUntil(..)
+                    | Expr::LibraryUntilTotal(..) => true,
+                    _ => false,
+                };
+            }
+            fn pred(&mut self, p: &Pred) {
+                self.0 |= matches!(
+                    p,
+                    Pred::InZone(Library) | Pred::CastFrom(Library) | Pred::ArrivedThisTurn { from: Some(Library), .. }
+                );
+            }
+        }
+        let mut n = Names(false);
+        tcg_ir::Visit::visit(objs, &mut n);
+        n.0
     }
     if library(&p.body) {
         return false;

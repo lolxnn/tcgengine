@@ -383,9 +383,8 @@ impl Game {
                 Stmt::Verb(Verb::AddMana { mana, times, .. }) => {
                     // "For each …" with none adds nothing. (An amount that reads what a cost took isn't
                     // known: costs aren't considered.)
-                    let none = times.as_ref().is_some_and(|t| {
-                        !alloc::format!("{t:?}").contains("Var(") && self.eval(ctx, &[], t).int() <= 0
-                    });
+                    let none =
+                        times.as_ref().is_some_and(|t| !tcg_ir::reads_binding(t) && self.eval(ctx, &[], t).int() <= 0);
                     match mana {
                         _ if none => 0,
                         ManaSpec::OneOf(cs) => cs.iter().fold(0, |m, c| m | 1 << c),
@@ -410,7 +409,7 @@ impl Game {
                 }
                 // (A condition on a binding isn't known: either way.)
                 Stmt::If { cond, then, otherwise } => {
-                    let unknown = alloc::format!("{cond:?}").contains("Var(");
+                    let unknown = tcg_ir::reads_binding(cond);
                     let holds = !unknown && self.eval(ctx, &[], cond).truthy();
                     let a = if unknown || holds { self.types_added(ctx, then, found) } else { 0 };
                     let b = if unknown || !holds { self.types_added(ctx, otherwise, found) } else { 0 };
@@ -446,7 +445,7 @@ impl Game {
         match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
             Some(Ability::Activated { program, .. }) => program.body.iter().any(|s| {
                 matches!(s, Stmt::Verb(Verb::AddMana { times: Some(t), .. })
-                    if alloc::format!("{t:?}").contains("Var("))
+                    if tcg_ir::reads_binding(t))
             }),
             _ => false,
         }
@@ -704,7 +703,9 @@ pub(super) fn mana_bound_of(g: &Game, ctx: Ctx, stmts: &[Stmt]) -> (u8, Option<u
 }
 pub(super) fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u8, Option<u32>) {
     let mana_bound_of = |g: &Game, ctx: Ctx, stmts: &[Stmt]| mana_bound_in(g, ctx, stmts, now);
-    let reads = |x: &dyn core::fmt::Debug| !now || alloc::format!("{x:?}").contains("Var(");
+    fn reads_now<T: tcg_ir::Visit + ?Sized>(now: bool, x: &T) -> bool {
+        !now || tcg_ir::reads_binding(x)
+    }
     let mut mask = 0u8;
     let mut units = Some(0u32);
     let mut add = |(m, n): (u8, Option<u32>)| {
@@ -761,7 +762,7 @@ pub(super) fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u
                     }
                     // (Only in a triggered mana ability: no activation produces it.)
                     ManaSpec::TappedFor(_) => (0, 0),
-                    spec if reads(spec) => (0x3f, 1),
+                    spec if reads_now(now, spec) => (0x3f, 1),
                     ManaSpec::CouldProduce { of, colors } => {
                         (g.could_produce(&g.eval(ctx, &[], of).objects(), *colors), 1)
                     }
@@ -774,7 +775,7 @@ pub(super) fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u
                 let each = if bits == 0 { 0 } else { each };
                 let times = match times {
                     None => Some(1),
-                    Some(t) if reads(t) => None,
+                    Some(t) if reads_now(now, t) => None,
                     Some(t) => Some(g.eval(ctx, &[], t).int().max(0) as u32),
                 };
                 let n = times.map(|k| k * each);
@@ -783,7 +784,7 @@ pub(super) fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u
             }
             // The branch its condition takes now, when it reads no binding (Thriving Moor: its chosen
             // color; the union of every branch made it any color); else either.
-            Stmt::If { cond, then, otherwise } if !reads(cond) => {
+            Stmt::If { cond, then, otherwise } if !reads_now(now, cond) => {
                 add(mana_bound_of(g, ctx, if g.eval(ctx, &[], cond).truthy() { then } else { otherwise }));
             }
             Stmt::If { then, otherwise, .. } => {
@@ -791,7 +792,7 @@ pub(super) fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u
                 add((a.0 | b.0, a.1.zip(b.1).map(|(x, y)| x.max(y))));
             }
             Stmt::ForEach { over, body, .. } => {
-                let n = if reads(over) {
+                let n = if reads_now(now, over) {
                     None
                 } else {
                     match g.eval(ctx, &[], over) {
@@ -806,7 +807,7 @@ pub(super) fn mana_bound_in(g: &Game, ctx: Ctx, stmts: &[Stmt], now: bool) -> (u
             }
             Stmt::As { stmt, .. } => add(mana_bound_of(g, ctx, core::slice::from_ref(stmt))),
             Stmt::May { body, .. } | Stmt::Together(body) => add(mana_bound_of(g, ctx, body)),
-            other if alloc::format!("{other:?}").contains("AddMana") => add(ANY_MANA),
+            other if tcg_ir::any_verb(other, |v| matches!(v, Verb::AddMana { .. })) => add(ANY_MANA),
             _ => {}
         }
     }

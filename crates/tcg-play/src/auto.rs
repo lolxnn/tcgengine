@@ -436,7 +436,7 @@ impl Planner {
             .unwrap_or_default();
         let mut out: Vec<Response> = first.iter().cloned().collect();
         let mut rest: Vec<(bool, usize, Response)> = Vec::new();
-        let mut alike: Vec<(String, String, Vec<usize>)> = Vec::new();
+        let mut alike: Vec<(String, tcg_kernel::ManaAbility, Vec<usize>)> = Vec::new();
         // How flexible each source is: every color its mana abilities make, together. A land with basic
         // land types has one ability per color (305.6): each made one color, and Breeding Pool was
         // tapped before a Forest.
@@ -460,13 +460,13 @@ impl Planner {
                     }
                     // Of several untapped sources alike (the same card, ability and mana), one.
                     let name = g.chars(*source).map(|c| c.name.clone()).unwrap_or_default();
-                    let sig = (name, format!("{ability:?}"), made.clone());
+                    let sig = (name, *ability, made.clone());
                     if alike.contains(&sig) {
                         continue;
                     }
                     if let Some(Response::ActivateMana { source: f, ability: fa }) = &first
                         && g.chars(*f).map(|c| c.name.clone()).unwrap_or_default() == sig.0
-                        && format!("{fa:?}") == sig.1
+                        && *fa == sig.1
                         && self.produces(g, first.as_ref().expect("first")) == sig.2
                     {
                         continue;
