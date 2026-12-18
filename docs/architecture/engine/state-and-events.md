@@ -556,7 +556,8 @@ Status: **Built** (guidance).
 
 ## Decided changes {#engine.state.designed}
 
-Status: **Designed** 2026-12-14 by the owner, from the review of this slice; not built. Each item is built in the code
+Status: **Designed** 2026-12-14 by the owner, from the review of this slice; the first and the third item built
+2026-12-18, the others not. Each item is built in the code
 and then folded into the section it changes, which loses its trap.
 
 - **No meaning read from `Debug` text.** Everything that matches or hashes on the printed IR becomes a structural walk

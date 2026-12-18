@@ -418,6 +418,10 @@ a commit through the gate:
 4. **`tcg query`** (`tools.query`).
 5. **The engine changes decided in review** (`engine.state.designed`, `variants.commander.return`) and **the gate
    changes** (`verification.gate.designed`), each its own commit; the golden hashes are re-baselined once.
+   Done ahead of order (2026-12-18, after profiling the page's start: Debug formatting was most of it): "no meaning
+   read from `Debug` text" and "the hashes are completed once", the one re-baseline (f6222f27, b0ecac90, 8afa1481,
+   7828556d). Still to do: rollback per 734.1, one total-cost computation, the writer principle, the Commander return,
+   the gate changes.
 
 ## Not in this plan
 
