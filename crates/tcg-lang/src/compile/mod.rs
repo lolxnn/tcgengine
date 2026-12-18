@@ -779,24 +779,28 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     Ok(card)
 }
 
-/// Whether compiled IR mentions X: the expression `Expr::X`, or an {X} in a mana cost. Read from the
-/// derived `Debug` text, as the card hash is: `X` as a word outside a string is only `Expr::X` (a string
-/// may say "+X/+X"), and a mana cost prints its field `, x: N` (other fields end in x, as `max`).
-fn mentions_x<T: core::fmt::Debug>(t: &T) -> bool {
-    let debug = format!("{t:?}");
-    // The text outside strings.
-    let (mut s, mut in_str, mut escaped) = (String::with_capacity(debug.len()), false, false);
-    for c in debug.chars() {
-        match (in_str, escaped, c) {
-            (true, false, '\\') => escaped = true,
-            (true, false, '"') | (false, _, '"') => in_str = !in_str,
-            (true, ..) => escaped = false,
-            (false, ..) => s.push(c),
+/// Whether compiled IR mentions X, anywhere in it (the tokens it makes included): the expression
+/// `Expr::X`, an {X} in a mana cost, or a cost whose number announces X (`ExileX`: "exile X cards",
+/// 601.2b; `LoyaltyMinusX`: a −X loyalty cost). (A string may say "+X/+X": it isn't read.)
+fn mentions_x<T: Visit + ?Sized>(t: &T) -> bool {
+    struct Finds(bool);
+    impl Visitor for Finds {
+        fn card(&mut self, c: &CardDef) {
+            visit_card(c, self);
+        }
+        fn expr(&mut self, e: &Expr) {
+            self.0 |= matches!(e, Expr::X);
+        }
+        fn cost_part(&mut self, p: &CostPart) {
+            self.0 |= matches!(p, CostPart::ExileX { .. } | CostPart::LoyaltyMinusX);
+        }
+        fn mana_cost(&mut self, m: &ManaCost) {
+            self.0 |= m.x > 0;
         }
     }
-    // `ExileX`: "exile X cards" as a cost, whose number announces X (601.2b); `LoyaltyMinusX`: a −X loyalty cost.
-    s.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| matches!(w, "X" | "ExileX" | "LoyaltyMinusX"))
-        || s.match_indices(", x: ").any(|(i, _)| s[i + 5..].starts_with(|c: char| c.is_ascii_digit() && c != '0'))
+    let mut finds = Finds(false);
+    t.visit(&mut finds);
+    finds.0
 }
 
 /// 107.3 (MASTER_PLAN step 1a): an X with nothing that sets it. The kernel reads such an X as 0, so the
@@ -855,7 +859,7 @@ fn x_is_set(card: &CardDef, form: &Sx) -> Result<(), Error> {
         Rule::Replace { pattern, .. } => {
             card_x && pattern.kind == EventKind::Move && pattern.to == Some(ZoneName::Battlefield)
         }
-        Rule::Affect { mods, .. } => mods.iter().filter(mentions_x).all(|m| match m {
+        Rule::Affect { mods, .. } => mods.iter().filter(|m| mentions_x(*m)).all(|m| match m {
             Mod::AltCost { cost, .. } | Mod::AltCostNamed { cost, .. } => {
                 card_x || cost.mana.as_ref().is_some_and(|m| m.x > 0)
             }

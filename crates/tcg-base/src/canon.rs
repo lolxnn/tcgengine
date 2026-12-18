@@ -38,6 +38,12 @@ pub trait Sink {
     fn len(&mut self, n: usize) {
         self.u32(u32::try_from(n).expect("canonical length exceeds u32"));
     }
+    /// A string: its length, then its bytes. A sink that reads the strings of a value overrides it
+    /// (the derived encoding reaches every field, so it reaches every string).
+    fn str(&mut self, x: &str) {
+        self.len(x.len());
+        self.bytes(x.as_bytes());
+    }
 }
 
 impl Sink for Vec<u8> {
@@ -59,8 +65,7 @@ canon_int!(u8 => u8, u16 => u16, u32 => u32, u64 => u64, u128 => u128, i32 => i3
 
 impl Canon for str {
     fn canon<S: Sink>(&self, s: &mut S) {
-        s.len(self.len());
-        s.bytes(self.as_bytes());
+        s.str(self);
     }
 }
 

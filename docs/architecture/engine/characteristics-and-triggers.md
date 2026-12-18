@@ -344,7 +344,8 @@ bonus, and "when this enters" sees the permanent as it now is.
 **Turn history (608.2i).** Cards that ask "was a creature put into your graveyard this turn" read `this-turn`
 queries. For these, `remember_history` stores a `Witness` per object of a matching event: the object's characteristics
 *as they were then*, plus owner and token-ness. The set of event kinds that need it comes from the database (`looks_back`
-set, computed at build from the cards that use `this-turn`, `last-turn`, `this-game` and `:nth`). **If no card in the
+set, computed at build from the cards that use `this-turn`, `last-turn`, `this-game` and `:nth`, wherever they are: an
+`:nth` trigger an ability grants adds its own pattern's kind too). **If no card in the
 game reads history, nothing is recorded** (`looks_back().is_empty()`): game hashes and event counts of games without
 such cards are unchanged, so the cost and the golden hashes are paid only where the feature exists. `history_kind` and
 `history_objects` name the kind and the objects of an event; the matcher reads them as `Seen::History`.
@@ -427,8 +428,9 @@ Cards before `generated` are real cards a deck may hold; the rest (`is_generated
 `exile_triggers` (113.6, madness); `draw_abilities` (603.11, miracle); `day_night` (702.145); `mana_growth` per ability
 (a mana/tap trigger whose effect can make more mana available: used by the offer check); `creature_types`
 (205.3m, the rules' list, not subtypes found on cards); and the `looks_back` set of event kinds (above).
-Several of these are computed from the `Debug` text of the definition. That is a known shortcut: it is run once at build,
-and it errs toward "yes" (what it cannot rule out counts).
+They are read from the typed IR, anywhere in the definition (granted and hidden abilities, the tokens and emblems it
+makes), by one visitor (`Says`, over `tcg_ir::Visit`: `language.normal.bindings`), run once at build; never from its
+`Debug` text. They err toward "yes" (what they cannot rule out counts).
 
 **Subtype sets** (`subtypes.rs`): the lists of artifact, enchantment, land, planeswalker, spell, battle and creature
 types (205.3), generated from the CR; a test (`subtype_sets_match_the_cr`) checks them. A subtype in none of the sets is

@@ -4,7 +4,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use tcg_base::{Canon, Hash128, Sink, SipHasher128};
-use tcg_ir::{CardDef, CardType};
+use tcg_ir::{CardDef, CardType, Visit};
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default)]
 pub struct CardId(pub u32);
@@ -401,8 +401,12 @@ impl CardDb {
                     _ => false,
                 })
                 // 107.4h: an {S} anywhere in its costs: which unit of a color pays it (from a snow
-                // source or not) matters. (A `ManaCost`'s text names `snow` only when it has some.)
-                || alloc::format!("{c:?}").contains("snow: ")
+                // source or not) matters.
+                || {
+                    let mut says = Says::default();
+                    tcg_ir::visit_card(c, &mut says);
+                    says.snow
+                }
             })
             .collect();
         let mana_growth = cards
@@ -452,31 +456,24 @@ impl CardDb {
                 })
             })
             .collect();
-        // 603.11: written on it, granted by it, or in a keyword it names (miracle), anywhere in its text.
-        let as_drawn = |text: &str| text.contains("as_it_happens: true");
-        let drawn_keywords: Vec<String> = keywords
-            .iter()
-            .filter(|(_, abs)| as_drawn(&alloc::format!("{abs:?}")))
-            .map(|(n, _)| alloc::format!("Keyword(\"{n}\""))
-            .collect();
-        let draw_abilities: Vec<bool> = cards
-            .iter()
-            .map(|c| {
-                let text = alloc::format!("{:?}", c.abilities);
-                as_drawn(&text) || drawn_keywords.iter().any(|k| text.contains(k.as_str()))
-            })
-            .collect();
+        // What each card's abilities say, anywhere in them.
+        let says_of = |abilities: &[tcg_ir::Ability]| {
+            let mut says = Says::default();
+            abilities.iter().for_each(|a| a.visit(&mut says));
+            says
+        };
+        let says: Vec<Says> = cards.iter().map(|c| says_of(&c.abilities)).collect();
+        // 603.11: written on it, granted by it, or in a keyword it names (miracle), anywhere in it.
+        let drawn_keywords: Vec<&str> =
+            keywords.iter().filter(|(_, abs)| says_of(abs).as_it_happens).map(|(n, _)| n.as_str()).collect();
+        let draw_abilities: Vec<bool> =
+            says.iter().map(|s| s.as_it_happens || drawn_keywords.iter().any(|k| s.keywords.contains(*k))).collect();
         creature_types.sort();
         creature_types.dedup();
         // 702.145: the cards that have, or give, daybound or nightbound (a game without one never
         // watches its permanents for day and night: `Game::day_night_game`).
-        let day_night = cards
-            .iter()
-            .map(|c| {
-                let text = alloc::format!("{:?}", c.abilities);
-                text.contains("Keyword(\"daybound\"") || text.contains("Keyword(\"nightbound\"")
-            })
-            .collect();
+        let day_night =
+            says.iter().map(|s| s.keywords.contains("daybound") || s.keywords.contains("nightbound")).collect();
         // 608.2i: the kinds of events some card looks back at.
         let mut looks_back = alloc::collections::BTreeSet::new();
         for c in &cards {
@@ -841,11 +838,9 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             }
             // 802.2a: "defending player" with no attacker means the player `this` attacks; a spell
             // never attacks, and with several defending players the value would be none.
-            let text = alloc::format!("{p:?}");
-            if text
-                .match_indices("DefendingPlayer")
-                .any(|(i, m)| !text[i + m.len()..].starts_with(|c: char| c.is_alphanumeric()))
-            {
+            let mut says = Says::default();
+            p.visit(&mut says);
+            if says.defending_player {
                 return Err("`(defending-player)` without an attacker in a spell, which never attacks (802.2a)".into());
             }
         }
@@ -1078,113 +1073,22 @@ fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
 /// 903.4: a card's color identity: the colors of the mana symbols in its mana cost and rules text
 /// (the mana costs anywhere in its definition: ability costs, keyword costs, mana it adds, 107.4e
 /// hybrid and 107.4f Phyrexian symbols counting their colors), its color indicator, and its other
-/// faces' (back face, Adventure, halves: 903.4d-e). Read from the definition's derived text, the
-/// one place every mana cost appears.
+/// faces' (back face, Adventure, halves: 903.4d-e). Read from every mana cost in the definition
+/// (`Says::symbols`).
 /// - Not counted: tokens the card creates (their text is reminder text, 903.4c: a Treasure's "add
 ///   one mana of any color"), and "one mana of any color" (no mana symbol; a choice among all five
 ///   colors is that).
 /// - Recorded bound: a choice among fewer colors counts its colors ("{R} or {G}").
 pub(crate) fn color_identity(c: &CardDef) -> u8 {
-    fn strip_tokens(s: &str) -> alloc::string::String {
-        // Drop each "CreateTokens { def: CardDef { … } …" token definition (brace matched).
-        let mut out = alloc::string::String::new();
-        let mut rest = s;
-        while let Some(i) = rest.find("CreateTokens { def: CardDef {") {
-            out.push_str(&rest[..i]);
-            let start = i + "CreateTokens { def: ".len();
-            let bytes = rest.as_bytes();
-            let mut depth = 0i32;
-            let mut j = start;
-            while j < bytes.len() {
-                match bytes[j] {
-                    b'{' => depth += 1,
-                    b'}' => {
-                        depth -= 1;
-                        if depth == 0 {
-                            j += 1;
-                            break;
-                        }
-                    }
-                    _ => {}
-                }
-                j += 1;
-            }
-            rest = &rest[j.min(rest.len())..];
-        }
-        out.push_str(rest);
-        out
-    }
-    fn list(s: &str, key: &str) -> Vec<u32> {
-        let Some(i) = s.find(key) else { return Vec::new() };
-        let t = &s[i + key.len()..];
-        let Some(end) = t.find(']') else { return Vec::new() };
-        t[..end].split(',').filter_map(|x| x.trim().parse().ok()).collect()
-    }
-    let text = strip_tokens(&alloc::format!("{c:?}"));
-    let mut bits = 0u8;
-    for (i, _) in text.match_indices("ManaCost { generic:") {
-        let m = &text[i..];
-        let end = m.find('}').map_or(m.len(), |e| e + 1);
-        let m = &m[..end];
-        for (k, n) in
-            list(m, "colored: [").into_iter().chain(list(m, "phyrexian: [")).chain(list(m, "twobrid: [")).enumerate()
-        {
-            if n > 0 {
-                bits |= 1 << (k % 5);
-            }
-        }
-        for (k, n) in list(m, "hybrid: [").into_iter().enumerate() {
-            if n > 0 && k < tcg_ir::HYBRID_PAIRS.len() {
-                let (a, b) = tcg_ir::HYBRID_PAIRS[k];
-                bits |= (1 << a) | (1 << b);
-            }
-        }
-    }
+    let mut says = Says::default();
+    tcg_ir::visit_card(c, &mut says);
+    let mut bits = says.symbols;
     // "If {R}{W} was spent to cast it" (Mythos of Vadrok, Court Hussar): the symbols are printed in its
     // text; `(mana-spent X COLOR)` is how they're written. ("Three white mana" has none, but such a
     // card is of that color already: adamant.)
     // (All five colors named is no symbol printed: "three mana of the same color", Clockwork Servant.)
-    let mut spent = 0u8;
-    for (i, _) in text.match_indices("ManaSpent(") {
-        // The color is the second argument: after the first, at depth 0.
-        let t = &text[i + "ManaSpent(".len()..];
-        let mut depth = 0i32;
-        let second = t.char_indices().find_map(|(k, ch)| match ch {
-            '(' | '[' | '{' => {
-                depth += 1;
-                None
-            }
-            ')' | ']' | '}' => {
-                depth -= 1;
-                None
-            }
-            ',' if depth == 0 => Some(k + 1),
-            _ => None,
-        });
-        if let Some(k) = second
-            && let Some(n) = t[k..].trim_start().strip_prefix("Some(").and_then(|r| r.split(')').next())
-            && let Ok(c) = n.trim().parse::<u32>()
-            && c < 5
-        {
-            spent |= 1 << c;
-        }
-    }
-    if spent.count_ones() < 5 {
-        bits |= spent;
-    }
-    for (i, _) in text.match_indices("OneOf([") {
-        // (A mana choice lists color numbers; a cost's `one-of` lists costs: Gavel of the Righteous.)
-        if !text[i + "OneOf([".len()..].starts_with(|ch: char| ch.is_ascii_digit()) {
-            continue;
-        }
-        let colors = list(&text[i..], "OneOf([");
-        if colors.len() < 5 {
-            for k in colors {
-                if k < 5 {
-                    bits |= 1 << k;
-                }
-            }
-        }
+    if says.spent.count_ones() < 5 {
+        bits |= says.spent;
     }
     // 204: a color indicator (or stated colors) on the card or a face of it.
     let mut faces: Vec<&CardDef> = alloc::vec![c];
@@ -1208,62 +1112,160 @@ pub(crate) fn color_identity(c: &CardDef) -> u8 {
 /// Read from the statements as written, anywhere in them (an `if`, a `may`); what it can't rule out
 /// counts. (Run once per ability, as the database is built: `CardDb::trigger_grows_mana`.)
 fn grows_mana(stmts: &[tcg_ir::Stmt]) -> bool {
-    let text = alloc::format!("{stmts:?}");
-    ["AddMana", "Untap(", "Move", "CreateTokenCopy"].iter().any(|k| text.contains(k))
+    let mut says = Says::default();
+    stmts.iter().for_each(|s| s.visit(&mut says));
+    says.grows_mana
 }
 
 /// 608.2i: the kinds of events these abilities look back at (`this-turn`, `last-turn`, `:nth`), by
-/// the name their patterns are printed with.
+/// the name of their event kind.
 fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collections::BTreeSet<String>) {
-    for a in abilities {
-        if let tcg_ir::Ability::Triggered { opts, pattern, .. } = a.unhidden()
-            && opts.nth.is_some()
-        {
-            out.insert(alloc::format!("{:?}", pattern.kind));
-        }
-    }
-    let text = alloc::format!("{abilities:?}");
+    let mut says = Says::default();
+    abilities.iter().for_each(|a| a.visit(&mut says));
+    out.extend(core::mem::take(&mut says.looked_back));
     // 608.2: a pattern on spells resolving (`:action resolve`): the resolution is then recorded
     // (`resolution_recorded`), as an event only games with such a card have.
-    if text.contains("action: Some(\"resolve\")") {
+    if says.resolving {
         out.insert(String::from("Resolve"));
     }
-    if text.contains("TimesResolvedThisTurn") {
+    if says.times_resolved {
         out.insert(String::from("ResolveAbility"));
     }
     // 732.2: once a card can make it day or night, the untap step looks back at the spells cast during
     // the previous turn.
-    if ["Keyword(\"daybound\"", "Keyword(\"nightbound\"", "IsDayNight(", "BecomeDayNight("]
-        .iter()
-        .any(|k| text.contains(k))
-    {
+    if says.day_night() {
         out.insert(String::from("Cast"));
-    }
-    for head in [
-        "ThisTurn(EventPattern { kind: ",
-        "ThisTurnTotal(EventPattern { kind: ",
-        "LastTurn(EventPattern { kind: ",
-        "ThisGame(EventPattern { kind: ",
-        "nth: Some(",
-    ] {
-        for (i, _) in text.match_indices(head) {
-            if head.starts_with("nth") {
-                // An `:nth` trigger inside a granted ability: its pattern isn't at hand, so all kinds.
-                out.extend(ALL_KINDS.iter().map(|k| String::from(*k)));
-                continue;
-            }
-            let rest = &text[i + head.len()..];
-            let kind = rest.split([',', ' ']).next().unwrap_or("");
-            // The two patterns of a declared block, and of a control change, are one event.
-            let kind = match kind {
-                "BlockedBy" => "BlockerDeclared",
-                "ControlLost" => "ControlChanged",
-                k => k,
-            };
-            out.insert(String::from(kind));
-        }
     }
 }
 
-const ALL_KINDS: [&str; 8] =
-    ["Move", "Damage", "Cast", "AttackerDeclared", "BecomesTarget", "PutCounters", "Tap", "KeywordAction"];
+/// What some IR says, anywhere in it: in the abilities it grants (hidden or not) and in the
+/// definitions of the tokens and emblems it makes. Read from its typed parts (`tcg_ir::Visit`),
+/// never from its `Debug` text; each use reads the facts it needs (arch: engine.db.model).
+#[derive(Default)]
+struct Says {
+    /// The keywords it names (`Ability::Keyword`).
+    keywords: alloc::collections::BTreeSet<String>,
+    /// 603.11: a trigger that runs as its event happens (`TriggerOpts::as_it_happens`).
+    as_it_happens: bool,
+    /// 608.2i: the kinds of events it looks back at: a pattern this turn, last turn or this game,
+    /// and the pattern of an `:nth` trigger (the Nth event of the turn).
+    looked_back: alloc::collections::BTreeSet<String>,
+    /// 608.2: a pattern on spells resolving (`:action resolve`).
+    resolving: bool,
+    /// `Expr::TimesResolvedThisTurn`.
+    times_resolved: bool,
+    /// 732: it reads or makes day and night (`IsDayNight`, `BecomeDayNight`).
+    reads_day_night: bool,
+    /// 802.2a: `Expr::DefendingPlayer`.
+    defending_player: bool,
+    /// What can make more mana available (`grows_mana`): it adds mana or triggers on mana added,
+    /// untaps, moves something (triggers on a move, binds moved objects), or makes a token copy.
+    grows_mana: bool,
+    /// 107.4h: a mana cost with {S}, anywhere (in tokens too).
+    snow: bool,
+    /// 903.4: the colors of its mana symbols (costs, mana it adds, a choice among fewer than five
+    /// colors), outside the tokens it creates (903.4c).
+    symbols: u8,
+    /// The colors `(mana-spent X COLOR)` names, outside the tokens it creates.
+    spent: u8,
+    /// How deep inside a `CreateTokens` definition the walk is.
+    in_tokens: u32,
+}
+
+impl Says {
+    /// 702.145, 732: it has or gives daybound or nightbound, or reads or makes day and night.
+    fn day_night(&self) -> bool {
+        self.reads_day_night || self.keywords.contains("daybound") || self.keywords.contains("nightbound")
+    }
+}
+
+impl tcg_ir::Visitor for Says {
+    fn card(&mut self, c: &CardDef) {
+        tcg_ir::visit_card(c, self);
+    }
+    fn token(&mut self, c: &CardDef) {
+        self.in_tokens += 1;
+        tcg_ir::visit_card(c, self);
+        self.in_tokens -= 1;
+    }
+    fn binds(&mut self, kinds: &[tcg_ir::BindKind]) {
+        self.grows_mana |= kinds.contains(&tcg_ir::BindKind::Moved);
+    }
+    fn expr(&mut self, e: &tcg_ir::Expr) {
+        use tcg_ir::Expr;
+        match e {
+            Expr::ThisTurn(p) | Expr::ThisTurnTotal(p, _) | Expr::LastTurn(p) | Expr::ThisGame(p) => {
+                // The two patterns of a declared block, and of a control change, are one event.
+                let kind = match p.kind {
+                    tcg_ir::EventKind::BlockedBy => tcg_ir::EventKind::BlockerDeclared,
+                    tcg_ir::EventKind::ControlLost => tcg_ir::EventKind::ControlChanged,
+                    k => k,
+                };
+                self.looked_back.insert(alloc::format!("{kind:?}"));
+            }
+            Expr::TimesResolvedThisTurn => self.times_resolved = true,
+            Expr::IsDayNight(_) => self.reads_day_night = true,
+            Expr::DefendingPlayer => self.defending_player = true,
+            Expr::ManaSpent(_, Some(c), _) if *c < 5 && self.in_tokens == 0 => self.spent |= 1 << c,
+            _ => {}
+        }
+    }
+    fn mana(&mut self, m: &tcg_ir::ManaSpec) {
+        // A choice among fewer than five colors names its symbols ("{R} or {G}").
+        if let tcg_ir::ManaSpec::OneOf(colors) = m
+            && colors.len() < 5
+            && self.in_tokens == 0
+        {
+            for &k in colors.iter().filter(|&&k| k < 5) {
+                self.symbols |= 1 << k;
+            }
+        }
+    }
+    fn mana_cost(&mut self, m: &tcg_ir::ManaCost) {
+        self.snow |= m.snow > 0;
+        if self.in_tokens > 0 {
+            return;
+        }
+        // 107.4e, 107.4f: a hybrid or Phyrexian symbol counts its colors.
+        for k in 0..5 {
+            if m.colored[k] > 0 || m.phyrexian[k] > 0 || m.twobrid[k] > 0 {
+                self.symbols |= 1 << k;
+            }
+        }
+        for (&n, &(a, b)) in m.hybrid.iter().zip(&tcg_ir::HYBRID_PAIRS) {
+            if n > 0 {
+                self.symbols |= (1 << a) | (1 << b);
+            }
+        }
+    }
+    fn verb(&mut self, v: &tcg_ir::Verb) {
+        use tcg_ir::Verb;
+        match v {
+            Verb::AddMana { .. }
+            | Verb::Untap(_)
+            | Verb::Move { .. }
+            | Verb::MoveCounters { .. }
+            | Verb::CreateTokenCopy { .. } => self.grows_mana = true,
+            Verb::BecomeDayNight(_) => self.reads_day_night = true,
+            _ => {}
+        }
+    }
+    fn pattern(&mut self, p: &tcg_ir::EventPattern) {
+        self.grows_mana |= matches!(p.kind, tcg_ir::EventKind::AddMana | tcg_ir::EventKind::Move);
+        self.resolving |= p.action.as_deref() == Some("resolve");
+    }
+    fn ability(&mut self, a: &tcg_ir::Ability) {
+        match a {
+            tcg_ir::Ability::Keyword(k, _) => {
+                self.keywords.insert(k.clone());
+            }
+            tcg_ir::Ability::Triggered { pattern, opts, .. } => {
+                self.as_it_happens |= opts.as_it_happens;
+                if opts.nth.is_some() {
+                    self.looked_back.insert(alloc::format!("{:?}", pattern.kind));
+                }
+            }
+            _ => {}
+        }
+    }
+}

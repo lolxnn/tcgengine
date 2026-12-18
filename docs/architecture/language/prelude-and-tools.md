@@ -145,7 +145,8 @@ form's first argument a word, write anything else.**
 Known trap, checked: the rename applies to every atom of that name in the body, words included. A body with a binder
 called `army` and the word `army` (a subtype) would rename the word. Compile of a card fails if a `%` appears inside any
 string of its compiled IR ("a word in a prelude macro is also one of its binding names; rename the binding",
-`lib.rs`). Rename the binding in the definition.
+`lib.rs`: the strings are read through the card's stable encoding, `Sink::str`, which reaches every one). Rename the
+binding in the definition.
 
 Not hygienic: free names. A body's `it`, `this`, `you` and its references to the card's bindings mean the card's.
 That is intended (`unless-pays` reads the card's `it`), and is why parameters are the only way in.
@@ -248,7 +249,8 @@ it as unlayered.
 
 ### Bindings and the walk {#language.normal.bindings}
 
-Status: **Built**: `crates/tcg-ir/src/normal.rs` (`scope`, `renumber`, `Walk`, `Pass`).
+Status: **Built**: `crates/tcg-ir/src/normal.rs` (`scope`, `renumber`), `crates/tcg-ir/src/walk.rs` (`Walk`, `Pass`,
+`Visit`, `Visitor`, `visit_card`).
 
 A binding is a small number indexing the ability's environment (`Program.binds`). The compiler numbers bindings in the
 order its walk meets them, which depends on how the card was written. Normalization:
@@ -266,6 +268,14 @@ Mechanism: every IR node implements `Walk`, visiting children in written order a
 node; passes (`Sort`, `Erase`, `Collect`, `Apply`, and the read-only helpers `keywords_named`, `with_values`,
 `pred_reads`) implement only the hooks they need. Trap: **a new IR variant must be added to the matching `Walk` impl.**
 The impls match without a wildcard, so the compiler refuses to build if one is missing, which is the point.
+
+The same walk reads (2026-12-18): one macro in `walk.rs` defines it once and instantiates it twice, `Walk`/`Pass` over
+`&mut` for the normal form and the public `Visit`/`Visitor` over `&`, so the two cannot differ. A question about what a
+card says (the database's derived facts, `mentions_x`, the color identity) is a `Visitor`, never a search of its `Debug`
+text (`engine.state.designed`). Hooks beyond the normal form's: `verb`, `pattern`, `mana_cost` (every mana cost: a
+cost's, a spec's, an expression's, a predicate's; `visit_card` adds the card's own), and `token` (the definition inside
+`CreateTokens`, as `card` unless a visitor tells them apart: the color identity skips it, 903.4c). The walk doesn't
+enter a carried definition by itself: a visitor that wants it calls `visit_card` from `card`.
 
 ### The card hash {#language.normal.card-hash}
 

@@ -164,8 +164,8 @@ corpus version are computed over (`language.normal.*`). Rules for changing the I
 - **Add a variant** by name; reordering or renaming the Rust items changes nothing (a rename needs
   `#[canon(name = "Old")]`).
 - A hand-written `Debug` (`ManaCost`, `ActivationOpts`, `TriggerOpts`, `Header`, `Target`) prints a late field only when
-  set, so `tcg ir` output of older cards is unchanged. This text is also read by one compile check
-  (`language.compiler.unset-x`): the `Debug` text of IR is an interface, keep it stable.
+  set, so `tcg ir` output of older cards is unchanged. No compile check or database fact reads this text; what still
+  does (the state hash of `Pred` and `Cost` values, `tcg verify stale`) is listed in `engine.state.designed`.
 
 ## How the compiler is organized {#language.compiler.organization}
 
@@ -317,8 +317,8 @@ a mana cost, `ExileX`, `LoyaltyMinusX`) has something that sets it, per 107.3:
 The error names the case ("a spell with no X in its costs") and the remedy (`let` the value the text defines, or put
 the X in a cost).
 
-Trap: `mentions_x` reads the `Debug` text of the IR (outside strings, `X` as a word, or a mana cost's `x: N`). It is
-the same text the old card hash used; changing the `Debug` of `Expr::X` or `ManaCost` would break it silently.
+`mentions_x` is a `Visitor` (`tcg_ir::Visit`, `language.normal.bindings`): it reads the typed IR, the definitions of the
+tokens it makes included, never its `Debug` text.
 
 ### Forms with no effect in a context {#language.compiler.context}
 

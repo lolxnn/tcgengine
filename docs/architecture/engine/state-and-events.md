@@ -557,7 +557,10 @@ and then folded into the section it changes, which loses its trap.
   database's derived facts (`engine.db.model`), `mentions_x` (`language.compiler.unset-x`), the hygiene leak check
   (`language.prelude.hygiene`), the interpreter's reads of it (`engine.interp.*`), the color identity
   (`variants.commander.identity`), the hashed `grant_args`, and the forms `tcg verify stale` finds a card uses
-  (`cards.verify`). After it, a `Debug` change moves nothing.
+  (`cards.verify`). After it, a `Debug` change moves nothing. **Built 2026-12-18** for the database's derived facts, the
+  color identity and `mentions_x` (`tcg_ir::Visit`, `language.normal.bindings`) and the hygiene check (`Sink::str`),
+  folded into their sections; still to build: the state hash's compound values, the interpreter's reads (`exec.rs`
+  `per_object`, which misses an `It` printed last in a struct, `It }`), the hashed `grant_args`, `tcg verify stale`.
 - **Rollback follows 734.1.** A rolled-back action that shuffled a library, moved cards to one, or moved cards from one to a
   zone other than the stack, keeps the
   generator's state and the library's order (and what was revealed, as now).

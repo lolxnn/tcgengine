@@ -42,9 +42,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/arena.rs`** (169 lines): Generational arena (arch: engine.foundations.arena).
   - types: `Id`, `Slot`, `Arena`
   - fns: `canon`, `default`, `new`, `len`, `is_empty`, `insert`, `get`, `get_mut`, `contains`, `remove`, `iter`, `ids_are_never_reused`, `free_slots_are_reused_last_freed_first_and_iteration_is_in_slot_order`, `exhausted_generation_retires_the_slot`
-- **`src/canon.rs`** (159 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (arch: engine.foundations.canon).
+- **`src/canon.rs`** (164 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (arch: engine.foundations.canon).
   - types: `Sink`, `Canon`
-  - fns: `bytes`, `u8`, `u16`, `u32`, `u64`, `u128`, `i32`, `i64`, `bool`, `len`, `canon`, `enc`, `fixed_little_endian_widths`
+  - fns: `bytes`, `u8`, `u16`, `u32`, `u64`, `u128`, `i32`, `i64`, `bool`, `len`, `str`, `canon`, `enc`, `fixed_little_endian_widths`
 - **`src/lib.rs`** (28 lines): Deterministic foundations of the engine (arch: principles.determinism, engine.foundations).
 - **`src/rng.rs`** (128 lines): PCG64: the PCG XSL-RR 128/64 generator of pcg-c (`pcg_setseq_128_xsl_rr_64`).
   - types: `Pcg64`
@@ -97,12 +97,12 @@ concern with `scripts/split-module.py` (a checked pure move).
 ### tcg-ir
 
 - **`src/creature_types.rs`** (373 lines): 205.3m: every creature type, in the card language's spelling (lowercase, a two-word type hyphenated: `time-lord`), sorted.
-- **`src/lib.rs`** (429 lines): IR v2 card definitions (arch: language.ir-and-compiler).
+- **`src/lib.rs`** (431 lines): IR v2 card definitions (arch: language.ir-and-compiler).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `fmt`, `reduced_by`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `mana_costs`, `reduced_by_mana`, `type_names`
-- **`src/normal.rs`** (1335 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
-  - types: `Layer`, `Pass`, `Names`, `Fix`, `Find`, `Erase`, `Sort`, `Collect`, `Apply`, `Walk`
-  - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `bind`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `keywords_named`, `faces`, `with_values`, `pred_reads`, `renumber`, `walk`
+- **`src/normal.rs`** (393 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
+  - types: `Layer`, `Names`, `Fix`, `Find`, `Erase`, `Sort`, `Collect`, `Apply`
+  - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `keywords_named`, `faces`, `with_values`, `pred_reads`, `bind`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `binds`, `renumber`
 - **`src/prog/abilities.rs`** (226 lines): Abilities (arch: language.ir.families): spell, activated, triggered, static and the rest, with their options.
   - types: `ActivationOpts`, `Ability`, `AbilityKind`, `TriggerOpts`, `TriggerAction`, `StaticOpts`
   - fns: `unhidden`, `fmt`
@@ -130,6 +130,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/stable.rs`** (165 lines): The hashes of the per-card verification record (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md` §2, decided 2026-12-02).
   - fns: `hash64`, `keywords_named`, `card_hash`, `hex`, `empty`, `card`, `kw`, `pinned`, `keywords_followed`, `keywords_in_tokens`, `normal_form_hashed`
 - **`src/subtypes.rs`** (24 lines): 205.3i: the land types, in the card language's spelling (lowercase, a two-word type hyphenated: `power-plant`; Urza's is `urzas`, as the cards write it), sorted.
+- **`src/walk.rs`** (1037 lines): The walk over the IR: every part of an ability, in written order, children before the node's own hook.
+  - types: `Pass`, `Walk`, `Visitor`, `Visit`
+  - fns: `bind`, `card`, `token`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `mana_cost`, `verb`, `pattern`, `ability`, `walk`, `visit`, `visit_card`
 
 ### tcg-kernel
 
@@ -181,9 +184,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `block_choices`, `subsets`, `choose`, `enumerate`
 - **`src/daynight.rs`** (125 lines): Day and night (732), and the daybound and nightbound keywords that change it (702.145).
   - fns: `day_night_events`, `day_night_bound`, `day_night_now`, `transform_barred`, `enters_at_night`, `day_night_check`
-- **`src/db.rs`** (1270 lines): The card database and the capability gate (arch: engine.db.gate).
-  - types: `CardId`, `DbError`, `CardDb`
-  - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `day_night_card`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `nameable`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `ability_resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `is_keyword_holder`, `holds_keyword_kind`, `blank`, `keyword_holder`, `draw_abilities`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `unfolded`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `unwrap_counters`, `token_defs`, `strip_tokens`, `list`, `grows_mana`, `kinds_looked_back_at`
+- **`src/db.rs`** (1272 lines): The card database and the capability gate (arch: engine.db.gate).
+  - types: `CardId`, `DbError`, `CardDb`, `Says`
+  - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `day_night_card`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `nameable`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `ability_resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `is_keyword_holder`, `holds_keyword_kind`, `blank`, `keyword_holder`, `draw_abilities`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `unfolded`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `unwrap_counters`, `token_defs`, `grows_mana`, `kinds_looked_back_at`, `day_night`, `card`, `token`, `binds`, `expr`, `mana`, `mana_cost`, `verb`, `pattern`, `ability`
 - **`src/events/damage.rs`** (99 lines): The results of damage (120.3): the events a damage event adds to its batch.
   - fns: `damage_results`
 - **`src/events/mod.rs`** (888 lines): Events: the only way the game changes (arch: engine.events).
@@ -366,8 +369,8 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `expr_values`
 - **`src/compile/expressions/votes.rs`** (86 lines): Expressions (arch: language.ir.families): Votes and designations: votes, the monarch, the city's blessing, day and night.
   - fns: `expr_votes`
-- **`src/compile/mod.rs`** (1220 lines): Forms → IR v2 (arch: language.ir.card-file, language.ir.families), with prelude expansion and static checks (arch: language.compiler.checks): types, binding scope, totality (no …
-  - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
+- **`src/compile/mod.rs`** (1224 lines): Forms → IR v2 (arch: language.ir.card-file, language.ir.families), with prelude expansion and static checks (arch: language.compiler.checks): types, binding scope, totality (no …
+  - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`, `Finds`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
 - **`src/compile/modifications/abilities.rs`** (124 lines): Modifications (arch: language.ir.families): Abilities: layer 6 (613.1f).
   - fns: `modification_abilities`
@@ -435,8 +438,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
   - types: `Printer`
   - fns: `key`, `is_option`, `has_value`, `text`, `blank`, `led`, `start`, `flat`, `comments`, `lead`, `form`, `format`
-- **`src/lib.rs`** (57 lines): The card language (arch: language.ir-and-compiler): S-expression surface → IR v2.
-  - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`
+- **`src/lib.rs`** (66 lines): The card language (arch: language.ir-and-compiler): S-expression surface → IR v2.
+  - types: `Percent`
+  - fns: `load_prelude`, `compile_source`, `has_renamed_word`, `line_col`
 - **`src/reader.rs`** (288 lines): S-expression reader (arch: language.compiler.organization): text → generic tree with byte spans.
   - types: `Span`, `Sx`, `ReadError`, `Comment`, `Owner`
   - fns: `span`, `atom`, `list`, `head`, `fmt`, `read`, `read_with_comments`, `attach`, `starting_at`, `closing`, `read_inner`, `reads_forms_atoms_strings_mana`, `comments_lead_the_form_after_them`, `errors_have_spans`

@@ -27,7 +27,7 @@ pub fn compile_source(src: &str, prelude: &Prelude) -> Result<Vec<CardDef>, Vec<
             // both as a binding name and as a word (a subtype, a counter kind) would silently
             // become `army%1` (found writing amass). Bindings compile to numbers, so a `%` in any
             // string of the result is that leak.
-            Ok(c) if alloc_debug_has_renamed_word(&c) => errors.push(Error {
+            Ok(c) if has_renamed_word(&c) => errors.push(Error {
                 message: format!(
                     "{}: a word in a prelude macro is also one of its binding names (hygiene renamed it); rename the binding",
                     c.name
@@ -41,10 +41,19 @@ pub fn compile_source(src: &str, prelude: &Prelude) -> Result<Vec<CardDef>, Vec<
     if errors.is_empty() { Ok(ok) } else { Err(errors) }
 }
 
-fn alloc_debug_has_renamed_word(c: &CardDef) -> bool {
-    let t = format!("{c:?}");
-    // Inside a quoted string: `"…%…"`.
-    t.split('"').skip(1).step_by(2).any(|q| q.contains('%'))
+/// Whether a string anywhere in the card holds a `%`. Read from its stable encoding, which reaches
+/// every string (`Sink::str`).
+fn has_renamed_word(c: &CardDef) -> bool {
+    struct Percent(bool);
+    impl tcg_base::Sink for Percent {
+        fn bytes(&mut self, _: &[u8]) {}
+        fn str(&mut self, s: &str) {
+            self.0 |= s.contains('%');
+        }
+    }
+    let mut p = Percent(false);
+    tcg_base::Canon::canon(c, &mut p);
+    p.0
 }
 
 /// 1-based line and column of a byte offset, for error messages.

@@ -14,8 +14,10 @@ pub use subtypes::LAND_TYPES;
 pub mod normal;
 pub mod prog;
 pub mod stable;
+mod walk;
 pub use normal::{LAYERS, Layer};
 pub use prog::*;
+pub use walk::{Visit, Visitor, visit_card};
 
 use alloc::string::String;
 use alloc::vec::Vec;

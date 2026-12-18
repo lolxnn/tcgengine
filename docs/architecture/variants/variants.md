@@ -170,10 +170,9 @@ its text, a color indicator or stated colors, and every other face (back face, A
 Not counted: tokens the card creates (their text is reminder text, 903.4c) and "one mana of any color" (no symbol).
 Recorded bound: a choice among fewer than five colors counts its colors.
 
-Trap, and a decided change: it is computed by **parsing the `Debug` text** of the definition (`"ManaCost { generic:"`,
-`"OneOf(["`, `"ManaSpent("`). A change to the IR's `Debug` shape changes identities silently; the test
-`color_identity_is_the_printed_symbols` is what catches it. It is on the owner's list "no meaning read from `Debug` text"
-(`engine.state.designed`): it becomes a walk over the IR.
+It is read from the typed IR by the database's visitor (`Says`, `engine.db.model`): every `ManaCost` the walk reaches
+(`visit_card`, `Visitor::mana_cost`), `ManaSpec::OneOf`, `Expr::ManaSpent`; the definitions inside `CreateTokens` are
+skipped (`Visitor::token`). The test `color_identity_is_the_printed_symbols` pins it.
 
 `Game::commander_identity(players)` is the union of the identities of those players' commanders (`commanders_of`), read by
 the mana spec `(one-of-identity P)` (Command Tower): a player with no commander produces none (903.4f).
