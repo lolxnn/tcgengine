@@ -1,0 +1,9 @@
+{
+  "fragarach-hls": {
+    "command": "${CLAUDE_PROJECT_DIR}/fragarach/bin/hls",
+    "args": ["--lsp"],
+    "extensionToLanguage": {
+      ".hs": "haskell"
+    }
+  }
+}

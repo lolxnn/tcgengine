@@ -73,4 +73,6 @@ uv sync --locked --python 3.14.10
 "$PY" -c 'import pgf'
 
 step done
-ls ../target/scryfall/oracle_cards-*.jsonl.gz > /dev/null 2>&1 || echo "still missing: the corpus's bulk files; run scripts/corpus.py once"
+for kind in oracle_cards default_cards; do
+  ls ../target/scryfall/$kind-*.jsonl.gz > /dev/null 2>&1 || { echo "still missing: the corpus's bulk files; run scripts/corpus.py once"; break; }
+done

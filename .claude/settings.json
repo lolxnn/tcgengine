@@ -36,7 +36,8 @@
     ]
   },
   "enabledPlugins": {
-    "tcg-lsp@tcg-local": true
+    "tcg-lsp@tcg-local": true,
+    "fragarach-hls@tcg-local": true
   },
   "extraKnownMarketplaces": {
     "tcg-local": {

@@ -9,6 +9,8 @@
 # outputs go to target/fragarach/.
 /.toolchain/
 /fragarach/inputs/*.jsonl.gz
+# cabal writes a config cache here even when given --builddir.
+/fragarach/dist-newstyle/
 # Scryfall bulk downloads are cached in target/scryfall/ (scripts/scryfall_bulk.py).
 /data
 # macOS Finder metadata.

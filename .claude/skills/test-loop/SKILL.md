@@ -75,8 +75,9 @@ images (`scripts/scryfall-images.py --check`), fmt (it formats the code), the ca
 layout, the verification record (`tcg verify gate --check`: every card's current hash has a gate
 row in `cards/verify/`; after changing a card, the prelude or the IR, run
 `./target/release/tcg verify gate --write` and commit the new file; `cards/verify/README.md`),
-clippy, the tests (nextest, 150 random games), `cargo cr check`, the XMage ratchet, golden
-native == wasm, and the bench. A scenario test compiles only the cards it names (a process per test: the whole pool
+clippy, the tests (nextest, 150 random games), `cargo cr check`, the XMage ratchet, fragarach
+(its grammar and passes build and its laws hold: about 5 s warm; skipped with a `⚠ … SKIPPED` line
+without `.toolchain/`, which `tcg fragarach setup` installs), golden native == wasm, and the bench. A scenario test compiles only the cards it names (a process per test: the whole pool
 would cost each most of a second).
 
 - **Commit only if the script itself exits 0.** Read its exit code (`echo $?` right after it);

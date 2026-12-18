@@ -9,9 +9,10 @@ usage:
   tcg fragarach setup      install the pinned toolchain into .toolchain/ (GHC, cabal, GF, uv and the venv;
                            about 6 GB, downloads checked by sha256; SKIP_HLS=1 leaves out the editor server).
                            Safe to run again: what is there is kept
-  tcg fragarach build      build the grammar (build/gf/Oracle.pgf) and the Haskell passes
+  tcg fragarach build      build the grammar (target/fragarach/build/gf/Oracle.pgf) and the Haskell passes
   tcg fragarach measure    every stage on the training side (work and dev, never the held-out cards), results
-                           in fragarach/results/ (about 11 minutes)";
+                           in target/fragarach/results/ (11 to 21 minutes); needs the bulk files of
+                           scripts/corpus.py, run once";
 
 /// Runs `fragarach/SCRIPT` from the repository root; its exit status is ours.
 fn run(script: &str) -> bool {

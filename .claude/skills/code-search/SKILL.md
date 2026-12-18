@@ -1,6 +1,6 @@
 ---
 name: code-search
-description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust, TypeScript and Python symbols (definitions, references, callers, types), ast-grep for code shapes and bulk rewrites (also card forms in .card and .sx files, with the card grammar), rg only as the fallback for code and the tool for text (raw Oracle text, rulings, docs, gaps.tsv, .svelte; never the card files, whose sentences the LSP tool finds), and Edit/Write for every change. Use before searching any code, before changing a signature, and before any rewrite of more than one place.
+description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust, TypeScript, Python and Haskell (fragarach) symbols (definitions, references, callers, types), ast-grep for code shapes and bulk rewrites (also card forms in .card and .sx files, with the card grammar), rg only as the fallback for code and the tool for text (raw Oracle text, rulings, docs, gaps.tsv, .svelte, fragarach's .gf grammar; never the card files, whose sentences the LSP tool finds), and Edit/Write for every change. Use before searching any code, before changing a signature, and before any rewrite of more than one place.
 ---
 
 # Finding and changing code
@@ -18,9 +18,10 @@ LSP tool can't find a string literal; `python3 -I scripts/lang-ref.py NAME` firs
 
 ## Symbols: the LSP tool
 
-It may be deferred: load it with `ToolSearch` `select:LSP` (once per session). Three servers:
+It may be deferred: load it with `ToolSearch` `select:LSP` (once per session). Four servers:
 rust-analyzer (`.rs`), typescript-language-server (`.ts`, `.mjs`; it needs TypeScript 6 installed
-globally: 7 has no `tsserver.js`), pyright (`scripts/*.py`). None for `.svelte`: there, `rg`. After a
+globally: 7 has no `tsserver.js`), pyright (`scripts/*.py`, `fragarach/harness/*.py`), and the Haskell
+Language Server for fragarach (`.hs`, below). None for `.svelte`: there, `rg`. After a
 restart the first query can come back empty while the server indexes or loads the project: ask again.
 
 | Question | Operation |
@@ -76,6 +77,23 @@ matches first, count them, apply, then review `git diff`:
 ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' crates      # the diff
 ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' -U crates   # applied
 ```
+
+## fragarach: Haskell and the grammar
+
+fragarach (`fragarach/`, arch: fragarach.entry) is Haskell (`src/` by layer, `app/` the one binary,
+`test/` the laws), Python (`harness/`, `tracker/`) and a GF grammar (`grammar/*.gf`, `generated/gf/`).
+
+- **Haskell: the LSP tool**, through the plugin `fragarach-hls@tcg-local` (`fragarach/bin/hls --lsp`, the
+  HLS of the project-local toolchain; `hie.yaml` maps each folder to its component). It needs
+  `tcg fragarach setup` without `SKIP_HLS`; once per clone, `claude plugin install fragarach-hls@tcg-local
+  --scope project`, then `/reload-plugins`. The first answer takes about 20 s (it loads the cabal project).
+  Without the protocol: `fragarach/bin/hls src/X.hs` (run from `fragarach/`) type-checks files.
+- **Haskell shapes: ast-grep** (`-l haskell`, built in):
+  `ast-grep run -l haskell -p 'module $M where' fragarach/src`; the type signatures of a file, by kind:
+  `ast-grep scan --inline-rules '{id: s, language: haskell, rule: {kind: signature}}' fragarach/src/Engine/Base.hs`.
+- **The grammar is text**: no server, no ast-grep grammar, so `rg -n 'UseN' fragarach/grammar` (or
+  `-g '*.gf' fragarach`); Read and Edit to change it.
+- The compiler has the last word: `tcg fragarach build`.
 
 ## Cards: the LSP tool (tcg-lsp)
 

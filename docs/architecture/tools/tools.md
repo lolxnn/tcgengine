@@ -227,7 +227,7 @@ and plain variables so a path is judged where it points) and checks each:
 |---|---|
 | A program not on `ALLOWED` | an unknown command is a decision for the owner to see; a path to a program (`./target/release/tcg`, a project script) is allowed |
 | `sg` in any form | one name in every command, `ast-grep`, so the owner reads what runs (owner's decision 2026-12-10); no `# why:` excuses it |
-| `rg`/`grep` over Rust, TypeScript, Python | symbols are for the LSP tool, shapes for `ast-grep`; except one search: a form's name as the quoted string literal it is, inside `crates/tcg-lang/src/compile/` (owner's decision 2026-12-03) |
+| `rg`/`grep` over Rust, TypeScript, Python, Haskell (fragarach's `src`, `app`, `test`, `harness`, `tracker`) | symbols are for the LSP tool, shapes for `ast-grep`; except one search: a form's name as the quoted string literal it is, inside `crates/tcg-lang/src/compile/` (owner's decision 2026-12-03). fragarach's grammar (`.gf`) has neither, so it is text: `rg` searches it, `Edit` changes it |
 | `rg`/`grep` over `.card`/`.sx` files, Oracle text included | cards are code: the language server (`workspaceSymbol` for sentences, `findReferences` for a form) or `ast-grep --custom-languages allow --lang card` answer exactly |
 | `cat`/`head`/`tail`/`sed`/`awk` on a source file (code, cards, docs, configuration) | `Read` shows it to the owner and handles ranges |
 | `sed -i`, `perl -i`, a redirect or `tee` into a source file, a heredoc into a file | `Edit`/`Write` show the change |
@@ -255,14 +255,17 @@ what needs judgement, and what a tool can generate it generates (`language.tools
 
 ### Language servers {#tools.agent.lsp}
 
-Status: **Built**: `.claude/tcg-plugins/plugins/tcg-lsp/.lsp.json` (a local plugin enabled in `settings.json`), `crates/tcg-lsp`.
+Status: **Built**: `.claude/tcg-plugins/plugins/tcg-lsp/.lsp.json` and `fragarach-hls/.lsp.json` (local plugins enabled
+in `settings.json`), `crates/tcg-lsp`, `fragarach/bin/hls`.
 
-The agent's LSP tool is deferred and loaded once per session (`ToolSearch select:LSP`). The repository's plugin
-(`.lsp.json`) defines one server: `tcg-lsp` for `.card` and `.sx`, a project binary at `target/release/tcg-lsp` (build it
-with `cargo build --release -p tcg-lsp`; it replaces itself with a rebuilt binary before the next message). The others
+The agent's LSP tool is deferred and loaded once per session (`ToolSearch select:LSP`). The repository's plugins define
+two servers: `tcg-lsp` for `.card` and `.sx`, a project binary at `target/release/tcg-lsp` (build it
+with `cargo build --release -p tcg-lsp`; it replaces itself with a rebuilt binary before the next message), and
+`fragarach-hls` for `.hs`, the Haskell Language Server of fragarach's toolchain (`fragarach/bin/hls --lsp`; `hie.yaml`
+maps each folder to its cabal component; the first answer takes about 20 s). The others
 come from the machine's own Claude Code setup, not from this repository (`tools.machine` lists what must be installed):
 rust-analyzer (`.rs`), typescript-language-server (`.ts`, `.mjs`, the `.svelte.ts` stores; no `.svelte` support: `rg`),
-pyright (`scripts/*.py`). The language
+pyright (`scripts/*.py`, `fragarach/harness/*.py`). The language
 server's requests are in `language.tools.lsp`.
 
 Trap: the hook's start message and the skills must stay true to each other; a change to what the hook allows is a change
@@ -294,6 +297,8 @@ A fresh machine needs:
 | `timeout` (`brew install coreutils` on macOS) | the time limit CLAUDE.md puts on every run (`check.sh` itself uses a `perl` alarm) | commands without a limit |
 | XMage sparse clone in `target/xmage/repo`, then `scripts/xmage-import.py` | the XMage ratchet | the gate **skips the ratchet silently**: check `tcg xmage` matches the count in `docs/ROADMAP.md` |
 | `duckdb` CLI (pinned version) | `tcg query` (`tools.query`, Designed) | not built yet |
+| fragarach's toolchain in `.toolchain/` (`tcg fragarach setup`: GF, GHC, cabal, HLS, uv and the venv; about 6 GB, each download checked by sha256; `SKIP_HLS=1` leaves out the editor server). Optional, as the XMage clone is | fragarach: `tcg fragarach build` and `measure`, the gate's fragarach step, the Haskell LSP | the gate **skips the fragarach step loudly**; no Haskell LSP |
+| The Scryfall bulk files (`python3 -I scripts/corpus.py`, once: `default_cards` and `oracle_cards`) | `tcg fragarach measure` reads the cached files and never downloads (`scryfall_bulk.cached_path`) | measure stops at its first step, naming the script |
 
 CI (`.github/workflows/ci.yml`) is narrower than the gate: `cargo fmt --check`, clippy, `cargo test --workspace --release`
 (with the pinned golden hash on Linux and macOS), `cargo cr check`, and the wasm32 build and golden comparison. It does not
@@ -327,7 +332,11 @@ view follows the file it reads.
 
 ## `tcg fragarach` {#tools.fragarach}
 
-Status: **Designed**: decided 2026-12-14, owner's decision D3 in `docs/archive/opinions/2026-12-14-fragarach-merge.md`. Not built.
+Status: **Designed**: decided 2026-12-14, owner's decision D3 in `docs/archive/opinions/2026-12-14-fragarach-merge.md`.
+Built in part: `setup`, `build` and `measure` (`crates/tcg-cli/src/fragarach.rs`, running `fragarach/bootstrap.sh`,
+`bin/build-grammar` with `bin/build-passes`, and `run.sh`); not `draft` or `say`. The gate runs `bin/build-grammar`,
+`bin/build-passes` and `bin/laws` directly (`verification.gate`). On Linux x86_64, 2026-12-18, `measure` took about 21
+minutes, against the 11 minutes of the usage text (not yet timed on a quiet machine).
 
 The one entry to the Oracle-text compiler once it lives in this repository (`fragarach/`, D1; design in `fragarach.*`):
 a `tcg` subcommand with `setup`, `build`, `draft`, `measure` and `say`, which runs the Haskell binary and the Python
@@ -338,5 +347,5 @@ Decided: the subcommand names; that build products, drafts and measurements go t
 a draft is written as `target/fragarach/drafts/<slug>--<oracle_id>.card` and formatted by `tcg fmt`; that the commit gate
 runs an agreement step, skipped without the toolchain (D5), as it skips the XMage ratchet.
 
-Not decided or not built: each subcommand's flags and output, and how the toolchain is installed on a new machine. The
+Not decided or not built: each subcommand's flags and output. The toolchain on a new machine: `tools.machine`. The
 meaning of the draft tiers and the authoring flow is `authoring.*`.

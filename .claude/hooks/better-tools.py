@@ -31,7 +31,8 @@ import sys
 
 LSP_FIRST = """The LSP tool is deferred: load it before any code work with ToolSearch, query "select:LSP"
 (once a session; again after a summary if it is gone). Then: Rust (rust-analyzer), TypeScript
-(typescript-lsp: also web/src/net and the .svelte.ts stores), Python (pyright). A dependency's types:
+(typescript-lsp: also web/src/net and the .svelte.ts stores), Python (pyright), Haskell (fragarach-hls:
+fragarach/src, app, test; needs `tcg fragarach setup`). A dependency's types:
 `hover` on its use in our code; for its declarations, Read the .d.ts/.d.mts (goToDefinition doesn't
 reach node_modules). ast-grep for code shapes, Read and Edit/Write for files; rg for text only.
 Cards (.card, .sx) have a language server too (tcg-lsp): hover (a form's shape and rule),
@@ -47,6 +48,8 @@ SEARCH_MSG = """Refused: rg/grep over code. Use the better tool:
   workspaceSymbol. Code shapes and bulk rewrites: ast-grep (skill code-search).
 - TypeScript/JS (.ts, .mjs, web/src/lib, net, routes): the LSP tool (typescript-lsp), or ast-grep --lang ts.
 - Python (scripts/, .py): the LSP tool (pyright), or ast-grep --lang python.
+- Haskell (fragarach/src, app, test; .hs): the LSP tool (fragarach-hls), or ast-grep --lang haskell.
+  fragarach's grammar (fragarach/grammar, .gf) is text: rg -g '*.gf' fragarach.
 - A dependency (node_modules): `hover` where our code uses it; Read its .d.ts/.d.mts.
 Not loaded yet? ToolSearch, query "select:LSP".
 rg is right for text (cards/raw, rulings, docs, messages, gaps.tsv, .svelte components) and when LSP
@@ -113,10 +116,15 @@ READERS = {"cat", "head", "tail", "less", "more", "nl", "bat", "tac"}
 PRINTERS = {"sed", "awk", "gawk"}
 SEARCHERS = {"rg", "grep", "egrep", "fgrep"}
 
-CODE_EXT = {"rs", "ts", "tsx", "js", "mjs", "cjs", "mts", "cts", "py"}
-CODE_TYPES = {"rust", "ts", "typescript", "js", "javascript", "py", "python"}
+CODE_EXT = {"rs", "ts", "tsx", "js", "mjs", "cjs", "mts", "cts", "py", "hs"}
+CODE_TYPES = {"rust", "ts", "typescript", "js", "javascript", "py", "python", "haskell"}
 CARD_EXT = {"card", "sx"}
-SOURCE_EXT = CODE_EXT | CARD_EXT | {"svelte", "md", "css", "toml", "yml", "yaml", "sh", "html", "scm", "json"}
+# fragarach's grammar (.gf) has no language server or ast-grep grammar: rg searches it, Edit changes it.
+SOURCE_EXT = CODE_EXT | CARD_EXT | {"svelte", "md", "css", "toml", "yml", "yaml", "sh", "html", "scm", "json", "gf",
+                                    "cabal"}
+# fragarach's code folders (arch: fragarach.entry); its grammar/ is text.
+FRAGARACH_CODE = ("fragarach", "fragarach/src", "fragarach/app", "fragarach/test", "fragarach/harness",
+                  "fragarach/tracker")
 ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\[[^\]]*\])?\+?=")
 # A card-language form's name as a quoted string literal: `"move"`, `"cant-be-targeted-by"`.
 FORM_NAME = re.compile(r'"[a-z0-9][a-z0-9-]*"')
@@ -403,7 +411,9 @@ def is_code(p: str) -> bool:
     return (
         ext(p) in CODE_EXT
         or p.rstrip("/") in ("crates", "scripts", "web/src", "web/src/lib", "web/src/net", "web/src/routes")
+        or p.rstrip("/") in FRAGARACH_CODE
         or p.startswith(("crates/", "scripts/", "web/src/lib/", "web/src/net/", "web/src/routes/"))
+        or p.startswith(tuple(d + "/" for d in FRAGARACH_CODE[1:]))
         or "node_modules" in p.split("/")
     )
 
@@ -709,6 +719,10 @@ ALLOW = [
     "rg -n -i 'judged' cards/scenarios/README.md",
     "D=target/census-blind/d3/oracle; rg -h 'opponent controls' $D -g '*.card' | sort | uniq -c",
     "cd target/census-blind/d3/oracle; rg -n 'this-turn' . -g '*.card' | head",
+    "rg -n 'UseN' fragarach/grammar",
+    "rg -n 'UseN' -g '*.gf' fragarach",
+    "ast-grep run -l haskell -p 'module $M where' fragarach/src",
+    "rg -c . target/fragarach/results/convert_dev.tsv",
 ]
 REFUSE = [
     ("rg -n 'fn decide' crates/", "rg/grep over code"),
@@ -756,6 +770,12 @@ REFUSE = [
     ("O=cards/oracle; rg -i flying $O | head", "over the card files"),
     (f"cat > {S}/fix.py <<'E'\nprint(1)\nE", "a heredoc into"),
     (f"cd {S}; cat > f.py <<'E'\nprint(1)\nE\npython3 -I f.py", "a heredoc into"),
+    ("rg -n 'elab' fragarach/src", "rg/grep over code"),
+    ("rg -n 'elab' fragarach", "rg/grep over code"),
+    ("rg -n 'elab' -t haskell", "rg/grep over code"),
+    ("rg -n 'records' fragarach/harness", "rg/grep over code"),
+    ("cat fragarach/grammar/Oracle.gf", "reading a file"),
+    ("head fragarach/src/Engine.hs", "reading a file"),
 ]
 
 

@@ -311,12 +311,14 @@ Cheap checks first: they fail in a second instead of after the tests.
 | 11 | tests, 150 random games (600) nextest (`TCG_SEEDS=150`), whole workspace | everything in `verification.layout`; the golden hash pin | |
 | 12 | cr check (120) `cargo cr check` | `verification.cr-check` | |
 | 13 | xmage ratchet (120), **skipped without `target/xmage/tests.sx`** | `verification.xmage` | judge the failure |
-| 14 | golden native == wasm (400) | `verification.golden` | |
-| 15 | bench (no step limit; its own function) | `verification.bench` | |
-| 16 | page performance: only when the page changed, and `chromium` and `vite` are present | frames over 50 ms vs `scripts/page-baseline.txt` | |
+| 14 | fragarach (900): `fragarach/bin/build-grammar`, `build-passes`, `laws`; **skipped, loudly, without `.toolchain/`** | the grammar and the Haskell passes build; the IR's 27 laws hold (`test/Laws.hs`, no card data). About 5 s warm, about 6 minutes the first time | fix the grammar or the passes |
+| 15 | golden native == wasm (400) | `verification.golden` | |
+| 16 | bench (no step limit; its own function) | `verification.bench` | |
+| 17 | page performance: only when the page changed, and `chromium` and `vite` are present | frames over 50 ms vs `scripts/page-baseline.txt` | |
 
 Skipped silently: the page steps (without `web/node_modules` or a browser) and the ratchet (without the translated
-tests). The golden step is never skipped: a missing wasm target fails it. A gate should say what it skipped; the opinion
+tests). Skipped loudly: the fragarach step prints `⚠ … SKIPPED` without its toolchain. The golden step is never skipped:
+a missing wasm target fails it. A gate should say what it skipped; the opinion
 of 2026-12-14 asks for "loud" skips for the agreement ratchet (`verification.agreement`).
 
 `deep` uses nextest's `deep` profile: the random tests (`properties::random`, `commander::random`, `step6_invariants`)
@@ -443,6 +445,10 @@ Decided:
   don't pause batches.
 - Related: the verification record gets a `drafted-by` field on rows of written cards (D6), and `tcg query` (D8) reads
   the data; neither is part of this step.
+
+Until the list exists (merge step 7), gate step 14 (`verification.gate`) stands in for it: fragarach builds and its laws
+hold, skipped loudly without the toolchain (owner, 2026-12-18). Its time on a warm build, 5 s, is the measured cost of the
+build part of this step.
 
 Not decided (ask the owner before building): the judged list's file name and format; whether "equals" is the card's
 normal form (`language.normal`, as the blind check compares) or the IR hash; how a new card with no list row and a

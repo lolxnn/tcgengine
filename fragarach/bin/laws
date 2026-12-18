@@ -1,0 +1,7 @@
+#!/bin/bash
+# Run the IR's laws (test/Laws.hs): they need no card data, so the commit gate runs them (arch: fragarach.entry).
+# Needs the passes built (bin/build-passes).
+set -euo pipefail
+source "$(dirname "$0")/../env.sh"
+cd "$ROOT"
+cabal test -v0 --builddir="$CABAL_BUILD" laws --test-show-details=direct

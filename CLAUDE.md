@@ -63,8 +63,9 @@ with the owner's approval.
 - **Use Bash where it earns its place** (running things, computing, text search, bulk changes), not
   as the default. The owner follows the work live: prefer the tool that shows it most clearly.
 - **Read with `Read`; edit with `Edit`/`Write`**, not Python, sed, `cat >>` or heredocs.
-- **Code (Rust, TypeScript, Python): the `LSP` tool for symbols, `ast-grep` for code shapes and bulk
-  rewrites, `rg` only as the fallback** (say when LSP or `ast-grep` failed). Cards (`.card`, `.sx`): the
+- **Code (Rust, TypeScript, Python, fragarach's Haskell): the `LSP` tool for symbols, `ast-grep` for code
+  shapes and bulk rewrites, `rg` only as the fallback** (say when LSP or `ast-grep` failed). fragarach's
+  grammar (`.gf`) is text: `rg`. Cards (`.card`, `.sx`): the
   `LSP` tool too (`tcg-lsp`: forms, uses, "how is this sentence said?"), and
   `ast-grep --custom-languages allow --lang card` for shapes. **Never `rg`/`grep` on card files, Oracle
   text included**: `workspaceSymbol` finds a sentence. `rg` is the tool for text: `cards/raw`, rulings,

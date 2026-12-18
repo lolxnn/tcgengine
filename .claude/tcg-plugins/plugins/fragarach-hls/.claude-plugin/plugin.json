@@ -1,0 +1,5 @@
+{
+  "name": "fragarach-hls",
+  "version": "0.1.0",
+  "description": "Haskell Language Server for fragarach's sources (fragarach/src, app, test), from the project-local toolchain. Install it first: tcg fragarach setup (without SKIP_HLS)"
+}

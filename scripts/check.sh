@@ -13,8 +13,9 @@
 #                                     page's types and the netcode's convergence test
 #                                     (web/src/net/sim, when web/src changed), all tests
 #                                     with 150 random games, `cargo cr check`, the XMage ratchet
-#                                     (skipped without target/xmage/tests.sx), golden native ==
-#                                     wasm, bench
+#                                     (skipped without target/xmage/tests.sx), fragarach's grammar,
+#                                     passes and laws (skipped, loudly, without .toolchain/), golden
+#                                     native == wasm, bench
 #   scripts/check.sh deep [SEEDS]     on demand, in the background: the random games with the
 #                                     runtime invariants on (all of them run checked) at SEEDS
 #                                     seeds (default 1000), and the hidden-zone captures over them
@@ -163,6 +164,15 @@ case "${1:-quick}" in
     if [ -f target/xmage/tests.sx ]; then
       step "xmage ratchet" 120 sh -c \
         'cargo build -q --release -p tcg-cli && ./target/release/tcg xmage >/dev/null && python3 -I scripts/xmage-ratchet.py'
+    fi
+    # fragarach: the grammar and the Haskell passes build, and the IR's laws hold (no card data; about 5 s warm,
+    # the first build about 6 minutes). Skipped, loudly, without its toolchain (tcg fragarach setup). Until the
+    # disagreements are judged, this stands in for the agreement ratchet (arch: verification.agreement).
+    if [ -x .toolchain/.ghcup/bin/cabal ] && [ -d .toolchain/gf-pkg ]; then
+      step "fragarach (grammar, passes, laws)" 900 sh -c \
+        'fragarach/bin/build-grammar && fragarach/bin/build-passes > /dev/null && fragarach/bin/laws'
+    else
+      note "⚠ fragarach (grammar, passes, laws): SKIPPED, no toolchain in .toolchain/ (tcg fragarach setup)"
     fi
     step "golden native == wasm" 400 sh -c \
       'cargo build -q --release -p tcg-golden --target wasm32-unknown-unknown &&

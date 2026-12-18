@@ -31,6 +31,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 | Bug reports from the simulator | the page's 🐞 Report (`web/src/components/Report.svelte`) → `reports/*.json` (the dev server, `web/vite.config.ts`); `scripts/reports.py` (list, show, replay, done) |
 | Debugging a slow or stuck run | `TCG_TRACE=1` (`kernel/stats.rs`, `play/trace.rs`); `crates/tcg-play/tests/inspect.rs` |
 | The dev loop | `scripts/check.sh` (quick, commit, bench); `scripts/split-module.py`, `scripts/code-map.py`, `scripts/repoint-cr-notes.py` |
+| The Oracle-text compiler (fragarach) | `fragarach/`: grammar `grammar/*.gf`; Haskell `src/` by layer (`Refs`, `Core`, `IR`, `Say`, `Engine`), the binary `app/`; Python harness `harness/`; entry `tcg fragarach` (cli `fragarach.rs`); toolchain `env.sh`, `bootstrap.sh`; outputs `target/fragarach/` |
 
 <!-- generated: scripts/code-map.py -->
 
@@ -54,7 +55,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-cli
 
-- **`src/fragarach.rs`** (41 lines): `tcg fragarach setup | build | measure`: the one entry to the Oracle-text compiler in `fragarach/` (arch: fragarach.entry).
+- **`src/fragarach.rs`** (42 lines): `tcg fragarach setup | build | measure`: the one entry to the Oracle-text compiler in `fragarach/` (arch: fragarach.entry).
   - fns: `run`, `main`
 - **`src/main.rs`** (707 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `printed_value`, `flag`, `main`
@@ -472,3 +473,133 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `enabled`, `doing`, `snapshot`, `watch`
 - **`src/view.rs`** (839 lines): The state the page renders (JSON): players, zones, objects, cards, the pending decision and its options, the debug view.
   - fns: `pool_json`, `debug_json`, `inspect`, `obj_json`, `frame_json`, `on_table`, `select_json`, `about_on_table`, `frame_context`, `frame_body`, `pick_prompt`, `card_json`, `kinds_json`, `commander_name`, `state`
+
+### fragarach
+
+- **`src/Core/Core.hs`** (330 lines): The core language: a card as a small program.
+  - types: `Var`, `Term`, `Range`, `Target`, `Form`, `Ability_`, `Mode`, `Ability`, `Stmt`, `Names`
+  - fns: `rangeOf`, `walk`, `mapTerms`, `mapStmts`, `stmtTerms`, `replace`, `subterms`, `formWith`, `allTargets`, `overAbility`, `label`, `outOfScope`, `outOfScopeEach`, `impossible`, `naming`, `face`, `indent`, `ability`, `target`, `named`, `range`, `stmt`, `term`
+- **`src/Core/Elab.hs`** (965 lines): From the parsed sentences of an ability to one program in the core language.
+  - types: `Ctx`, `Env`, `St`, `Elab`
+  - fns: `runElab`, `gap`, `usedBy`, `app0`, `one`, `exactly`, `conj`, `meaning`, `denote`, `hostOf`, `reference`, `transparent`, `postfix`, `term`, `inner`, `kind`, `raw`, `deedTerm`, `mana`, `low`, `declare`, `pick`, `quoted`, `flush`, `statement`, `lastStep`, `patch`, `patchWhere`, `clause`, `changed`, `exceptions`, `action`, `deed`, `several`, `castsThis`, `sentences`, `follow`, `settle`, `onTerms`, `change`, `x_`, `has`, `stmtHas`, `stmtHasHead`, `inside`, `costs`, `unitAbility`
+- **`src/Core/Face.hs`** (90 lines): One face of a card: its units, joined into abilities of the core language.
+  - types: `Row`
+  - fns: `split`, `row`, `cards`, `ruled`, `compileFace`, `faceAbilities`
+- **`src/Engine.hs`** (182 lines): Programs of the core language written in the engine's card language (S-expressions).
+  - fns: `tidy`, `convert`, `printedFace`, `plainNames`, `heads_`, `termsOf`, `mapAbility`
+- **`src/Engine/Base.hs`** (104 lines): The backend's common ground: the headers file, the S-expressions it writes and their layout, a refusal, and the state `E` of the writer.
+  - types: `Header`, `Sx`, `C`, `E`
+  - fns: `headers`, `render`, `no`, `headOf`, `used`, `name`, `ref`, `put`, `you_`, `number_`
+- **`src/Engine/Cost.hs`** (104 lines): Costs.
+  - fns: `mana`, `cost`, `exactly`, `energy`, `phrase`, `clue`, `kindOf`
+- **`src/Engine/Keyword.hs`** (54 lines): Keywords.
+  - fns: `keyword`, `protection`
+- **`src/Engine/Statement.hs`** (656 lines): Granted abilities, lasting changes and durations, statements, abilities and static abilities: one recursive group (an ability holds statements, which grant abilities).
+  - fns: `granted`, `changes`, `duration`, `block`, `run`, `stmt_`, `alone`, `eachAlone`, `zoneOfKind`, `chosen`, `target_`, `act`, `ability_`, `roman`, `splitOn`, `static`
+- **`src/Engine/Term.hs`** (526 lines): Objects and players, predicates, numbers and conditions, events: one recursive group (an object is described by predicates, which count objects and name events).
+  - types: `T`
+  - fns: `object`, `said`, `manifold`, `playerish`, `players`, `moving`, `conjuncts`, `set`, `atom`, `lower`, `word`, `colour`, `pred1`, `neg`, `quote`, `stat`, `bound`, `counter`, `number`, `thereBe`, `condition`, `event`, `step`
+- **`src/IR/IR.hs`** (277 lines): The typed IR.
+  - types: `Name`, `Hole`, `Sort`, `Place`, `At`, `Object`, `Thing`, `Player`, `Recipient`, `Kind`, `Status`, `Trait`, `Choosable`, `Done`, `Range`, `Number`, `Stat`, `Order`, `CounterKind`, `Zone`, `Entering`, `Phase`, `Whose`, `Window`, `Duration`, `Happening`, `Meeting`, `Damage`, `Event`, `State`, `Condition`, `Keyword`, `KeywordArg`, `Mana`, `ManaMade`, `Token`, `Deed`, `Handling`, `Dealing`, `Act`, `Doing`, `Standing`, `Fact`, `Among`, `Flag`, `Change`, `Target`, `Stmt`, `Subject`, `Limit`, `Form`, `Ability`
+- **`src/IR/Invertible.hs`** (243 lines): Descriptions that run both ways: from a core term to the typed IR, checking sorts and places on the way, and back.
+  - types: `Places`, `Env`, `Stop`, `Check`, `Args`, `Form_`
+  - fns: `bind`, `unknown`, `as`, `nil`, `term1`, `shape`, `exactly`, `ref`, `text`, `ordinal`, `inside`, `list`, `opt`, `optList`, `conj`, `only`, `wordOf`, `called`, `enum`, `word`, `is`, `each`, `verbs`, `plainly`, `after`, `sort_`, `sortOf`, `sortIn`, `playerWord`, `theOne`, `kindSort`, `placeOf`, `count`, `goes`, `still`
+- **`src/IR/IrCheck.hs`** (21 lines): The check of an IR file's card: every ability has a full typed IR, and every name is defined once, before it is used.
+  - fns: `check`
+- **`src/IR/Prism.hs`** (31 lines): A constructor as a partial isomorphism (Rendel and Ostermann, "Invertible syntax descriptions"): it can be built from its fields, and matched to give them back.
+  - types: `Prism`
+  - fns: `prisms`
+- **`src/IR/Sexp.hs`** (365 lines): The typed IR as text, for other software: S-expressions, written and read.
+  - types: `Sx`, `Read_`, `Entry`
+  - fns: `layout`, `flat`, `word`, `bare`, `spoken`, `aliases`, `unaliases`, `isName`, `write`, `writeCard`, `list`, `ability`, `target`, `name`, `range`, `stmt`, `term`, `readCards`, `bad`, `parse`, `card_`, `apart`, `fresh`, `text`, `var`, `ability_`, `heads`, `part`, `target_`, `range_`, `stmt_`, `plainWord`, `term_`
+- **`src/IR/Typed.hs`** (565 lines): Between the core language and the typed IR, described once for both directions.
+  - fns: `placeAt`, `object`, `checked`, `permanent`, `past`, `objects`, `someOf`, `everyOf`, `named`, `thing`, `player`, `players`, `single`, `recipient`, `range`, `rangeBack`, `number`, `counter`, `counted`, `counted_`, `countedOn`, `perEach`, `size_`, `kind`, `doneThen`, `zone`, `entering`, `window`, `duration`, `event`, `departed`, `condition`, `keyword`, `grammarKeywords`, `lexical`, `mana`, `made`, `token`, `act`, `exceptions`, `choosable`, `given`, `change`, `fact`, `among`, `target`, `block`, `maybe_`, `one_`, `stmt`, `subject`, `limits_`, `ability`, `typed`, `plain`
+- **`src/IR/Wording.hs`** (261 lines): Wording that the typed IR does not hold.
+  - fns: `parts`, `norm`, `unlet`, `target`, `range`, `block`, `stmt`, `theHost`, `w0`, `go`, `rule`, `wordings`, `others`
+- **`src/IR/Wrongs.hs`** (27 lines): Programs with one thing in the wrong place, shared by `types` (which prints what the checker says of each) and the test suite (which fails if one is accepted).
+  - fns: `wrongs`
+- **`src/Refs/Refs.hs`** (424 lines): Binds the reference leaves of parsed trees (It, They, ThatOne, ThatPlayer, ...) to something said before.
+  - types: `Outcome`, `Result`, `Sort`, `Said`, `Role`, `Item`
+  - fns: `candidates`, `cause`, `refer`, `seeing`, `fun`, `condition`, `notMade`, `permanent`, `ways`, `items`, `deeds`, `linked`, `own`, `names`, `fits`, `resolve`, `resolveIn`
+- **`src/Say/Back.hs`** (686 lines): Exploration: from a program in canonical form back to trees of the grammar, and so to English.
+  - types: `E`, `Cat`, `Grammar`, `St`, `G`
+  - fns: `showE`, `grammar`, `low`, `conj`, `app0`, `one`, `oneOf`, `say`, `with_`, `phrase`, `learn`, `learns`, `spoken`, `acting`, `deed`, `without`, `quoted`, `property`, `flat`, `offer`, `step`, `action`, `wholeAction`, `whole`, `sentence`, `sentenceAsIs`, `aimed`, `clause`, `units`, `trigger`, `sentences`, `restrictions`, `costs`, `linesOf`, `backAll`, `back`
+- **`src/Say/Mutate.hs`** (128 lines): Programs the corpus does not contain, made from the ones it does: a subterm of one ability is put in a slot of another.
+  - types: `Slot`, `Slot'`, `Cell`
+  - fns: `headOf`, `closed`, `slots`, `deep'`, `at`, `list`, `range`, `target`, `stmts`, `stmt`, `sorts`, `cellsOf`, `stable`
+- **`src/Say/Par.hs`** (29 lines): Evaluate independent pure results on every core (GHC's threaded runtime, +RTS -N).
+  - fns: `forceAll`
+- **`src/Text/Tree.hs`** (27 lines): Parsed trees whose nodes know their place.
+  - types: `Path`, `Tree`
+  - fns: `tree`, `shown`, `nodes`
+- **`app/Census.hs`** (49 lines): Exploration: every use of a word in the complete core programs: card, the place it stands in, the word and its arity.
+  - fns: `terms`, `rng`, `tgt`, `ofAbility`, `uses`, `main`
+- **`app/Compile.hs`** (37 lines): Reads build/cards_*.tsv on stdin: one line per unit with its card, face, type line, ability, kind, label, tree and text.
+  - fns: `main`
+- **`app/Convert.hs`** (38 lines): Writes compiled cards in the engine's card language.
+  - fns: `main`, `canonical`
+- **`app/IrFile.hs`** (131 lines): The typed IR as files.
+  - fns: `main`, `toEngine`, `split`, `readOne`, `readAll`, `law`
+- **`app/Main.hs`** (31 lines): The one fragarach binary: `fragarach COMMAND ARGS...`.
+  - fns: `commands`, `main`
+- **`app/Passes.hs`** (63 lines): Pipeline proof: read trees parsed by GF, convert them to the exported Haskell types, run a trivial pass, and check that converting back gives the same tree.
+  - fns: `kind`, `functions`, `main`
+- **`app/Resolve.hs`** (43 lines): Reads build/abilities_*.tsv (ability, has-reference flag, tree or "-", text) on stdin.
+  - fns: `split`, `main`
+- **`app/Say.hs`** (263 lines): The circle: English, typed IR, English, typed IR.
+  - fns: `main`, `fromIr`, `irOf`, `printed`, `readRows`, `groups`, `speak`, `sayBack`, `generated`, `everyCard`, `whyNot`, `textOf`, `units_`, `compareAgain`
+- **`app/Types.hs`** (66 lines): Exploration: how many complete programs fit the typed IR, and is anything lost? Reads build/cards_*.tsv on stdin.
+  - fns: `main`, `refused`, `sample`, `count`
+- **`test/Laws.hs`** (84 lines): The test suite: laws that need no card data, so that they also run on a clean machine.
+  - types: `Law`
+  - fns: `main`, `wrong`, `roundTrip`, `damaged`, `fixtures`, `damages`, `replace`
+- **`generated/Names.hs`** (33 lines): GENERATED by harness/gf_lexicon.py from the pinned bulk data.
+  - fns: `subtypes`, `counters`, `manaSymbols`, `keywords0`, `keywordsCost`, `keywordsNum`, `keywordsNumCost`, `actions0`, `actionsNum`
+- **`harness/census.py`** (55 lines): Clause census over the training side: pattern counts, coverage curve, back-references.
+  - fns: `main`
+- **`harness/circle.py`** (48 lines): Parse the sentences that `say` made, with the same parser as the measurements: circle.py SAID OUT.
+  - fns: `init`, `parse`
+- **`harness/common.py`** (103 lines): Paths, the input, the split and small helpers.
+  - fns: `path`, `sha256`, `split`, `_below`, `side`, `write_json`, `jsonl`, `write_jsonl`, `pinned`, `input_path`, `bulk`, `_paper`, `in_scope`, `oracle_id`
+- **`harness/convert.py`** (147 lines): Compiled cards in the engine's card language, checked with the engine's own tool.
+  - fns: `headers_of`, `uuid`, `tool`, `normal`, `main`
+- **`harness/gates.py`** (188 lines): The green gates of a step (docs/design/plan.md), against a snapshot taken before it.
+  - fns: `passes_hash`, `ir_files`, `save`, `quick_cards`, `cards`, `numbers`, `check`
+- **`harness/gf_lexicon.py`** (94 lines): Write the generated GF lexicon (generated/gf/Lexicon.gf, LexiconEng.gf) from the word lists, and the
+  - fns: `main`
+- **`harness/grammar_diff.py`** (256 lines): Which sentences can a grammar change affect? Used by measure.py when PARSE=changed (bin/gates run).
+  - types: `_Rule`
+  - fns: `rules`, `types`, `_or`, `_and`, `_cap`, `string_fields`, `alternatives`, `compare`
+- **`harness/grammar_stats.py`** (23 lines): Size of the grammar: categories, functions, idioms (from the abstract syntax sources).
+  - fns: `funs`, `cats`
+- **`harness/lexicon.py`** (109 lines): Generate the word lists and the GF lexicon from the bulk data (common.input_path).
+  - fns: `faces`, `plural_candidates`, `build`, `main`
+- **`harness/lost.py`** (52 lines): What the IR forgets, which the round-trip law cannot see: lost.py SAID_TXT [EXAMPLES].
+  - fns: `meaning`
+- **`harness/measure.py`** (249 lines): Parse, count parses and check the round trip: `measure.py train` or `measure.py heldout`.
+  - fns: `init`, `analyse`, `parse_all`, `affected`, `analyse_all`, `rates`, `novelty`, `main`
+- **`harness/missing.py`** (59 lines): Which words does the typed IR still lack, and what is each worth?
+- **`harness/oracle.py`** (44 lines): Oracle text to the typed IR, for other software: `bin/oracle read < CARDS`.
+  - fns: `cards_in`, `main`
+- **`harness/oracle_text.py`** (225 lines): Oracle text -> normalized units.
+  - types: `Words`
+  - fns: `strip_reminder`, `self_names`, `self_refs`, `groups`, `keyword_parts`, `sentences`, `tokens`, `back_reference`, `clauses`, `units`
+- **`harness/parse_worker.py`** (26 lines): One parser process of measure.py: reads texts (one JSON string a line), writes results (one JSON list a line).
+- **`harness/patterns.py`** (30 lines): Clause patterns: a tokenized clause with its open-class items replaced by slots.
+  - types: `Slots`
+- **`harness/prepare.py`** (29 lines): One record per card, split in two files.
+  - fns: `main`
+- **`harness/references.py`** (144 lines): Where do back-references point? Classifies every referring expression in set-aside sentences of the
+  - fns: `phrases`, `mentions`, `fits`, `classify`, `main`
+- **`harness/review_sheet.py`** (179 lines): A page for a human reader: random parsed sentences of the work set, with what the grammar understood in
+  - fns: `tree`, `say`, `pretty`, `main`
+- **`harness/sorts.py`** (40 lines): Exploration: could the core programs be typed? Infers one sort per word and per argument place from use alone, by
+- **`harness/wording.py`** (74 lines): Is what `say` renders the wording that Oracle prints? `wording.py SAID CARDS SAMPLE` (work only: it reads card text).
+  - fns: `blocks`, `sentences`, `main`
+- **`tracker/build.py`** (202 lines): The tracker's data: build.py.
+  - fns: `scryfall`, `plain`, `unescape`, `engine_card`, `rust`, `compiled`, `engine`, `main`
+- **`grammar/Cats.gf`** (9 lines): Categories.
+- **`grammar/CatsEng.gf`** (8 lines)
+- **`grammar/Oracle.gf`** (775 lines): Abstract syntax of the seed fragment.
+- **`grammar/OracleEng.gf`** (1044 lines): English concrete syntax over the normalized token format.
+- **`grammar/ResEng.gf`** (46 lines): English morphology and token helpers for the normalized Oracle text format (harness/oracle_text.py).

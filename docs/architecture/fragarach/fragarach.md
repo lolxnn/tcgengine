@@ -553,12 +553,15 @@ Built 2026-12-14 (merge step 2): `.toolchain/` is at the top of this repository,
 3 minutes, then about 6 minutes to build the Haskell dependencies on the first `build`). Will change: the build products
 moved to `target/fragarach/build` and `target/fragarach/results` (step 3; `env.sh` sets `BUILD` and `RESULTS`,
 `harness/common.py` the same for Python, `fragarach.cabal` reads the generated Haskell from there); the `duckdb` Python package is dropped (`tcg query` uses the DuckDB
-binary, D8); the new-machine setup (`tools.*`) lists GHC, cabal, GF and the venv as optional, the way the XMage clone is.
+binary, D8). Built 2026-12-18 (merge step 5): the new-machine setup (`tools.machine`) lists the toolchain as optional,
+the way the XMage clone is, and the bulk files `measure` needs (`scripts/corpus.py`, once).
 
 ## The entry and the harness {#fragarach.entry}
 
 Status: **Designed**, 2026-12-14 (D3, D7, D9). Built: `tcg fragarach setup | build | measure`
-(`crates/tcg-cli/src/fragarach.rs`), which run `bootstrap.sh`, `bin/build-grammar` and `bin/build-passes`, and `run.sh`.
+(`crates/tcg-cli/src/fragarach.rs`), which run `bootstrap.sh`, `bin/build-grammar` and `bin/build-passes`, and `run.sh`;
+`bin/laws` runs the laws alone, and the commit gate runs the two builds and it (`verification.gate`, merge step 5).
+`bin/hls` is the Haskell Language Server of the agent's LSP tool (`tools.agent.lsp`).
 
 One entry: `tcg fragarach setup | build | draft | measure | say`, which runs the Haskell binary and the Python harness. It
 replaces `run.sh`, `bin/*`, `bin/gates`, `harness/gates.py` (the gate loop becomes `measure`; its checks move into the

@@ -12,7 +12,7 @@ import os, re, subprocess, sys
 LIMIT = 1200
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXCEPTIONS = os.path.join(ROOT, 'scripts', 'file-sizes-exceptions.tsv')
-SOURCE = re.compile(r'^(crates/.*\.rs|web/src/.*\.(ts|svelte)|scripts/.*\.py)$')
+SOURCE = re.compile(r'^(crates/.*\.rs|web/src/.*\.(ts|svelte)|scripts/.*\.py|fragarach/(src|app|harness|tracker|grammar)/.*\.(hs|py|gf))$')
 TEST = re.compile(r'(^|/)tests?/|(^|/)tests?\.rs$|_tests?\.rs$|\.test\.ts$|\.spec\.ts$')
 
 
