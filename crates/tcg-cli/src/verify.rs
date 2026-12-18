@@ -15,10 +15,10 @@ use tcg_ir::stable::{card_hash, hex};
 pub const USAGE: &str = "\
   tcg verify hash FILE...          each card file's hash (and the corpus version, `lang`)
   tcg verify record --check C --result R [--class X] [--tokens N] [--batch B] [--ref P] [--note T]
-                    [--label L] FILE...
+                    [--drafted 'fragarach@COMMIT TIER'] [--label L] FILE...
                                    write one row per card file to a new run file of cards/verify/;
                                    --from TSV instead of --result…: one row per line (FILE RESULT
-                                   CLASS TOKENS BATCH REF NOTE, `-` for none)
+                                   CLASS TOKENS BATCH REF NOTE [DRAFTED], `-` for none)
   tcg verify gate --write|--check  --write: a gate row for every card whose hash (or gate result)
                                    has none yet; --check: fail if one has none (the commit gate),
                                    or if a row of the record is invalid
@@ -33,9 +33,15 @@ pub const USAGE: &str = "\
                                    audit rows the kernel commits since that touched a form the card
                                    uses (a ranking for re-audit, not a verdict)";
 
-/// The record's columns, in order.
-pub const COLUMNS: [&str; 13] =
-    ["card", "date", "commit", "kernel", "lang", "hash", "check", "result", "class", "tokens", "batch", "ref", "note"];
+/// The record's columns, in order. `drafted` (arch: authoring.designed.drafted-by, owner 2026-12-18) is the 14th:
+/// files written before it have the first 13, and their rows read as `-` there.
+pub const COLUMNS: [&str; 14] = [
+    "card", "date", "commit", "kernel", "lang", "hash", "check", "result", "class", "tokens", "batch", "ref", "note",
+    "drafted",
+];
+
+/// The tiers of a fragarach draft (arch: fragarach.tiers).
+pub const TIERS: [&str; 3] = ["clean", "flagged", "refused"];
 
 /// The checks and the results each may record.
 pub const CHECKS: [(&str, &[&str]); 5] = [
@@ -72,7 +78,7 @@ pub const CLASSES: [&str; 15] = [
 /// Results that say something is wrong: they need a class.
 const NEEDS_CLASS: [&str; 3] = ["wrong", "second-wrong", "both-wrong"];
 
-pub type Row = [String; 13];
+pub type Row = [String; 14];
 
 fn col(name: &str) -> usize {
     COLUMNS.iter().position(|c| *c == name).expect("a column")
@@ -113,6 +119,16 @@ pub fn invalid(r: &Row) -> Option<String> {
     if get("card").is_empty() || get("card").contains('/') {
         return Some(format!("card `{}`: a card file's stem", get("card")));
     }
+    let drafted = get("drafted");
+    if drafted != "-" {
+        let ok = drafted.split_once(' ').is_some_and(|(by, tier)| {
+            by.strip_prefix("fragarach@").is_some_and(|c| c.len() >= 7 && c.bytes().all(|b| b.is_ascii_hexdigit()))
+                && TIERS.contains(&tier)
+        });
+        if !ok {
+            return Some(format!("drafted `{drafted}`: `fragarach@COMMIT TIER` (tier: {}) or -", TIERS.join(" ")));
+        }
+    }
     if r.iter().any(|f| f.is_empty() || f.contains('\t') || f.contains('\n')) {
         return Some("an empty field, or a tab or newline in one (`-` for none)".into());
     }
@@ -132,22 +148,27 @@ pub fn read_record(root: &Path) -> Result<Vec<(String, Row)>, String> {
     for f in files {
         let name = f.file_name().unwrap_or_default().to_string_lossy().to_string();
         let text = std::fs::read_to_string(&f).map_err(|e| format!("{name}: {e}"))?;
-        let mut header = false;
+        // The number of columns of this file's header: all of them, or the 13 before `drafted`.
+        let mut width = None;
         for (i, line) in text.lines().enumerate() {
             if line.starts_with('#') || line.is_empty() {
                 continue;
             }
             let fields: Vec<&str> = line.split('\t').collect();
-            if !header {
-                if fields != COLUMNS {
+            let Some(width) = width else {
+                if fields != COLUMNS && fields != COLUMNS[..COLUMNS.len() - 1] {
                     return Err(format!("{name}:{}: the header must be the columns: {}", i + 1, COLUMNS.join(" ")));
                 }
-                header = true;
+                width = Some(fields.len());
                 continue;
+            };
+            if fields.len() != width {
+                return Err(format!("{name}:{}: {} fields, not {width}", i + 1, fields.len()));
             }
             let row: Row = fields
                 .iter()
                 .map(|s| s.to_string())
+                .chain(std::iter::repeat_n("-".to_string(), COLUMNS.len() - width))
                 .collect::<Vec<_>>()
                 .try_into()
                 .map_err(|_| format!("{name}:{}: {} fields, not {}", i + 1, fields.len(), COLUMNS.len()))?;
@@ -296,6 +317,7 @@ impl Ctx {
         batch: &str,
         r#ref: &str,
         note: &str,
+        drafted: &str,
     ) -> Row {
         [
             card,
@@ -311,6 +333,7 @@ impl Ctx {
             batch,
             r#ref,
             note,
+            drafted,
         ]
         .map(field)
     }
@@ -415,22 +438,22 @@ pub fn main(args: &[String]) -> ExitCode {
 }
 
 fn record(args: &[String]) -> Result<ExitCode, String> {
-    const VALUED: [&str; 9] =
-        ["--check", "--result", "--class", "--tokens", "--batch", "--ref", "--note", "--label", "--from"];
+    const VALUED: [&str; 10] =
+        ["--check", "--result", "--class", "--tokens", "--batch", "--ref", "--note", "--drafted", "--label", "--from"];
     let ctx = Ctx::new();
     let check = opt(args, "--check").ok_or("--check C")?;
-    // (file, result, class, tokens, batch, ref, note)
-    let mut lines: Vec<[String; 7]> = Vec::new();
+    // (file, result, class, tokens, batch, ref, note, drafted)
+    let mut lines: Vec<[String; 8]> = Vec::new();
     if let Some(from) = opt(args, "--from") {
         let text = std::fs::read_to_string(from).map_err(|e| format!("{from}: {e}"))?;
         for (i, l) in text.lines().enumerate().filter(|(_, l)| !l.starts_with('#') && !l.trim().is_empty()) {
-            let f: Vec<&str> = l.split('\t').collect();
-            let a: [String; 7] = f
-                .iter()
-                .map(|s| s.to_string())
-                .collect::<Vec<_>>()
-                .try_into()
-                .map_err(|_| format!("{from}:{}: FILE RESULT CLASS TOKENS BATCH REF NOTE, tab-separated", i + 1))?;
+            let mut f: Vec<String> = l.split('\t').map(str::to_string).collect();
+            if f.len() == 7 {
+                f.push("-".into()); // no DRAFTED field
+            }
+            let a: [String; 8] = f.try_into().map_err(|_| {
+                format!("{from}:{}: FILE RESULT CLASS TOKENS BATCH REF NOTE [DRAFTED], tab-separated", i + 1)
+            })?;
             lines.push(a);
         }
     } else {
@@ -445,6 +468,7 @@ fn record(args: &[String]) -> Result<ExitCode, String> {
                 o("--batch"),
                 o("--ref"),
                 o("--note"),
+                o("--drafted"),
             ]);
         }
     }
@@ -452,14 +476,14 @@ fn record(args: &[String]) -> Result<ExitCode, String> {
         return Err("no card file given".into());
     }
     let mut rows = Vec::new();
-    for [file, result, class, tokens, batch, r#ref, note] in &lines {
+    for [file, result, class, tokens, batch, r#ref, note, drafted] in &lines {
         let path = Path::new(file);
         if !path.exists() {
             return Err(format!("{file}: no such card file"));
         }
         // A card that doesn't compile now has no hash: `?`.
         let hash = ctx.compile(path).map_or("?".into(), |d| ctx.hash(&d));
-        rows.push(ctx.row(&stem(path), &hash, check, result, class, tokens, batch, r#ref, note));
+        rows.push(ctx.row(&stem(path), &hash, check, result, class, tokens, batch, r#ref, note, drafted));
     }
     let label = opt(args, "--label").or(opt(args, "--batch")).unwrap_or("-");
     let path = write_run(
@@ -532,7 +556,7 @@ fn gate(args: &[String]) -> Result<ExitCode, String> {
         }
         let rows: Vec<Row> = missing
             .iter()
-            .map(|(stem, hash, result)| ctx.row(stem, hash, "gate", result, "-", "-", "-", "-", "-"))
+            .map(|(stem, hash, result)| ctx.row(stem, hash, "gate", result, "-", "-", "-", "-", "-", "-"))
             .collect();
         let path = write_run(
             &ctx.root,
@@ -578,7 +602,9 @@ fn changed_rows(
             last.get(&(stem.clone(), check.into(), field(r#ref)))
                 .is_none_or(|r| r[col("hash")] != *hash || r[col("result")] != *result)
         })
-        .map(|(stem, hash, result, r#ref, note)| ctx.row(&stem, &hash, check, &result, "-", "-", "-", &r#ref, &note))
+        .map(|(stem, hash, result, r#ref, note)| {
+            ctx.row(&stem, &hash, check, &result, "-", "-", "-", &r#ref, &note, "-")
+        })
         .collect())
 }
 
@@ -828,4 +854,62 @@ fn stale(args: &[String]) -> Result<ExitCode, String> {
         "# {n_stale} stale (hash changed), {n_current} current, {n_unknown} with no recorded hash (?); kernel-touched: a ranking for re-audit, not a verdict"
     );
     Ok(ExitCode::SUCCESS)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn row(drafted: &str) -> Row {
+        [
+            "a--1",
+            "2026-12-18",
+            "f12dcad6",
+            "66eea4bf",
+            "0123456789abcdef",
+            "0123456789abcdef",
+            "audit",
+            "right",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            drafted,
+        ]
+        .map(String::from)
+    }
+
+    #[test]
+    fn drafted_is_empty_or_fragarach_at_a_commit_with_a_tier() {
+        for ok in ["-", "fragarach@f12dcad6 clean", "fragarach@f12dcad6 flagged", "fragarach@f12dcad6c0ffee refused"] {
+            assert_eq!(invalid(&row(ok)), None, "{ok}");
+        }
+        for bad in ["fragarach@f12dcad6", "fragarach@f12 clean", "fragarach@xyzxyzx clean", "me@f12dcad6 clean"] {
+            assert!(invalid(&row(bad)).is_some(), "{bad}");
+        }
+        assert!(invalid(&row("fragarach@f12dcad6 sure")).is_some());
+    }
+
+    #[test]
+    fn files_of_13_and_14_columns_both_read() {
+        let root = std::env::temp_dir().join(format!("tcg-verify-test-{}", std::process::id()));
+        let dir = root.join("cards/verify");
+        std::fs::create_dir_all(&dir).unwrap();
+        let old = row("-")[..13].join("\t");
+        let header13 = COLUMNS[..13].join("\t");
+        std::fs::write(dir.join("2026-12-01-audit.tsv"), format!("# old\n{header13}\n{old}\n")).unwrap();
+        let new = row("fragarach@f12dcad6 clean").join("\t");
+        std::fs::write(dir.join("2026-12-18-audit.tsv"), format!("{}\n{new}\n", COLUMNS.join("\t"))).unwrap();
+        let rows = read_record(&root);
+        // A 14-field row under a 13-column header is refused.
+        std::fs::write(dir.join("2026-12-19-audit.tsv"), format!("{header13}\n{new}\n")).unwrap();
+        let mixed = read_record(&root);
+        std::fs::remove_dir_all(&root).unwrap();
+        let rows = rows.unwrap();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0].1[col("drafted")], "-");
+        assert_eq!(rows[1].1[col("drafted")], "fragarach@f12dcad6 clean");
+        assert!(mixed.unwrap_err().contains("14 fields, not 13"));
+    }
 }

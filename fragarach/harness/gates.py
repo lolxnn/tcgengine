@@ -1,12 +1,12 @@
 """The green gates of a step (docs/design/plan.md), against a snapshot taken before it. See bin/gates.
 
-  gates.py save NAME     keep the IR of every work and dev card, results/ and the generator's cells in build/snap/NAME
+  gates.py save NAME     keep the IR of every card, results/ and the generator's cells in build/snap/NAME
   gates.py cards NAME    the rows of build/cards_work.tsv to compile in a quick run: the cards with a sentence parsed
                          again, or every card if the Haskell passes changed since the snapshot
   gates.py check NAME    compare the present with it; one line per gate, PASS or FAIL, and the evidence. After a quick
                          run (build/quick/) only what it made is compared
 
-Blind: dev is compared by numbers only; no dev card is named or printed.
+Every card is work since the split was retired (arch: fragarach.measure.split).
 """
 import hashlib
 import json
@@ -32,7 +32,7 @@ def passes_hash():
 
 def ir_files(dest: Path, ir: str):
     dest.mkdir(parents=True, exist_ok=True)
-    for s in ("work", "dev"):
+    for s in ("work",):
         with open(Path(BUILD, f"cards_{s}.tsv")) as i, open(dest / f"{s}.ir", "w") as o:
             subprocess.run([ir, "ir", "write"], stdin=i, stdout=o, stderr=subprocess.DEVNULL, check=True)
 
@@ -110,7 +110,7 @@ def check(name: str, ir: str):
         fails += not ok
         print(("PASS" if ok else "FAIL") + "\t" + what + ("\t" + evidence if evidence else ""))
 
-    for s in ("work",) if quick else ("work", "dev"):
+    for s in ("work",):
         a, b = cards(d / f"{s}.ir"), cards(QUICK / "work.ir" if quick else SNAP / "_now" / f"{s}.ir")
         if quick:  # only the cards the quick run compiled
             names = {row.split("\t")[1] for row in (QUICK / "cards_work.tsv").read_text(encoding="utf-8").splitlines()}
@@ -119,10 +119,9 @@ def check(name: str, ir: str):
         lost = sorted(k for k in a if k not in b)
         gained = sorted(k for k in b if k not in a)
         ev = f"{len(a)} -> {len(b)}; changed {len(changed)}, lost {len(lost)}, gained {len(gained)}"
-        if s == "work":  # names of work cards may be read; dev cards are only counted
-            for label, xs in (("changed", changed), ("lost", lost), ("gained", gained)):
-                if xs:
-                    ev += f"\n\t\t{label}: " + "; ".join(xs[:12]) + (" …" if len(xs) > 12 else "")
+        for label, xs in (("changed", changed), ("lost", lost), ("gained", gained)):
+            if xs:
+                ev += f"\n\t\t{label}: " + "; ".join(xs[:12]) + (" …" if len(xs) > 12 else "")
         gate(not changed and not lost, f"{s}: no card changes or loses its IR", ev)
 
     for f in sorted((d / "results").glob("*")):

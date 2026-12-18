@@ -254,7 +254,8 @@ core language, IR) is never tuned on one card; its backend follows this project'
 ### Tiers {#authoring.designed.tiers}
 
 Status: **Designed** (owner, 2026-12-14). What decides a tier is made by fragarach (`fragarach.*`); what each tier means
-for review is here.
+for review is here. The tier computation is **built** (2026-12-18, `fragarach.tiers`); the fallback and guess markers
+are not.
 
 | Tier | Meaning | Review |
 |---|---|---|
@@ -313,7 +314,8 @@ fragarach wrong becomes a backend or core fix **by class**, never by card (`prin
 
 ### The `drafted-by` field {#authoring.designed.drafted-by}
 
-Status: **Designed** (owner, 2026-12-14, decision D6). The record's format is `cards.*`; the tool is `tcg verify`.
+Status: **Built** 2026-12-18 (owner's decision D6; the 14th column `drafted`, owner 2026-12-18): `verify.rs` (`COLUMNS`,
+`TIERS`, `invalid`, `record --drafted`). The record's format is `cards.verify`; the tool is `tcg verify`.
 
 A field on the verification rows of written cards: `fragarach@COMMIT` and the draft's tier, or empty. It is how the
 error rate is measured per batch **on the cards fragarach served**, separately from the cards written by hand, and how a
@@ -366,7 +368,10 @@ and first-pass rates, per model, in the trial batch.
 
 ### What this does to the stages {#authoring.designed.stages}
 
-Status: **Designed**.
+Status: **Designed**. Built 2026-12-18: the first two rows (`tcg fragarach draft`; `batch-packets.py` puts the fragarach
+draft in the packet of a card it drafts, the template draft with fragarach's reasons and gap rows in the packet of one it
+refuses) and `drafted-by` on the record. Not yet: the blind scenarios and three-way comparison, the agreement ratchet,
+the skill rewrite.
 
 | Today | Designed |
 |---|---|

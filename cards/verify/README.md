@@ -26,6 +26,7 @@ Nothing about verification lives only in an uncommitted folder or in prose.
 | `batch` | the conversion batch |
 | `ref` | the evidence: blind file, scenario, XMage test, report |
 | `note` | free text, `-` for none |
+| `drafted` | on rows of a written card (`tcg verify record --drafted`), what drafted it: `fragarach@COMMIT TIER` (tier `clean`, `flagged` or `refused`), `-` for none or written by hand. Added 2026-12-18 (owner); files written before have 13 columns and their rows read as `-` |
 
 **Gate rows only when a card's hash (or gate result) changes:** `scripts/check.sh commit` runs
 `tcg verify gate --check`, which fails when a card's current hash has no gate row; `tcg verify gate --write`

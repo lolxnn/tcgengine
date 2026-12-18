@@ -2,11 +2,11 @@
 
 Types, supertypes, subtypes and keyword names come from structured fields (type line, keywords) of
 all in-scope cards: closed lists, not rules text. What needs Oracle text to find (keyword classes,
-counter kinds, irregular plurals, symbols) is read from the work side only: the dev side is seen as
-numbers only, so its text must not shape the grammar (arch: fragarach.measure.split).
+counter kinds, irregular plurals, symbols) is read from every in-scope card: until the split was retired
+(2026-12-18, arch: fragarach.measure.split) it was read from the work side only.
 """
 import collections, json, os, re, sys
-from common import GENERATED, bulk, in_scope, oracle_id, side, write_json
+from common import GENERATED, bulk, in_scope, write_json
 from oracle_text import strip_reminder
 
 SUPERTYPES = {'Basic', 'Legendary', 'Snow', 'World', 'Ongoing', 'Host', 'Elite'}
@@ -52,8 +52,7 @@ def build():
                 (supers if w in SUPERTYPES else types)[w] += 1
             right = right.replace('Time Lord', 'Time_Lord')
             subs.update(w.replace('_', ' ') for w in right.split())
-        if side(oracle_id(c)) == 'work':
-            work += [strip_reminder(t) for _, _, t in faces(c) if t]
+        work += [strip_reminder(t) for _, _, t in faces(c) if t]
     text = '\n'.join(work)
     # Keyword names by how work text uses them. An ability word is followed by a spaced dash; a
     # keyword ability starts a line that is not a sentence, or is followed by an unspaced dash.

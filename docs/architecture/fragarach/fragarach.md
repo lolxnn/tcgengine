@@ -416,7 +416,7 @@ The modules, each importing the ones before it:
 | `Engine.Cost` | 103 | costs |
 | `Engine.Keyword` | 53 | keywords, protection |
 | `Engine.Statement` | 655 | granted abilities, lasting changes and durations, statements (`run`, `stmt_`, `act`: the largest case), abilities (`ability_`), static abilities: one recursive group, since an ability holds statements that grant abilities |
-| `Engine` | 181 | `tidy` (inline simple forms), the card (`convert`, `printedFace`); exports `Header (..)`, `headers`, `convert`, `render` |
+| `Engine` | 203 | `tidy` (inline simple forms), the card (`convert`, `convertTagged`, `printedFace`); exports `Header (..)`, `headers`, `convert`, `convertTagged`, `render` |
 
 Finer modules along the families would need `.hs-boot` files to cut the two recursive groups. `printedFace` adds the mana cost, supertypes, types, subtypes, colours, `pt`
 (a `*` is `0` because the engine applies the ability over a base of 0, the rule for characteristic-defining abilities),
@@ -442,8 +442,8 @@ forbidden to do); a meaning difference is judged by the CR and the rulings.
 
 ### Drafts and tiers {#fragarach.tiers}
 
-Status: **Designed**, 2026-12-14 (owner's decisions, "The authoring pipeline"). What exists today: the four outcome classes
-of `convert.py` (accepted by the engine, rejected by the engine, refused by the converter, not compiled) and nothing finer.
+Status: **Designed**, 2026-12-14 (owner's decisions, "The authoring pipeline"). **Built** 2026-12-18 (below), but for the
+fallback and guess markers.
 
 A **draft** is `target/fragarach/drafts/<slug>--<oracle_id>.card`, formatted by `tcg fmt`, with: its tier, its IR, the IR
 said back in English beside the Oracle text with differing meaning-carrying words marked, its holes with their sentences,
@@ -456,7 +456,30 @@ and any backend fallback or marked guess. Tiers:
   (fragarach reports 325 distinct reasons, the largest covering 64 cards; the table is deliverable 3 of its reply).
 
 Not built: the "fallback" and "guess" markers (no backend case makes a guess today; an audit of `Engine` and `Engine.*` for defaults
-is open), the tier computation, the English-with-marks page. The authoring side of all this is `authoring.*`.
+is open), the English-with-marks page. The authoring side of all this is `authoring.*`.
+
+**Built 2026-12-18** (merge step 6; the owner's decisions of that day, `docs/MASTER_PLAN.md`): `tcg fragarach draft OID...`
+(`bin/draft`, `harness/draft.py`), from the build of the last `measure`. The draft is comments in the card, not a page:
+
+    ;; drafted-by fragarach@COMMIT tier TIER        (COMMIT: the last commit of fragarach/, `+` if its sources differ)
+    (card ...
+      ; <the Oracle line of an ability>
+      ;= <the English its IR says back, plain: numbers as words, symbols and P/T joined>
+      ; TODO check: <said back with other meaning-carrying words | N sentences with more than one reading | nothing said back>
+      (form ...))
+
+- *Placing*: `convertTagged` (`Engine.hs`) is `convert` with, for each written form, its path in the card and the abilities
+  it came from (`convert --tags` prints them as `;@ PATH FACE/ABILITY,...` lines); plain `convert` is unchanged
+  (byte-identical on all 21,854 work cards of the pinned run). An additional cost written into the spell shares its form.
+- *Tier*: refused when `say cards` reports a core gap (not parsed, a reference not resolved, ...), the backend refuses, or
+  `tcg check` rejects the draft (no file is written: the template draft stays, `scripts/batch-packets.py`); flagged when an
+  ability is said back with another set of meaning-carrying words (`lost.meaning`), a sentence has another reading
+  (`ambiguous_work.tsv`), or an ability is said back by nothing; clean otherwise.
+- *Gaps*: `fragarach/gap-map.tsv` maps each refusal reason to a row of `cards/gaps.tsv`, `NEW:kind/name`, `fragarach` (our
+  language says it; fragarach lacks the case) or `mixed` (the note names each card's row); `draft` prints any reason
+  without a row. Filled 2026-12-18 for the 114 backend reasons of the top 7,500 and the core reasons: 75 `fragarach`, 33 a
+  row, 6 `mixed`, none new.
+- *Output*: `drafts/index.tsv` (oid, name, tier, reasons or flags, gap rows, file).
 
 ## Measurement {#fragarach.measure}
 
@@ -464,7 +487,7 @@ Status: **Designed**, 2026-12-14. Today `harness/measure.py`, `convert.py`, `gat
 
 ### The split {#fragarach.measure.split}
 
-Status: **Designed**, 2026-12-14 (D4, and "Keep the salts and rules").
+Status: **Designed**, 2026-12-14 (D4, and "Keep the salts and rules"). **Retired** 2026-12-18 (below).
 
 Cards are divided so grammar work cannot fit what it is measured on:
 
@@ -493,6 +516,13 @@ work cards only. **Subtlety to keep in mind**: the lexicon is read from the text
 structured fields of all three; held-out text never enters it. **Decided** (owner, 2026-12-14): before the final
 held-out measurement the lexicon is rebuilt from the work set's text only, so dev is blind as it claims. D4 retires the split after one final held-out measurement,
 and from then fragarach is measured by what the pipeline finds wrong in its drafts, batch by batch (`authoring.*`).
+
+**Retired 2026-12-18** (D4; the owner's choice of how, 2026-12-18). The final held-out measurement was taken on the
+pinned input at f12dcad6 (`run.sh --final`): in-scope sentences parsed 86.1% held-out, 86.3% dev, 87.8% work; round trip
+83.0%, 83.3%, 84.4% (`docs/reports/2026-12-18-fragarach-final-heldout.md`). Since then **every card is work**:
+`prepare.py` writes `build/work.jsonl` only, `measure.py`, `convert.py`, `gates.py`, `bin/gates` and `run.sh` have one
+side, the lexicon reads every card's text, and `common.side` is gone. `split.json` stays, marked `retired`, as the record
+of the split the measurement ran on; the blindness rules above describe that record, not the code.
 
 ### What is measured, and how {#fragarach.measure.numbers}
 
@@ -558,8 +588,9 @@ the way the XMage clone is, and the bulk files `measure` needs (`scripts/corpus.
 
 ## The entry and the harness {#fragarach.entry}
 
-Status: **Designed**, 2026-12-14 (D3, D7, D9). Built: `tcg fragarach setup | build | measure`
-(`crates/tcg-cli/src/fragarach.rs`), which run `bootstrap.sh`, `bin/build-grammar` and `bin/build-passes`, and `run.sh`;
+Status: **Designed**, 2026-12-14 (D3, D7, D9). Built: `tcg fragarach setup | build | measure | draft`
+(`crates/tcg-cli/src/fragarach.rs`), which run `bootstrap.sh`, `bin/build-grammar` and `bin/build-passes`, `run.sh`,
+and `bin/draft` (`fragarach.tiers`);
 `bin/laws` runs the laws alone, and the commit gate runs the two builds and it (`verification.gate`, merge step 5).
 `bin/hls` is the Haskell Language Server of the agent's LSP tool (`tools.agent.lsp`).
 

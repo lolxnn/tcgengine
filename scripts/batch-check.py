@@ -5,7 +5,8 @@
 
 For all the files at once: `tcg check` (compiles, compares the oracle id and printed fields with the
 raw file, reports `playable` or the gap), `scripts/card-lint.py`'s rules (mistakes that compile), and
-what a packet (`scripts/batch-packets.py`) leaves behind if not finished: a `TODO` or a `;|` line. Then
+what a packet (`scripts/batch-packets.py`) leaves behind if not finished: a `TODO`, a `;|` line, or a
+fragarach draft's `;; drafted-by` or `;=` line. Then
 `tcg fmt` rewrites the playable ones in the canonical layout. Prints one line per card, `ok` or `ERR`
 with every reason (a compile error with its line), then a summary; exits 1 when any card isn't ok.
 A missing raw file is a warning: `tcg check` can't compare the printed fields without it.
@@ -50,6 +51,11 @@ def main():
             errors[f].append('a TODO is left')
         if re.search(r'^\s*;\|', src[f], re.M):
             errors[f].append('a packet line (;|) is left')
+        # A fragarach draft's lines (arch: authoring.designed.stages): the drafted-by head and the English said back.
+        if re.search(r'^\s*;; drafted-by ', src[f], re.M):
+            errors[f].append('the draft line (;; drafted-by) is left: it goes on the record (tcg verify record --drafted)')
+        if re.search(r'^\s*;=', src[f], re.M):
+            errors[f].append('a said-back line (;=) of the draft is left')
         stem = os.path.basename(f)[:-5]
         if not os.path.exists(os.path.join(ROOT, f'cards/raw/{stem}.txt')):
             warnings[f].append('no raw file: printed fields not compared')

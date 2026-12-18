@@ -26,18 +26,10 @@ def sha256(p):
 
 
 def split():
+    """split.json: the record of the blind split, retired 2026-12-18 after the final held-out measurement (owner's
+    decision D4; arch: fragarach.measure.split). Every card is now read as work; the file keeps the salts, the rules and
+    the pinned input the measurement ran on."""
     return json.load(open(SPLIT))
-
-
-def _below(oid, rule):
-    return int(hashlib.sha256(f'{rule["salt"]}:{oid}'.encode()).hexdigest(), 16) % 100 < rule['percent']
-
-
-def side(oid):
-    """`heldout`, `dev` or `work`, by the two salted rules of split.json (arch: fragarach.measure.split). The rule is
-    the split: a card new to the corpus falls on its side by the same rule, so no card ever changes side."""
-    s = split()
-    return 'heldout' if _below(oid, s['heldout']) else 'dev' if _below(oid, s['dev']) else 'work'
 
 
 def write_json(p, x):

@@ -1,0 +1,9 @@
+#!/bin/bash
+# Drafts of cards for review: bin/draft OID... (harness/draft.py; arch: fragarach.tiers). Reads the build of the last
+# `run.sh` (tcg fragarach measure); writes target/fragarach/drafts/.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source ./env.sh
+[ -s "$BUILD/cards_work.tsv" ] || { echo "no build: run tcg fragarach measure first" >&2; exit 1; }
+F="$(cabal list-bin -v0 --builddir="$CABAL_BUILD" exe:fragarach)"
+exec "$PY" harness/draft.py "$F" "$@"

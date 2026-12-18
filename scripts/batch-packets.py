@@ -16,12 +16,18 @@ same way) with, as `;|` comment lines:
 A card of another layout than the normal one (a double-faced, split, Saga, Class card…) isn't drafted:
 its packet has the raw file as `;|` lines and a TODO under each Oracle line of each face.
 
+fragarach first (arch: fragarach.tiers, authoring.designed.stages): when the toolchain and a build are there,
+`fragarach/bin/draft` drafts the batch. A card it drafts (tier clean or flagged) gets that draft instead of the
+template one: each form under its Oracle line and the English said back (`;=`), `; TODO check:` where to look;
+the converter records it with `--drafted`. A card it refuses keeps the template draft, with fragarach's reasons
+and their gap rows (fragarach/gap-map.tsv) on a `;|` line.
+
 The converter writes cards/oracle/<stem>.card from the packet: every TODO written, every `;|` line
 deleted (`scripts/batch-check.py` refuses a card with either left). Prints a summary: cards, TODO lines
 per card (a histogram), cards with no TODO (fully drafted), packet sizes, cards without a raw file
 (import them first: `scripts/next-batch.py --missing-raw`).
 """
-import collections, glob, importlib.util, os, re, sys
+import collections, glob, importlib.util, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus, scryfall_bulk  # noqa: E402
@@ -179,6 +185,30 @@ def other_layout(c, raw):
     return out
 
 
+def fragarach_drafts(oids):
+    """fragarach's drafts of the batch (`fragarach/bin/draft`, arch: fragarach.tiers): {oid: (tier, reasons, gaps,
+    file or None)}, from target/fragarach/drafts/index.tsv. Empty, said loudly, without the toolchain or a build."""
+    exe = os.path.join(ROOT, 'fragarach/bin/draft')
+    if not (os.path.isdir(os.path.join(ROOT, '.toolchain/gf-pkg'))
+            and os.path.exists(os.path.join(ROOT, 'target/fragarach/build/cards_work.tsv'))):
+        print('⚠ no fragarach drafts: no toolchain or no build (tcg fragarach setup, tcg fragarach measure); '
+              'every card gets the template draft')
+        return {}
+    r = subprocess.run(['bash', exe, *oids], capture_output=True, text=True, timeout=1800)
+    if r.returncode:
+        print(f'⚠ no fragarach drafts: fragarach/bin/draft failed:\n{r.stderr[-2000:]}')
+        return {}
+    print('fragarach: ' + ', '.join(l.replace('\t', ' ') for l in r.stdout.splitlines()))
+    out = {}
+    with open(os.path.join(ROOT, 'target/fragarach/drafts/index.tsv'), encoding='utf-8') as f:
+        for l in f:
+            if l.startswith('#'):
+                continue
+            oid, _, tier, why, gs, path = l.rstrip('\n').split('\t')
+            out[oid] = (tier, why, gs, None if path == '-' else os.path.join(ROOT, path))
+    return out
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -194,6 +224,7 @@ def main():
     shapes = tc.templates(learned)
     index = card_index()
     forms = form_index()
+    fr = fragarach_drafts(sorted(want))
 
     drafts = {}  # oracle id -> (card, stem, lines)
     for c in scryfall_bulk.records('oracle_cards'):
@@ -203,10 +234,24 @@ def main():
         stem = f'{tc.imp.slug(c["name"])}--{oid}'
         raw_path = os.path.join(ROOT, f'cards/raw/{stem}.txt')
         raw = open(raw_path, encoding='utf-8').read() if os.path.exists(raw_path) else None
-        if c['layout'] == 'normal':
+        tier, why, gs, path = fr.get(oid, (None, '', '', None))
+        if path:
+            # fragarach's draft: review it, keep its `;;`/`;=` lines out of the card (batch-check refuses them)
+            with open(path, encoding='utf-8') as f:
+                body = f.read().rstrip('\n').split('\n')
+            head = body[0].removeprefix(';; drafted-by ').split(' tier ')[0]
+            lines = [f'{MARK}fragarach draft, tier {tier}: check each form against the Oracle line above it and the '
+                     f'English its meaning says back (`;=`); settle every `; TODO check:`; delete the `;; drafted-by` and '
+                     f'`;=` lines; record the card with --drafted "{head} {tier}".'] + body
+            # the card's closing parenthesis is added below, as for a template draft
+            lines[-1] = lines[-1][:-1] if lines[-1].endswith(')') else lines[-1]
+        elif c['layout'] == 'normal':
             lines, _, _ = tc.draft(c, learned, shapes, hints=False)
         else:
             lines = other_layout(c, raw or '(no raw file)')
+        if tier == 'refused':
+            lines = [f'{MARK}fragarach refused it: {why} (gap rows: {gs}; fragarach/gap-map.tsv, `fragarach` = its own '
+                     f'gap, not ours)'] + lines
         drafts[oid] = (c, stem, lines, raw is not None)
 
     # One sentence search for every TODO of the batch.

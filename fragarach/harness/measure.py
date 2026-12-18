@@ -1,14 +1,10 @@
-"""Parse, count parses and check the round trip: `measure.py train` or `measure.py heldout`.
-
-heldout prints and writes numbers only. It writes no text, so that its failures cannot be read.
+"""Parse, count parses and check the round trip: `measure.py work` (every card: the blind split, with its dev and
+held-out sides, was retired 2026-12-18 after the final held-out measurement, arch: fragarach.measure.split).
 """
 import collections, hashlib, inspect, json, os, re, selectors, shutil, statistics, subprocess, sys, time
 from pathlib import Path
 import pgf
 from common import BUILD, RESULTS, jsonl, sha256, write_json
-from lexicon import LIST
-from oracle_text import Words
-from patterns import Slots
 
 PGF = os.path.join(BUILD, 'gf/Oracle.pgf')
 CAP = 200          # parses counted per sentence
@@ -105,8 +101,7 @@ def affected(texts, old):
 
 def analyse_all(texts, side):
     """Analyse every text once per grammar: results are kept in build/parsed.jsonl, whose first line names the grammar
-    and the parsing code, with build/parsed.canonical the rules of that grammar. The held-out side neither reads nor
-    writes them.
+    and the parsing code, with build/parsed.canonical the rules of that grammar.
 
     With PARSE=changed (bin/gates run), a grammar change parses again only the texts it can affect (grammar_diff.py) and
     takes the rest from the last results. Such results are marked, and a run without PARSE=changed (run.sh) parses every
@@ -114,9 +109,9 @@ def analyse_all(texts, side):
     code = ''.join(inspect.getsource(f) for f in (init, analyse)) + f'{CAP} {MEMORY}'
     path = os.path.join(BUILD, 'parsed.jsonl')
     key = [sha256(PGF), hashlib.sha256(code.encode()).hexdigest()]
-    changed_mode = os.environ.get('PARSE') == 'changed' and side != 'heldout'
+    changed_mode = os.environ.get('PARSE') == 'changed'
     kept, old, old_key, derived = {}, {}, None, False
-    if side != 'heldout' and os.path.exists(path):
+    if os.path.exists(path):
         with open(path) as f:
             old_key = json.loads(f.readline() or 'null')
             old = {t: tuple(x) for t, x in map(json.loads, f)}
@@ -133,18 +128,16 @@ def analyse_all(texts, side):
             derived = True
     if todo:
         kept.update(parse_all(todo))
-        if side != 'heldout':
-            mark = key + ['changed'] if derived else key
-            with open(path + '.new', 'w') as f:
-                for line in [mark, *sorted(kept.items())]:
-                    f.write(json.dumps(line) + '\n')
-            os.replace(path + '.new', path)
-    if side != 'heldout' and kept:  # the rules of the grammar whose results build/parsed.jsonl now holds
+        mark = key + ['changed'] if derived else key
+        with open(path + '.new', 'w') as f:
+            for line in [mark, *sorted(kept.items())]:
+                f.write(json.dumps(line) + '\n')
+        os.replace(path + '.new', path)
+    if kept:  # the rules of the grammar whose results build/parsed.jsonl now holds
         shutil.rmtree(os.path.join(BUILD, 'parsed.canonical'), ignore_errors=True)
         shutil.copytree(CANONICAL, os.path.join(BUILD, 'parsed.canonical'))
-    if side != 'heldout':  # which texts this run parsed: bin/gates compiles only their cards
-        with open(os.path.join(BUILD, f'parsed_now_{side}.txt'), 'w') as f:
-            f.write(''.join(t + '\n' for t in todo))
+    with open(os.path.join(BUILD, f'parsed_now_{side}.txt'), 'w') as f:   # which texts this run parsed: bin/gates compiles only their cards
+        f.write(''.join(t + '\n' for t in todo))
     costly = sum(kept[t][5] == COSTLY for t in texts)
     print(f'{len(todo)} of {len(texts)} texts {how}; {costly} too costly to parse', file=sys.stderr)
     return {t: kept[t] for t in texts}
@@ -170,23 +163,9 @@ def rates(us, res):
             median=k[len(k) // 2] if k else 0, max=k[-1] if k else 0, at_cap=sum(x == CAP for x in k)))
 
 
-def novelty(us, reference, res):
-    """Rates split by whether the sentence, or its slot pattern, occurs in the reference units."""
-    lex = json.load(open(LIST))
-    slots = Slots(Words(lex), lex)
-    texts = {u['text'] for u in reference}
-    pats = {slots.pattern(t) for t in texts}
-    groups = {'same_text_in_training': [], 'same_pattern_in_training': [], 'pattern_not_in_training': []}
-    for u in us:
-        k = ('same_text_in_training' if u['text'] in texts else
-             'same_pattern_in_training' if slots.pattern(u['text']) in pats else 'pattern_not_in_training')
-        groups[k].append(u)
-    return {k: rates(v, res) for k, v in groups.items()}
-
-
 def main():
     side = sys.argv[1]
-    assert side in ('work', 'dev', 'train', 'heldout')
+    assert side == 'work', 'measure.py work: the only side since the split was retired'
     cards = jsonl(os.path.join(BUILD, side + '.jsonl'))
     units = [u for c in cards for u in c['units']]
     texts = sorted({u['text'] for u in units})
@@ -203,13 +182,12 @@ def main():
         for c in cards:
             for u in c['units']:
                 f.write(f"{c['oracle_id']}/{u['face']}/{u['ability']}\t{int(u['back_reference'])}\t{res[u['text']][3] or '-'}\t{u['text']}\n")
-    # One line per unit with what the compiler needs to know about its card. Not for the held-out side.
-    if side in ('work', 'dev'):
-        with open(os.path.join(BUILD, f'cards_{side}.tsv'), 'w') as f:
-            for c in cards:
-                for u in c['units']:
-                    f.write('\t'.join([c['oracle_id'], c['name'], str(u['face']), c['types'][u['face']], str(u['ability']), u['kind'],
-                                       u['label'] or '', res[u['text']][3] or '-', u['text']]) + '\n')
+    # One line per unit with what the compiler needs to know about its card.
+    with open(os.path.join(BUILD, f'cards_{side}.tsv'), 'w') as f:
+        for c in cards:
+            for u in c['units']:
+                f.write('\t'.join([c['oracle_id'], c['name'], str(u['face']), c['types'][u['face']], str(u['ability']), u['kind'],
+                                   u['label'] or '', res[u['text']][3] or '-', u['text']]) + '\n')
     with_text = [c for c in cards if c['units']]
     whole = sum(all(u['text'] in ok and not u['back_reference'] for u in c['units']) for c in with_text)
     out = dict(
@@ -222,26 +200,19 @@ def main():
         parsed_share_of_all_sentences=round(sum(res[u['text']][0] > 0 for u in free) / len(sents), 4),
         cards_with_text=len(with_text), cards_fully_round_tripped=whole,
         cards_fully_round_tripped_share=round(whole / len(with_text), 4))
-    if side in ('heldout', 'dev'):
-        train = [u for c in jsonl(os.path.join(BUILD, 'train.jsonl' if side == 'heldout' else 'work.jsonl')) for u in c['units']
-                 if u['kind'] not in ('keyword', 'frame')]
-        out['in_scope_sentences_by_novelty'] = novelty(free, train, res)
     write_json(os.path.join(RESULTS, f'measure_{side}.json'), out)
     print(json.dumps(out, indent=1))
     print(f'{len(texts)} distinct texts in {time.time() - t0:.0f} s', file=sys.stderr)
-    if side in ('train', 'work'):
-        uses = collections.Counter(u['text'] for u in units)
-        with open(os.path.join(BUILD, f'parses_{side}.tsv'), 'w') as f:
-            for t in texts:
-                n, rt, every, tree, back, sec, others = res[t]
-                f.write(f'{uses[t]}\t{n}\t{int(rt)}\t{t}\t{back or ""}\t{tree or ""}\n')
-        print('slowest', max(x[5] for x in res.values()), file=sys.stderr)
-    if side == 'work':  # the readings of every ambiguous work sentence: text, uses, then one tree a column
-        uses = collections.Counter(u['text'] for u in units)
-        with open(os.path.join(BUILD, 'ambiguous_work.tsv'), 'w') as f:
-            for t in texts:
-                if res[t][6]:
-                    f.write('\t'.join([t, str(uses[t]), res[t][3], *res[t][6]]) + '\n')
+    uses = collections.Counter(u['text'] for u in units)
+    with open(os.path.join(BUILD, f'parses_{side}.tsv'), 'w') as f:
+        for t in texts:
+            n, rt, every, tree, back, sec, others = res[t]
+            f.write(f'{uses[t]}\t{n}\t{int(rt)}\t{t}\t{back or ""}\t{tree or ""}\n')
+    print('slowest', max(x[5] for x in res.values()), file=sys.stderr)
+    with open(os.path.join(BUILD, 'ambiguous_work.tsv'), 'w') as f:   # every ambiguous sentence: text, uses, then one tree a column
+        for t in texts:
+            if res[t][6]:
+                f.write('\t'.join([t, str(uses[t]), res[t][3], *res[t][6]]) + '\n')
 
 
 if __name__ == '__main__':

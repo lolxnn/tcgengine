@@ -333,8 +333,9 @@ view follows the file it reads.
 ## `tcg fragarach` {#tools.fragarach}
 
 Status: **Designed**: decided 2026-12-14, owner's decision D3 in `docs/archive/opinions/2026-12-14-fragarach-merge.md`.
-Built in part: `setup`, `build` and `measure` (`crates/tcg-cli/src/fragarach.rs`, running `fragarach/bootstrap.sh`,
-`bin/build-grammar` with `bin/build-passes`, and `run.sh`); not `draft` or `say`. The gate runs `bin/build-grammar`,
+Built in part: `setup`, `build`, `measure` and `draft` (`crates/tcg-cli/src/fragarach.rs`, running `fragarach/bootstrap.sh`,
+`bin/build-grammar` with `bin/build-passes`, `run.sh`, and `bin/draft`); not `say`. `draft OID...` takes oracle ids and
+reads the build of the last `measure` (2026-12-18, `fragarach.tiers`); `scripts/batch-packets.py` calls it for a batch. The gate runs `bin/build-grammar`,
 `bin/build-passes` and `bin/laws` directly (`verification.gate`). On Linux x86_64, 2026-12-18, `measure` took about 21
 minutes, against the 11 minutes of the usage text (not yet timed on a quiet machine).
 

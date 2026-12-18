@@ -1,5 +1,5 @@
 """Write the generated GF lexicon (generated/gf/Lexicon.gf, LexiconEng.gf) from the word lists, and the
-argument shape of keywords and keyword actions from work units (the dev side is numbers only)."""
+argument shape of keywords and keyword actions from work units (every card, since the split was retired)."""
 import collections, json, os, re
 from common import BUILD, GENERATED, jsonl, write_json
 from lexicon import LIST

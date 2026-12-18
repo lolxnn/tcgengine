@@ -212,7 +212,8 @@ project's measure is calibration (`principles.calibration`), and "the cards chec
 text of the card was checked. A pass on yesterday's file says nothing about today's.
 
 **Format.** A TSV per check run, named `DATE-CHECK[-LABEL].tsv` (a number is appended when the name is taken), with `#`
-comment lines saying where it comes from, then a header of the 13 columns, then rows. The columns are in
+comment lines saying where it comes from, then a header of the 14 columns, then rows (files written before 2026-12-18
+have the first 13; their rows read with `drafted` empty, `authoring.designed.drafted-by`). The columns are in
 `cards/verify/README.md` and `verify.rs` (`COLUMNS`), not repeated here. The vocabulary is closed and checked on write and
 on read (`invalid`): an unknown check, result or class is refused, never written.
 

@@ -1,4 +1,5 @@
 {
+ "retired": "2026-12-18, after the one final held-out measurement (D4; docs/reports/2026-12-18-fragarach-final-heldout.md): every card is work, and the rules below are the record of the split as drawn",
  "heldout": {
   "rule": "heldout iff int(sha256(salt + ':' + oracle_id)) mod 100 < percent",
   "salt": "fragarach-genesis-9041982050c2e38b",

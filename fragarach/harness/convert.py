@@ -1,10 +1,11 @@
 """Compiled cards in the engine's card language, checked with the engine's own tool.
 
-    convert.py work|dev FRAGARACH_EXE
+    convert.py work FRAGARACH_EXE
 
-Writes build/engine/SIDE/*.card (never anything in the engine's folder) and prints counts only: converted or refused,
+Writes build/engine/work/*.card (never anything in the engine's folder) and prints counts only: converted or refused,
 accepted or rejected by `tcg check`, and, where the engine has the card, whether both have the same normal form.
-Details per card go to build/engine/SIDE.tsv; for dev nothing is kept but the counts. Held-out cards are never converted.
+Details per card go to build/engine/work.tsv. Every card is work since the split was retired (arch:
+fragarach.measure.split).
 """
 import collections, glob, os, re, shutil, subprocess, sys
 from common import BUILD, bulk, in_scope, oracle_id, path
@@ -57,8 +58,8 @@ def normal(files):
 
 def main():
     side, exe = sys.argv[1:]
-    if side not in ('work', 'dev'):
-        raise SystemExit('work or dev')
+    if side != 'work':
+        raise SystemExit('convert.py work FRAGARACH_EXE: the only side since the split was retired')
     rows = os.path.join(BUILD, f'cards_{side}.tsv')
     wanted = {l.split('\t', 1)[0] for l in open(rows)}
     out = os.path.join(BUILD, 'engine', side)
@@ -100,14 +101,9 @@ def main():
     with open(os.path.join(BUILD, 'engine', f'{side}.tsv'), 'w') as f:
         for o, why in status.items():
             f.write('\t'.join([o, why, verdict.get(o, '-'), '-' if o not in both else 'same' if o in same else 'different', theirs.get(o, '-')]) + '\n')
-    if side == 'work':      # the engine's own IR of each accepted card, for the tracker
-        compiled = normal([files[o] for o in accepted])
-        with open(os.path.join(BUILD, 'engine', 'work_ir.tsv'), 'w') as f:
-            f.writelines(f'{o}\t{compiled[files[o]]}\n' for o in accepted)
-    if side == 'dev':       # blind: nothing that can be read stays
-        shutil.rmtree(out)
-        os.remove(os.path.join(BUILD, 'engine', 'dev.tsv'))
-        os.remove(headers)
+    compiled = normal([files[o] for o in accepted])   # the engine's own IR of each accepted card, for the tracker
+    with open(os.path.join(BUILD, 'engine', 'work_ir.tsv'), 'w') as f:
+        f.writelines(f'{o}\t{compiled[files[o]]}\n' for o in accepted)
     put = lambda k, v: print(f'{k}\t{v}')
     put('engine commit', subprocess.run(['git', '-C', ENGINE, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip())
     put('cards with text', len(status))

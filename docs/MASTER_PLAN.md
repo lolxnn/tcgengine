@@ -120,7 +120,7 @@ reconfigure; 21 rows built. 361 cards written, 30 blocked; blind 26: 0 wrong; 16
 instances, printed keywords' rules distinct, riot under cant-have-counters). **The top 5,000 is 90.7% playable** (4,527
 of 4,989); cards playable 13,348. Next: the owner's call on the next gap round (splice and fuse are deferred to it) |
 | Code structure pass | done 2026-12-13 | `docs/archive/opinions/2026-12-13-code-structure.md` (the owner's decisions 1–11). Steps 1–7: the ten family names as file names in the IR, compiler and kernel; one event-pattern matcher for triggers and replacements; dispatchers by subfamily for the compiler's statements, verbs, expressions and modifications and the kernel's verbs, expressions and `State::apply` (the language reference grouped the same way, 670 forms); the bench builds non-incremental in `target/bench`; the gate warns about source files over 1,200 lines (`scripts/file-sizes.py`, 7 today: split each when next touched). Every kernel split A/B benched: no loss. Next (decision 11): a design for a dependency-tracked projection (≈48% of the bench's time is the full recompute), for the owner. **Drafted and decided, then deferred 2026-12-14** by the owner as an early optimization (`docs/archive/opinions/2026-12-13-projection.md`) |
-| Architecture and the authoring pipeline | in progress since 2026-12-14 | The section "The architecture and the authoring pipeline" below (its order of work); record: `docs/archive/opinions/2026-12-14-fragarach-merge.md`. One folder, `docs/architecture/`, written from the code, the only design documentation; every other document but this plan and `docs/ROADMAP.md` archived. fragarach (an Oracle-text compiler) brought into the repository; cards drafted by it and reviewed (hand-written cards stay the source; blind scenarios and a blind sample against anchoring; an agreement ratchet in the gate); `tcg query` (DuckDB) over all the data. **Card conversion waits until this is built.** Slice 1 (engine and language): written and reviewed 2026-12-14; its review's decisions (no meaning from `Debug` text, rollback per 734.1, hashes completed with one re-baseline, one total-cost computation) are `engine.state.designed`, to build after the architecture. Slice 2 (principles, cards, authoring, fragarach, verification, tools, web, variants): written and reviewed against the code 2026-12-14, its review's decisions recorded in the sections they change (903.9b exact, peer-to-peer final, `tcg query` layout, escape threshold, gate checks). The archive pass is done (a2e48b91). Now: the fragarach merge, steps 3.1-3.5 done (the baseline, the move, the inputs rewired, the restructure, the tooling); next 3.6, drafts into the pipeline |
+| Architecture and the authoring pipeline | in progress since 2026-12-14 | The section "The architecture and the authoring pipeline" below (its order of work); record: `docs/archive/opinions/2026-12-14-fragarach-merge.md`. One folder, `docs/architecture/`, written from the code, the only design documentation; every other document but this plan and `docs/ROADMAP.md` archived. fragarach (an Oracle-text compiler) brought into the repository; cards drafted by it and reviewed (hand-written cards stay the source; blind scenarios and a blind sample against anchoring; an agreement ratchet in the gate); `tcg query` (DuckDB) over all the data. **Card conversion waits until this is built.** Slice 1 (engine and language): written and reviewed 2026-12-14; its review's decisions (no meaning from `Debug` text, rollback per 734.1, hashes completed with one re-baseline, one total-cost computation) are `engine.state.designed`, to build after the architecture. Slice 2 (principles, cards, authoring, fragarach, verification, tools, web, variants): written and reviewed against the code 2026-12-14, its review's decisions recorded in the sections they change (903.9b exact, peer-to-peer final, `tcg query` layout, escape threshold, gate checks). The archive pass is done (a2e48b91). Now: the fragarach merge, steps 3.1-3.6 and 3.8 done (the baseline, the move, the inputs rewired, the restructure, the tooling, drafts into the pipeline; the final held-out measurement, the split retired); next 3.7, judging the disagreements |
 
 ## Starting a session on this plan
 
@@ -392,9 +392,28 @@ a commit through the gate:
       language server (`fragarach-hls`), the grammar is text; the code map and the file sizes cover `fragarach/`; the gate
       builds the grammar and passes and runs the 27 laws (5 s warm; the owner's interim step until the judged list of
       step 7); `docs/reports/2026-12-18-fragarach-tooling.md`.
-   6. *Into the pipeline*: drafts in the packets, `drafted-by` on the record, refusals mapped to gap rows.
+   6. *Into the pipeline*: drafts in the packets, `drafted-by` on the record, refusals mapped to gap rows. The owner's
+      decisions (2026-12-18): **step 8 is taken first**, so that drafts cover every card, not only work cards (a third of
+      the top 5,000 we lack is dev or held-out); a draft is **comments in the `.card`** (`;; drafted-by fragarach@COMMIT
+      tier T` at the top; under each ability its Oracle text, a `;=` line of the English said back, and `; TODO` with
+      the reason where it refused); `drafted-by` is a **14th column** of the record (`drafted`, empty in older files); the
+      refusal reasons map to gap ids in **`fragarach/gap-map.tsv`** (reason, gap id or `NEW:kind/name`, note), filled by
+      judgement with new rows for the owner, and `draft` reports any reason without a row. Measured that day (a script
+      over `target/fragarach/build/engine/work.tsv`): of the 305 work cards of the top 5,000 we lack, about 10 get a draft
+      `tcg check` accepts; of the top 7,500's 918, about 195. In the top tier the refusals, mapped to gaps, are what helps.
+      Further decisions (owner, 2026-12-18, after step 8): the gap map also takes **`fragarach`** (our language says it,
+      fragarach lacks the case) and **`mixed`** (one reason, several constructs: the note names each card's row); the
+      `;=` line is **plain English**, not fragarach's tokens; registry rows the mapping found wrong are **fixed in the
+      same commit**. Of the 114 backend reasons met in the top 7,500 (172 cards): 75 `fragarach`, 33 an existing row,
+      6 `mixed`, none new. **Done 2026-12-18**: `tcg fragarach draft`, `convert --tags`, the tier, the packets
+      (`batch-packets.py`), the 14th column, the map, the registry fixes; on our corpus with every card work, 9,272 of the
+      19,154 cards we lack get an accepted draft; the top 7,500's 1,331 drafted in 15 s: 211 clean, 57 flagged (27 only
+      for each/all/every said as a plural: the owner's call), 1,063 refused; `docs/reports/2026-12-18-fragarach-drafts.md`.
    7. *Judge the disagreements* (about 490 cards): equivalent, its error (a fix by class), or ours (an escape).
-   8. *The final held-out measurement* (D4) on the split as drawn, then the split is retired.
+   8. *The final held-out measurement* (D4) on the split as drawn, then the split is retired. **Done 2026-12-18**:
+      held-out in-scope sentences 86.1% parsed, 83.0% round trip (dev 86.3%, 83.3%; work 87.8%, 84.4%);
+      `docs/reports/2026-12-18-fragarach-final-heldout.md`. Retired by the owner's choice (2026-12-18): **every card is
+      on the work side**, the dev and held-out steps leave `run.sh`, and `split.json` stays as the record of the measurement.
    9. *A trial batch* (`authoring.designed.trial`), then archive `../fragarach` read-only.
 4. **`tcg query`** (`tools.query`).
 5. **The engine changes decided in review** (`engine.state.designed`, `variants.commander.return`) and **the gate

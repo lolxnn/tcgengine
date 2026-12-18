@@ -3,7 +3,7 @@
 -- What has no case is refused with its name: nothing is approximated.
 -- The parts, in the order they depend on each other: Engine.Base, Engine.Term, Engine.Cost, Engine.Keyword,
 -- Engine.Statement; this module writes the card (arch: fragarach.engine).
-module Engine (Header (..), headers, convert, render) where
+module Engine (Header (..), headers, convert, convertTagged, render) where
 
 import Control.Monad (foldM, unless, when)
 import Data.Char (isDigit, isUpper, toLower)
@@ -50,25 +50,38 @@ tidy x = if y == x then x else tidy y
 
 -- | A card from its layout and its faces.
 convert :: String -> String -> [(Header, [Ability])] -> C Sx
-convert oid layout hs = case hs of
-  [(h, as)] | layout /= "flip" -> do { xs <- printedFace h as; return (L ("card" : quote (named_ h) : idOf : xs)) }
+convert oid layout hs = fst <$> convertTagged oid layout [(h, [(a, "") | a <- as]) | (h, as) <- hs]
+
+-- | `convert`, each ability with a tag; and for each form written from an ability, where it is in the card (the
+-- indices from the card's list down to it) and the tags of the abilities it was written from. A draft puts each
+-- ability's Oracle text above its form with this (arch: fragarach.tiers); an ability written into another's form
+-- (an additional cost in the spell) shares that form's place.
+convertTagged :: String -> String -> [(Header, [(Ability, String)])] -> C (Sx, [([Int], String)])
+convertTagged oid layout hs = case hs of
+  [(h, as)] | layout /= "flip" -> do
+    (xs, ts) <- printedFace h as
+    return (L ("card" : quote (named_ h) : idOf : xs), at [] 3 ts)
   [(h, as), (h', as')]
     | layout == "split" -> do
-        xs <- printedFace h as
-        ys <- printedFace h' as'
-        return (L ["card", quote (named_ h ++ " // " ++ named_ h'), idOf, part "half" h xs, part "half" h' ys])
+        (xs, ts) <- printedFace h as
+        (ys, us) <- printedFace h' as'
+        return (L ["card", quote (named_ h ++ " // " ++ named_ h'), idOf, part "half" h xs, part "half" h' ys], at [3] 2 ts ++ at [4] 2 us)
     | Just (field, more) <- lookup layout [("transform", ("back-face", [])), ("modal_dfc", ("back-face", [L ["layout", "modal-dfc"]])), ("adventure", ("adventure", [])), ("prepare", ("prepare-spell", []))] -> do
-        xs <- printedFace h as
-        ys <- printedFace h' as'
-        return (L (["card", quote (named_ h), idOf] ++ more ++ xs ++ [part field h' ys]))
+        (xs, ts) <- printedFace h as
+        (ys, us) <- printedFace h' as'
+        let front = 3 + length more
+        return (L (["card", quote (named_ h), idOf] ++ more ++ xs ++ [part field h' ys]), at [] front ts ++ at [front + length xs] 2 us)
   _ -> Left ("layout " ++ layout)
   where
     idOf = L ["oracle-id", quote oid]
     part f h xs = L (f : quote (named_ h) : xs)
+    at path from ts = [(path ++ [from + i], t) | (i, Just t) <- zip [0 ..] ts]
 
-printedFace :: Header -> [Ability] -> C [Sx]
+-- | A face's fields and forms, with the tags of the abilities each form was written from (Nothing for a printed field).
+printedFace :: Header -> [(Ability, String)] -> C ([Sx], [Maybe String])
 printedFace h given_ = do
-  let as = map plainNames given_
+  let tagged = [(plainNames a, t) | (a, t) <- given_]
+      as = map fst tagged
       exiles = [v | a <- as, v <- abilityDefs a, v `elem` concat [abilityUses b | b <- as, v `notElem` abilityDefs b]]
       remembered = "exiledWithSelf" `elem` concatMap heads_ as || not (null exiles)
       e = E { names = naming as, sub = M.empty, amounts = [], gone = M.empty, goneThis = Nothing, goneHost = Nothing, zones = M.empty, taken = M.empty, ex = Nothing
@@ -76,7 +89,9 @@ printedFace h given_ = do
             , attacker = Nothing, only_ = Nothing, linked = if remembered then Just exiles else Nothing, anyTarget = [], together = False, resolving = False, delayed_ = False }
       -- a name of another ability can only be what was exiled there
       local a = if null exiles then e else e {sub = M.fromList [(v, "(linked)") | v <- exiles, v `notElem` abilityDefs a], sets = exiles, zones = M.fromList [(v, "exile") | v <- exiles]}
-      (extra, rest_) = partition ((== AdditionalCost) . form) as
+      (extraT, restT) = partition ((== AdditionalCost) . form . fst) tagged
+      extra = map fst extraT
+      rest_ = map fst restT
       overloaded = not (null [() | Ability_ {form = Keyword (App "kwCost" [App "overload" [], _])} <- as])
   unless (null [() | a <- as, v <- abilityDefs a, v `elem` exiles, not (exiledBy v a)]) (Left "name from another ability")
   -- what is paid besides is part of the spell, or of the card when it is a permanent
@@ -93,8 +108,14 @@ printedFace h given_ = do
           return [L (["spell", ":via", "overload"] ++ xs) | L (A "spell" : xs) <- ys]
         (Spell, _, _) | overloaded -> Left "overload"
         _ -> return []
-  mainPart <- concat <$> mapM one_ rest_
-  overloadPart <- concat <$> mapM each rest_
+  mainParts <- mapM one_ rest_
+  overloadParts <- mapM each rest_
+  let mainPart = concat mainParts
+      overloadPart = concat overloadParts
+      -- the additional cost is written into the spell, so the spell's form carries its tag too
+      tagOf a t = if form a == Spell && not (null header_) then intercalate "," (t : map snd extraT) else t
+      tagsOf parts = concat [replicate (length p) (Just (tagOf a t)) | (p, (a, t)) <- zip parts restT]
+      headerTags = [Just (intercalate "," (map snd extraT)) | not (null header_)]
   -- keywords whose rule is followed in the text of the spell
   let hasKw k = not (null [() | Ability_ {form = Keyword t} <- as, k `elem` heads_ (Ability_ (Keyword t) [] [] [] [] Nothing)])
       inSpell x = case x of
@@ -102,13 +123,14 @@ printedFace h given_ = do
         _ -> x
       entwined y = case y of { L (A "choose-one" : ys) -> L ("choose-one" : ":entwine" : ys); _ -> y }
       xs = map (tidy . inSpell) ((if null spells_ then header_ else []) ++ mainPart ++ overloadPart)
-  return ([L ["cost", A (manaCost h)] | not (null (manaCost h))]
-    ++ list "supertypes" (superTypes h) ++ list "types" (cardTypes h) ++ list "subtypes" (subTypes h)
-    ++ list "colors" (indicator h)
-    -- a * is defined by an ability (604.3), which the engine applies over a base of 0
-    ++ [L ["pt", A (star (power_ h)), A (star (toughness_ h))] | all (\s -> plainNumber s || s == "*") [power_ h, toughness_ h], not (null (power_ h))]
-    ++ [L ["loyalty", A (loyalty_ h)] | plainNumber (loyalty_ h)]
-    ++ xs)
+      xsTags = (if null spells_ then headerTags else []) ++ tagsOf mainParts ++ tagsOf overloadParts
+      fields = [L ["cost", A (manaCost h)] | not (null (manaCost h))]
+        ++ list "supertypes" (superTypes h) ++ list "types" (cardTypes h) ++ list "subtypes" (subTypes h)
+        ++ list "colors" (indicator h)
+        -- a * is defined by an ability (604.3), which the engine applies over a base of 0
+        ++ [L ["pt", A (star (power_ h)), A (star (toughness_ h))] | all (\s -> plainNumber s || s == "*") [power_ h, toughness_ h], not (null (power_ h))]
+        ++ [L ["loyalty", A (loyalty_ h)] | plainNumber (loyalty_ h)]
+  return (fields ++ xs, map (const Nothing) fields ++ xsTags)
   where
     list f s = [L (f : map A (words s)) | not (null s)]
     plainNumber = number_

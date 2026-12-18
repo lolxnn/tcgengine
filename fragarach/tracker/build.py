@@ -1,7 +1,7 @@
 """The tracker's data: build.py. Reads the pinned bulk file, build/tracker/facts.tsv (`say cards`), build/engine/work.tsv and
 work_ir.tsv (what the engine compiled of each card it accepted; harness/convert.py).
 
-Only `work` cards are written: dev and held-out cards stay unread, also here. Writes build/tracker/: the page, data.js with all
+Every card is `work` since the split was retired (arch: fragarach.measure.split). Writes build/tracker/: the page, data.js with all
 that filters need, and ir/N.js with the programs, which the page loads only for the rows on screen. Opens without a server.
 """
 import collections, json, os, re, shutil, subprocess, sys

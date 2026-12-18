@@ -1,4 +1,4 @@
-"""Clause census over the training side: pattern counts, coverage curve, back-references."""
+"""Clause census over every card (the work side): pattern counts, coverage curve, back-references."""
 import collections, csv, json, os
 from common import BUILD, RESULTS, jsonl, write_json
 from lexicon import LIST
@@ -10,7 +10,7 @@ def main():
     lex = json.load(open(LIST))
     words = Words(lex)
     slots = Slots(words, lex)
-    units = [u for c in jsonl(os.path.join(BUILD, 'train.jsonl')) for u in c['units']]
+    units = [u for c in jsonl(os.path.join(BUILD, 'work.jsonl')) for u in c['units']]
     sents = [u for u in units if u['kind'] not in ('keyword', 'frame')]
     count, klass = collections.Counter(), collections.Counter()
     free, sent = collections.Counter(), collections.Counter()
@@ -36,7 +36,7 @@ def main():
                     patterns_needed_for_share=out, share_covered_by_top=at)
     back = sum(u['back_reference'] for u in sents)
     summary = dict(
-        side='train', units=dict(collections.Counter(u['kind'] for u in units)),
+        side='work', units=dict(collections.Counter(u['kind'] for u in units)),
         sentences=len(sents), back_reference_sentences=back, back_reference_share=round(back / len(sents), 4),
         clause_classes=dict(klass.most_common()),
         clause_curve_all=curve(count), clause_curve_without_back_references=curve(free),
