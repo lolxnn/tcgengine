@@ -43,7 +43,7 @@ use {base::*, layers::*};
 
 /// Where an ability of an object comes from: a card's printed ability (by index, so copies
 /// point at the copied card), or a keyword's identity (its behavior is the prelude's).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, Hash, Debug, tcg_derive::Canon)]
 pub enum AbilityRef {
     Card { card: CardId, index: u16 },
     Keyword(String),
@@ -52,7 +52,7 @@ pub enum AbilityRef {
 /// One ability an object has (arch: variants.grants): a definition, the values
 /// of its parameters (captured referents included), and where it came from. Its identity
 /// is (object, definition, provenance), never the arguments.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, tcg_derive::Canon)]
 pub struct AbilityInst {
     pub def: AbilityRef,
     pub args: Vec<crate::value::Value>,
@@ -60,7 +60,7 @@ pub struct AbilityInst {
 }
 
 /// Where an ability instance came from (metadata: layer order, durations, identity).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, tcg_derive::Canon)]
 pub enum Provenance {
     /// Printed on the object's card (or copied with its copiable values).
     Printed,
@@ -79,7 +79,8 @@ impl AbilityInst {
     /// index counts within the keyword's definition, so it mixes in the keyword's name: two
     /// keywords' rules are different rule objects (616.1e: modular and riot on one permanent each
     /// apply; 614.5 bars only the rule already applied). Runs on every characteristics pass: the
-    /// printed-keyword case hashes bytes, without formatting (the bench: formatting cost 5%).
+    /// printed-keyword case hashes bytes, without formatting (the bench: formatting cost 5%); a
+    /// provenance hashes its stable encoding (`Canon`), never its `Debug` text.
     pub(crate) fn ident(&self, index: u32) -> u32 {
         let fnv =
             |h: u64, bytes: &[u8]| bytes.iter().fold(h, |h, &b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
@@ -88,13 +89,23 @@ impl AbilityInst {
                 fnv(fnv(0xcbf2_9ce4_8422_2325, k.as_bytes()), &index.to_le_bytes())
             }
             (Provenance::Printed, _) => return index,
-            (p, _) => fnv(0xcbf2_9ce4_8422_2325, alloc::format!("{p:?}{index}").as_bytes()),
+            (p, _) => {
+                struct Fnv(u64);
+                impl tcg_base::Sink for Fnv {
+                    fn bytes(&mut self, b: &[u8]) {
+                        self.0 = b.iter().fold(self.0, |h, &b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
+                    }
+                }
+                let mut f = Fnv(0xcbf2_9ce4_8422_2325);
+                tcg_base::Canon::canon(&p, &mut f);
+                fnv(f.0, &index.to_le_bytes())
+            }
         };
         (h as u32) | 0x8000_0000
     }
 }
 
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, tcg_derive::Canon)]
 pub struct Chars {
     /// The card whose copiable values these are (the copied card for a copy).
     pub card: CardId,

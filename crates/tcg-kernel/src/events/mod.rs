@@ -115,8 +115,22 @@ pub enum LossReason {
     Poison,
     /// 104.3e: an effect says the player loses the game.
     Effect,
-    /// 903.10a, 704.6c: 21 or more combat damage from one commander. (The number is encoded.)
-    CommanderDamage = 5,
+    /// 903.10a, 704.6c: 21 or more combat damage from one commander.
+    CommanderDamage,
+}
+
+/// An explicit tag per reason, from 1 (0 is "hasn't lost" in the state's encoding).
+impl Canon for LossReason {
+    fn canon<S: Sink>(&self, s: &mut S) {
+        s.u8(match self {
+            LossReason::Concession => 1,
+            LossReason::Life => 2,
+            LossReason::EmptyLibrary => 3,
+            LossReason::Poison => 4,
+            LossReason::Effect => 5,
+            LossReason::CommanderDamage => 6,
+        });
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

@@ -10,57 +10,7 @@ impl State {
         s.len(c.objects.len() as usize);
         for (id, o) in c.objects.iter() {
             id.canon(s);
-            o.card.canon(s);
-            s.u32(o.instance);
-            o.owner.canon(s);
-            o.controller.canon(s);
-            s.u8(o.zone as u8);
-            s.bool(o.tapped);
-            s.u32(o.damage);
-            s.u64(o.timestamp);
-            s.u32(o.control_turn);
-            o.attached.canon(s);
-            s.len(o.counters.len());
-            for (k, n) in &o.counters {
-                k.canon(s);
-                s.u32(*n);
-            }
-            s.bool(o.token);
-            s.bool(o.emblem);
-            s.bool(o.deathtouched);
-            s.bool(o.face_down);
-            // 708.2: written only when it isn't the plain 2/2 (earlier encodings unchanged).
-            if o.face_down && o.down_as != crate::state::FaceDown::Plain {
-                s.u8(0x46);
-                s.u8(o.down_as.code());
-                if let crate::state::FaceDown::Put(c) = o.down_as {
-                    s.u32(c.map_or(u32::MAX, |c| c.0));
-                }
-            }
-            if let Some(p) = o.attached_player {
-                s.u8(0x50);
-                p.canon(s);
-            }
-            // 719.3b, 702.103b: written only when set.
-            if o.prototyped || o.bestowed {
-                s.u8(0x61);
-                s.bool(o.prototyped);
-                s.bool(o.bestowed);
-            }
-            if let Some((p, t)) = o.base_pt {
-                s.u8(0x58);
-                s.i64(i64::from(p));
-                s.i64(i64::from(t));
-            }
-            // 707.8a: a token created with its back face up has no such time.
-            if o.transformed_at != 0 || (o.transformed && o.token) {
-                s.u8(0x54);
-                s.bool(o.transformed);
-                s.u64(o.transformed_at);
-            }
-            if knowledge {
-                o.known_to.canon(s);
-            }
+            object(o, s, knowledge);
         }
         s.len(c.players.len());
         for p in &c.players {
@@ -71,7 +21,10 @@ impl State {
                     id.canon(s);
                 }
             }
-            s.u8(p.lost.map_or(0, |r| r as u8 + 1));
+            match p.lost {
+                None => s.u8(0),
+                Some(r) => r.canon(s),
+            }
             s.bool(p.left);
             s.bool(p.drew_from_empty);
             s.u32(p.lands_played);
@@ -80,10 +33,11 @@ impl State {
             s.len(p.mana.len());
             for u in &p.mana {
                 s.u32(u32::from(u.color));
-                alloc::format!("{:?}", u.source).canon(s);
-                alloc::format!("{:?}", u.only).canon(s);
+                u.source.canon(s);
+                u.only.canon(s);
                 if let Some(until) = u.until {
-                    s.u8(0x54 + until as u8);
+                    s.u8(0x54);
+                    until.canon(s);
                 }
             }
             s.len(p.counters.len());
@@ -106,6 +60,11 @@ impl State {
                 id.canon(s);
             }
         }
+        // 712.11a: likewise, the tokens of that move that enter transformed.
+        if !c.enter_transformed.is_empty() {
+            s.u8(0x54);
+            c.enter_transformed.canon(s);
+        }
         c.phased.canon(s);
         if !c.phased_with.is_empty() {
             s.u8(0x5e);
@@ -116,7 +75,7 @@ impl State {
             }
         }
         s.bool(c.ending);
-        alloc::format!("{:?}", c.delayed).canon(s);
+        c.delayed.canon(s);
         s.u32(c.next_delayed);
         c.skip_combat.canon(s);
         // (Was: whether this turn's combat is skipped; kept so that earlier encodings are unchanged.)
@@ -136,81 +95,7 @@ impl State {
         s.len(c.stack_data.len());
         for (id, d) in &c.stack_data {
             id.canon(s);
-            match d.ability {
-                None => s.u8(0),
-                Some((src, i)) => {
-                    s.u8(1);
-                    src.canon(s);
-                    s.u16(i);
-                }
-            }
-            s.bool(d.watch_failed);
-            s.u32(d.x);
-            alloc::format!("{:?}", d.program).canon(s);
-            s.bool(d.flashback);
-            // 701.27g: a delayed trigger's creation, written only when set (earlier encodings unchanged).
-            if d.created != 0 {
-                s.u8(0x63);
-                s.u64(d.created);
-            }
-            // 716.3b: written only when set (earlier encodings unchanged).
-            if d.adventure {
-                s.u8(0x41);
-            }
-            if let Some(v) = &d.via {
-                s.u8(0x56);
-                v.canon(s);
-            }
-            // 601.3: written only when set (earlier encodings unchanged).
-            if let Some(v) = &d.under {
-                s.u8(0x55);
-                v.canon(s);
-            }
-            if d.spent != [0; 6] {
-                s.u8(0x4d);
-                for n in d.spent {
-                    s.u8(n);
-                }
-            }
-            // 106.3: written only when there are some.
-            if !d.optional.is_empty() {
-                s.u8(0x5c);
-                d.optional.canon(s);
-            }
-            if !d.spent_from.is_empty() {
-                s.u8(0x5a);
-                spent_from_canon(&d.spent_from, s);
-            }
-            // 118.9: written only when there are some (earlier encodings unchanged).
-            if !d.paid_with.is_empty() {
-                s.u8(0x72);
-                d.paid_with.canon(s);
-            }
-            // 709.3b: written only when set (earlier encodings unchanged).
-            if d.half != 0 {
-                s.u8(0x53);
-                s.u8(d.half);
-            }
-            // 903.8: written only when set (earlier encodings unchanged).
-            if d.tax != 0 {
-                s.u8(0x54);
-                s.u32(d.tax);
-            }
-            s.len(d.targets.len());
-            for t in &d.targets {
-                match t {
-                    None => s.u8(0),
-                    Some(TargetChoice::Object(o)) => {
-                        s.u8(1);
-                        o.canon(s);
-                    }
-                    Some(TargetChoice::Player(p)) => {
-                        s.u8(2);
-                        p.canon(s);
-                    }
-                }
-            }
-            d.env.canon(s);
+            stack_data(d, s);
         }
         s.len(c.lki.len());
         for (id, l) in &c.lki {
@@ -230,7 +115,7 @@ impl State {
                 s.u8(0x50);
                 p.canon(s);
             }
-            alloc::format!("{:?}", l.chars).canon(s);
+            l.chars.canon(s);
             // Encoded only when there are some, so earlier states keep their hashes.
             if !l.counters.is_empty() {
                 s.len(l.counters.len());
@@ -254,12 +139,13 @@ impl State {
             // 113.7a: a spell's last stack state (only for spells).
             if let Some(sp) = &l.spell {
                 s.u8(0x53);
-                alloc::format!("{sp:?}").canon(s);
+                object(&sp.0, s, knowledge);
+                stack_data(&sp.1, s);
             }
             // Written only for a permanent that was a copy, transformed, sized or face down.
             if let Some(c) = &l.copy {
                 s.u8(0x59);
-                alloc::format!("{c:?}").canon(s);
+                c.canon(s);
             }
         }
         s.len(c.effects.len());
@@ -268,7 +154,8 @@ impl State {
             s.u64(e.timestamp);
             e.ctx.this.canon(s);
             e.ctx.you.canon(s);
-            alloc::format!("{:?}{:?}", e.duration, e.rules).canon(s);
+            e.duration.canon(s);
+            e.rules.canon(s);
             s.len(e.players.len());
             for ps in &e.players {
                 ps.canon(s);
@@ -284,13 +171,13 @@ impl State {
             // Written only for a copy effect (earlier encodings unchanged).
             if let Some(c) = &e.copied {
                 s.u8(0x43);
-                alloc::format!("{c:?}").canon(s);
+                c.canon(s);
             }
             if let Some(f) = e.follows {
                 s.u8(0x46);
                 f.canon(s);
             }
-            alloc::format!("{:?}", e.grant_args).canon(s);
+            e.grant_args.canon(s);
         }
         s.u32(c.next_effect);
         s.u32(c.left_game);
@@ -381,8 +268,8 @@ impl State {
             s.u32(u32::from(t.ability));
             t.controller.canon(s);
             t.env.canon(s);
-            alloc::format!("{:?}", t.program).canon(s);
-            alloc::format!("{:?}", t.origin).canon(s);
+            t.program.canon(s);
+            t.origin.canon(s);
             // 603.7b: written only while an event is to be chosen (other states hash as before).
             if !t.among.is_empty() {
                 s.u8(0x62);
@@ -586,7 +473,10 @@ impl State {
         }
         s.u32(c.turn_number);
         c.active.canon(s);
-        s.u8(c.step.map_or(0, |st| st as u8 + 1));
+        match c.step {
+            None => s.u8(0),
+            Some(st) => st.canon(s),
+        }
         c.starting.canon(s);
         match &c.combat {
             None => s.u8(0),
@@ -627,7 +517,7 @@ impl State {
             s.len(c.entered_as.len());
             for (o, ch) in &c.entered_as {
                 o.canon(s);
-                alloc::format!("{ch:?}").canon(s);
+                ch.canon(s);
             }
         }
         if !c.history.is_empty() {
@@ -635,8 +525,12 @@ impl State {
             s.len(c.history.len());
             for (e, w) in &c.history {
                 s.u64(*e);
-                alloc::format!("{w:?}").canon(s);
+                w.canon(s);
             }
+            // 608.2i: the events that began the last turn and this one: what history keeps at the next
+            // turn. With no history they decide nothing (every later event comes after both).
+            s.u64(c.turn_marks.0);
+            s.u64(c.turn_marks.1);
         }
         c.rng.canon(s);
         s.u64(c.next_timestamp);
@@ -652,6 +546,140 @@ impl State {
     }
 }
 
+/// An object (and, with `knowledge`, who knows which card it is).
+fn object(o: &Object, s: &mut impl Sink, knowledge: bool) {
+    o.card.canon(s);
+    s.u32(o.instance);
+    o.owner.canon(s);
+    o.controller.canon(s);
+    o.zone.canon(s);
+    s.bool(o.tapped);
+    s.u32(o.damage);
+    s.u64(o.timestamp);
+    s.u32(o.control_turn);
+    o.attached.canon(s);
+    s.len(o.counters.len());
+    for (k, n) in &o.counters {
+        k.canon(s);
+        s.u32(*n);
+    }
+    s.bool(o.token);
+    s.bool(o.emblem);
+    s.bool(o.deathtouched);
+    s.bool(o.face_down);
+    // 708.2: written only when it isn't the plain 2/2 (earlier encodings unchanged).
+    if o.face_down && o.down_as != crate::state::FaceDown::Plain {
+        s.u8(0x46);
+        s.u8(o.down_as.code());
+        if let crate::state::FaceDown::Put(c) = o.down_as {
+            s.u32(c.map_or(u32::MAX, |c| c.0));
+        }
+    }
+    if let Some(p) = o.attached_player {
+        s.u8(0x50);
+        p.canon(s);
+    }
+    // 719.3b, 702.103b: written only when set.
+    if o.prototyped || o.bestowed {
+        s.u8(0x61);
+        s.bool(o.prototyped);
+        s.bool(o.bestowed);
+    }
+    if let Some((p, t)) = o.base_pt {
+        s.u8(0x58);
+        s.i64(i64::from(p));
+        s.i64(i64::from(t));
+    }
+    // 707.8a: a token created with its back face up has no such time.
+    if o.transformed_at != 0 || (o.transformed && o.token) {
+        s.u8(0x54);
+        s.bool(o.transformed);
+        s.u64(o.transformed_at);
+    }
+    if knowledge {
+        o.known_to.canon(s);
+    }
+}
+
+/// What a spell or ability on the stack carries besides its card.
+fn stack_data(d: &StackData, s: &mut impl Sink) {
+    match d.ability {
+        None => s.u8(0),
+        Some((src, i)) => {
+            s.u8(1);
+            src.canon(s);
+            s.u16(i);
+        }
+    }
+    s.bool(d.watch_failed);
+    s.u32(d.x);
+    d.program.canon(s);
+    s.bool(d.flashback);
+    // 701.27g: a delayed trigger's creation, written only when set (earlier encodings unchanged).
+    if d.created != 0 {
+        s.u8(0x63);
+        s.u64(d.created);
+    }
+    // 716.3b: written only when set (earlier encodings unchanged).
+    if d.adventure {
+        s.u8(0x41);
+    }
+    if let Some(v) = &d.via {
+        s.u8(0x56);
+        v.canon(s);
+    }
+    // 601.3: written only when set (earlier encodings unchanged).
+    if let Some(v) = &d.under {
+        s.u8(0x55);
+        v.canon(s);
+    }
+    if d.spent != [0; 6] {
+        s.u8(0x4d);
+        for n in d.spent {
+            s.u8(n);
+        }
+    }
+    // 106.3: written only when there are some.
+    if !d.optional.is_empty() {
+        s.u8(0x5c);
+        d.optional.canon(s);
+    }
+    if !d.spent_from.is_empty() {
+        s.u8(0x5a);
+        spent_from_canon(&d.spent_from, s);
+    }
+    // 118.9: written only when there are some (earlier encodings unchanged).
+    if !d.paid_with.is_empty() {
+        s.u8(0x72);
+        d.paid_with.canon(s);
+    }
+    // 709.3b: written only when set (earlier encodings unchanged).
+    if d.half != 0 {
+        s.u8(0x53);
+        s.u8(d.half);
+    }
+    // 903.8: written only when set (earlier encodings unchanged).
+    if d.tax != 0 {
+        s.u8(0x54);
+        s.u32(d.tax);
+    }
+    s.len(d.targets.len());
+    for t in &d.targets {
+        match t {
+            None => s.u8(0),
+            Some(TargetChoice::Object(o)) => {
+                s.u8(1);
+                o.canon(s);
+            }
+            Some(TargetChoice::Player(p)) => {
+                s.u8(2);
+                p.canon(s);
+            }
+        }
+    }
+    d.env.canon(s);
+}
+
 /// 106.3: units of mana spent with their sources.
 fn spent_from_canon(from: &[(u8, super::ManaSource)], s: &mut impl Sink) {
     s.len(from.len());
@@ -659,6 +687,8 @@ fn spent_from_canon(from: &[(u8, super::ManaSource)], s: &mut impl Sink) {
         s.u8(*c);
         src.object.canon(s);
         s.u8(u8::from(src.permanent));
-        alloc::format!("{:?}{:?}{:?}", src.types, src.supertypes, src.subtypes).canon(s);
+        src.types.canon(s);
+        src.supertypes.canon(s);
+        src.subtypes.canon(s);
     }
 }

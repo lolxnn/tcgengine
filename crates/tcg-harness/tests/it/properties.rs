@@ -255,5 +255,8 @@ fn golden_hash_is_pinned() {
     // Re-pinned 2026-11-23: each player's most recent turn is recorded (302.6, summoning
     // sickness); the previous hash returns without that field. Again: the permanents that
     // entered this turn, as they entered (608.2h); the previous hash returns without them.
-    assert_eq!(hex, "e2172e3c289268cab3a53a9a692a06ca", "if intentional, re-pin here and nowhere else");
+    // Re-pinned 2026-12-18: compound values hash by their derived encoding instead of their Debug
+    // text, and the hashes were completed (engine.state.designed). The game is unchanged: 80 random
+    // games' event logs are identical but for a granted ability's identity number.
+    assert_eq!(hex, "115736c2c9421756561bd41af58a376d", "if intentional, re-pin here and nowhere else");
 }

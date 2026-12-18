@@ -40,6 +40,42 @@ pub enum Zone {
     Staging,
 }
 
+/// An explicit tag per zone (arch: engine.state.encoding), never the discriminant.
+impl Canon for Zone {
+    fn canon<S: Sink>(&self, s: &mut S) {
+        s.u8(match self {
+            Zone::Library => 0,
+            Zone::Hand => 1,
+            Zone::Battlefield => 2,
+            Zone::Graveyard => 3,
+            Zone::Stack => 4,
+            Zone::Exile => 5,
+            Zone::Command => 6,
+            Zone::Staging => 7,
+        });
+    }
+}
+
+/// An explicit tag per step, from 1 (0 is "no step" in the state's encoding).
+impl Canon for Step {
+    fn canon<S: Sink>(&self, s: &mut S) {
+        s.u8(match self {
+            Step::Untap => 1,
+            Step::Upkeep => 2,
+            Step::Draw => 3,
+            Step::PrecombatMain => 4,
+            Step::BeginningOfCombat => 5,
+            Step::DeclareAttackers => 6,
+            Step::DeclareBlockers => 7,
+            Step::CombatDamage => 8,
+            Step::EndOfCombat => 9,
+            Step::PostcombatMain => 10,
+            Step::End => 11,
+            Step::Cleanup => 12,
+        });
+    }
+}
+
 impl Zone {
     /// 400.2
     pub fn is_public(self) -> bool {
@@ -266,7 +302,7 @@ impl PendingTrigger {
 }
 
 /// 603.7: a delayed triggered ability waiting for its event.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, tcg_derive::Canon)]
 pub(crate) struct DelayedTrigger {
     pub id: u32,
     pub source: ObjectId,
@@ -322,7 +358,7 @@ pub(crate) struct RecordedEffect {
 /// 707.2, 707.8a: what a token that copies an object is created from: the definition, the face
 /// that's up, a token's own power and toughness (111.3), and either the exceptions it was itself
 /// copied with or, for an object that is a copy or face down, its copiable values.
-#[derive(Clone, PartialEq, Eq, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Debug, Default, tcg_derive::Canon)]
 pub(crate) struct CopySource {
     pub card: CardId,
     pub transformed: bool,
@@ -333,7 +369,7 @@ pub(crate) struct CopySource {
 
 /// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
 /// source matches it, evaluated for the mana ability's source and controller.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, tcg_derive::Canon)]
 pub struct Restriction {
     pub only: tcg_ir::Pred,
     pub this: ObjectId,
@@ -348,7 +384,7 @@ pub struct Restriction {
 
 /// 106.3: what produced a unit of mana (a spell, or an ability's source), as it was then: what
 /// "spend only mana produced by …", snow mana (107.4h) and "mana from a Treasure" look at.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, tcg_derive::Canon)]
 pub struct ManaSource {
     pub object: ObjectId,
     /// 109.2: a permanent on the battlefield then (a creature, not a creature card in a hand).
@@ -616,7 +652,7 @@ pub(crate) struct Core {
     outcome: Option<Outcome>,
 }
 
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug, tcg_derive::Canon)]
 pub(crate) struct Witness {
     pub id: ObjectId,
     pub chars: alloc::sync::Arc<crate::chars::Chars>,

@@ -42,7 +42,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/arena.rs`** (169 lines): Generational arena (arch: engine.foundations.arena).
   - types: `Id`, `Slot`, `Arena`
   - fns: `canon`, `default`, `new`, `len`, `is_empty`, `insert`, `get`, `get_mut`, `contains`, `remove`, `iter`, `ids_are_never_reused`, `free_slots_are_reused_last_freed_first_and_iteration_is_in_slot_order`, `exhausted_generation_retires_the_slot`
-- **`src/canon.rs`** (170 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (arch: engine.foundations.canon).
+- **`src/canon.rs`** (175 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (arch: engine.foundations.canon).
   - types: `Sink`, `Canon`
   - fns: `bytes`, `u8`, `u16`, `u32`, `u64`, `u128`, `i32`, `i64`, `bool`, `len`, `str`, `tag`, `ty`, `canon`, `enc`, `fixed_little_endian_widths`
 - **`src/lib.rs`** (28 lines): Deterministic foundations of the engine (arch: principles.determinism, engine.foundations).
@@ -172,7 +172,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/chars/layers.rs`** (512 lines): What each modification does in its layer (613.1-613.4), and counters' effects on power, toughness and keywords (122.1a, 613.4c).
   - types: `Find`
   - fns: `pt_reader`, `pt_amounts`, `counters_give_statics`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `layer_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `pt_counter`
-- **`src/chars/mod.rs`** (477 lines): Characteristics and the projection (P5; arch: engine.chars.projection, engine.chars.layers).
+- **`src/chars/mod.rs`** (488 lines): Characteristics and the projection (P5; arch: engine.chars.projection, engine.chars.layers).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `AbilityCostRule`, `Activation`, `RuleKey`, `EventRule`, `Pass`, `Inst`, `Partial`, `CharsMap`, `Hyp`
   - fns: `printed`, `ident`, `is_keyword`, `is`, `intrinsic_mana`, `has`, `effect`, `mana_source`, `chars`, `chars_as_cast`, `creatures`, `with_projection`, `projection_now`, `chars_or_lki`, `zones_in`
 - **`src/chars/project.rs`** (527 lines): Computing the projection (613): the continuous effects instantiated from static abilities and recorded effects, ordered by dependency and timestamp, and applied layer by layer.
@@ -189,9 +189,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `day_night_card`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `nameable`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `ability_resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `is_keyword_holder`, `holds_keyword_kind`, `blank`, `keyword_holder`, `draw_abilities`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `unfolded`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `unwrap_counters`, `token_defs`, `grows_mana`, `kinds_looked_back_at`, `day_night`, `card`, `token`, `binds`, `expr`, `mana`, `mana_cost`, `verb`, `pattern`, `ability`
 - **`src/events/damage.rs`** (99 lines): The results of damage (120.3): the events a damage event adds to its batch.
   - fns: `damage_results`
-- **`src/events/mod.rs`** (888 lines): Events: the only way the game changes (arch: engine.events).
+- **`src/events/mod.rs`** (902 lines): Events: the only way the game changes (arch: engine.events).
   - types: `Position`, `Cause`, `LossReason`, `DamageTarget`, `CopyOrigin`, `CopyExcept`, `Event`, `EventEnv`, `Visibility`, `LogEntry`
-  - fns: `of`, `is_discard`, `is_destruction`, `token_count`, `canon`, `visible_to`
+  - fns: `of`, `is_discard`, `is_destruction`, `canon`, `token_count`, `visible_to`
 - **`src/events/modify.rs`** (455 lines): Applying a replacement to an event: rewriting it, a shield's use (615.7), an `instead` program and the events that join the replaced one's batch (614.1a, 614.5).
   - fns: `replace_first`, `apply_shield`, `enters_attacking`, `join_attack`, `join_replaced`, `additional_effect`
 - **`src/events/propose.rs`** (906 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (arch: engine.events.propose, step 1), then applied.
@@ -275,7 +275,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `zone_in_set`, `pattern_matches`
 - **`src/protocol.rs`** (290 lines): The decision protocol (arch: engine.api.protocol): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/setup.rs`** (166 lines): Game setup and limits (arch: engine.api.setup, engine.api.limits).
+- **`src/setup.rs`** (172 lines): Game setup and limits (arch: engine.api.setup, engine.api.limits).
   - types: `Limit`, `Limits`, `PlayerSetup`, `AttackOption`, `Options`, `CommanderOptions`, `Setup`, `SetupError`
   - fns: `default`, `deck`, `canon`
 - **`src/state/access.rs`** (864 lines): Reading the state: zones, objects, players, the stack, last known information (608.2h), and scopes (a batch's changes, committed or rolled back as one).
@@ -312,11 +312,11 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/state/check.rs`** (412 lines): The runtime invariants that read the state's own fields (step 6; `crate::invariants`): zones and cards (invariant 1), player references (3), follows (4), and checked mode's …
   - types: `Checks`, `SbaPass`
   - fns: `seal_setup`, `set_checked`, `checked`, `found`, `take_found`, `take_capture_flags`, `new_turn_seen`, `sba_pass`, `sba_reset`, `tokens_elsewhere`, `follow`, `batch_of`, `move_batch`, `follow_hop`, `verify_entering`, `note_capture`, `verify_follow`, `check_zones`, `check_player_refs`
-- **`src/state/encode.rs`** (665 lines): The canonical encoding of the state (P3, P4): what the state hash and snapshots are computed from; every field that matters is in it, in a fixed order.
-  - fns: `encode`, `spent_from_canon`
-- **`src/state/mod.rs`** (640 lines): Base game state (arch: engine.state-and-events) and its only writer, [`State::apply`] (P6).
+- **`src/state/encode.rs`** (695 lines): The canonical encoding of the state (P3, P4): what the state hash and snapshots are computed from; every field that matters is in it, in a fixed order.
+  - fns: `encode`, `object`, `stack_data`, `spent_from_canon`
+- **`src/state/mod.rs`** (676 lines): Base game state (arch: engine.state-and-events) and its only writer, [`State::apply`] (P6).
   - types: `Zone`, `DayNight`, `Step`, `Object`, `StackData`, `FaceDown`, `PendingTrigger`, `DelayedTrigger`, `RecordedEffect`, `CopySource`, `Restriction`, `ManaSource`, `ManaUnit`, `Lki`, `Player`, `Combat`, `Core`, `Witness`, `State`
-  - fns: `is_public`, `starts_phase`, `is_main`, `ward`, `by_mana_cost`, `entering`, `code`, `event_object`, `pool`
+  - fns: `canon`, `is_public`, `starts_phase`, `is_main`, `ward`, `by_mana_cost`, `entering`, `code`, `event_object`, `pool`
 - **`src/stats.rs`** (41 lines): Work counters for instrumentation: how often the expensive operations run.
   - types: `Counter`
   - fns: `new`, `bump`, `get`, `default`, `snapshot`
@@ -338,7 +338,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `triggerable`, `every_triggerable_kind_can_match`
 - **`src/triggers/stack.rs`** (85 lines): Putting pending triggered abilities on the stack (603.3): APNAP order, each player ordering their own (603.3b).
   - fns: `step_name`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`
-- **`src/value.rs`** (174 lines): Runtime values of program bindings (arch: language.ir.bindings).
+- **`src/value.rs`** (179 lines): Runtime values of program bindings (arch: language.ir.bindings).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`
 - **`src/view.rs`** (172 lines): Per-audience views (P8, arch: engine.api.views): what an audience may know, and nothing more.

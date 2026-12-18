@@ -236,18 +236,20 @@ constant (`s.bool(false)`).
 
 Traps:
 
-- **Debug text is part of the hash.** Many compound values (`delayed`, `Lki::chars`, `RecordedEffect::rules`/`duration`,
-  `Chars`, `ManaSource`, restrictions, trigger programs) are encoded as `format!("{:?}", ...)`. Changing a `Debug`
-  derive, a field's name or order, or an IR type's shape in `tcg-ir` changes every hash that includes that value.
-  That is a change to the golden hashes, not a refactor.
+- **Compound values encode by `derive(Canon)`.** IR values (programs, rules, durations, predicates, costs) and the
+  kernel's compound ones (`Chars`, `ManaSource`, `Restriction`, `DelayedTrigger`, `Witness`, `CopySource`,
+  `TriggerOrigin`) are written by their derived encoding (`tcg-derive`: a variant by its name, fields in order), never
+  their `Debug` text. Renaming a variant or a field's type, or reordering fields, changes every hash with that value
+  in it: a re-pin, not a refactor (`verification.golden`).
 - **Tag bytes are positional.** The same tag value (`0x54`, `0x59`, ...) is used for different fields in different
   places; a tag is only unique where it is read. Insert a new conditional block *after* the fields that exist and give
   it a tag unused at that spot.
-- **Some enums encode by discriminant** (`Zone as u8`, `Step as u8 + 1`, `LossReason as u8 + 1`, with an explicit
-  `CommanderDamage = 5`), against the rule in `canon.rs`. Reordering `Zone` or `Step` changes hashes.
+- **Hot enums have explicit tags**: `Zone`, `Step` (from 1: 0 is no step) and `LossReason` (from 1: 0 is not lost)
+  write a number from a `match` in their `Canon` impl, never the discriminant; reordering them changes nothing.
 - **What is not encoded** (all derivable or transient): `RecordedEffect::source_card` ("follows from the source"),
-  `enter_transformed`, `turn_marks`, `State::{log, scopes, revealed, limits, checks}`. A field that affects rules and is
-  in none of these lists but also not in `encode` is a determinism bug waiting for a desync.
+  `State::{log, scopes, revealed, limits, checks}`. `turn_marks` is written with the history, the only thing it
+  decides; `enter_transformed` when not empty. A field that affects rules and is in none of these lists but also not in
+  `encode` is a determinism bug waiting for a desync.
 - `known_to` is in `full_hash` only; `Pcg64`, the four counters (`next_timestamp`, `next_event`, `next_batch`,
   `next_instance`) and the outcome are always in.
 
@@ -566,14 +568,16 @@ and then folded into the section it changes, which loses its trap.
   color identity and `mentions_x` (`tcg_ir::Visit`, `language.normal.bindings`) and the hygiene check (`Sink::str`),
   folded into their sections; then for the interpreter's read (`exec.rs` `per_object`, a `Visitor`: the text search
   missed an `It` printed last in a struct, `It }`), `tcg verify stale` (`Sink::tag`, `Sink::ty`) and the prelude hash's
-  parameter types. Still to build: the state hash's compound values with the hashed `grant_args`, in the commit that
-  completes the hashes (next item), so that the golden hashes are re-baselined once.
+  parameter types; then for the state hash's compound values, the hashed `grant_args` and a granted ability's identity
+  (`AbilityInst::ident`, which hashed its provenance's `Debug` text), with the next item. **Built** in full.
 - **Rollback follows 734.1.** A rolled-back action that shuffled a library, moved cards to one, or moved cards from one to a
   zone other than the stack, keeps the
   generator's state and the library's order (and what was revealed, as now).
 - **The hashes are completed once.** `Setup::canon` writes every field (exile, scenario) with tags unique at their place;
   `Zone`, `Step`, `LossReason` get explicit tags; `enter_transformed` and `turn_marks` are encoded or stated derivable.
-  The golden hashes are re-baselined once, in that commit.
+  The golden hashes are re-baselined once, in that commit. **Built 2026-12-18**, with the item above, folded into
+  `engine.state.encoding` (`Setup::canon` had no caller, so it writes every field plainly, in order); the golden hash
+  re-pinned once, the games unchanged (80 random games' event logs identical before and after).
 - **"Every write of a rules fact is an event."** The principle as written in `engine.events.writer` stands: deterministic
   bookkeeping may write `Core` directly, and its list is closed. The `State::apply` doc comment is corrected to say so.
 - **One computation of a spell's total cost** (601.2f), shared by the offer check and casting (`engine.casting.*`).

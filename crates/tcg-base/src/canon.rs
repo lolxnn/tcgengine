@@ -129,12 +129,17 @@ impl<T: Canon, const N: usize> Canon for [T; N] {
     }
 }
 
-impl<A: Canon, B: Canon> Canon for (A, B) {
-    fn canon<S: Sink>(&self, s: &mut S) {
-        self.0.canon(s);
-        self.1.canon(s);
-    }
+/// A tuple: its items in order, nothing else (the type fixes how many).
+macro_rules! canon_tuple {
+    ($(($($t:ident $i:tt),+))*) => {$(
+        impl<$($t: Canon),+> Canon for ($($t,)+) {
+            fn canon<S: Sink>(&self, s: &mut S) {
+                $(self.$i.canon(s);)+
+            }
+        }
+    )*};
 }
+canon_tuple!((A 0, B 1) (A 0, B 1, C 2) (A 0, B 1, C 2, D 3) (A 0, B 1, C 2, D 3, E 4));
 
 impl Canon for crate::Pcg64 {
     fn canon<S: Sink>(&self, s: &mut S) {

@@ -138,14 +138,13 @@ impl Canon for Value {
                     }
                 }
             }
-            // Through its derived `Debug` text, like programs in `CardDef::canon`.
             Value::Pred(p) => {
                 s.u8(10);
-                alloc::format!("{p:?}").canon(s);
+                p.canon(s);
             }
             Value::Cost(c) => {
                 s.u8(11);
-                alloc::format!("{c:?}").canon(s);
+                c.canon(s);
             }
             Value::Votes(v) => {
                 s.u8(12);
@@ -156,6 +155,12 @@ impl Canon for Value {
                 }
             }
         }
+    }
+}
+
+impl Canon for crate::protocol::TargetChoice {
+    fn canon<S: Sink>(&self, s: &mut S) {
+        canon_target(self, s);
     }
 }
 

@@ -135,6 +135,7 @@ pub enum SetupError {
     Commander(alloc::string::String),
 }
 
+/// Every field, in declaration order (arch: engine.state.encoding).
 impl Canon for Setup {
     fn canon<S: Sink>(&self, s: &mut S) {
         s.len(self.players.len());
@@ -143,23 +144,28 @@ impl Canon for Setup {
             p.battlefield.canon(s);
             p.hand.canon(s);
             p.graveyard.canon(s);
-            // Written only when there are some (earlier encodings unchanged).
-            if !p.commanders.is_empty() {
-                s.u8(0x43);
-                p.commanders.canon(s);
-            }
+            p.exile.canon(s);
+            p.commanders.canon(s);
         }
         s.u64(self.seed);
         s.u32(self.limits.max_objects);
         s.i64(self.limits.max_magnitude);
         s.u32(self.limits.max_batches_per_turn);
         s.u32(self.limits.max_turns);
-        s.u8(self.options.attack as u8);
-        if let Some(c) = &self.options.commander {
-            s.u8(0x43);
-            s.i64(c.starting_life);
-            s.u32(c.commander_damage.unwrap_or(0));
-            s.bool(c.check_decks);
+        s.u8(match self.options.attack {
+            AttackOption::Multiple => 0,
+            AttackOption::Left => 1,
+            AttackOption::Right => 2,
+        });
+        match &self.options.commander {
+            None => s.u8(0),
+            Some(c) => {
+                s.u8(1);
+                s.i64(c.starting_life);
+                c.commander_damage.canon(s);
+                s.bool(c.check_decks);
+            }
         }
+        s.bool(self.options.scenario);
     }
 }

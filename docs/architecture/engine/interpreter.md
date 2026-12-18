@@ -125,7 +125,7 @@ error. The compiler checks types (`language.*`), so the interpreter treats a mis
 
 `Value` implements `Canon` (the stable encoding used for state hashes, `engine.state.encoding`); every new variant needs
 a tag there, and golden hashes change if an existing tag's encoding does. `Pred` and `Cost` values hash through their
-derived `Debug` text.
+derived encoding (`derive(Canon)`).
 
 ### Bindings and scope {#engine.interp.scope}
 

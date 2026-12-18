@@ -10,7 +10,7 @@ use crate::setup::Limit;
 /// What a triggered ability that isn't one of its card's own abilities comes from: the ability
 /// that created a delayed trigger (603.7: "at the beginning of the next end step, …"), or a
 /// keyword defined as a triggered ability (702.91a battle cry).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, Hash, Debug, tcg_derive::Canon)]
 pub enum TriggerOrigin {
     Ability(u16),
     Keyword(alloc::string::String),
