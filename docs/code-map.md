@@ -42,9 +42,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/arena.rs`** (169 lines): Generational arena (arch: engine.foundations.arena).
   - types: `Id`, `Slot`, `Arena`
   - fns: `canon`, `default`, `new`, `len`, `is_empty`, `insert`, `get`, `get_mut`, `contains`, `remove`, `iter`, `ids_are_never_reused`, `free_slots_are_reused_last_freed_first_and_iteration_is_in_slot_order`, `exhausted_generation_retires_the_slot`
-- **`src/canon.rs`** (164 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (arch: engine.foundations.canon).
+- **`src/canon.rs`** (170 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (arch: engine.foundations.canon).
   - types: `Sink`, `Canon`
-  - fns: `bytes`, `u8`, `u16`, `u32`, `u64`, `u128`, `i32`, `i64`, `bool`, `len`, `str`, `canon`, `enc`, `fixed_little_endian_widths`
+  - fns: `bytes`, `u8`, `u16`, `u32`, `u64`, `u128`, `i32`, `i64`, `bool`, `len`, `str`, `tag`, `ty`, `canon`, `enc`, `fixed_little_endian_widths`
 - **`src/lib.rs`** (28 lines): Deterministic foundations of the engine (arch: principles.determinism, engine.foundations).
 - **`src/rng.rs`** (128 lines): PCG64: the PCG XSL-RR 128/64 generator of pcg-c (`pcg_setseq_128_xsl_rr_64`).
   - types: `Pcg64`
@@ -59,8 +59,8 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `run`, `main`
 - **`src/main.rs`** (707 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `printed_value`, `flag`, `main`
-- **`src/verify.rs`** (916 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
-  - types: `Row`, `Ctx`
+- **`src/verify.rs`** (910 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
+  - types: `Row`, `Ctx`, `Names`
   - fns: `col`, `invalid`, `read_record`, `latest`, `field`, `write_run`, `today`, `git`, `new`, `compile`, `hash`, `row`, `card_files`, `corpus`, `about`, `stem`, `names`, `add`, `opt`, `positional`, `main`, `record`, `gate_now`, `gate`, `subject`, `changed_rows`, `scenarios`, `strings`, `xmage`, `variants`, `stale`, `drafted_is_empty_or_fragarach_at_a_commit_with_a_tier`, `files_of_13_and_14_columns_both_read`
 
 ### tcg-cr
@@ -74,7 +74,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-derive
 
-- **`src/lib.rs`** (154 lines): `#[derive(Canon)]`: the stable encoding of a type (`tcg_base::Canon`; master plan step 4, `docs/reports/2026-12-02-step-4-record-proposal.md` §2).
+- **`src/lib.rs`** (158 lines): `#[derive(Canon)]`: the stable encoding of a type (`tcg_base::Canon`; master plan step 4, `docs/reports/2026-12-02-step-4-record-proposal.md` §2).
   - types: `Attrs`
   - fns: `derive_canon`, `attrs`, `body`, `expand`
 
@@ -220,7 +220,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/exec.rs`** (1293 lines): Running a program (arch: engine.interp.statements): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did …
+- **`src/interp/exec.rs`** (1300 lines): Running a program (arch: engine.interp.statements): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did …
   - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `choosable`, `among_ok`, `among_alone`, `name_or_last`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `effect_event`, `grant_args_now`
 - **`src/interp/expressions/casting.rs`** (51 lines): Expressions (arch: engine.interp.expressions): Casting and payment: the mana spent, the costs paid, kicker.
   - fns: `eval_casting`
@@ -369,9 +369,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `expr_values`
 - **`src/compile/expressions/votes.rs`** (86 lines): Expressions (arch: language.ir.families): Votes and designations: votes, the monarch, the city's blessing, day and night.
   - fns: `expr_votes`
-- **`src/compile/mod.rs`** (1224 lines): Forms → IR v2 (arch: language.ir.card-file, language.ir.families), with prelude expansion and static checks (arch: language.compiler.checks): types, binding scope, totality (no …
+- **`src/compile/mod.rs`** (1244 lines): Forms → IR v2 (arch: language.ir.card-file, language.ir.families), with prelude expansion and static checks (arch: language.compiler.checks): types, binding scope, totality (no …
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`, `Finds`
-  - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
+  - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `name`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
 - **`src/compile/modifications/abilities.rs`** (124 lines): Modifications (arch: language.ir.families): Abilities: layer 6 (613.1f).
   - fns: `modification_abilities`
 - **`src/compile/modifications/combat.rs`** (152 lines): Modifications (arch: language.ir.families): Combat rules: attacking and blocking (508, 509).
@@ -393,7 +393,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `head_is`, `pattern`
 - **`src/compile/predicates.rs`** (428 lines): Predicates (arch: language.ir.families): conditions on objects and players.
   - fns: `zoned`, `has_pred`, `cmp`, `pred_opt`, `pred`, `source_pred`, `ok`
-- **`src/compile/prelude.rs`** (324 lines): The prelude (arch: language.prelude): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
+- **`src/compile/prelude.rs`** (323 lines): The prelude (arch: language.prelude): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `version`, `is_keyword`, `keyword_params`, `keyword_cost_activated_only`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
 - **`src/compile/rules.rs`** (587 lines): Rules of a static ability or an effect (arch: language.ir.families): `affect`, `replace`, `prevent`, cost changes and the rest.
   - fns: `spells_have_rules`, `rule`, `cause_checked`

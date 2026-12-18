@@ -129,8 +129,7 @@ impl Prelude {
             h.len(params.len());
             for (p, ty) in params {
                 p.canon(&mut h);
-                // A fieldless enum: its `Debug` text is its variant's name.
-                format!("{ty:?}").canon(&mut h);
+                ty.name().canon(&mut h);
             }
             h.len(body.len());
             body.iter().for_each(|b| sx(b, &mut h));

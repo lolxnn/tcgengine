@@ -262,7 +262,8 @@ write rows only when a result or a hash changed, so the record stays small.
 
 **Stale.** A row is stale when the card's hash is no longer the one it was written for: its evidence is about text that is
 gone. For blind and audit rows, which depend on the kernel too, `stale` also ranks by "kernel-touched" commits since, an
-approximation (it compares the identifiers a commit changed with the forms the card uses) and "a ranking for re-audit,
+approximation (it compares the identifiers a commit changed with the forms the card uses: the IR types and variants
+its definition is made of, read from its stable encoding, `Sink::tag` and `Sink::ty`) and "a ranking for re-audit,
 not a verdict".
 
 **Blind check workspace** (`scripts/blind-workspace.py`, `scripts/sample-unchecked.py`, `scripts/census-blind.py`): a git
@@ -273,8 +274,6 @@ cannot find what it converts (three leaks in the first audit were searches outsi
 Traps:
 
 - The record covers `.card` files. A vanilla or basic card read from `cards/raw` has no file, hash or row.
-- `verify.rs` computes "forms a card uses" for `stale` from the `Debug` text of the compiled card (`variants`), a case
-  of the Debug-text trap of `engine.state.designed` ("no meaning read from Debug text").
 - A change to the compiler that changes the IR of many cards makes many gate rows at once. That is correct: the cards did
   change.
 

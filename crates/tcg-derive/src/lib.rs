@@ -4,7 +4,9 @@
 //! What a value encodes to depends on what it means, never on how Rust lays it out:
 //! - an enum's variant is tagged by its **name** (a `str`: `u32` length, UTF-8 bytes), never its
 //!   position, so adding, removing or reordering other variants changes nothing; renaming one
-//!   changes its tag (`#[canon(name = "Old")]` keeps the old one);
+//!   changes its tag (`#[canon(name = "Old")]` keeps the old one). The tag goes through `Sink::tag`
+//!   and a struct names itself to `Sink::ty` (which writes nothing), so a sink can read which types
+//!   and variants a value is made of;
 //! - a struct's fields, or a variant's, are written in declaration order, each by its own `Canon`;
 //! - a field marked `#[canon(added)]` (one added after values were hashed) is written only when it
 //!   isn't its type's `Default`, as `1u8`, its name, its value; so every value that doesn't use it
@@ -115,7 +117,9 @@ fn expand(input: DeriveInput) -> Result<Tokens, Error> {
     let code = match &input.data {
         Data::Struct(d) => {
             let (pat, stmts) = body(&d.fields)?;
+            let type_name = name.to_string();
             quote! {
+                ::tcg_base::Sink::ty(s, #type_name);
                 #[allow(unused_variables)]
                 let #name #pat = self;
                 #stmts
@@ -130,7 +134,7 @@ fn expand(input: DeriveInput) -> Result<Tokens, Error> {
                 let vi: &Ident = &v.ident;
                 arms.push(quote! {
                     #name::#vi #pat => {
-                        ::tcg_base::Canon::canon(#tag, s);
+                        ::tcg_base::Sink::tag(s, #tag);
                         #stmts
                     }
                 });

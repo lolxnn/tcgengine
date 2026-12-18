@@ -44,6 +44,12 @@ pub trait Sink {
         self.len(x.len());
         self.bytes(x.as_bytes());
     }
+    /// An enum variant's tag (`derive(Canon)`): written as its name.
+    fn tag(&mut self, name: &str) {
+        self.str(name);
+    }
+    /// A struct's name (`derive(Canon)`), before its fields: nothing is written.
+    fn ty(&mut self, _name: &str) {}
 }
 
 impl Sink for Vec<u8> {

@@ -44,6 +44,11 @@ widths; lengths as `u32` (`Sink::len`, which panics beyond `u32`); `Option` as a
 length; collections in their stored order (so the *callers* keep them in a canonical order). An enum encodes with a tag
 byte "chosen by the implementer, never the Rust discriminant layout": see the trap in `engine.state.encoding`.
 
+A sink can also read a value instead of hashing it, through three hooks whose defaults write exactly the bytes above:
+`str` (every string), `tag` (a `derive(Canon)` variant's name, written as a string) and `ty` (a derived struct's name,
+written as nothing). The hygiene check reads the strings (`language.prelude.hygiene`); `tcg verify stale` reads the
+types and variants a card is made of (`cards.verify`).
+
 ### The random generator {#engine.foundations.rng}
 
 Status: **Built**: `rng.rs`.
@@ -559,8 +564,10 @@ and then folded into the section it changes, which loses its trap.
   (`variants.commander.identity`), the hashed `grant_args`, and the forms `tcg verify stale` finds a card uses
   (`cards.verify`). After it, a `Debug` change moves nothing. **Built 2026-12-18** for the database's derived facts, the
   color identity and `mentions_x` (`tcg_ir::Visit`, `language.normal.bindings`) and the hygiene check (`Sink::str`),
-  folded into their sections; still to build: the state hash's compound values, the interpreter's reads (`exec.rs`
-  `per_object`, which misses an `It` printed last in a struct, `It }`), the hashed `grant_args`, `tcg verify stale`.
+  folded into their sections; then for the interpreter's read (`exec.rs` `per_object`, a `Visitor`: the text search
+  missed an `It` printed last in a struct, `It }`), `tcg verify stale` (`Sink::tag`, `Sink::ty`) and the prelude hash's
+  parameter types. Still to build: the state hash's compound values with the hashed `grant_args`, in the commit that
+  completes the hashes (next item), so that the golden hashes are re-baselined once.
 - **Rollback follows 734.1.** A rolled-back action that shuffled a library, moved cards to one, or moved cards from one to a
   zone other than the stack, keeps the
   generator's state and the library's order (and what was revealed, as now).

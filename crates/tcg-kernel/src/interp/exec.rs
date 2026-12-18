@@ -1194,8 +1194,15 @@ impl Game {
         // census g2 (Aspect of Hydra's X followed devotion). A granted CDA stays live.
         // An expression reading the affected object (`it`) is per object: left live.
         let per_object = |e: &Expr| {
-            let t = alloc::format!("{e:?}");
-            t == "It" || t.contains("(It)") || t.contains("It,") || t.contains("It)")
+            struct ReadsIt(bool);
+            impl tcg_ir::Visitor for ReadsIt {
+                fn expr(&mut self, e: &Expr) {
+                    self.0 |= matches!(e, Expr::It);
+                }
+            }
+            let mut r = ReadsIt(false);
+            tcg_ir::Visit::visit(e, &mut r);
+            r.0
         };
         let lock = |e: &Expr| match e {
             Expr::Int(_) => e.clone(),

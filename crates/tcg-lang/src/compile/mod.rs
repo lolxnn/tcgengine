@@ -164,6 +164,26 @@ enum Ty {
     Votes,
 }
 
+impl Ty {
+    /// Its name, as the prelude hash writes it.
+    fn name(self) -> &'static str {
+        match self {
+            Ty::Int => "Int",
+            Ty::Bool => "Bool",
+            Ty::Player => "Player",
+            Ty::Players => "Players",
+            Ty::Object => "Object",
+            Ty::Objects => "Objects",
+            Ty::Target => "Target",
+            Ty::Targets => "Targets",
+            Ty::Mana => "Mana",
+            Ty::Pred => "Pred",
+            Ty::Cost => "Cost",
+            Ty::Votes => "Votes",
+        }
+    }
+}
+
 /// A keyword's argument of the type its parameter wants: a predicate is compiled as one
 /// (`Expr::PredLit`), anything else as an expression of that type.
 fn keyword_arg(a: &Sx, want: Ty, cx: &mut Cx) -> Result<Expr, Error> {

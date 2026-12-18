@@ -753,28 +753,22 @@ fn xmage() -> Result<ExitCode, String> {
     Ok(ExitCode::SUCCESS)
 }
 
-/// The IR's variant names a card's compiled text uses (its forms, as the kernel matches them).
+/// The IR's types and variants a card's compiled definition is made of (its forms, as the kernel
+/// matches them): read from its stable encoding, which names each (`Sink::tag`, `Sink::ty`).
 fn variants(defs: &[CardDef]) -> BTreeSet<String> {
-    let text = format!("{defs:?}");
-    let mut out = BTreeSet::new();
-    let mut in_str = false;
-    let mut word = String::new();
-    let mut prev = '\0';
-    for c in text.chars() {
-        if c == '"' && prev != '\\' {
-            in_str = !in_str;
+    struct Names(BTreeSet<String>);
+    impl tcg_base::Sink for Names {
+        fn bytes(&mut self, _: &[u8]) {}
+        fn tag(&mut self, name: &str) {
+            self.0.insert(name.to_string());
         }
-        if !in_str && (c.is_ascii_alphanumeric() || c == '_') {
-            word.push(c);
-        } else {
-            if word.starts_with(|w: char| w.is_ascii_uppercase()) {
-                out.insert(core::mem::take(&mut word));
-            }
-            word.clear();
+        fn ty(&mut self, name: &str) {
+            self.0.insert(name.to_string());
         }
-        prev = c;
     }
-    out
+    let mut names = Names(BTreeSet::new());
+    tcg_base::Canon::canon(defs, &mut names);
+    names.0
 }
 
 fn stale(args: &[String]) -> Result<ExitCode, String> {
