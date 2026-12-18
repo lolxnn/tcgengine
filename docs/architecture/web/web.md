@@ -216,6 +216,17 @@ Status: **Built**: `web/vite.config.ts`, `web/server.mjs`, `web/relay.mjs`, `web
   answer every other upgrade with a 400 and cut Vite's hot-reload socket, so it is `noServer`). The body limit is raised
   to 4 MB for reports. The same `attachRelay` is a Vite plugin, so `vite dev` and `preview` play online as production
   does.
+- **Cross-origin isolated** (2026-12-18; owner: the target is modern Chrome): `server.mjs` sends
+  `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`, so `crossOriginIsolated`
+  holds and `SharedArrayBuffer` exists, for wasm threads when the engine has parallel work (none today). `credentialless`,
+  not `require-corp`: card images come from `cards.scryfall.io` as plain `<img>`, fetched without cookies (Scryfall also
+  answers `Access-Control-Allow-Origin: *`). Checked in headless Chromium on `scripts/web.sh serve`: isolated, a Scryfall
+  image loads, the engine's wasm instantiates, no console error. Under `vite dev` the headers are not sent.
+- **The deployed engine is optimized in the Docker build only**: fat LTO and one codegen unit for `tcg-play`'s wasm, then
+  `wasm-opt -O3` (binaryen 132.0.0 from npm, with exactly rustc's default wasm features). Measured 2026-12-18: 5.80 MB to
+  2.90 MB (gzip 1.54 to 1.08 MB), the golden game 10.7 to 10.2 ms, the same golden hash as native, and
+  `scripts/choice-audit.mjs` (40 games, 16,000 decisions) printing the same output as the default build. The Chrome-only
+  wasm features (`simd128`, `tail-call`, `extended-const`) were measured too and left out: 0.2% faster, 10 KB smaller.
 - **Server routes** (`src/routes/api/`): `report` (bug reports, `web.reports`), `ice` (TURN credentials, `web.online.server`),
   `net` (a page's connection report). Nothing else runs on the server. `/dev/*` pages exist under `vite dev` only
   (`hooks.server.ts` answers 404 otherwise: a page's own `load` could not, since without SSR the shell is sent first).

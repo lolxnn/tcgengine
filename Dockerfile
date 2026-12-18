@@ -13,7 +13,11 @@ ARG CARGO_BUILD_JOBS
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY crates crates
-RUN cargo build --release --locked -p tcg-play --target wasm32-unknown-unknown \
+# The engine for the page is built for size and speed here only (dev builds stay incremental): fat LTO and one codegen
+# unit, then wasm-opt below. Measured 2026-12-18 on the golden game (same hash as native): 5.80 MB -> 2.90 MB
+# (gzip 1.54 -> 1.08 MB), 10.7 -> 10.2 ms a game.
+RUN CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_PROFILE_RELEASE_INCREMENTAL=false \
+    cargo build --release --locked -p tcg-play --target wasm32-unknown-unknown \
  && cargo build --release --locked -p tcg-cli
 COPY cards cards
 COPY docs/cr/cr.txt docs/cr/cr.txt
@@ -27,6 +31,10 @@ COPY web/package.json ./
 RUN npm install --no-audit --no-fund
 COPY web ./
 COPY --from=engine /src/web/src/lib/assets ./src/lib/assets/
+# binaryen's optimizer (pinned), with exactly the features rustc enables for wasm32 by default, so it adds none.
+RUN npx --yes -p binaryen@132.0.0 wasm-opt -O3 --enable-bulk-memory --enable-multivalue --enable-mutable-globals \
+      --enable-nontrapping-float-to-int --enable-reference-types --enable-sign-ext \
+      src/lib/assets/tcg_play.wasm -o src/lib/assets/tcg_play.wasm
 ENV VITE_RELAY=/relay
 # adapter-node compresses the assets itself.
 RUN npm run messages && npm run build

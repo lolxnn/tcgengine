@@ -16,6 +16,11 @@ const { handler } = await import('./build/handler.js');
 
 const server = createServer((req, res) => {
   if ((req.url ?? '').split('?')[0] === '/healthz') return res.end('ok');
+  // Cross-origin isolation (crossOriginIsolated, SharedArrayBuffer: wasm threads when the engine has parallel work).
+  // credentialless, not require-corp: card images come from cards.scryfall.io, fetched without cookies (Chrome,
+  // the target browser; Scryfall also allows CORS, Access-Control-Allow-Origin: *). Docs: arch: web.platform.
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
   handler(req, res);
 });
 await attachRelay(server);
